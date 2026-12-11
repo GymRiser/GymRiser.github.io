@@ -1,0 +1,140 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados: [string, string][] = [
+  ["Agujetas, causas y como hacer que desaparezcan", "Las agujetas siempre están presentes después de alguna rutina..."],
+  ["Fatiga del Sistema Nervioso Central (SNC) por sobreentrenamiento: Síntomas y soluciones", "Llevas semanas sintiendo que levantar tu peso de calentamiento..."],
+  ["Guía completa de recuperación muscular", "Suponiendo que pases un máximo de dos horas diarias..."],
+  ["Sobreentrenamiento, como evitarlo para progresar más", "El sobreentrenamiento en un estado de agotamiento que frena..."],
+];
+
+const masVistos: [string, string][] = [
+  ["Guía de entrenamiento para personas con problemas de espalda", "En la sociedad actual las enfermedades más encubiertas son,..."],
+  ["Lesiones comunes en el gimnasio: prevención y recuperación real", "Vas al gimnasio a mejorar tu salud y tu..."],
+  ["¿Es lesiva la sentadilla?", "La sentadilla es uno de los ejercicios más completos..."],
+  ["Ejercicios peligrosos y lesivos que debemos limitar entrenando", "Veremos una serie de ejercicios de gimnasio, algunos de..."],
+];
+
+const ultimos: [string, string][] = [
+  ["Fisioterapia y dolor crónico: Tratamientos que realmente funcionan", "Vivir con dolor constante agota tanto física como mentalmente, limitando tu día a día de formas que, a menudo, nadie más a tu alrededor consigue entender. Es fácil caer en..."],
+  ["Lesiones comunes en el gimnasio: prevención y recuperación real", "Vas al gimnasio a mejorar tu salud y tu físico, pero terminas coleccionando molestias articulares como si fueran medallas. Esa punzada en el hombro o ese pinchazo lumbar constante..."],
+  ["Fatiga del Sistema Nervioso Central (SNC) por sobreentrenamiento: Síntomas y soluciones", "Llevas semanas sintiendo que levantar tu peso de calentamiento cuesta la misma vida y que tu motivación para entrenar está en números rojos. No eres de cristal, pero ignorar la..."],
+  ["Guía completa de recuperación muscular", "Suponiendo que pases un máximo de dos horas diarias en el gimnasio (si entrenas más y no es para un lronman, no lo haces con intensidad) y las otras..."],
+  ["La postura correcta, un factor importante en nuestro deporte", "Imaginaos a Arnold en su mejor momento, con entre 105 y 110 kilos, pero tan doblado como el Jorobado de Notre Dame. Echa a perder la imagen, ¿no? Esto nos indica lo importante que es la..."],
+  ["Ejecución estricta y concentración, la clave para evitar lesiones", "El culturismo tiene muchas ventajas, pero como en todos los aspectos de la vida, existen tropiezos en la búsqueda de la excelencia física. De hecho, el mayor problema son..."],
+  ["Tendinitis Rotuliana o «Rodilla del Saltador»", "Las lesiones de rodilla son quizás las lesiones más frecuentes en todos los deportistas, afectando a futbolistas, corredores, ciclistas, esquiadores, practicantes de artes marciales, de lucha, de fitness, etc. En el 10% aproximadamente de los casos, necesitan tratamiento quirúrgico. La rodilla es una..."],
+  ["Ejercicios peligrosos y lesivos que debemos limitar entrenando", "Veremos una serie de ejercicios de gimnasio, algunos de ellos muy utilizados, que habría que sustituir o limitar si queremos entrenar durante muchos años sin problemas. Los siguientes ejercicios tienen..."],
+  ["Los peligros de entrenar como un preplaya", "Quizás la simetría y el tener un equilibrio en todos los músculos no sea el objetivo que tienes en mente cuando entrenas pero la verdad es que esto os..."],
+  ["Fascitis plantar, causas y tratamiento", "Si tus ejercicios aerobios favoritos son correr a diversas velocidades, acabarás sufriendo de fuertes dolores en la parte baja del talón, un problema que se llama fascitis plantar. El dolor se origina en una banda de tejido..."],
+];
+
+const secciones = [
+  { href: "/es/entrenamiento/musculacion", t: "Musculación", d: "Entrenamiento con pesas: técnica, progresión y programas por objetivo." },
+  { href: "/es/entrenamiento/cardio", t: "Ejercicio cardiovascular", d: "Cardio, resistencia y salud cardiovascular dentro de tu plan." },
+  { href: "/es/entrenamiento/lesiones", t: "Lesiones y Recuperación", d: "Prevención, patologías frecuentes y protocolos para volver a entrenar." },
+  { href: "/es/entrenamiento/fisicos-leyenda", t: "Físicos de leyenda", d: "Análisis de físicos icónicos: cómo entrenaban y qué podemos aprender." },
+  { href: "/es/entrenamiento/", t: "Todas las secciones de entrenamiento", d: "Vuelve al índice de entrenamiento para ver el contenido completo." },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Entrenamiento</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Lesiones y Recuperación</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        El entrenamiento inteligente no solo consiste en progresar en cargas, sino en <strong>mantener la integridad articular y muscular a
+        largo plazo</strong>. En esta sección abordamos el cuidado del cuerpo desde una perspectiva clínica y deportiva, huyendo de los mitos
+        y basándonos en la evidencia.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Prevención y recuperación con criterio</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Aquí encontrarás información rigurosa y avalada por profesionales de la salud y la fisioterapia, estructurada en
+          <strong>tres pilares fundamentales</strong>:
+        </p>
+        <ul class="list">
+          <li><strong>Prevención y Biomecánica:</strong> pautas de técnica, corrección postural y gestión de la fatiga para minimizar el riesgo de daño estructural.</li>
+          <li><strong>Guías Clínicas de Patologías:</strong> análisis detallados, causas y síntomas de las afecciones más comunes en el gimnasio (tendinopatías, fascitis, dolor lumbar y cervical).</li>
+          <li><strong>Protocolos de Recuperación:</strong> estrategias de readaptación, descanso y tratamientos efectivos para volver al entrenamiento de forma segura tras una lesión.</li>
+        </ul>
+        <p style="color:var(--muted);max-width:75ch;">
+          Entender la mecánica de tu cuerpo y saber identificar las señales de alarma a tiempo es el primer paso para evitar que una simple
+          molestia se convierta en una lesión crónica. <strong>Aprende a entrenar con salud.</strong>
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos recomendados</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">En qué consiste</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([t, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;min-width:16rem;">{t}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos más vistos</h2>
+        <ul class="list">
+          {masVistos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Últimos artículos</h2>
+        <ul class="list">
+          {ultimos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          La sección completa tiene 2 páginas de artículos sobre prevención y recuperación de lesiones: agujetas, fatiga del SNC,
+          sobreentrenamiento, postura, tendinopatías, fascitis plantar y recuperación muscular. Página 1 de 2.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Combínalo con tu entrenamiento</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Prevenir lesiones cobra sentido dentro de una estrategia completa: entrena con técnica, progresa con cabeza y cuida la
+          recuperación.
+        </p>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Catálogo interno: <a href="/es/routines/" style="color:var(--accent);font-weight:700;">Rutinas</a>,
+          <a href="/es/rutinas-objetivo/volumen/" style="color:var(--accent);">Rutinas de volumen</a>,
+          <a href="/es/rutinas-objetivo/definicion/" style="color:var(--accent);">Rutinas de definición</a>,
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a> o
+          <a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Más en entrenamiento</h2>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {secciones.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

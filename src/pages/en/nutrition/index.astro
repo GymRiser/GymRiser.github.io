@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { nutrition } from "../../../data/nutrition";
+const n = nutrition.en;
+
+const categorias = [
+  { href: "/en/nutrition/aplicada", t: "Applied nutrition", d: "Practical principles: calories, protein, carbs, fats and how to adjust them to your goal." },
+  { href: "/en/nutrition/alimentos", t: "Functional foods", d: "Foods that go beyond basic nutrition: what they offer and how to fit them in." },
+  { href: "/en/nutrition/dietas", t: "Diets and meal plans", d: "How to build a plan for your goal, with example daily splits." },
+  { href: "/en/nutrition/dietas-volumen", t: "Bulking diets", d: "Surplus, macros and sample menus to gain quality muscle." },
+  { href: "/en/nutrition/dietas-definicion", t: "Cutting and weight-loss diets", d: "Controlled deficit, high protein and strategies to cut without losing muscle." },
+  { href: "/en/nutrition/suplementos", t: "Dietary supplements", d: "Which supplements have real support (protein, creatine, caffeine) and which are marketing." },
+];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Nutrition</div>
+      <h1>{n.title}</h1>
+      <p>{n.intro}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="content-block">
+        <h3>{n.calories.title}</h3>
+        <p>{n.calories.text}</p>
+      </div>
+      <div class="content-block">
+        <h3>{n.protein.title}</h3>
+        <p>{n.protein.text}</p>
+      </div>
+      <div class="content-block">
+        <h3>{n.carbs.title}</h3>
+        <p>{n.carbs.text}</p>
+      </div>
+      <div class="content-block">
+        <h3>{n.fats.title}</h3>
+        <p>{n.fats.text}</p>
+      </div>
+      <div class="content-block">
+        <h3>{n.distribution.title}</h3>
+        <ul class="list">
+          {n.distribution.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      {n.resumenExterno && (
+        <div class="content-block">
+          <h3>{n.resumenExterno.title}</h3>
+          <ul class="list">
+            {n.resumenExterno.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      )}
+
+      <div class="content-block">
+        <h3>Nutrition sections</h3>
+        <p style="color:var(--muted);">Pick a topic to read the full guide.</p>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {categorias.map((c) => (
+            <a class="content-block" style="margin:0;display:block;" href={c.href}>
+              <strong>{c.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{c.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

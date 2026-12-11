@@ -1,0 +1,198 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const routines = [
+  {
+    title: "Rutina de bíceps para tamaño muscular",
+    note: "Ejercicios básicos, pesos elevados y volumen de entrenamiento alto: las claves del volumen. Si eres avanzado y conoces los secretos de entrenar a máxima intensidad puedes quitar una serie de cada ejercicio.",
+    rows: [
+      ["Curl de pie con barra recta", "4", "6, 8, 10, 12"],
+      ["Curl con barra Z en banco Scott", "4", "6, 8, 10, 12"],
+      ["Curl con mancuernas, banco inclinado", "3", "8, 8, 10"],
+      ["Curl en polea alta", "3", "8, 10, 12"],
+    ],
+  },
+  {
+    title: "Rutina de bíceps para principiantes",
+    note: "Ejercicios de fácil ejecución y que proporcionan rápidos resultados: lo mejor para el principiante.",
+    rows: [
+      ["Curl de pie con barra Z", "3", "10, 12, 12"],
+      ["Curl con mancuernas de pie", "3", "10, 10, 10"],
+      ["Curl en máquina de bíceps", "3", "10, 10, 10"],
+    ],
+  },
+  {
+    title: "Rutina de bíceps en casa",
+    note: "Una barra y dos mancuernas es todo lo que necesitas para machacar tus bíceps en tu propia casa.",
+    rows: [
+      ["Curl con mancuernas de pie", "4", "10, 12, 12, 20"],
+      ["Curl «21» *", "4", "21"],
+      ["Curl concentrado", "4", "12, 12, 15, 20"],
+    ],
+    footnote: "* Haced siete repeticiones en cada serie solo de la parte inferior del recorrido, seguidas por siete repeticiones del recorrido de la parte superior, terminando con siete repeticiones completas.",
+  },
+  {
+    title: "Rutina de bíceps de 15 minutos",
+    note: "¿Tienes poco tiempo? Reduce al máximo el tiempo de recuperación y vete a casa rápido y con una gran congestión.",
+    rows: [
+      ["Curl en polea baja", "3", "6, 10, 15"],
+      ["Curl en polea alta", "3", "6, 10, 15"],
+      ["Curl concentrado", "3", "6, 10, 15"],
+    ],
+    footnote: "No descansar más de 30 segundos entre series.",
+  },
+  {
+    title: "Rutina para prioridad en cabeza externa del bíceps (pico)",
+    note: "Sabemos que el denominado «pico» es más genética que otra cosa, pero si lo tienes en los genes, con esta rutina puedes optimizar los resultados.",
+    rows: [
+      ["Curl con barra de pie agarre cerrado", "4", "10, 10, 12, 12"],
+      ["Curl con mancuernas, banco inclinado", "4", "8, 8, 10, 10"],
+      ["Curl martillo, alterno", "4", "10, 12, 15, 15"],
+      ["Curl en polea baja", "3", "10, 10, 12"],
+    ],
+  },
+  {
+    title: "Rutina para prioridad en cabeza corta del bíceps",
+    note: "Selección de ejercicios que enfatizan el trabajo de la cabeza corta del bíceps pero sin descuidar el desarrollo general del bíceps.",
+    rows: [
+      ["Curl con mancuerna en banco Scott", "4", "6, 10, 12, 15"],
+      ["Curl con barra Z en banco Scott", "3", "10, 10, 10"],
+      ["Curl con mancuernas de pie", "3", "8, 10, 12"],
+      ["Curl con barra agarre abierto", "3", "8, 10, 12"],
+    ],
+  },
+  {
+    title: "Entrenamiento del bíceps en serie gigante",
+    note: "Si quieres sufrir de verdad prueba esta serie gigante: tus bíceps arderán al finalizar el cuarto ejercicio. No obstante, no es adecuado como rutina habitual. Una serie gigante consiste en cuatro o más ejercicios realizados sin descansar, como medio para aumentar la intensidad de entrenamiento.",
+    rows: [
+      ["Curl de pie con barra recta", "4", "10, 10, 10, 10"],
+      ["Curl con barra Z en banco Scott", "4", "10, 10, 10, 10"],
+      ["Curl con mancuernas en banco inclinado", "4", "10, 10, 10, 10"],
+      ["Curl con mancuernas de pie", "4", "10, 10, 10, 10"],
+    ],
+    footnote: "Descansar al menos 3 minutos entre cada serie gigante.",
+  },
+  {
+    title: "Rutina de bíceps para fuerza",
+    note: "Mucho peso, ejercicios básicos y recuperaciones más largas: no hay más secretos para aumentar la fuerza de tus bíceps.",
+    rows: [
+      ["Curl de pie con barra Z", "4", "4, 4, 6, 8"],
+      ["Curl de arrastre con barra", "4", "4, 4, 6, 8"],
+      ["Curl con mancuernas agarre martillo, alterno", "4", "6, 6, 8"],
+    ],
+    footnote: "Dos a tres minutos de descanso entre series.",
+  },
+  {
+    title: "Rutina de bíceps para definición",
+    note: "Pesos más livianos y alguna caloría de gasto extra, ya que damos por hecho que estarás a tope con tu dieta de definición: la verdadera definición la pone la dieta y no la forma de entrenar.",
+    rows: [
+      ["Curl con mancuernas alterno, sentado", "5", "10, 12, 12, 15, 20"],
+      ["Curl con barra Z en banco Scott", "4", "12, 12, 15, 15"],
+      ["Curl «21» con mancuernas *", "4", "21"],
+    ],
+    footnote: "No descansar más de 30 a 45 segundos entre series. * Siete repeticiones solo de la parte inferior del recorrido, siete de la parte superior y siete completas.",
+  },
+  {
+    title: "Rutina de bíceps para super congestión",
+    note: "Útil para salir del estancamiento. Si la serie gigante te supo a poco, prueba series con rangos de repeticiones más largas. Congestión asegurada, aunque esto no siempre significa crecimiento: tú decides.",
+    rows: [
+      ["Curl de pie con barra recta", "3", "10, 10, 30, 30"],
+      ["Curl en polea baja", "3", "10, 10, 30, 30"],
+      ["Curl con mancuernas agarre martillo", "3", "10, 10, 30, 30"],
+    ],
+    footnote: "No descanséis más de 30 segundos entre cada serie.",
+  },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas por músculo</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Rutinas de bíceps y consejos de entrenamiento</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Los bíceps es un músculo bastante simple, pero nos deja algo de margen para enfatizar el entrenamiento en alguna de sus dos cabezas. Puedes entrenarlo en el
+        mismo día con su músculo antagonista, el tríceps, o en combinación con cualquier otro músculo como el pecho o la espalda.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Consejos para llevar tus rutinas de bíceps al éxito</h2>
+        <ul class="list">
+          <li><strong>Primero los ejercicios básicos:</strong> existe tan sólo un tipo principal de ejercicio para el bíceps, el curl, en el que el codo queda fijo contra la resistencia. Debido a que virtualmente todos los ejercicios son movimientos de una sola articulación, haz primero aquellos que permiten levantar la mayor cantidad de peso (el curl con barra y con mancuerna), sigue con ejercicios como el curl del predicador y el curl concentrado —con la parte superior de los brazos estabilizada para mayor aislamiento— y deja los curls de polea y máquina para el final.</li>
+          <li><strong>Evita el sobreentrenamiento:</strong> es un músculo pequeño, pero mucha gente tiende a sobreentrenarlo, realizando más series y repeticiones que para músculos grandes como el pecho, la espalda o el cuádriceps. Recuerda que también se estimula en el entrenamiento de espalda y es auxiliar al entrenar pecho y hombros.</li>
+          <li><strong>Los antebrazos al final del entrenamiento:</strong> al ser el grupo muscular más pequeño, deben entrenarse después del bíceps, habitualmente en el mismo entrenamiento debido a la proximidad anatómica de ambas zonas.</li>
+          <li><strong>Varía tus entrenamientos:</strong> manipulando los rangos de series y repeticiones puedes centrarte en mayor medida en la fuerza o en el volumen muscular, o en una mezcla de ambos. Por ejemplo, en vez de series en peso descendente con más repeticiones, puedes hacerlas con peso ascendente empezando con repeticiones más altas.</li>
+          <li><strong>Descanso:</strong> los entrenamientos de esta página no incluyen las series de calentamiento. A menos que se diga lo contrario, descansar de 60 a 90 segundos entre series.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Introduce variaciones con nuestros <a href="/es/exercises/" style="color:var(--accent);">ejercicios de bíceps</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Las rutinas</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Las columnas indican el número de series y las repeticiones por serie (por ejemplo <strong>12, 10, 8</strong> = tres series con repeticiones decrecientes).
+        </p>
+
+        {routines.map((routine) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{routine.title}</h3>
+            {routine.note && <p style="color:var(--muted);margin:0 0 0.75rem;max-width:75ch;">{routine.note}</p>}
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Repeticiones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {routine.rows.map(([ex, sets, reps]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {routine.footnote && <p style="color:var(--muted);margin-top:0.5rem;">{routine.footnote}</p>}
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Cómo entrenar los bíceps y antebrazos</h2>
+        <ul class="list">
+          <li>Anatomía y músculos del bíceps y antebrazo</li>
+          <li>Bíceps más grandes en seis fases</li>
+          <li>Consejos para aumentar tus bíceps</li>
+          <li>Consigue grandes brazos dejando fuera el braquial</li>
+          <li>Flexión de brazos compartida</li>
+          <li>Posición de muñeca en el curl de bíceps</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutinas de bíceps y antebrazos especializadas</h2>
+        <ul class="list">
+          <li>Entrenamiento de bíceps para culturistas</li>
+          <li>Programa de entrenamiento de brazos de Lee Haney, el 8 veces Mr. Olympia</li>
+          <li>Rutina de antebrazos de 10 minutos</li>
+          <li>Rutina de bíceps con técnica estricta</li>
+          <li>Rutina de ejercicios para desarrollar los bíceps con negativas</li>
+          <li>Rutina de especialización de brazos con series antagonistas</li>
+          <li>Rutina para desarrollar los brazos</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Explora el catálogo interno: <a href="/es/exercises/" style="color:var(--accent);font-weight:700;">Ejercicios</a>,
+          <a href="/es/routines/" style="color:var(--accent);">Rutinas</a>,
+          <a href="/es/rutinas-objetivo/volumen" style="color:var(--accent);">Volumen</a>,
+          <a href="/es/rutinas-musculo/triceps" style="color:var(--accent);">Tríceps</a> o
+          <a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

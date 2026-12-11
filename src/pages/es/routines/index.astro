@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1.5rem;">Rutinas</h1>
+      <p style="color:var(--muted);max-width:70ch;margin-bottom:1.5rem;">Elige una categoría para ver las rutinas.</p>
+      <div style="display:grid;gap:1rem;max-width:560px;">
+        <a class="content-block" style="margin:0;display:block;" href="/es/routines/acgym/"><strong>ACGYM Rutina Básica</strong><span style="color:var(--muted);display:block;margin-top:0.25rem;">Rutinas principales ACGYM (Hombre y Mujeres).</span></a>
+        <a class="content-block" style="margin:0;display:block;" href="/es/routines/hombres/"><strong>Rutinas para Hombres</strong><span style="color:var(--muted);display:block;margin-top:0.25rem;">Catálogo de rutinas para hombre.</span></a>
+        <a class="content-block" style="margin:0;display:block;" href="/es/routines/mujeres/"><strong>Rutinas para Mujeres</strong><span style="color:var(--muted);display:block;margin-top:0.25rem;">Catálogo de rutinas para mujer.</span></a>
+        <a class="content-block" style="margin:0;display:block;" href="/es/routines/mixtas/"><strong>Rutinas Mixtas</strong><span style="color:var(--muted);display:block;margin-top:0.25rem;">Rutinas para cualquier persona.</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

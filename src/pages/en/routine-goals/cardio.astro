@@ -1,0 +1,236 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const intensidadConst = [
+  ["50%", "1 min"],
+  ["60%", "2 min"],
+  ["75%", "24 min"],
+  ["60%", "2 min"],
+  ["50%", "1 min"],
+];
+
+const intervalos = [
+  ["0 to 2", "0º", "Walk at a slow pace."],
+  ["2 to 5", "5º", "Increase the speed, jog and pump your arms energetically."],
+  ["5 to 7", "11º", "Run hard, driving with your glutes and landing on your toes."],
+  ["7 to 9", "10º", "Lower the speed and jog easier."],
+  ["9 to 11", "12º", "Run hard again."],
+  ["11 to 13", "10º", "Slow down and take long strides."],
+  ["13 to 15", "12º", "Uphill again, pick up the pace."],
+  ["15 to 16", "1º", "Don't slow down."],
+  ["16 to 17", "1º", "One last minute at full effort."],
+  ["17 to 20", "1º", "Gradually reduce the speed until you finish with a very easy jog."],
+];
+
+const equilibrio = [
+  ["50%", "1 min"],
+  ["60%", "1 min"],
+  ["70%", "5 min"],
+  ["75%", "15 min"],
+  ["70%", "5 min"],
+  ["60%", "2 min"],
+  ["50%", "1 min"],
+];
+
+const dividido = [
+  ["50%", "1 min"],
+  ["60%", "1 min"],
+  ["80%", "15 min"],
+  ["60%", "15 min"],
+  ["50%", "1 min"],
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Goal-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Cardio routines to lose fat</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Cardiovascular training routines or aerobic exercise are meant to complement our weight-training routines so we can reach our
+        goals in the gym. Training the cardiorespiratory system and aerobic endurance is fundamental for our training, whether we take
+        performance or health into account.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Do you lose muscle mass?</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Gyms often debate the balance between muscular development and cardiovascular development. Used intelligently, cardiovascular
+          exercise will not only fail to make us lose muscle, but it will be beneficial for our goals of gaining lean muscle.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          Those who diet and overdo aerobic activity don't realize that a good part of their weight loss may come from muscle loss:
+          muscle protein becomes a primary source of fuel when calorie intake is inadequate. When the body doesn't get enough energy, it
+          takes it from accumulated reserves, mostly fat but also protein, much of which is stored in muscle. The only worrying moment is
+          before competitions, when calorie intake is restricted and aerobic activity is increased; during that period cardiovascular
+          training helps muscle protein synthesis and the losses can be offset with a higher protein intake.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Maximum heart rate and volume</h2>
+        <ul class="list">
+          <li><strong>MHR (Maximum Heart Rate):</strong> calculated with the formula <strong>MHR = 220 – age</strong>.</li>
+          <li><strong>To lose fat:</strong> we should train at a pace between 70% and 80% of our MHR.</li>
+          <li><strong>Example:</strong> at 28 years old, the MHR would be 192; working between 70% and 80% means staying between 135 and 154 beats per minute.</li>
+          <li><strong>How to measure your pulse:</strong> count your beats for 6 seconds and multiply by 10, or for 10 seconds and multiply by 6 (a bit more reliable). Ideally train with a heart-rate monitor; an intermediate lifter can already go by instinct and feel.</li>
+          <li><strong>Training volume:</strong> the time or distance you put into the exercise. It is best to set a total weekly volume, since some days you'll feel like doing more and others less.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Constant intensity</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Whatever machine you choose, you should use the same exercise intensity to boost the amount of fat burned. Research shows that
+          maximum fat consumption happens at intensities of 70% – 80% of your max heart rate (MHR = 220 – age).
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Intensity (% max HR)</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {intensidadConst.map(([intensity, time]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{intensity}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;">{time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Interval program</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Although training between 70% and 80% of MHR increases the amount of fat burned, it may not be the best way to train for
+          everyone. Interval training consists of alternating periods of intensity between 80 and 90% of MHR with others between 50 and
+          60%. With this program, changing the treadmill incline, you can burn 250 calories in 20 minutes; it also keeps your metabolism
+          higher once the workout is over.
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Minutes</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Incline</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Notes</th>
+              </tr>
+            </thead>
+            <tbody>
+              {intervalos.map(([mins, incl, note]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{mins}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;">{incl}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Balancing fat and muscle</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          This is one of the hardest goals in bodybuilding: doing aerobics without losing muscle, only fat. You can try this stationary
+          bike program three times a week.
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Intensity (% max HR)</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {equilibrio.map(([intensity, time]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{intensity}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;">{time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Split training</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          In this workout we alternate high intensities during the first half and then low intensities during the second half. Give it a try.
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Intensity (% max HR)</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Time</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dividido.map(([intensity, time]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{intensity}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;">{time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.5rem;">Remember that aerobic exercise is worth nothing without a diet.</p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Aerobic exercise and weight training</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          To maximize fat loss with aerobic exercise, the best approach is to combine it with a weight-training routine: weights + aerobic
+          exercise is a fat-burning bomb, and if you also eat correctly the results will show even within a single week.
+        </p>
+
+        <h3>Beginners</h3>
+        <ul class="list">
+          <li><strong>2 days a week:</strong> Tuesday, toning + 30′ cardiovascular (65% max HR); Thursday, toning + 45′ cardiovascular (60% max HR). Total time: 75 min.</li>
+          <li><strong>3 days a week:</strong> Monday, toning + 20′ cardiovascular (60% max HR); Wednesday, toning + 30′ (60% max HR); Friday, toning + 40′ (55% max HR). Total time: 90 min.</li>
+          <li><strong>4 days a week:</strong> Monday, toning + 20′ (60% max HR); Wednesday, toning + 20′ (60% max HR); Thursday, toning + 15′ (65% max HR); Saturday, 30′ cardiovascular (60% max HR). Total time: 90 min.</li>
+        </ul>
+
+        <h3>Intermediates</h3>
+        <ul class="list">
+          <li><strong>3 days a week:</strong> Monday, strength; Wednesday, strength + 50′ continuous (60%-70% max HR); Friday, strength + 45′ continuous (60%-70% max HR); Sunday, 35′ continuous with pace changes and hills (60%-80%). Total time: 130 minutes.</li>
+          <li><strong>4 days a week:</strong> Monday, strength + 30′ intervals (3 x (4′ at 70% + 5′ at 60%)); Tuesday, strength + 40′ continuous (70% max HR); Thursday, strength + 45′ progressive (60% up to 75%); Saturday, strength + 40′ continuous (70% max HR). Total time: 155 minutes.</li>
+          <li><strong>5 days a week:</strong> Monday, strength + 21′ intervals (3 x (2′ at 80% + 5′ at 60%)); Tuesday, strength + 40′ continuous (70% max HR); Thursday, strength + 30′ progressive (60% up to 75%); Friday, strength + 40′ continuous (70% max HR); Sunday, 40′ continuous (60% max HR). Total time: 171 minutes.</li>
+        </ul>
+
+        <h3>Advanced</h3>
+        <ul class="list">
+          <li><strong>4 days a week:</strong> Monday, strength + 20′ intervals (2 x (2′ at 80% + 8′ at 70%)) and 20′ continuous (70%); Wednesday, strength + 45′ progressive (70% up to 80%); Friday, strength + 30′ intervals (3 x (2′ at 80% + 8′ at 70%)); Saturday, strength + 45′ continuous (70%). Total time: 160 minutes.</li>
+          <li><strong>5 days a week:</strong> Monday, strength + 20′ intervals (2 x (2′ at 80% + 8′ at 70%)) and 10′ continuous (70%); Tuesday, strength + 45′ progressive (60% up to 80%); Thursday, strength + 30′ continuous (70%); Friday, strength + 30′ progressive (60% up to 85%); Saturday, 45′ continuous with pace changes and hills (between 70% and 85%). Total time: 180 minutes.</li>
+          <li><strong>6 days a week:</strong> Monday, strength + 20′ continuous (70%); Tuesday, 20′ intervals (2 x (2′ at 80% + 8′ at 70%)) and 20′ continuous (70%); Wednesday, strength + 30′ progressive (70% up to 80%); Thursday, 40′ continuous (70%); Friday, strength + 20′ continuous with pace changes and hills (between 70% and 85%); Saturday, strength + 30′ continuous (70%). Total time: 180 minutes.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.5rem;"><strong>Note:</strong> by "strength training" we mean weight training.</p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More on cardio</h2>
+        <ul class="list">
+          <li>Low-impact cardio: how to train hard to burn fat without wrecking your joints.</li>
+          <li>HIIT training guide (high-intensity interval training).</li>
+          <li>LISS cardio (low intensity, long duration): what it is, real benefits and how to apply it.</li>
+          <li>The thousand-calorie program and machine-based cardio routines (treadmill, bike, elliptical).</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a>,
+          <a href="/en/nutrition/" style="color:var(--accent);font-weight:700;">Nutrition</a> or
+          <a href="/en/routine-goals/definicion/" style="color:var(--accent);">Cutting routines</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

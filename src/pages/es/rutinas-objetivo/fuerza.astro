@@ -1,0 +1,180 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const diaA = [
+  ["Sentadilla libre", "5 x 5"],
+  ["Press de banca plano", "5 x 5"],
+  ["Remo con barra (Pendlay)", "5 x 5"],
+];
+
+const diaB = [
+  ["Sentadilla libre", "5 x 5"],
+  ["Press militar de pie", "5 x 5"],
+  ["Peso muerto clásico", "1 x 5 (solo una serie efectiva)"],
+];
+
+const thStyle = "text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);";
+const tdStyle = "padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);";
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas por objetivo</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Rutinas de entrenamiento de fuerza</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Olvida el mito de que para ser el más fuerte de la sala necesitas el volumen de un culturista en etapa de volumen.
+        La capacidad real de mover kilos no nace de inflar el músculo, sino de reprogramar el cerebro para que reclute fibras como una máquina perfecta.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Hipertrofia vs. fuerza máxima</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          La <strong>hipertrofia</strong> busca daño y estrés metabólico para que el músculo crezca en tamaño (adaptación estructural).
+          La <strong>fuerza máxima</strong> es eficiencia neurológica: enseñar al sistema nervioso central a enviar una señal tan potente que reclute
+          el 100% de las fibras disponibles al mismo tiempo. Por eso hay levantadores que no parecen gigantes pero levantan el triple de su peso corporal.
+        </p>
+        <ul class="list">
+          <li><strong>Fuerza pura:</strong> reclutar el máximo número de unidades motoras para vencer una resistencia máxima, sin importar el tiempo.</li>
+          <li><strong>Potencia:</strong> optimizar la velocidad a la que se aplica esa fuerza; umbral óptimo entre el 50% y el 60% del 1RM en movimientos multiarticulares.</li>
+          <li><strong>Cargas de fuerza:</strong> 85–100% del 1RM con velocidades de barra lentas. La potencia prohíbe el fallo: se corta cuando la velocidad cae más de un 10%.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Las 3 reglas innegociables</h2>
+        <ul class="list">
+          <li><strong>1. Intensidad: el peso importa.</strong> Trabaja en rangos del 80% al 100% del 1RM, con series cortas de 1 a 5 repeticiones. Si puedes hacer 8 con un peso, estás entrenando otra cosa.</li>
+          <li><strong>2. Descansos largos.</strong> Agotas ATP y fosfocreatina, que tardan 3–5 minutos en regenerarse. Descansa hasta sentir que podrías hacer la serie perfecta otra vez.</li>
+          <li><strong>3. Los básicos mandan.</strong> Foco en los multiarticulares pesados: Sentadilla, Press de Banca y Peso Muerto, más el Press Militar de pie. Todo lo demás es accesorio.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Mejores sistemas y rutinas de fuerza máxima</h2>
+        <h3>A · Sistemas base (principiantes / intermedios)</h3>
+        <ul class="list">
+          <li><strong>Rutina 5×5 (Stronglifts / Madcow):</strong> estándar de oro con progresión lineal simple, añadiendo kilos en cada sesión solo con levantamientos básicos.</li>
+          <li><strong>Starting Strength (Mark Rippetoe):</strong> hermana directa del 5×5 pero en rangos de 3×5, optimizando el estrés sobre el sistema nervioso para prolongar la progresión lineal.</li>
+        </ul>
+        <h3>B · Sistemas avanzados (periodización y bloques)</h3>
+        <ul class="list">
+          <li><strong>5/3/1 de Jim Wendler:</strong> progresión matemática lenta pero imparable con porcentajes submáximos en ciclos de cuatro semanas.</li>
+          <li><strong>Método Bilbo:</strong> serie inicial de altas repeticiones buscando récord de velocidad y explosividad, sin mover cargas máximas constantemente.</li>
+          <li><strong>Método Texas:</strong> clásico de tres días que divide la semana en Volumen, Recuperación e Intensidad; ideal para batir el récord personal cada viernes.</li>
+        </ul>
+        <h3>C · Especialización y picos (élite)</h3>
+        <ul class="list">
+          <li><strong>Smolov / Smolov Jr.:</strong> alta frecuencia y volumen extremo para subir marcas de sentadilla o banca en semanas. Solo para levantadores avanzados.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Ejemplo de rutina de fuerza básica</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Sistema de progresión lineal alterno: <strong>3 días por semana</strong> (por ejemplo lunes, miércoles y viernes), alternando dos sesiones distintas.
+        </p>
+
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <h3 style="margin-bottom:0.5rem;">Día A</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style={thStyle}>Ejercicio</th>
+                <th style={thStyle}>Series x Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {diaA.map(([ex, sr]) => (
+                <tr>
+                  <td style={tdStyle}>{ex}</td>
+                  <td style={`${tdStyle}white-space:nowrap;color:var(--accent);font-weight:700;`}>{sr}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <h3 style="margin-bottom:0.5rem;">Día B</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style={thStyle}>Ejercicio</th>
+                <th style={thStyle}>Series x Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {diaB.map(([ex, sr]) => (
+                <tr>
+                  <td style={tdStyle}>{ex}</td>
+                  <td style={`${tdStyle}white-space:nowrap;color:var(--accent);font-weight:700;`}>{sr}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:1.25rem;">Instrucciones</h3>
+        <ul class="list">
+          <li>Peso desafiante, dejando siempre 1 repetición en recámara (RIR 1).</li>
+          <li>Descansa un mínimo de 3 minutos entre series. Si fallas la 5ª repetición, es que has descansado poco.</li>
+          <li>No añadas ejercicios de bíceps, tríceps ni máquinas: no es el objetivo de esta fase.</li>
+          <li>El secreto está en la matemática de cómo subir los kilos semana a semana y en los calentamientos.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Nutrición y recuperación del sistema nervioso</h2>
+        <ul class="list">
+          <li>El cuerpo no se hace fuerte al levantar la barra, sino al descansar de haberla levantado.</li>
+          <li>Sin déficit calórico agresivo: dieta normocalórica o ligero superávit para regenerar tejidos y mantener la energía.</li>
+          <li>Dormir entre 7 y 9 horas es innegociable: el sueño profundo consolida el aprendizaje motor.</li>
+          <li>Abusar del 1RM constante depleta neurotransmisores (dopamina, acetilcolina) y altera el sueño.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Preguntas frecuentes</h2>
+        <ul class="list">
+          <li><strong>¿Me pondré enorme y lento?</strong> No. Ganar tamaño masivo exige un superávit enorme y foco en hipertrofia; la fuerza máxima te hace más fuerte y explosivo.</li>
+          <li><strong>¿Puedo entrenar fuerza todos los días?</strong> No. La fatiga del sistema nervioso central no se siente como agujetas pero es más limitante: necesita descanso real.</li>
+          <li><strong>¿Qué pasa si fallo un levantamiento?</strong> El fallo muscular es enemigo de la fuerza máxima; deja 1–2 repeticiones en recámara (RIR 1–2).</li>
+          <li><strong>¿Cinturón de levantamiento?</strong> No obligatorio, pero muy recomendable por encima del 80% del 1RM en sentadilla o peso muerto: aumenta la presión intraabdominal.</li>
+          <li><strong>¿Se puede mezclar fuerza e hipertrofia?</strong> Sí, es «powerbuilding»: levantamiento pesado inicial y accesorios a 8–12 reps.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Highlights</h2>
+        <ul class="list">
+          <li><strong>Fuerza no es tamaño:</strong> es eficiencia neurológica y capacidad de reclutar todas las fibras a la vez.</li>
+          <li><strong>Básico es mejor:</strong> construye el entrenamiento alrededor de Sentadilla, Peso Muerto, Press de Banca y Press Militar.</li>
+          <li><strong>Intensidad alta, repeticiones bajas:</strong> 1 a 5 reps con cargas del 80–100% del 1RM.</li>
+          <li><strong>Descanso largo:</strong> 3 a 5 minutos entre series pesadas.</li>
+          <li><strong>Huye del fallo:</strong> fallar constantemente fríe el sistema nervioso y frena el progreso.</li>
+          <li><strong>Sigue un sistema, no inventes:</strong> comprométete al menos 12 semanas antes de juzgar resultados.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Selección de rutinas para ganar más fuerza</h2>
+        <ul class="list">
+          <li>Entrenamiento de powerlifting</li>
+          <li>Método Bilbo: fuerza, explosividad y altas repeticiones</li>
+          <li>Rutina 5/3/1 de Jim Wendler (fuerza y poder)</li>
+          <li>Rutina 5×5 (Stronglifts y Madcow)</li>
+          <li>Rutina de fuerza 3×2 de 6 semanas</li>
+          <li>Rutina de fuerza 3×3 de Stephan Korte</li>
+          <li>Fuerza de tren superior: programa de 12 semanas</li>
+          <li>Starting Strength: guía y tablas de entrenamiento</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Explora el catálogo interno: <a href="/es/routines/" style="color:var(--accent);font-weight:700;">Rutinas</a>,
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a> o
+          <a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

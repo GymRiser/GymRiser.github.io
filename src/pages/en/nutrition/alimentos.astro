@@ -1,0 +1,139 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados: [string, string][] = [
+  ["Peanut butter: the sacred fuel of fitness (if you don't eat the whole jar)", "Peanut butter stirs extreme passions in the gym world: for some it is the holy grail of bulking without forcing down kilos of food."],
+  ["Oats, excellent for gaining muscle mass", "Oats are one of the most complete cereals: slow-release carbs, fiber and satiety for bulking phases."],
+  ["Cuttlefish: an excellent protein source for bodybuilders", "Proteins are vital for the bodybuilder, who is always searching for the richest source of clean protein."],
+  ["Oat bran for weight loss", "Oat bran is an excellent food thanks to its fiber and satiety power within a caloric deficit."],
+];
+
+const masVistos: [string, string][] = [
+  ["Wasa bread: main benefits and nutrients", "A thin, light, toasted crispbread with seeds and grains: crunchy, light and with an interesting nutritional profile."],
+  ["Sulforaphane: everyone eat broccoli", "For a bodybuilder or any athlete, the free radicals generated during training make antioxidant-rich foods especially relevant."],
+  ["Sardines: an excellent food for your fitness diet", "Adding sardines to your diet is a smart way to take advantage of their nutritional benefits, such as omega-3 and protein."],
+  ["Bread and muscles", "Arnold once linked white bread to the 'white death', and bodybuilders have had a love-hate relationship with it ever since."],
+];
+
+const ultimos: [string, string][] = [
+  ["Almond butter in the fitness diet: when to take it, how much and how to choose it", "Open the pantry of anyone who trains for strength regularly and you will find a jar of nut butter next to the oats and the whey."],
+  ["Guacamole: properties, benefits and how to include it in your diet without sabotaging your results", "You've heard a thousand times that eating well is boring and that sauces are forbidden; guacamole proves you can eat well without giving up flavor."],
+  ["Avocado in your fitness diet: why it has earned its place", "Avocado looks like the VIP guest of any 'fit' diet: it shows up in toast, bowls, salads and even desserts, with good nutritional reasons."],
+  ["Peanut butter: the sacred fuel of fitness", "For some it is the holy grail of gaining muscle without forcing down kilos of food; for others, a calorie-dense spread that demands measured portions."],
+  ["Sardines: an excellent food for your fitness diet", "Omega-3 and protein to support your muscle recovery: for many years the sardine has been a staple of the bodybuilder's diet."],
+  ["Sweet potato: a good carbohydrate?", "Bodybuilders and fitness practitioners need a good amount of carbohydrates, and the sweet potato provides energy for training sessions."],
+  ["Wasa bread: main benefits and nutrients", "Crunchy, light and with different types of seeds and grains, Wasa bread is a classic of weight-control diets."],
+  ["Eggs: a powerful food for your diet", "Eggs are a food rich in protein and nutrients, and eating them can help us complete our daily intake."],
+  ["Bread and muscles", "Since Arnold's 'white death', bodybuilders have had a love-hate relationship with white bread, while wholegrain bread keeps growing in popularity."],
+  ["Cuttlefish: an excellent protein source for bodybuilders", "Clean, high-quality protein: you may not have to look much further than the sea to complete your servings."],
+];
+
+const secciones = [
+  { href: "/en/nutrition/aplicada", t: "Applied nutrition", d: "Practical principles: calories, protein, carbs, fats and hydration." },
+  { href: "/en/nutrition/alimentos", t: "Functional foods", d: "Everyday fitness foods: what they really offer and how to fit them in." },
+  { href: "/en/nutrition/dietas", t: "Diets and meal plans", d: "How to build a plan for your goal, with example daily splits." },
+  { href: "/en/nutrition/dietas-volumen", t: "Bulking diets", d: "Surplus, macros and sample menus to gain quality muscle." },
+  { href: "/en/nutrition/dietas-definicion", t: "Cutting and weight-loss diets", d: "Controlled deficit, high protein and strategies to cut without losing muscle." },
+  { href: "/en/nutrition/suplementos", t: "Dietary supplements", d: "Which supplements have real support and which are pure marketing." },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Nutrition</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Functional foods</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        There are no miracle foods, but there are foods that, used well, can bring <strong>real value</strong> within a diet oriented to training,
+        health and performance. The problem appears when they are taken out of context or attributed properties they do not have.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Foods analyzed without marketing</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Here we analyze specific foods from a <strong>practical and realistic</strong> point of view: their nutritional profile, their usefulness
+          within a balanced diet and the role they can play according to your goal. Content about foods common in fitness,
+          <strong>explained without marketing</strong> or exaggerated promises.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          The goal is to help you understand what each food really provides, when it makes sense to include it and how to use it within a
+          <strong>coherent nutritional strategy</strong>, without falling for fads or empty concepts like 'superfood' taken uncritically.
+        </p>
+        <ul class="list">
+          <li><strong>Nutritional profile:</strong> protein, carbs, fats, fiber and micronutrients of each food.</li>
+          <li><strong>Real usefulness:</strong> which phase (bulking, cutting or maintenance) it fits best.</li>
+          <li><strong>How to fit it in:</strong> servings, times of day and combinations with the rest of your diet.</li>
+          <li><strong>What it does not do:</strong> debunking the hype of 'superfoods' and miracle properties.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Recommended articles</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Food</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">What it covers</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([t, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;min-width:16rem;">{t}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Most viewed articles</h2>
+        <ul class="list">
+          {masVistos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Latest articles</h2>
+        <ul class="list">
+          {ultimos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          The section spans 2 pages of articles: nut butters, cereals and breads, fish, eggs, tubers and leafy greens.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Combine it with your training</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          No food replaces a plan: pick your goal, distribute the calories and use these foods as pieces within that strategy.
+        </p>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/routine-goals/volumen/" style="color:var(--accent);">Bulking routines</a>,
+          <a href="/en/routine-goals/definicion/" style="color:var(--accent);">Cutting routines</a> or
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More nutrition sections</h2>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {secciones.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,146 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados: [string, string][] = [
+  ["Cardio routines for fat loss", "Cardio training routines or aerobic exercise are meant to adapt to..."],
+  ["Foundations of aerobic exercise", "Aerobic, or cardiovascular, exercise is much more than..."],
+  ["Guide to HIIT training (high-intensity interval training)", "You have probably sweated buckets in front of a..."],
+  ["LISS cardio (low intensity, long duration): what it is, real benefits and how to apply it", "For years we have been sold the idea that..."],
+  ["Fasted cardio: is it the most beneficial time?", "Fasted cardio is still a matter of..."],
+  ["Weight training benefits your cardiovascular health", "Lifting weights offers many benefits, such as developing all of the..."],
+];
+
+const masVistos: [string, string][] = [
+  ["Three-day-a-week swimming training routine", "Unlike running or cycling, swimming..."],
+  ["The Cooper test: assess your aerobic endurance", "The Cooper test is a simple and..."],
+  ["How to combine swimming and weight training without losing muscle", "Many iron lovers fear that touching the water..."],
+  ["Elliptical bike vs. stationary bike: which is better?", "Bike exercise, whichever the modality,..."],
+];
+
+const ultimos: [string, string][] = [
+  ["Low-impact cardio: how to train hard to burn fat without wrecking your joints", "You have been sold the idea that to get in shape you have to run until you cough up a lung or destroy your knees jumping boxes. False. Doing low-impact cardio..."],
+  ["Guide to HIIT training (high-intensity interval training)", "You have probably sweated buckets in front of an internet video thinking you were doing high intensity. The reality is that the vast majority of routines promising results..."],
+  ["LISS cardio (low intensity, long duration): what it is, real benefits and how to apply it", "For years we have been sold the idea that unless you finish flat on the floor in a pool of sweat, your training was absolutely pointless. This..."],
+  ["Electric bikes: do they really help you lose weight and improve cardiovascular health?", "You have probably heard some pedal purist say that using a motor is 'cheating' or that it is not real exercise. That is the typical speech of whoever..."],
+  ["Benefits of the air bike and how to train with it", "You have probably seen that strange device in the corner of the gym that looks like a cross between a 1980s bike and a giant industrial fan. While some..."],
+  ["How to combine swimming and weight training without losing muscle", "Many iron lovers fear that touching the water means instantly losing muscle mass, as if chlorine could dissolve biceps. This..."],
+  ["How to combine cardio and weight training for women and get real results", "Women's training has evolved. Gone are the myths that said weights were 'just for men' or that cardio was the only way to slim down. Today we know..."],
+  ["Stationary bike vs. treadmill: which is better for you?", "If you have ever wondered whether it is better to train on a stationary bike or a treadmill, the answer is not as simple as it seems. Both options have..."],
+  ["Kayak and paddle surf: two activities with great benefits for your physique", "There is a wide variety of exercises and sports with which you can improve your health and aerobic capacity. However, we usually limit ourselves to boring cardio sessions..."],
+  ["Elliptical bike vs. stationary bike: which is better?", "Bike exercise, whichever the modality, is effective and beneficial for your fitness goals and is one of the most practised cardiovascular exercises..."],
+];
+
+const masEnEntrenamiento = [
+  { href: "/en/training/musculacion", t: "Weight training", d: "Hypertrophy, strength, intensity techniques and programming with weights." },
+  { href: "/en/training/cardio", t: "Cardiovascular exercise", d: "Steady-state cardio, intervals, HIIT and their link to fat and endurance." },
+  { href: "/en/training/lesiones", t: "Injuries and recovery", d: "Prevention, diagnosis and coming back to training after a physical problem." },
+  { href: "/en/training/fisicos-leyenda", t: "Legendary physiques", d: "History, methods and lessons from the great physiques in physical culture." },
+  { href: "/en/training/", t: "All training sections", d: "Full index of the training block." },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Training</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Cardiovascular exercise</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Cardiovascular exercise is one of the most effective tools for improving health, increasing calorie expenditure and boosting physical
+        performance, but <strong>not all cardio is the same nor serves the same goals</strong>. In this category you will find clear, practical
+        information to understand <strong>what type of cardio to do</strong>, <strong>when to do it</strong> and
+        <strong>how to integrate it properly</strong> within a well-planned training routine.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Evidence-based cardio</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          We approach cardio from a realistic, evidence-based angle: continuous training, intervals, HIIT, low-intensity cardio and its
+          relationship with fat loss, endurance, recovery and strength work. No myths, no magic formulas and no extreme approaches that end up
+          being unsustainable.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          If you want to improve your cardiovascular conditioning without compromising muscle mass, performance or health, this section will serve
+          as your <strong>reference guide</strong> for using cardiovascular exercise intelligently and adapted to your goals.
+        </p>
+        <ul class="list">
+          <li><strong>Types of cardio:</strong> steady-state, intervals, HIIT and low intensity — when to use each.</li>
+          <li><strong>Fat loss:</strong> what the evidence says about cardio and body composition.</li>
+          <li><strong>Endurance:</strong> tests, progression and improving aerobic capacity.</li>
+          <li><strong>Recovery:</strong> how to fit cardio in without slowing down your strength work.</li>
+          <li><strong>Equipment:</strong> bike, elliptical, treadmill, rowing, swimming and outdoor activities.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Recommended articles</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">What it covers</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([t, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;min-width:16rem;">{t}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Most viewed articles</h2>
+        <ul class="list">
+          {masVistos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Latest articles</h2>
+        <ul class="list">
+          {ultimos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          The full section spans 4 pages of cardiovascular exercise articles: HIIT, LISS cardio, fasted cardio, low-impact work, equipment and
+          combining cardio with weight training.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Combine it with your training</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Cardio belongs in a routine once it has a clear purpose: aerobic capacity, recovery or calorie expenditure. Decide the goal first and then
+          pick the type of session.
+        </p>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/routine-goals/volumen/" style="color:var(--accent);">Bulking routines</a>,
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a>,
+          <a href="/en/training/musculacion" style="color:var(--accent);">Weight training</a> or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More in training</h2>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {masEnEntrenamiento.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

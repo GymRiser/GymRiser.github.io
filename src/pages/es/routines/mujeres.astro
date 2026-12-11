@@ -1,0 +1,26 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { routines } from "../../../data/routines";
+
+const list = routines.filter((r) => r.audienceEs === "Mujeres" && !r.id.startsWith("acgym"));
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1.5rem;">Rutinas para Mujeres</h1>
+      <div style="display:grid;gap:1.5rem;">
+        {list.map((routine) => (
+          <article class="content-block" style="margin:0;">
+            <img src={routine.image} alt={routine.titleEs} style="width:100%;height:260px;object-fit:cover;border-radius:12px;margin-bottom:1rem;" />
+            <div class="tag">{routine.levelEs} · {routine.daysPerWeek} días/semana</div>
+            <h3 style="font-family:'Bebas Neue',sans-serif;font-size:2.2rem;margin:0.25rem 0 0.5rem;">{routine.titleEs}</h3>
+            <p style="color:var(--muted);max-width:70ch;">{routine.goalEs}</p>
+            <p style="margin-top:0.75rem;"><a href={`/es/routines/${routine.id}/`} style="color:var(--accent);font-weight:700;">Ver rutina completa →</a></p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

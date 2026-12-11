@@ -1,0 +1,22 @@
+{
+  "siteTitle": "GymRiser",
+  "nav": {
+    "home": "Home",
+    "routines": "Routines",
+    "nutrition": "Nutrition",
+    "exercises": "Exercises"
+  },
+  "hero": {
+    "title": "Your complete training and nutrition guide",
+    "subtitle": "Effective routines, clear nutrition, and exercises explained for men and women."
+  },
+  "sections": {
+    "routinesTitle": "Most used and effective routines",
+    "routinesDesc": "Proven routines for strength, hypertrophy, and fitness.",
+    "nutritionTitle": "Nutrition and macronutrients",
+    "nutritionDesc": "Learn how to distribute calories, protein, carbs, and fats throughout the day.",
+    "exercisesTitle": "Exercises explained",
+    "exercisesDesc": "What each exercise targets, what it is for, and how to do it correctly."
+  },
+  "footer": "Built for your progress."
+}

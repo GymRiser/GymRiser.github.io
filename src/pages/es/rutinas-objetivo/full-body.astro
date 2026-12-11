@@ -1,0 +1,229 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const semanas13: [string, string, number, number][] = [
+  ["Cuádriceps / Glúteos", "Prensa inclinada", 1, 15],
+  ["Bíceps femoral", "Femoral tumbado en máquina", 1, 15],
+  ["Espalda superior", "Remo en polea sentado", 1, 15],
+  ["Pecho", "Press de banca con barra", 1, 15],
+  ["Hombros", "Press hombro con mancuernas", 1, 15],
+  ["Trapecios", "Encogimientos con mancuernas", 1, 15],
+  ["Tríceps", "Jalones en polea de tríceps", 1, 15],
+  ["Bíceps", "Curl de bíceps con barra", 1, 15],
+  ["Espalda baja", "Hiperextensiones en banco", 1, 15],
+  ["Gemelos", "Gemelo en máquina sentado", 1, 15],
+  ["Antebrazo", "Encogimiento de muñeca con barra", 1, 15],
+  ["Abdominales", "Encogimientos abdominales en suelo", 1, 15],
+];
+
+const upper: [string, string, string][] = [
+  ["Pecho", "Pecho en banco plano con mancuernas", "2 x 10-12"],
+  ["Pecho", "Aperturas con mancuernas", "1 x 10-12"],
+  ["Espalda superior", "Remo con mancuernas", "2 x 10-12"],
+  ["Espalda superior", "Remo sentado con cable", "1 x 10-12"],
+  ["Hombros", "Press de hombros con mancuerna sentado", "2 x 10-12"],
+  ["Hombros", "Elevaciones laterales con mancuerna", "1 x 10-12"],
+  ["Trapecios", "Encogimientos con mancuernas", "2 x 10-15"],
+  ["Tríceps", "Jalones de tríceps (pushdown)", "2 x 10-12"],
+  ["Bíceps", "Curl de bíceps con barra", "2 x 10-12"],
+  ["Antebrazo", "Encogimiento de muñeca con barra", "2 x 10-12"],
+];
+
+const lower: [string, string, string][] = [
+  ["Cuádriceps / Glúteos", "Sentadillas en multipower", "1 x 8-12"],
+  ["Cuádriceps", "Extensiones de cuádriceps en máquina", "1 x 10-12"],
+  ["Bíceps femoral", "Femorales en máquina tumbado", "1 x 10-12"],
+  ["Espalda baja", "Extensiones de espalda (hiperextensiones)", "1 x 20-30"],
+  ["Pantorrillas", "Elevación de gemelos en máquina de pie", "1 x 12-15"],
+  ["Abdominales", "Encogimientos en suelo", "2 x 15-40"],
+  ["Abdominales", "Encogimientos invertidos", "2 x 15-30"],
+];
+
+const inter = [
+  { d: "Día 1 · Lunes", rows: [["Press banca plano", "5 x 5"], ["Buenos días (con barra y poco peso)", "3 x 12"], ["Dominadas agarre prono", "5 x 5"], ["Sentadillas", "5 x 5"], ["Dominadas agarre supino", "3 x 8"]] },
+  { d: "Día 2 · Miércoles", rows: [["Sentadillas", "5 x 5"], ["Remo 45º con barra", "5 x 5"], ["Press militar de pie", "5 x 5"], ["Press banca con agarre estrecho", "3 x 8"]] },
+  { d: "Día 3 · Viernes", rows: [["Peso muerto", "5 x 5"], ["Fondos en paralela (o entre bancos)", "5 x 5"], ["Zancadas", "3 x 8"], ["Paseo del granjero «hasta que tus antebrazos no puedan más»", "Al fallo"]] },
+];
+
+const adv = [
+  { d: "Día 1 · Rutina avanzada", rows: [["Dominadas con lastre o remo al pecho", "5 x 5"], ["Press pecho declinado con mancuernas o fondos en paralelas con lastre", "5 x 5"], ["Sentadilla en máquina o en multipower", "5 x 5"]], note: "Cinco repeticiones, cinco vueltas. Descanso de 2-3 minutos al terminar el circuito. Al final: abdominales inferiores y superiores." },
+  { d: "Día 2 · Rutina avanzada", rows: [["Dominada agarre estrecho supino con lastre o remo al pecho en V", "3 x 8"], ["Press pecho plano con barra", "3 x 8"], ["Peso muerto", "3 x 8"]], note: "Tres repeticiones, ocho vueltas. Descanso de 2-3 minutos al terminar el circuito. Al final: 3 series de elevación de gemelos al fallo." },
+  { d: "Día 3 · Rutina avanzada", rows: [["Remo a una mano", "5 x 5"], ["Press Arnold sentado o press militar de pie", "5 x 5"], ["Zancada con lastre", "5 x 5"]], note: "Cinco repeticiones, cinco vueltas. Descanso de 2-3 minutos al terminar el circuito. Al final: abdominales inferiores y superiores." },
+];
+
+const th = "text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);";
+const td = "padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);";
+const tbl = "width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;";
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas por objetivo</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Rutinas Full Body</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Las rutinas full-body o de cuerpo entero trabajan todo el cuerpo en una sola sesión. Es una manera muy efectiva de ganar músculo,
+        fuerza e incluso quemar grasa: entras y sales del gimnasio en menos de una hora y aceleras el metabolismo durante las próximas 48 horas.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Selección de ejercicios</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Con una rutina full-body hay que ser sabio con los ejercicios: cualquier reparto puede ser efectivo si está compuesto de
+          <strong>ejercicios básicos</strong> multiarticulares (remos, sentadillas y presses). Hombres y mujeres se benefician igual.
+        </p>
+        <ul class="list">
+          <li><strong>Más respuesta hormonal:</strong> trabaja testosterona, IGF-1 y hormona de crecimiento; una demanda alta de cuerpo entero sube más los niveles anabólicos que entrenar pocos grupos.</li>
+          <li><strong>Más frecuencia:</strong> cada grupo muscular primario se estimula al menos 3 veces por semana, frente a 1 vez en las rutinas divididas.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutina full body para principiantes · Semanas 1-6</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Completa la tabla en <strong>dos días no consecutivos por semana</strong>.
+          Semanas 1-3: una serie de 15 repeticiones. Semanas 4-6: dos series de 12 repeticiones con un peso algo mayor.
+        </p>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style={tbl}>
+            <thead>
+              <tr>
+                <th style={th}>Parte del cuerpo</th>
+                <th style={th}>Ejercicio</th>
+                <th style={th}>Semanas 1-3</th>
+                <th style={th}>Semanas 4-6</th>
+              </tr>
+            </thead>
+            <tbody>
+              {semanas13.map(([zona, ej, s1, r1]) => (
+                <tr>
+                  <td style={td}>{zona}</td>
+                  <td style={td}>{ej}</td>
+                  <td style={`${td}white-space:nowrap;color:var(--accent);font-weight:700;`}>{s1} x {r1}</td>
+                  <td style={`${td}white-space:nowrap;color:var(--accent);font-weight:700;`}>2 x 12</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Semanas 7-12 · Rutina Torso – Piernas</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Divide el cuerpo en dos partes (superior e inferior), entrenando <strong>tres días no consecutivos</strong> (lunes, miércoles y viernes)
+          alternando entre las dos rutinas. Descanso de <strong>60-90 segundos</strong> entre series.
+        </p>
+        <ul class="list">
+          <li><strong>Semana 1:</strong> lunes Rutina 1 (superior) · miércoles Rutina 2 (inferior) · viernes Rutina 1 (superior).</li>
+          <li><strong>Semana 2:</strong> lunes Rutina 2 (inferior) · miércoles Rutina 1 (superior) · viernes Rutina 2 (inferior).</li>
+        </ul>
+
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <h3 style="margin-bottom:0.5rem;">Rutina 1 · Parte superior</h3>
+          <table style={tbl}>
+            <thead>
+              <tr><th style={th}>Zona muscular</th><th style={th}>Ejercicio</th><th style={th}>Series x Reps</th></tr>
+            </thead>
+            <tbody>
+              {upper.map(([z, e, sr]) => (
+                <tr><td style={td}>{z}</td><td style={td}>{e}</td><td style={`${td}white-space:nowrap;color:var(--accent);font-weight:700;`}>{sr}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <h3 style="margin-bottom:0.5rem;">Rutina 2 · Parte inferior</h3>
+          <table style={tbl}>
+            <thead>
+              <tr><th style={th}>Zona muscular</th><th style={th}>Ejercicio</th><th style={th}>Series x Reps</th></tr>
+            </thead>
+            <tbody>
+              {lower.map(([z, e, sr]) => (
+                <tr><td style={td}>{z}</td><td style={td}>{e}</td><td style={`${td}white-space:nowrap;color:var(--accent);font-weight:700;`}>{sr}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Realiza <strong>20-30 minutos de ejercicio aeróbico</strong> después de cada rutina: es especialmente importante para el acondicionamiento inicial.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutina full body de nivel intermedio</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Enfocada en fuerza (hipertrofia sarcomérica) pero que también permite hipertrofiar. <strong>Pensada para hacerse en casa</strong>
+          con lo mínimo indispensable. Tres días (normalmente lunes-miércoles-viernes) por el gran esfuerzo sobre el SNC (pesos superiores al 80%).
+          Cada semana se añade <strong>0,5 kg</strong> a cada ejercicio. Al estancarte, haz una <strong>subida de descarga</strong>
+          (mismos ejercicios al 60% del 1RM) o sube peso reduciendo una repetición por semana hasta un mínimo de 3 (5×5 → 5×4 → 5×3).
+        </p>
+        {inter.map((day) => (
+          <div style="overflow-x:auto;margin-top:0.75rem;">
+            <h3 style="margin-bottom:0.5rem;">{day.d}</h3>
+            <table style={tbl}>
+              <thead><tr><th style={th}>Ejercicio</th><th style={th}>Series x Reps</th></tr></thead>
+              <tbody>
+                {day.rows.map(([e, sr]) => (
+                  <tr><td style={td}>{e}</td><td style={`${td}white-space:nowrap;color:var(--accent);font-weight:700;`}>{sr}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+        <ul class="list" style="margin-top:0.75rem;">
+          <li>En todos los ejercicios (sobre todo al principio) asume <strong>1-2 series de aproximación</strong> con pesos más ligeros.</li>
+          <li>Puedes añadir 20-30 minutos de cardio después de cada sesión, con abdominales al gusto (los «buenos días» compensan el trabajo lumbar).</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutina full body avanzada</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          En estas rutinas los ejercicios más importantes son los básicos multiarticulares. El <strong>peso</strong> debe permitirte llegar a la última
+          repetición sin poder hacer una más; el <strong>descanso entre ejercicios es mínimo</strong> (el tiempo de ir de una máquina a otra),
+          como un circuito intensivo: descansas 1-2 minutos al terminar cada vuelta.
+        </p>
+        {adv.map((day) => (
+          <div style="overflow-x:auto;margin-top:0.75rem;">
+            <h3 style="margin-bottom:0.5rem;">{day.d}</h3>
+            <table style={tbl}>
+              <thead><tr><th style={th}>Ejercicio</th><th style={th}>Series x Reps</th></tr></thead>
+              <tbody>
+                {day.rows.map(([e, sr]) => (
+                  <tr><td style={td}>{e}</td><td style={`${td}white-space:nowrap;color:var(--accent);font-weight:700;`}>{sr}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">{day.note}</p>
+          </div>
+        ))}
+        <ul class="list" style="margin-top:0.75rem;">
+          <li>Es normal no completar todas las vueltas la primera semana; el progreso es muy rápido a partir de la segunda o tercera.</li>
+          <li>Tras el primer o segundo mes, haz rutinas de descarga o descansos totales: las articulaciones acumulan microlesiones.</li>
+          <li>Estira bien antes y después y calienta articulaciones y músculos para evitar lesiones.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Otras rutinas full-body</h2>
+        <ul class="list">
+          <li>Rutina avanzada full-body con días pesados</li>
+          <li>Rutina de cuerpo completo para recuperar la forma</li>
+          <li>Rutina de cuerpo completo: el entrenamiento inteligente</li>
+          <li>Rutina de cuerpo entero avanzada para ganar masa muscular</li>
+          <li>Primeros tres meses en el gimnasio</li>
+          <li>Rutina de sobreentrenamiento controlado</li>
+          <li>Rutina para quemar grasa sin hacer aeróbicos</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Explora el catálogo interno: <a href="/es/routines/" style="color:var(--accent);font-weight:700;">Rutinas</a>,
+          <a href="/es/routines/mixtas/" style="color:var(--accent);">Mixtas</a>,
+          <a href="/es/routines/acgym/" style="color:var(--accent);">ACGYM</a> o
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

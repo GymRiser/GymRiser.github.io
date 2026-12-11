@@ -1,0 +1,140 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados: [string, string][] = [
+  ["DOMS: what causes them and how to make them go away", "DOMS are always present after some kind of routine..."],
+  ["Central nervous system (CNS) fatigue from overtraining: symptoms and solutions", "For weeks you have felt that lifting your warm-up weight..."],
+  ["Complete guide to muscle recovery", "Assuming you spend a maximum of two hours a day..."],
+  ["Overtraining: how to avoid it to make more progress", "Overtraining is a state of exhaustion that holds you back..."],
+];
+
+const masVistos: [string, string][] = [
+  ["Training guide for people with back problems", "In today's society the most under-reported diseases are,..."],
+  ["Common gym injuries: prevention and real recovery", "You go to the gym to improve your health and your..."],
+  ["Is the squat harmful?", "The squat is one of the most complete exercises..."],
+  ["Dangerous and injury-causing exercises we should limit", "We will look at a series of gym exercises, some of..."],
+];
+
+const ultimos: [string, string][] = [
+  ["Physiotherapy and chronic pain: treatments that really work", "Living with constant pain is exhausting both physically and mentally, limiting your day to day in ways that people around you often cannot understand. It is easy to fall into..."],
+  ["Common gym injuries: prevention and real recovery", "You go to the gym to improve your health and your physique, but you end up collecting joint aches as if they were medals. That twinge in your shoulder or that constant pinch in your lower back..."],
+  ["Central nervous system (CNS) fatigue from overtraining: symptoms and solutions", "For weeks you have felt that lifting your warm-up weight takes as much effort as ever and that your motivation to train is in the red. You are not made of glass, but ignoring the..."],
+  ["Complete guide to muscle recovery", "Assuming you spend a maximum of two hours a day in the gym (if you train more and it is not for an Ironman, you are not doing it with intensity) and the other..."],
+  ["Good posture: an important factor in our sport", "Picture Arnold at his best, between 105 and 110 kilos, but bent over like the Hunchback of Notre Dame. Spoils the image, does it not? This shows how important the..."],
+  ["Strict execution and concentration: the key to avoiding injuries", "Bodybuilding has many advantages, but as in every area of life, there are setbacks in the pursuit of physical excellence. In fact, the biggest problem is..."],
+  ["Patellar tendinitis or jumper's knee", "Knee injuries are perhaps the most frequent injuries among all athletes, affecting footballers, runners, cyclists, skiers, martial arts, wrestling and fitness practitioners, etc. In approximately 10% of cases they require surgical treatment. The knee is a..."],
+  ["Dangerous and injury-causing exercises we should limit", "We will look at a series of gym exercises, some of them very common, that should be replaced or limited if we want to train for many years without problems. The following exercises have..."],
+  ["The dangers of training like a beach-season lifter", "Perhaps symmetry and having a balance in every muscle is not the goal you have in mind when you train, but the truth is that this..."],
+  ["Plantar fasciitis: causes and treatment", "If your favourite aerobic exercises are running at different speeds, you will end up suffering strong pain at the bottom of your heel, a problem called plantar fasciitis. The pain starts in a band of tissue..."],
+];
+
+const secciones = [
+  { href: "/en/training/musculacion", t: "Weight training", d: "Weight training: technique, progression and goal-based programmes." },
+  { href: "/en/training/cardio", t: "Cardiovascular exercise", d: "Cardio, endurance and cardiovascular health within your plan." },
+  { href: "/en/training/lesiones", t: "Injuries and Recovery", d: "Prevention, common conditions and protocols to get back to training." },
+  { href: "/en/training/fisicos-leyenda", t: "Legendary physiques", d: "Analysis of iconic physiques: how they trained and what we can learn." },
+  { href: "/en/training/", t: "All training sections", d: "Back to the training index to see the full content." },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Training</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Injuries and Recovery</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Smart training is not just about progressing in loads, but about <strong>keeping your joints and muscles intact in the long
+        term</strong>. In this section we approach body care from a clinical and sports perspective, avoiding myths and relying on
+        evidence.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Prevention and recovery with criteria</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Here you will find rigorous information backed by health and physiotherapy professionals, structured around
+          <strong>three fundamental pillars</strong>:
+        </p>
+        <ul class="list">
+          <li><strong>Prevention and biomechanics:</strong> technique guidelines, posture correction and fatigue management to minimise the risk of structural damage.</li>
+          <li><strong>Clinical condition guides:</strong> detailed analysis, causes and symptoms of the most common gym complaints (tendinopathies, fasciitis, lower back and neck pain).</li>
+          <li><strong>Recovery protocols:</strong> readaptation, rest and effective treatment strategies to return to training safely after an injury.</li>
+        </ul>
+        <p style="color:var(--muted);max-width:75ch;">
+          Understanding how your body works and knowing how to spot warning signs early is the first step towards keeping a simple ache
+          from turning into a chronic injury. <strong>Learn to train healthy.</strong>
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Recommended articles</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">What it covers</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([t, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;min-width:16rem;">{t}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Most viewed articles</h2>
+        <ul class="list">
+          {masVistos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Latest articles</h2>
+        <ul class="list">
+          {ultimos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          The full section spans 2 pages of injury prevention and recovery articles: DOMS, CNS fatigue, overtraining, posture,
+          tendinopathies, plantar fasciitis and muscle recovery. Page 1 of 2.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Combine it with your training</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Preventing injuries only makes sense within a complete strategy: train with good technique, progress sensibly and take recovery
+          seriously.
+        </p>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/routine-goals/volumen/" style="color:var(--accent);">Bulking routines</a>,
+          <a href="/en/routine-goals/definicion/" style="color:var(--accent);">Cutting routines</a>,
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a> or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More in training</h2>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {secciones.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

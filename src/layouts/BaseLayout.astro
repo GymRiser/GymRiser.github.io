@@ -1,0 +1,215 @@
+---
+import "../styles/global.css";
+import { getLangFromUrl, useTranslations, languages } from "../i18n/ui";
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const otherLang = lang === "es" ? "en" : "es";
+const path = Astro.url.pathname.replace(/^\/(es|en)/, "") || "/";
+
+// Las carpetas de ruta difieren entre idiomas: traducir segmentos al otro idioma.
+const enToEs: Record<string, string> = {
+  "training": "entrenamiento",
+  "women-fitness": "mujer-fitness",
+  "routine-goals": "rutinas-objetivo",
+  "routine-muscles": "rutinas-musculo",
+};
+const esToEn: Record<string, string> = Object.fromEntries(
+  Object.entries(enToEs).map(([en, es]) => [es, en])
+);
+const segMap = otherLang === "es" ? enToEs : esToEn;
+const translatedPath = path
+  .split("/")
+  .map((seg) => segMap[seg] ?? seg)
+  .join("/");
+const otherUrl = `/${otherLang}${translatedPath === "/" ? "" : translatedPath}`;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{t("siteTitle")}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-wrap">
+        <a class="brand" href={`/${lang}/`}>
+          <img class="brand-logo" src="/logo.svg" alt="" width="34" height="34" aria-hidden="true" />
+          <span>{t("siteTitle")}</span>
+        </a>
+        <nav class="nav" id="main-nav">
+          <a href={`/${lang}/`}>{t("nav.home")}</a>
+          <div class="nav-dd">
+            <button class="nav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false">{t("nav.routines")} ▾</button>
+            <div class="nav-dd-menu" role="menu">
+              <div class="nav-dd-title">{lang === "es" ? "En esta web" : "On this site"}</div>
+              <a role="menuitem" href={`/${lang}/routines/acgym`}>{lang === "es" ? "ACGYM Rutina Básica" : "ACGYM Basic Routine"}</a>
+              <a role="menuitem" href={`/${lang}/routines/hombres`}>{lang === "es" ? "Rutinas Hombres" : "Men routines"}</a>
+              <a role="menuitem" href={`/${lang}/routines/mujeres`}>{lang === "es" ? "Rutinas Mujeres" : "Women routines"}</a>
+              <a role="menuitem" href={`/${lang}/routines/mixtas`}>{lang === "es" ? "Rutinas Mixtas" : "Mixed routines"}</a>
+              <div class="nav-dd-sep"></div>
+              <div class="nav-dd-title">{lang === "es" ? "Por objetivo" : "By goal"}</div>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-objetivo/volumen" : "en/routine-goals/volumen"}`}>{lang === "es" ? "Volumen" : "Bulking"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-objetivo/definicion" : "en/routine-goals/definicion"}`}>{lang === "es" ? "Definición" : "Cutting"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-objetivo/fuerza" : "en/routine-goals/fuerza"}`}>{lang === "es" ? "Fuerza" : "Strength"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-objetivo/full-body" : "en/routine-goals/full-body"}`}>Full Body</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-objetivo/principiantes" : "en/routine-goals/principiantes"}`}>{lang === "es" ? "Principiantes" : "Beginners"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-objetivo/en-casa" : "en/routine-goals/en-casa"}`}>{lang === "es" ? "En casa" : "At home"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-objetivo/cardio" : "en/routine-goals/cardio"}`}>{lang === "es" ? "Cardio" : "Cardio"}</a>
+              <div class="nav-dd-sep"></div>
+              <div class="nav-dd-title">{lang === "es" ? "Por músculo" : "By muscle"}</div>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-musculo/pecho" : "en/routine-muscles/pecho"}`}>{lang === "es" ? "Pecho" : "Chest"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-musculo/espalda" : "en/routine-muscles/espalda"}`}>{lang === "es" ? "Espalda" : "Back"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-musculo/biceps" : "en/routine-muscles/biceps"}`}>{lang === "es" ? "Bíceps" : "Biceps"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-musculo/triceps" : "en/routine-muscles/triceps"}`}>{lang === "es" ? "Tríceps" : "Triceps"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-musculo/hombros" : "en/routine-muscles/hombros"}`}>{lang === "es" ? "Hombros" : "Shoulders"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-musculo/pierna" : "en/routine-muscles/pierna"}`}>{lang === "es" ? "Pierna" : "Legs"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/rutinas-musculo/abdominales" : "en/routine-muscles/abdominales"}`}>{lang === "es" ? "Abdominales" : "Abs"}</a>
+            </div>
+          </div>
+          <div class="nav-dd">
+            <button class="nav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false">{t("nav.nutrition")} ▾</button>
+            <div class="nav-dd-menu" role="menu">
+              <div class="nav-dd-title">{lang === "es" ? "Secciones" : "Sections"}</div>
+              <a role="menuitem" href={`/${lang}/nutrition`}>{lang === "es" ? "Nutrición (inicio)" : "Nutrition (home)"}</a>
+              <a role="menuitem" href={`/${lang}/nutrition/aplicada`}>{lang === "es" ? "Nutrición aplicada" : "Applied nutrition"}</a>
+              <a role="menuitem" href={`/${lang}/nutrition/alimentos`}>{lang === "es" ? "Alimentos funcionales" : "Functional foods"}</a>
+              <a role="menuitem" href={`/${lang}/nutrition/dietas`}>{lang === "es" ? "Dietas y planes" : "Diets and meal plans"}</a>
+              <div class="nav-dd-sep"></div>
+              <div class="nav-dd-title">{lang === "es" ? "Por objetivo" : "By goal"}</div>
+              <a role="menuitem" href={`/${lang}/nutrition/dietas-volumen`}>{lang === "es" ? "Dietas de volumen" : "Bulking diets"}</a>
+              <a role="menuitem" href={`/${lang}/nutrition/dietas-definicion`}>{lang === "es" ? "Dietas de definición" : "Cutting diets"}</a>
+              <a role="menuitem" href={`/${lang}/nutrition/suplementos`}>{lang === "es" ? "Suplementos" : "Supplements"}</a>
+            </div>
+          </div>
+          <div class="nav-dd">
+            <button class="nav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false">{lang === "es" ? "Entrenamiento" : "Training"} ▾</button>
+            <div class="nav-dd-menu" role="menu">
+              <div class="nav-dd-title">{lang === "es" ? "Secciones" : "Sections"}</div>
+              <a role="menuitem" href={`/${lang === "es" ? "es/entrenamiento" : "en/training"}`}>{lang === "es" ? "Entrenamiento (inicio)" : "Training (home)"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/entrenamiento/musculacion" : "en/training/musculacion"}`}>{lang === "es" ? "Musculación" : "Weight training"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/entrenamiento/cardio" : "en/training/cardio"}`}>{lang === "es" ? "Ejercicio cardiovascular" : "Cardiovascular exercise"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/entrenamiento/lesiones" : "en/training/lesiones"}`}>{lang === "es" ? "Lesiones y recuperación" : "Injuries and recovery"}</a>
+              <a role="menuitem" href={`/${lang === "es" ? "es/entrenamiento/fisicos-leyenda" : "en/training/fisicos-leyenda"}`}>{lang === "es" ? "Físicos de leyenda" : "Legendary physiques"}</a>
+            </div>
+          </div>
+          <a href={`/${lang}/exercises`}>{t("nav.exercises")}</a>
+          <a href={`/${lang === "es" ? "es/mujer-fitness" : "en/women-fitness"}`}>{lang === "es" ? "Mujer Fitness" : "Women fitness"}</a>
+        </nav>
+        <div class="nav-actions">
+        <div class="nav-dd lang-dd">
+          <button class="nav-dd-btn lang-dd-btn" type="button" aria-haspopup="true" aria-expanded="false">
+            <span class="lang-ico" aria-hidden="true">🌐</span>
+            <span class="lang-current">{languages[lang]}</span>
+            <span class="lang-caret">▾</span>
+          </button>
+          <div class="nav-dd-menu lang-dd-menu" role="menu">
+            <div class="nav-dd-title">{t("footer.langTitle")}</div>
+            {lang === "es" ? (
+              <span class="lang-opt is-active" role="menuitemradio" aria-checked="true">
+                <span>Español</span><span class="lang-check">✓</span>
+              </span>
+            ) : (
+              <a class="lang-opt" role="menuitemradio" aria-checked="false" href={otherUrl}>
+                <span>Español</span>
+              </a>
+            )}
+            {lang === "en" ? (
+              <span class="lang-opt is-active" role="menuitemradio" aria-checked="true">
+                <span>English</span><span class="lang-check">✓</span>
+              </span>
+            ) : (
+              <a class="lang-opt" role="menuitemradio" aria-checked="false" href={otherUrl}>
+                <span>English</span>
+              </a>
+            )}
+          </div>
+        </div>
+          <button class="nav-burger" type="button" aria-label={lang === "es" ? "Abrir menú" : "Open menu"} aria-expanded="false" aria-controls="main-nav">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <div class="nav-backdrop" aria-hidden="true"></div>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-col footer-about">
+          <div class="footer-brand">
+            <img src="/logo.svg" alt="" width="30" height="30" aria-hidden="true" />
+            <span>{t("siteTitle")}</span>
+          </div>
+          <p>{t("footer.desc")}</p>
+          <p class="footer-tag">{t("footer")}</p>
+        </div>
+        <div class="footer-col footer-contact">
+          <h4>{t("footer.contactTitle")}</h4>
+          <p class="footer-created">{t("footer.createdBy")} <strong>Jorge Luis Ramirez Lorenzo</strong></p>
+          <p>
+            <span class="footer-label">{t("footer.email")}:</span>
+            <a href="mailto:jorgeluisramirezlorenzo@gmail.com">jorgeluisramirezlorenzo@gmail.com</a>
+          </p>
+          <p>
+            <span class="footer-label">{t("footer.whatsapp")}:</span>
+            <a href="https://wa.me/5358160709" target="_blank" rel="noopener">+53 5816 0709</a>
+          </p>
+        </div>
+      </div>
+      <div class="container footer-bottom">
+        <p>© {new Date().getFullYear()} {t("siteTitle")} · {t("footer.rights")}</p>
+      </div>
+    </footer>
+    <script>
+      const dds = document.querySelectorAll('.nav-dd');
+      const closeDd = (dd) => {
+        dd.classList.remove('is-open');
+        const b = dd.querySelector('.nav-dd-btn');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      };
+      dds.forEach((dd) => {
+        const btn = dd.querySelector('.nav-dd-btn');
+        if (!btn) return;
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const open = dd.classList.toggle('is-open');
+          btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          dds.forEach((other) => { if (other !== dd) closeDd(other); });
+        });
+        dd.querySelectorAll('a').forEach((a) => {
+          a.addEventListener('click', () => closeDd(dd));
+        });
+      });
+      document.addEventListener('click', (e) => {
+        dds.forEach((dd) => { if (!dd.contains(e.target)) closeDd(dd); });
+      });
+
+      // Menú móvil: hamburguesa + panel lateral
+      const burger = document.querySelector('.nav-burger');
+      const backdrop = document.querySelector('.nav-backdrop');
+      const setNav = (open) => {
+        document.documentElement.classList.toggle('nav-open', open);
+        if (burger) burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      const isMobile = () => window.matchMedia('(max-width: 720px)').matches;
+      if (burger) burger.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setNav(!document.documentElement.classList.contains('nav-open'));
+      });
+      if (backdrop) backdrop.addEventListener('click', () => setNav(false));
+      document.querySelectorAll('#main-nav a').forEach((a) => a.addEventListener('click', () => setNav(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+      window.addEventListener('resize', () => { if (!isMobile()) setNav(false); });
+    </script>
+  </body>
+</html>

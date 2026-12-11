@@ -1,0 +1,228 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const routines = [
+  {
+    title: "Rutina de hombro para volumen muscular",
+    note: "Ejercicios de probada eficacia con rangos de series y repeticiones con objetivos de hipertrofia. Simple y efectivo.",
+    rows: [
+      ["Press militar con barra", "5", "6, 6, 8, 10, 12"],
+      ["Remo con barra, de pie (al mentón)", "5", "8, 8, 10, 10, 12"],
+      ["Elevaciones laterales", "4", "8, 8, 10, 12"],
+      ["Elevaciones posteriores en polea (Pájaros)", "3", "8, 10, 12"],
+    ],
+  },
+  {
+    title: "Rutina de hombro para principiantes",
+    note: "Los principiantes deben comenzar desarrollando la conexión músculo-mental: este número moderado de series y repeticiones es más que suficiente para conseguir progresos.",
+    rows: [
+      ["Press de hombro en máquina", "3", "10, 10, 12"],
+      ["Elevaciones laterales en polea", "2", "10, 10"],
+      ["Elevaciones frontales con disco", "2", "12, 12"],
+      ["Aperturas invertidas en máquina", "2", "12, 15"],
+    ],
+  },
+  {
+    title: "Rutina de hombro casera",
+    note: "El hombro es el músculo más fácil de entrenar en casa: puedes machacarlo al máximo con el equipo de entrenamiento más básico.",
+    rows: [
+      ["Press Arnold", "4", "8, 10, 12, 20"],
+      ["Elevación lateral sentado", "4", "10, 12, 12, 20"],
+      ["Elevaciones frontales", "3", "12, 15, 15"],
+      ["Elevaciones posteriores, sentado", "3", "12, 15, 15"],
+    ],
+  },
+  {
+    title: "Rutina de hombro de 15 minutos",
+    note: "9 series con descansos de 30 segundos entre ellas. Los tres ejercicios usan el mismo equipo (mancuernas y asiento con respaldo bajo), así que no hay que cambiar de posición y las tres cabezas del hombro reciben atención completa. No descansar más de 30 segundos entre series.",
+    rows: [
+      ["Press de hombros sentado con mancuernas", "3", "6, 10, 15"],
+      ["Elevación lateral sentado", "3", "6, 10, 15"],
+      ["Elevaciones posteriores sentado", "3", "6, 10, 15"],
+    ],
+  },
+  {
+    title: "Rutina de hombro con prioridad en el deltoide frontal",
+    note: "Estos ejercicios son muy adecuados para enfatizar la parte frontal del hombro.",
+    rows: [
+      ["Press con mancuernas, agarre neutro", "4", "10, 10, 12, 12"],
+      ["Press Arnold", "4", "8, 8, 10, 10"],
+      ["Elevación frontal con barra", "3", "10, 12, 15"],
+      ["Aperturas invertidas en máquina contractora", "3", "10, 12, 15"],
+    ],
+  },
+  {
+    title: "Rutina de hombro con prioridad en el deltoide medio y trapecio",
+    note: "La cabeza medial del hombro es la que da a los brazos la estética buscada: unos buenos bíceps y tríceps nunca lucirán completos si no están acompañados de un hombro estriado y con volumen lateral.",
+    rows: [
+      ["Press de hombros en multipower", "4", "6, 10, 12, 15"],
+      ["Elevaciones laterales", "3", "10, 10, 10"],
+      ["Remo agarre abierto en multipower", "3", "8, 10, 12"],
+      ["Elevaciones posteriores en polea", "3", "8, 10, 12"],
+      ["Encogimientos con barra", "3", "8, 10, 12"],
+    ],
+  },
+  {
+    title: "Rutina de hombro en serie gigante",
+    note: "Intensidad brutal en poco más de 20-25 minutos. Una serie gigante consiste de cuatro o más ejercicios realizados seguidos sin descanso; haz una serie de cada ejercicio sin parar hasta el final. Descansa tres minutos entre cada serie gigante.",
+    rows: [
+      ["Press con mancuernas sentado", "4", "10, 10, 10, 10"],
+      ["Elevación lateral sentado", "4", "10, 10, 10, 10"],
+      ["Elevación frontal con mancuernas", "4", "10, 10, 10, 10"],
+      ["Elevaciones posteriores sentado", "4", "10, 10, 10, 10"],
+    ],
+  },
+  {
+    title: "Rutina de hombro para fuerza",
+    note: "Unos hombros fuertes son imprescindibles para potenciar la fuerza del resto de músculos, ya que actúan como estabilizadores en muchos otros ejercicios. Descansa de 2 a 3 minutos entre series.",
+    rows: [
+      ["Press militar con barra de pie", "4", "4, 4, 6, 8"],
+      ["Remo al mentón", "4", "4, 4, 6, 8"],
+      ["Elevación lateral en polea", "3", "4, 6, 6"],
+      ["Aperturas invertidas en máquina contractora", "3", "4, 6, 6"],
+    ],
+  },
+  {
+    title: "Rutina de hombro para definición",
+    note: "Buscamos crear un mayor gasto de calorías durante el entrenamiento: aumenta las series y repeticiones, acorta los descansos y realiza una ejecución estricta en todos los movimientos. No descanséis más de 30 segundos entre cada serie.",
+    rows: [
+      ["Press de hombros en multipower", "5", "10, 12, 12, 15, 20"],
+      ["Elevación frontal en polea", "4", "12, 12, 15, 15"],
+      ["Elevación lateral en polea", "4", "15, 15, 20, 20"],
+      ["Encogimientos con mancuernas", "4", "10, 12, 15, 20"],
+    ],
+  },
+  {
+    title: "Rutina de hombro de máxima congestión",
+    note: "Las series de 30 repeticiones te harán gritar: un nuevo desafío para tus hombros. No descanséis más de 30 segundos entre cada serie.",
+    rows: [
+      ["Press de hombros en máquina", "4", "10, 10, 30, 30"],
+      ["Elevaciones laterales en máquina", "4", "10, 10, 30, 30"],
+      ["Aperturas invertidas en máquina contractora", "4", "10, 10, 30, 30"],
+    ],
+  },
+];
+
+const especializadas = [
+  "Cómo entrenar el deltoides posterior",
+  "Rutina de especialización de hombros",
+  "Rutina de hombro para deltoides frontales retrasados",
+  "Rutina para trabajar tus hombros de forma completa",
+  "Rutinas de hombros con pesos libres",
+];
+
+const avanzados = [
+  "Anatomía del hombro",
+  "Cómo entrenar el deltoides posterior",
+  "Cómo estirar los hombros en el gimnasio",
+  "Entrenamiento de los trapecios",
+  "Entrenar los trapecios con los hombros o con la espalda",
+  "La amplitud de agarre en el remo de pie",
+  "Los trucos de Arnold para desarrollar sus hombros",
+  "Press militar contra press tras nuca",
+  "Rutina para trabajar tus hombros de forma completa",
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas por músculo</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Rutinas de hombro y consejos de entrenamiento</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Las rutinas de hombros son de las más solicitadas por los practicantes de culturismo debido a que el hombro suele ser uno de los músculos más retrasados.
+        Las rutinas de hombro deben componerse de <strong>ejercicios básicos</strong>, como los presses pesados para hombros, y también de <strong>ejercicios de aislamiento</strong>,
+        como las elevaciones laterales.
+      </p>
+      <p style="color:var(--muted);max-width:75ch;">
+        Muscularmente hablando, el hombro está compuesto por un grupo muscular llamado <strong>deltoides</strong>, formado por tres cabezas: la <strong>anterior</strong> (o frontal),
+        la <strong>media</strong> (o lateral) y la <strong>posterior</strong> (o trasera).
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">La importancia de una correcta rutina de hombros</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Los hombros constituyen uno de los grupos musculares más importantes de la anatomía humana y en especial para el culturista.
+        </p>
+        <ul class="list">
+          <li><strong>Desde el punto de vista estético:</strong> los hombros desempeñan un papel esencial en configurar la tan admirada forma en V del torso: cuando están plenamente desarrollados,
+            aumentan en gran medida la amplitud de la parte superior del tronco, magnificando la diferencia entre hombros y cintura.</li>
+          <li><strong>Desde el punto de vista funcional:</strong> los hombros constituyen el punto sobre el que pivotan todos los ejercicios de la parte superior del torso, por lo que pueden ser
+            un factor limitante o un impulsor del desarrollo de la espalda, el pectoral y los brazos: esta articulación, con una rotación de 360º, es el eje de presión de la mayoría de ejercicios de torso.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Cómo crear tu rutina de hombros</h2>
+        <ul class="list">
+          <li><strong>Empezad con un ejercicio compuesto:</strong> comienza tu entrenamiento con un movimiento compuesto, algún press militar, después de haberos calentado. Los culturistas
+            intermedios y avanzados pueden añadir un segundo ejercicio compuesto si lo desean.</li>
+          <li><strong>Incluid ejercicios de aislamiento por zonas:</strong> incluye un ejercicio que trabaje cada una de las tres cabezas del deltoide. Como la cabeza posterior apenas trabaja
+            en los presses, tiende a utilizarse menos y debe entrenarse al principio: añade un segundo ejercicio de deltoide posterior si te falta desarrollo en esa zona. Después sigue con un
+            ejercicio para cada una de las otras dos cabezas y rota el orden de prioridades cada semana o cada dos semanas.</li>
+          <li><strong>Series y repeticiones:</strong> en los ejercicios compuestos, de 2 a 4 series de 8 a 10 repeticiones; los movimientos ligeros, con menos peso, de 2 a 3 series de 10 a 15 repeticiones.</li>
+          <li><strong>Calentamiento y descanso:</strong> estos entrenamientos no incluyen las series de calentamiento. Si no se indica lo contrario, descansa de 1 minuto a 1 minuto y 30 segundos entre series.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutinas de hombro</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Las cifras indican el número de <strong>series</strong> y las <strong>repeticiones</strong> de cada serie (por ejemplo <strong>6, 6, 8, 10, 12</strong> = 5 series con repeticiones decrecientes).
+        </p>
+
+        {routines.map((r) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{r.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Repeticiones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {r.rows.map(([ex, sets, reps]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);margin-top:0.5rem;">{r.note}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutinas de hombros especializadas</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Las siguientes rutinas de hombros tienen explicaciones detalladas y utilizan técnicas avanzadas de entrenamiento. Si eres un practicante avanzado, estas rutinas son para ti:
+        </p>
+        <ul class="list">
+          {especializadas.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Consejos avanzados para tus rutinas de hombros</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Cuanta más información conozcas sobre los hombros, mejores resultados obtendrás al tener un conocimiento profundo sobre su entrenamiento:
+        </p>
+        <ul class="list">
+          {avanzados.map((item) => <li>{item}</li>)}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Explora el catálogo interno: <a href="/es/exercises/" style="color:var(--accent);font-weight:700;">Ejercicios</a>,
+          <a href="/es/routines/" style="color:var(--accent);">Rutinas</a>,
+          <a href="/es/routines/hombres/" style="color:var(--accent);">Hombres</a>,
+          <a href="/es/routines/mujeres/" style="color:var(--accent);">Mujeres</a> o
+          <a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

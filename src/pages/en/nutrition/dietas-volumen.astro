@@ -1,0 +1,278 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados = [
+  {
+    t: "Training program to boost testosterone",
+    d: "This testosterone-boosting program takes every variable into account to maximize this hormone naturally.",
+  },
+  {
+    t: "Diets to gain muscle mass",
+    d: "The basis of any weight-gain diet is covering your daily calorie needs.",
+  },
+  {
+    t: "Muscle hypertrophy diet",
+    d: "To gain weight as muscle mass, a hypertrophy diet and progressive strength training are essential.",
+  },
+  {
+    t: "Diet to gain muscle for ectomorphs",
+    d: "Diet is an essential factor for anyone looking to change their physique.",
+  },
+];
+
+const masVistos = [
+  {
+    t: "3000-calorie bulking diet",
+    d: "Here is an example of a 3000-calorie-a-day bulking diet.",
+  },
+  {
+    t: "Volume and muscle mass training table",
+    d: "If your goal is to gain muscle mass, this is a training table built for it.",
+  },
+  {
+    t: "Bodybuilder diet: bulking, cutting and maintenance",
+    d: "We will talk about bodybuilder diets with several examples aimed at the four basic programs covering the priorities of any bodybuilder, fitness enthusiast or in-shape person: muscle size, maintenance, cutting and recovery.",
+  },
+  {
+    t: "How to gain weight (routine and tips)",
+    d: "Tired of that skinny, skeletal body? Do you eat and eat and still do not gain a single kilo?",
+  },
+];
+
+const ultimos = [
+  {
+    t: "Muscle hypertrophy diet",
+    d: "To gain weight as muscle mass, a hypertrophy diet and progressive strength training are essential.",
+  },
+  {
+    t: "Bodybuilder diet: bulking, cutting and maintenance",
+    d: "We will talk about bodybuilder diets with several examples aimed at the four basic programs covering the priorities of any bodybuilder, fitness enthusiast or in-shape person.",
+  },
+  {
+    t: "Bulking diet with foods for maximum energy",
+    d: "Whether you make the most of the whole day or run out of steam early can depend on the fuel you have put in your tank. Our 15 energy foods help you go further.",
+  },
+  {
+    t: "Herculean bulking diet",
+    d: "Are you sick of eating the same thing day after day? Tired of plain chicken breasts, rice, tuna, broccoli, oats and sweet potatoes?",
+  },
+  {
+    t: "Training program to boost testosterone",
+    d: "This testosterone-boosting program takes every variable into account to maximize this hormone naturally.",
+  },
+  {
+    t: "The diet by goals",
+    d: "Diet. That word triggers different emotions in many people: some feel terror, others nervousness, while a few feel nothing at all.",
+  },
+  {
+    t: "Lee Haney's diet",
+    d: "If you are new to bodybuilding you may not recognise the name Lee Haney: eight-time Mr. Olympia, no more, no less.",
+  },
+  {
+    t: "Dorian Yates' diet and nutrition tips for gaining muscle",
+    d: "It has been said that correct eating can be responsible for a bodybuilder's success in 80% of cases. For him, bodybuilding is a union of four factors.",
+  },
+  {
+    t: "Diet to gain muscle for ectomorphs",
+    d: "Diet is an essential factor for anyone looking to change their physique. Two assumptions govern every physical transformation desire.",
+  },
+  {
+    t: "Nick Olsen's routine and diet",
+    d: "Nick Olsen is a well-known fitness model and competitor. In this article we will see his bulking training routine and a sample of his daily diet.",
+  },
+];
+
+const desayuno = [
+  ["Drink", "1 glass of semi-skimmed milk or sugar-free liquid yogurt if possible (pineapple flavour)"],
+  ["Cereal", "100 g of All bran, Special K or Corn Flakes"],
+  ["Toast", "4 slices of toast with honey or sugar-free jam plus a piece of fruit"],
+];
+
+const mediaManana = [
+  ["Option 1", "2 slices of wholemeal sandwich bread or 50 g of wholemeal bread with 80 g of fat-free turkey"],
+  ["Option 2", "2 slices of wholemeal sandwich bread or 50 g of wholemeal bread with 70 g of cured ham"],
+  ["Option 3", "2 slices of wholemeal sandwich bread or 50 g of wholemeal bread with 70 g of fat-free cooked ham"],
+  ["Option 4", "2 slices of wholemeal sandwich bread or 50 g of wholemeal bread with 150 g of 0% fat fresh cheese"],
+];
+
+const mediodia = [
+  ["Bread", "100 g of wholemeal bread or crispbread"],
+  ["Starter", "150 g of pasta, lentils, chickpeas, beans or basmati rice, or 600 g of boiled potato"],
+  ["Main dish", "150 g of beef fillet or turkey breast, or 120 g of tinned natural tuna, or 150 g of prawns, hake, turbot or fresh cod"],
+  ["Side", "300 g of mixed salad (lettuce, tomato and onion), or 250 g of mushrooms or aubergine, or 200 g of tinned asparagus or Brussels sprouts"],
+  ["Essential dressing", "A couple of tablespoons of olive oil"],
+  ["Dessert", "2 bananas, or 1 apple, or 2 pears, or 2 oranges, or 2 kiwis, or 4 or 5 strawberries, or 2 probiotic drinks, or 2 fat-free yogurts"],
+];
+
+const merienda = [
+  ["Fruit", "A piece of fruit"],
+  ["Juice", "300 ml of juice from whatever fruit you want or can"],
+  ["Yogurt", "200 ml of liquid yogurt"],
+];
+
+const cena = [
+  ["Bread", "80 g of rye bread"],
+  ["Starter", "300 g of boiled potato, or 80 g of pasta or white rice"],
+  ["Main dish", "150 g of chicken breast fillet, or 120 g of beef, rabbit or ox fillet (tenderloin), or 150 g of king prawns or sole, or 120 g of salmon or jack mackerel"],
+  ["Side", "300 g of mixed salad, or 250 g of courgette / mixed vegetables / mushrooms, or 200 g of green beans, or 100 g of fresh peas"],
+  ["Essential dressing", "A couple of tablespoons of olive oil"],
+  ["Dessert", "1 fat-free yogurt with fruit, or 1 probiotic drink, or 1 set custard"],
+];
+
+const valorNutricional = [
+  ["Protein", "164 g", "22%"],
+  ["Carbohydrates", "444 g", "60%"],
+  ["Fat", "62 g", "18%"],
+  ["Total calories", "2983 kcal", "—"],
+];
+
+const secciones = [
+  { href: "/en/nutrition/aplicada", t: "Applied nutrition" },
+  { href: "/en/nutrition/alimentos", t: "Functional foods" },
+  { href: "/en/nutrition/dietas", t: "Diets and meal plans" },
+  { href: "/en/nutrition/dietas-volumen", t: "Bulking diets" },
+  { href: "/en/nutrition/dietas-definicion", t: "Cutting and weight-loss diets" },
+  { href: "/en/nutrition/suplementos", t: "Dietary supplements" },
+];
+
+const comidas = [
+  { title: "Breakfast", rows: desayuno },
+  { title: "Mid-morning", rows: mediaManana },
+  { title: "Lunch", rows: mediodia },
+  { title: "Afternoon snack", rows: merienda },
+  { title: "Dinner", rows: cena },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Nutrition</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Bulking diets</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Gaining muscle mass <strong>is not just about «eating more»</strong>. A well-planned bulk requires structure, control of the calorie
+        <strong>surplus</strong> and consistency with your training, avoiding the common mistakes that lead to gaining unnecessary fat or hitting a plateau.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Plans aimed at bulking</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          This section groups <strong>diets and meal plans aimed at bulking</strong>, from more classic approaches to tighter strategies depending on your level,
+          type of training and previous experience. Macronutrient distribution, the role of protein, calorie control and medium-term meal planning are all
+          analysed.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          The goal is not to propose miracle diets or extreme bulks, but to <strong>offer criteria for gaining mass</strong> progressively and sustainably,
+          understanding which nutritional decisions make sense and which do not according to each person's real context.
+        </p>
+        <ul class="list">
+          <li><strong>Surplus:</strong> eat above maintenance, but without aggressive bulks that only add fat.</li>
+          <li><strong>Protein:</strong> spread it across every meal of the day to cover muscle protein synthesis.</li>
+          <li><strong>Consistency:</strong> the diet has to support your <a href="/en/routine-goals/volumen/" style="color:var(--accent);">bulking routine</a>, not fight it.</li>
+          <li><strong>Rest:</strong> do not train more than 4 days a week and sleep at least 8 hours a night.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Example 3000-calorie bulking diet</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Here is an example of a <strong>3000-calorie-a-day bulking diet</strong>. You should combine it with a bulking routine and proper rest: no more than 4
+          training days per week and at least 8 hours of sleep per night.
+        </p>
+
+        {comidas.map((meal) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{meal.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Component</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Options</th>
+                </tr>
+              </thead>
+              <tbody>
+                {meal.rows.map(([k, v]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{k}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+
+        <div style="margin-top:1.5rem;overflow-x:auto;">
+          <h3>Nutritional value</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Macronutrient</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Amount</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">% of total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {valorNutricional.map(([k, q, p]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{k}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{q}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;">{p}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p style="color:var(--muted);margin-top:0.5rem;">
+            The dots are options: play with them so you eat something different every day. In lentil, chickpea or bean stews, remove the chorizo and blood sausage
+            if you add them.
+          </p>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Recommended articles</h2>
+        <ul class="list">
+          {recomendados.map((a) => (
+            <li><strong>{a.t}</strong> — {a.d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Most read articles</h2>
+        <ul class="list">
+          {masVistos.map((a) => (
+            <li><strong>{a.t}</strong> — {a.d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Latest articles</h2>
+        <ul class="list">
+          {ultimos.map((a) => (
+            <li><strong>{a.t}</strong> — {a.d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">Page 1 of 2 of the bulking diets archive.</p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Other nutrition sections</h2>
+        <p style="color:var(--muted);max-width:75ch;">Continue with the rest of the guides in this section:</p>
+        <ul class="list">
+          {secciones.map((s) => (
+            <li><a href={s.href} style="color:var(--accent);font-weight:700;">{s.t}</a></li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Related to training:
+          <a href="/en/routine-goals/volumen/" style="color:var(--accent);">Bulking routines</a>,
+          <a href="/en/routines/" style="color:var(--accent);">Routines</a>,
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a> and
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition index</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

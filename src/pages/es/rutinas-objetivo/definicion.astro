@@ -1,0 +1,243 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const split = [
+  { d: "Día Uno", t: "Pectorales y Espalda" },
+  { d: "Día Dos", t: "Piernas" },
+  { d: "Día Tres", t: "Descanso" },
+  { d: "Día Cuatro", t: "Hombros y Brazos" },
+  { d: "Día Cinco", t: "Descanso" },
+  { d: "Repetir ciclo", t: "" },
+];
+
+const superset = (rows) => rows;
+
+const day1 = [
+  superset([
+    ["A1", "6", "Press de banca con mancuernas en banco inclinado (30º)", "10 s"],
+    ["A2", "12", "Press de banca", "10 s"],
+    ["A3", "25", "Aperturas con mancuerna en banco inclinado (30º)", "2 min"],
+  ]),
+  superset([
+    ["B1", "6", "Dominadas con peso", "10 s"],
+    ["B2", "12", "Remo con barra", "10 s"],
+    ["B3", "25", "Remos en polea sentado, al cuello", "2 min"],
+  ]),
+];
+
+const day2 = [
+  superset([
+    ["A1", "6", "Sentadillas", "10 s"],
+    ["A2", "12", "Splits con mancuernas o barra", "10 s"],
+    ["A3", "25", "Extensiones de cuádriceps en máquina", "2 min"],
+  ]),
+  superset([
+    ["B1", "6", "Peso muerto rumano", "10 s"],
+    ["B2", "12", "Femoral en máquina tumbado", "10 s"],
+    ["B3", "25", "Hiperextensiones, buenos días o hiperextensiones invertidas", "2 min"],
+  ]),
+];
+
+const day4 = [
+  superset([
+    ["A1", "6", "Press con mancuernas", "10 s"],
+    ["A2", "12", "Elevaciones laterales sentado", "10 s"],
+    ["A3", "25", "Pájaros con mancuernas", "2 min"],
+  ]),
+  superset([
+    ["B1", "6", "Fondos en paralelas o press de banca agarre cerrado", "10 s"],
+    ["B2", "12", "Press Francés", "10 s"],
+    ["B3", "25", "Extensiones de tríceps en polea", "2 min"],
+  ]),
+  superset([
+    ["C1", "6", "Curl con barra", "10 s"],
+    ["C2", "12", "Curl con mancuernas en banco inclinado", "10 s"],
+    ["C3", "25", "Curl en polea", "2 min"],
+  ]),
+];
+
+const thStyle = "text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);";
+const tdStyle = "padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);";
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas por objetivo</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Rutinas de definición muscular</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Las rutinas de definición buscan perder la mayor parte de la grasa corporal manteniendo el máximo músculo posible.
+        El punto clave es la dieta; el entrenamiento con pesas y el aeróbico son la otra parte de la ecuación.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Qué son las rutinas de definición</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Son programas orientados a reducir el porcentaje de grasa manteniendo el músculo ganado en las fases de fuerza y volumen.
+          No hay que bajar los pesos: si quieres conservar lo ganado, dale a tus músculos una razón para quedarse.
+          Una cintura más estrecha con hombros amplios da una visión más musculada que un peso alto con grasa.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">División de la rutina (ciclo de 5 días)</h2>
+        <ul class="list">
+          {split.map((s) => (
+            <li><strong>{s.d}</strong>{s.t ? `: ${s.t}` : ""}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);max-width:75ch;margin-top:0.75rem;">
+          Haz cada circuito <strong>3 veces</strong> por entrenamiento y progresa hasta <strong>4 circuitos</strong> tras dos o tres semanas.
+          Cambia de rutina tras la <strong>octava semana</strong>. Descansa <strong>2 minutos enteros</strong> entre cada grupo de ejercicios.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          Los ejercicios con la misma letra se hacen en <strong>superserie</strong> (series compuestas para el mismo grupo muscular),
+          descansando solo <strong>10 segundos</strong> entre cada ejercicio y <strong>2 minutos</strong> al terminar la superserie.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h3 style="margin-top:0;">Día Uno · Pectorales y Espalda</h3>
+        {day1.map((block, i) => (
+          <div style="overflow-x:auto;margin-bottom:0.75rem;">
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style={thStyle}>Circuito</th>
+                  <th style={thStyle}>Reps</th>
+                  <th style={thStyle}>Ejercicio</th>
+                  <th style={thStyle}>Descanso</th>
+                </tr>
+              </thead>
+              <tbody>
+                {block.map((r) => (
+                  <tr>
+                    <td style={`${tdStyle}color:var(--accent);font-weight:700;white-space:nowrap;`}>{r[0]}</td>
+                    <td style={`${tdStyle}white-space:nowrap;`}>{r[1]}</td>
+                    <td style={tdStyle}>{r[2]}</td>
+                    <td style={`${tdStyle}white-space:nowrap;`}>{r[3]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">Repetir el circuito 3 veces.</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h3 style="margin-top:0;">Día Dos · Piernas</h3>
+        {day2.map((block) => (
+          <div style="overflow-x:auto;margin-bottom:0.75rem;">
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style={thStyle}>Circuito</th>
+                  <th style={thStyle}>Reps</th>
+                  <th style={thStyle}>Ejercicio</th>
+                  <th style={thStyle}>Descanso</th>
+                </tr>
+              </thead>
+              <tbody>
+                {block.map((r) => (
+                  <tr>
+                    <td style={`${tdStyle}color:var(--accent);font-weight:700;white-space:nowrap;`}>{r[0]}</td>
+                    <td style={`${tdStyle}white-space:nowrap;`}>{r[1]}</td>
+                    <td style={tdStyle}>{r[2]}</td>
+                    <td style={`${tdStyle}white-space:nowrap;`}>{r[3]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">Repetir el circuito 3 veces.</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h3 style="margin-top:0;">Día Cuatro · Hombros y Brazos</h3>
+        {day4.map((block) => (
+          <div style="overflow-x:auto;margin-bottom:0.75rem;">
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style={thStyle}>Circuito</th>
+                  <th style={thStyle}>Reps</th>
+                  <th style={thStyle}>Ejercicio</th>
+                  <th style={thStyle}>Descanso</th>
+                </tr>
+              </thead>
+              <tbody>
+                {block.map((r) => (
+                  <tr>
+                    <td style={`${tdStyle}color:var(--accent);font-weight:700;white-space:nowrap;`}>{r[0]}</td>
+                    <td style={`${tdStyle}white-space:nowrap;`}>{r[1]}</td>
+                    <td style={tdStyle}>{r[2]}</td>
+                    <td style={`${tdStyle}white-space:nowrap;`}>{r[3]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">Repetir el circuito 3 veces.</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Normas a seguir</h2>
+        <ul class="list">
+          <li><strong>Días de entrenamiento:</strong> de 4 a 6 por semana, para gastar más calorías que en la fase de volumen.</li>
+          <li><strong>Frecuencia por músculo:</strong> de 1 a 5 veces por semana (las rutinas full-body suben la frecuencia).</li>
+          <li><strong>Series y repeticiones:</strong> muy variables según el sistema; no bajes los pesos ni hagas series interminables a baja intensidad.</li>
+          <li><strong>Duración:</strong> cambia la rutina cada 4 a 8 semanas como máximo.</li>
+          <li><strong>Cardio:</strong> fundamental en definición: 30–40 minutos de aeróbico 3 a 5 días por semana, o técnicas de cardio de alta intensidad (HIIT).</li>
+          <li><strong>Alta intensidad:</strong> superseries, series compuestas, triseries y series descendentes para quemar más calorías en la sesión.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Claves para llevar la rutina al éxito</h2>
+        <ul class="list">
+          <li>Sigue los principios básicos de nutrición: comer varias veces al día con fuentes de macronutrientes de calidad.</li>
+          <li>Reduce los carbohidratos salvo en el desayuno y después de entrenar; sube la proteína para evitar el catabolismo y mantén las grasas moderadas.</li>
+          <li>Haz 30–40 minutos de aeróbico 3 a 5 días por semana (o HIIT) los días de pesas, después de estas.</li>
+          <li>Los días de descanso, algún deporte colectivo (tenis, fútbol, baloncesto) ayuda a gastar calorías.</li>
+          <li>La dieta es la mayor parte de la batalla: sin déficit calórico controlado, la rutina no define.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Mejores rutinas de definición</h2>
+        <ul class="list">
+          <li>Rutina de definición avanzada de 3 meses</li>
+          <li>Rutina de choque tirón-empujón y alta frecuencia</li>
+          <li>Rutina de definición de altos kilajes y cardio</li>
+          <li>Entrenamiento espartano</li>
+          <li>Rutina para definición (volumen para ectomorfos)</li>
+          <li>Rutinas Full Body</li>
+          <li>Entrenamiento para perder grasa</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Otras rutinas de definición</h2>
+        <ul class="list">
+          <li>Cómo orientar tu rutina de pesas para perder grasa</li>
+          <li>Entrenamientos para ahorrar tiempo</li>
+          <li>Método Tabata</li>
+          <li>Rutina de definición con series compuestas y con series descendentes</li>
+          <li>Rutina de definición de pesas y cardio · Rutina de seis días</li>
+          <li>Rutina de las 100 repeticiones · Rutina de puesta en forma de 28 días</li>
+          <li>Rutina para quemar grasa en vacaciones y rutina para quemar grasa sin hacer aeróbicos</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Explora el catálogo interno: <a href="/es/routines/" style="color:var(--accent);font-weight:700;">Rutinas</a>,
+          <a href="/es/routines/hombres/" style="color:var(--accent);">Hombres</a>,
+          <a href="/es/routines/mujeres/" style="color:var(--accent);">Mujeres</a>,
+          <a href="/es/routines/mixtas/" style="color:var(--accent);">Mixtas</a> o
+          <a href="/es/routines/acgym/" style="color:var(--accent);">ACGYM</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

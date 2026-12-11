@@ -1,0 +1,244 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const routines = [
+  {
+    title: "Beginner ab routine",
+    note: "3 sets of 15 to 20 reps of each exercise. No equipment needed: you can do it anywhere.",
+    rows: [
+      ["Reverse Crunches (lower abs)", "3 x 15-20"],
+      ["Lying Oblique Crunches", "3 x 15-20"],
+      ["Crunches (upper abs)", "3 x 15-20"],
+    ],
+  },
+  {
+    title: "Intermediate ab routine",
+    note: "Two days a week are enough with a good dose of intensity: between 12 and 16 sets in total, 3 to 4 per exercise.",
+    rows: [
+      ["Leg Raises (machine or hanging)", "3-4 x 20-25"],
+      ["Oblique Crunches", "3-4 x 20-25"],
+      ["Decline Bench Crunches", "3-4 x 20-25"],
+    ],
+  },
+  {
+    title: "Advanced ab routine",
+    note: "Up to a maximum of 3 days a week for about six weeks. 3 sets of 25 reps of each exercise and 60 seconds of rest between sets.",
+    rows: [
+      ["Decline Bench Oblique Crunches", "3 x 25"],
+      ["Toe Touch Crunches", "3 x 25"],
+    ],
+  },
+];
+
+const highIntensity = {
+  conventional: [
+    ["Decline Bench Reverse Crunches (lower abs)", "3 x 20", "20-45 s"],
+    ["Hanging Leg Raises with Twist (obliques)", "3 x 20", "20-45 s"],
+  ],
+  trisets: [
+    ["Weighted Crunches (upper abs)", "3 x 20"],
+    ["Lying Leg Raises (lower abs)", "3 x 20"],
+    ["Ball Back Extensions (lower back)", "3 x 20"],
+  ],
+};
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Muscle-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Abs routines with very effective exercises</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Following well-planned ab routines consistently is an essential requirement to get a flat, defined and strong midsection.
+        To do this you need a wide variety of exercises that attack the abdominal muscles from every angle: lower, upper and lateral.
+        Include your ab plan in your training routine: a strong core lets you have a stronger, more balanced body that is less prone to injuries.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">What our abs are for</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          The abdominal musculature tends to be <strong>phasic</strong>: it usually lacks muscle tone, because it is not recruited in daily life
+          and does not take part in muscular actions, especially with sedentary jobs. Add to that the fact that its antagonist (the lumbar musculature)
+          tends to have excessive tone, and you get an imbalance in the pelvic and lumbar region that can lead to postural problems such as:
+        </p>
+        <ul class="list">
+          <li>Anteversion and forward tilting of the hips.</li>
+          <li>Hyperlordosis.</li>
+          <li>Sciatica problems.</li>
+          <li>Herniated discs.</li>
+          <li>Lumbar overloads.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">How to perform ab routines</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          The abdominal muscles are not physically different from the rest: ab training should be approached the same way,
+          even though many people believe they have to do hundreds of repetitions. If you need to complete <strong>50 reps before feeling the burn</strong>
+          in your muscles, you are doing something wrong: you probably need to slow down and improve the exercise's execution.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">Check your technique with these questions:</p>
+        <ul class="list">
+          <li>Do you push your head forward during trunk raises?</li>
+          <li>Do you contract the muscles to the max on every rep?</li>
+          <li>Do you use momentum from your body to perform the exercise?</li>
+        </ul>
+        <p style="color:var(--muted);max-width:75ch;">
+          If you work your abs the right way, you will feel the burn immediately and you will not have enough energy to complete hundreds of reps.
+          If it feels too easy, check that you are doing the exercises correctly.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">The three keys to ab routines</h2>
+        <ul class="list">
+          <li><strong>1) Correct execution:</strong> do the routines shown here and pay close attention to the proper form of each exercise in every routine.</li>
+          <li><strong>2) Lose the abdominal fat:</strong> do fat-loss exercises such as walking, jogging, aerobics, swimming or dancing.</li>
+          <li><strong>3) Low-fat diet:</strong> a small layer of fat will make all your effort invisible.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          But remember: having some fat covering your abs does not remove the incredible benefits of having a strong, balanced core.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Recommended order of ab exercises</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Research has shown that there is a particular sequence within a set of exercises that delivers the maximum benefit to all the muscles involved.
+          The upper abs also take part in the work of the lower abs: if you fatigue them first, their tiredness will limit how much work the lower abs can do.
+          That is why the solution is to <strong>train the lower abs first</strong>. Also, cross-body movements (such as cable woodchops) hit both the upper abs
+          and the obliques, while straight movements (such as lying crunches) mainly hit the upper abs: therefore cross-body exercises come before straight ones.
+        </p>
+        <ul class="list">
+          <li>Respiratory and core exercises.</li>
+          <li>Lower abs.</li>
+          <li>Lower – cross-body.</li>
+          <li>Cross-body.</li>
+          <li>Upper abs.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">How to fit ab exercises into your routine</h2>
+        <ul class="list">
+          <li><strong>Prioritize their training:</strong> start every workout of the day with this muscle group; if you leave them for the end, many days you will do them without motivation or simply skip them. Perform routines that are increasingly demanding and well planned.</li>
+          <li><strong>Become an expert on the abdominal area:</strong> research exercises for the rectus abdominis, the core, breathing drills, asymmetrical moves… focus on mastering this muscle group!</li>
+          <li><strong>Diet:</strong> a small layer of fat on your abs will make all your effort invisible.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">The routines, step by step</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          The numbers show reps per set (e.g. <strong>3 x 25</strong> = 3 sets of 25 reps).
+        </p>
+
+        {routines.map((routine) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{routine.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets / Reps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {routine.rows.map(([ex, sr]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sr}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);margin-top:0.5rem;">{routine.note}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">High-intensity ab routine</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          It is quite intense given the short rest times between sets, so it can get you out of a plateau.
+          You can do it if you already have an intermediate level of ab training; as you progress you can shorten the rest times between sets.
+          Train <strong>2 to 3 days a week</strong>: with abs, variation and progression of routines is especially important,
+          since these are muscles that adapt to effort quickly.
+        </p>
+
+        <div style="margin-top:1.25rem;overflow-x:auto;">
+          <h3>Conventional sets</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets / Reps</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Rest</th>
+              </tr>
+            </thead>
+            <tbody>
+              {highIntensity.conventional.map(([ex, sr, rest]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sr}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;">{rest}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:1.5rem;overflow-x:auto;">
+          <h3>Tri-sets</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets / Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {highIntensity.trisets.map(([ex, sr]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sr}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p style="color:var(--muted);margin-top:0.5rem;">60 to 90 seconds of rest between each tri-set. Do 3 to 5 tri-sets depending on your training level.</p>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Specific abdominal training articles</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Besides this guide, these articles provide very valuable extra information on abdominal training:
+        </p>
+        <ul class="list">
+          <li>Isometric abs</li>
+          <li>Hanging ab exercises</li>
+          <li>Ab exercises</li>
+          <li>Disc twists: a danger to your vertebrae</li>
+          <li>Losing belly fat by doing abs, is it possible?</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Selection of ab routines</h2>
+        <ul class="list">
+          <li>A/B ab routine</li>
+          <li>Four-day-a-week ab routine</li>
+          <li>Ab routine to hypertrophy your midsection</li>
+          <li>Ab training and routine by Dorian Yates</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/exercises/" style="color:var(--accent);font-weight:700;">Exercises</a>,
+          <a href="/en/routines/" style="color:var(--accent);">Routines</a>,
+          <a href="/en/routines/mixtas/" style="color:var(--accent);">Mixed</a>, or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

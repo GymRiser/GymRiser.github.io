@@ -1,0 +1,231 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados = [
+  [
+    "Cutting Diets",
+    "Nutrition tailored to your individual needs is essential to drop the extra weight: you need to know how to build cutting diets.",
+  ],
+  [
+    "Muscle definition: how to eat and train to define your muscles",
+    "Muscle definition reaches the point where diet has to be adjusted to your training to show the muscle you built.",
+  ],
+  [
+    "Guide to the perfect bodybuilder cutting diet",
+    "Examples of cutting diets with calories scaled to your body weight; pick the one that matches the calories you actually need.",
+  ],
+  [
+    "Diet for maximum muscle definition",
+    "Recommended for those who already have a low body-fat level and want that final push to show a lean, defined physique.",
+  ],
+  [
+    "Losing weight: the most complete guide to slimming down",
+    "Do we need to lose weight and slim down? This is the first guide to understand where to start.",
+  ],
+  [
+    "Low-fat diet",
+    "The best way to stop worrying about burning fat is, without a doubt, not putting it in in the first place.",
+  ],
+];
+
+const masVistos = [
+  [
+    "Burn fat: the definitive guide to getting rid of it",
+    "General and effective guidelines to burn fat and produce weight loss while keeping health in mind: we should never lose fat at the expense of our health.",
+  ],
+  [
+    "Bodybuilder diet: bulking, cutting and maintenance",
+    "Several examples covering the four basic programs that address the priorities of any bodybuilder, fitness enthusiast or in-shape person: muscle size, maintenance, definition and more.",
+  ],
+  [
+    "Extreme bodybuilder cutting diet",
+    "A cutting diet, as the name indicates, aims to strip fat while marking muscle; here is the most extreme version.",
+  ],
+  [
+    "DASH diet: what it is, how it works and why it is not another silly fad",
+    "You have heard a thousand times about extreme protocols that promise the physique of your dreams in exchange for chewing ice; DASH is something else.",
+  ],
+];
+
+const ultimos = [
+  [
+    "DASH diet: what it is, how it works and why it is not another silly fad",
+    "You have heard a thousand times about extreme protocols that promise the physique of your dreams in exchange for chewing ice and losing the will to live.",
+  ],
+  [
+    "Low-fat diet",
+    "The best way to stop worrying about burning fat is, without a doubt, not putting it in; therefore a low-fat diet is the way to go.",
+  ],
+  [
+    "Cutting Diets",
+    "Nutrition tailored to your individual needs is essential to drop the extra weight: you need to know how to build cutting diets.",
+  ],
+  [
+    "Guide to the perfect bodybuilder cutting diet",
+    "Examples of cutting diets with calories scaled to your body weight; you must choose the diet that matches the calories you need.",
+  ],
+  [
+    "The Glycemic Index diet",
+    "Humans are weak and one of those weaknesses is food: busy schedules, social and work commitments and small indulgences work against us.",
+  ],
+  [
+    "Bodybuilder diet: bulking, cutting and maintenance",
+    "Examples for the four basic programs that cover the priorities of any bodybuilder: muscle size, maintenance, definition and more.",
+  ],
+  [
+    "Burn fat: the definitive guide to getting rid of it",
+    "General and effective guidelines to burn fat and produce weight loss, always keeping health in mind.",
+  ],
+  [
+    "Fitness diet, simple and easy to follow",
+    "We are what we eat; this is not a nutrition program aimed at competition, but a diet that is easy to follow.",
+  ],
+  [
+    "The goal-based diet",
+    "The word diet triggers different emotions in many people; those who do not react negatively can use it in their favour according to their goal.",
+  ],
+  [
+    "Diet for maximum muscle definition",
+    "Recommended for those who already have a low body-fat level and want that final push to show the end result.",
+  ],
+];
+
+const tiposDeDieta = [
+  "Cutting diet (calorie deficit with high protein)",
+  "Low-fat diet",
+  "DASH diet",
+  "Glycemic Index diet",
+  "Fitness diet, simple and easy to follow",
+  "Goal-based diet (bulking, cutting and maintenance)",
+  "Extreme bodybuilder cutting diet",
+  "Losing weight: complete guide to slimming down",
+];
+
+const secciones = [
+  { href: "/en/nutrition/aplicada", t: "Applied nutrition" },
+  { href: "/en/nutrition/alimentos", t: "Functional foods" },
+  { href: "/en/nutrition/dietas", t: "Diets and meal plans" },
+  { href: "/en/nutrition/dietas-volumen", t: "Bulking diets" },
+  { href: "/en/nutrition/dietas-definicion", t: "Cutting and weight-loss diets" },
+  { href: "/en/nutrition/suplementos", t: "Dietary supplements" },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Nutrition</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Cutting and weight-loss diets</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Losing fat effectively goes far beyond cutting calories without a plan: a well-designed cutting diet balances a calorie deficit,
+        performance and preserving muscle mass.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">The cutting guide</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Losing fat effectively goes far beyond cutting calories without a plan. A well-designed <strong>cutting diet</strong> must strike
+          a balance between the <strong>calorie deficit</strong>, maintaining performance and <strong>preserving muscle mass</strong>,
+          especially when you train regularly.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          In this section you will find diets and meal plans aimed at cutting and weight loss, from more technical approaches to
+          accessible proposals for those who want to slim down while training. Key concepts covered include the calorie deficit,
+          <strong>macronutrient distribution</strong>, diet adherence and the adjustments needed according to training load.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          The goal is to offer realistic, sustainable strategies, far from quick or restrictive solutions, that allow you to lose fat
+          progressively without compromising your health or long-term progress.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Diets covered</h2>
+        <ul class="list">
+          {tiposDeDieta.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Recommended articles</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([title, desc]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;vertical-align:top;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Most-viewed articles</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {masVistos.map(([title, desc]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;vertical-align:top;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Latest articles</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ultimos.map(([title, desc]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;vertical-align:top;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.75rem;">Selection from the first page of the archive (Page 1 of 2).</p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More in nutrition</h2>
+        <ul class="list">
+          {secciones.map((s) => (
+            <li><a href={s.href} style="color:var(--accent);font-weight:700;">{s.t}</a></li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Pair the diet with training: <a href="/en/routine-goals/definicion/" style="color:var(--accent);">Cutting routines</a>,
+          <a href="/en/routines/" style="color:var(--accent);">Routines</a> or
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

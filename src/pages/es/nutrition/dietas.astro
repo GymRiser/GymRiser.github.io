@@ -1,0 +1,195 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados = [
+  {
+    t: "Dietas de Definición Muscular",
+    d: "La nutrición adaptada a tus necesidades individuales será fundamental a la hora de eliminar el peso de más.",
+  },
+  {
+    t: "Definición muscular, cómo comer y entrenar para definir tus músculos",
+    d: "El objetivo de definición muscular está en el punto en el que hay que decidir qué priorizar: perder grasa o mantener la masa muscular.",
+  },
+  {
+    t: "Programa de entrenamiento para aumentar la testosterona",
+    d: "Este programa de aumento de testosterona tiene en cuenta todas las variables para potenciar al máximo esta hormona de forma natural.",
+  },
+  {
+    t: "Dietas para ganar masa muscular",
+    d: "La base de cualquier dieta para aumento de peso es cubrir tus necesidades calóricas diarias.",
+  },
+  {
+    t: "Dieta de Hipertrofia Muscular",
+    d: "Para ganar peso en forma de masa muscular es esencial una dieta de hipertrofia y entrenamiento progresivo de fuerza.",
+  },
+  {
+    t: "Dieta para ganar músculo en ectomorfos",
+    d: "La dieta constituye un factor esencial para cualquiera que busque alterar su forma física.",
+  },
+  {
+    t: "Guía para una dieta de definición culturista perfecta",
+    d: "Estos son ejemplos de dietas de definición muscular con aumento de calorías según tu peso corporal.",
+  },
+  {
+    t: "Dieta para máxima definición muscular",
+    d: "Esta es una dieta de definición muscular recomendada para aquellos que ya tienen un porcentaje de grasa bajo.",
+  },
+];
+
+const masVistos = [
+  {
+    t: "Dieta de volumen muscular de 3000 calorías",
+    d: "A continuación tienes un ejemplo de dieta para volumen de 3000 calorías diarias.",
+  },
+  {
+    t: "Tabla de entrenamiento de volumen y masa muscular",
+    d: "Si tu objetivo es aumentar masa muscular, esta es una tabla de entrenamiento pensada para ello.",
+  },
+  {
+    t: "Quemar grasa, la guía definitiva para eliminarla",
+    d: "Directrices generales y efectivas que se deben seguir para quemar grasa y no perder músculo.",
+  },
+  {
+    t: "Dieta culturista: Volumen, definición y mantenimiento",
+    d: "Vamos a hablar de dietas culturistas exponiendo varios ejemplos destinados a los cuatro programas básicos que cubren las prioridades de cualquier culturista, fitness o persona en forma: tamaño muscular, mantenimiento, definición y recuperación.",
+  },
+];
+
+const ultimos = [
+  {
+    t: "Dieta Paleo: Qué es, beneficios reales y cómo aplicarla sin vivir en una cueva",
+    d: "Has oído hablar de la Dieta Paleo, esa en la que supuestamente debes comer como un cavernícola y huir de los carbohidratos modernos. Seguro que sí, es más vieja de lo que crees.",
+  },
+  {
+    t: "Psicología de la definición muscular: cómo gestionar el hambre y la ansiedad por la comida",
+    d: "Perder grasa es en parte un simple cálculo matemático, pero mantenerte en el camino es una auténtica guerra mental contra tu propia biología. Cuando recortas calorías, tu cerebro enciende las alarmas.",
+  },
+  {
+    t: "Dieta DASH: Qué es, cómo funciona y por qué no es una moda absurda más",
+    d: "Has escuchado mil veces hablar sobre protocolos extremos que te prometen el físico de tus sueños a cambio de masticar hielo y perder tus ganas de vivir. El problema real es otro.",
+  },
+  {
+    t: "Dieta de Hipertrofia Muscular",
+    d: "Para ganar peso en forma de masa muscular es esencial una dieta de hipertrofia y entrenamiento progresivo de fuerza. Ganar peso no es el objetivo más común, al menos si lo es de forma saludable.",
+  },
+  {
+    t: "Dieta baja en grasas",
+    d: "La mejor forma de no tener que preocuparse de quemar la grasa es, sin duda, el no introducirla. Por lo tanto, una dieta baja en grasa es la única vía para quienes buscan ese enfoque.",
+  },
+  {
+    t: "Dietas de Definición Muscular",
+    d: "La nutrición adaptada a tus necesidades individuales será fundamental a la hora de eliminar el peso de más. Para ello, necesitas saber elaborar dietas de definición muscular.",
+  },
+  {
+    t: "Guía para una dieta de definición culturista perfecta",
+    d: "Estos son ejemplos de dietas de definición muscular con aumento de calorías según tu peso corporal. Debes elegir una dieta que se adapte al número de calorías que necesitas según tu peso.",
+  },
+  {
+    t: "La dieta del Índice Glucémico",
+    d: "El ser humano es débil y una de sus debilidades es la alimentación. Como el ritmo de vida, los compromisos sociales y laborales y esos pequeños caprichillos que apetecen de vez en cuando nos condicionan.",
+  },
+  {
+    t: "Dieta culturista: Volumen, definición y mantenimiento",
+    d: "Vamos a hablar de dietas culturistas exponiendo varios ejemplos destinados a los cuatro programas básicos que cubren las prioridades de cualquier culturista, fitness o persona en forma: tamaño muscular, mantenimiento, definición y recuperación.",
+  },
+  {
+    t: "Dieta de volumen con alimentos para máxima energía",
+    d: "Tanto si sacas partido a todo el día como si te quedas desganado pronto puede depender del combustible que hayas dado a tus depósitos corporales. Nuestros 15 alimentos energéticos te ayudan a llegar más lejos.",
+  },
+];
+
+const secciones = [
+  { href: "/es/nutrition/aplicada", t: "Nutrición aplicada" },
+  { href: "/es/nutrition/alimentos", t: "Alimentos funcionales" },
+  { href: "/es/nutrition/dietas", t: "Dietas y planes de alimentación" },
+  { href: "/es/nutrition/dietas-volumen", t: "Dietas de volumen muscular" },
+  { href: "/es/nutrition/dietas-definicion", t: "Dietas de definición y perder peso" },
+  { href: "/es/nutrition/suplementos", t: "Suplementos dietéticos" },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Nutrición</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Dietas y planes de alimentación</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        La alimentación es una parte clave del progreso físico, pero no existe una dieta universal que funcione para todo el mundo. Los resultados dependen del
+        objetivo, del tipo de entrenamiento y del contexto personal, no de seguir reglas rígidas o modas pasajeras.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Planes organizados por objetivo</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          En esta sección encontrarás <strong>dietas y planes de alimentación organizados por objetivos</strong>, como ganar masa muscular, perder grasa o mejorar
+          el rendimiento. Cada enfoque se analiza desde una perspectiva práctica y realista, priorizando la sostenibilidad, la salud y la coherencia con el
+          entrenamiento.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          El objetivo de esta categoría es ayudarte a <strong>entender cómo estructurar tu alimentación</strong>, tomar mejores decisiones y aplicar estrategias
+          que tengan sentido a largo plazo, evitando mitos, extremos innecesarios y promesas poco realistas.
+        </p>
+        <ul class="list">
+          <li><strong>Ganar masa muscular:</strong> superávit controlado, proteína suficiente y comida repartida a lo largo del día.</li>
+          <li><strong>Perder grasa:</strong> déficit moderado, proteína alta y mantenimiento de la masa muscular.</li>
+          <li><strong>Mejorar el rendimiento:</strong> carbohidratos orientados al entrenamiento y recuperación.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Para el primer objetivo, consulta las guías de
+          <a href="/es/nutrition/dietas-volumen/" style="color:var(--accent);font-weight:700;">Dietas de volumen muscular</a>
+          y de <a href="/es/nutrition/dietas-definicion/" style="color:var(--accent);">Definición y pérdida de peso</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos recomendados</h2>
+        <ul class="list">
+          {recomendados.map((a) => (
+            <li><strong>{a.t}</strong> — {a.d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos más vistos</h2>
+        <ul class="list">
+          {masVistos.map((a) => (
+            <li><strong>{a.t}</strong> — {a.d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Si tu meta es ganar músculo, empieza por el menú de ejemplo de
+          <a href="/es/nutrition/dietas-volumen/" style="color:var(--accent);font-weight:700;">3000 calorías</a>
+          y acompáñalo con una <a href="/es/rutinas-objetivo/volumen/" style="color:var(--accent);">rutina de volumen</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Últimos artículos</h2>
+        <ul class="list">
+          {ultimos.map((a) => (
+            <li><strong>{a.t}</strong> — {a.d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">Página 1 de 4 del archivo de dietas.</p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Otras secciones de nutrición</h2>
+        <p style="color:var(--muted);max-width:75ch;">Continúa con el resto de guías de la sección:</p>
+        <ul class="list">
+          {secciones.map((s) => (
+            <li><a href={s.href} style="color:var(--accent);font-weight:700;">{s.t}</a></li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Relacionado con el entrenamiento:
+          <a href="/es/rutinas-objetivo/volumen/" style="color:var(--accent);">Rutinas de volumen</a>,
+          <a href="/es/routines/" style="color:var(--accent);">Rutinas</a>,
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a> y
+          <a href="/es/nutrition/" style="color:var(--accent);">Índice de nutrición</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

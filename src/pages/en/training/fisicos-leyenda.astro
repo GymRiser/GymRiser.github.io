@@ -1,0 +1,174 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados: [string, string][] = [
+  ["Arnold Schwarzenegger's bulking routine", "If you have made it here, you are looking for the..."],
+  ["Mr. Olympia winners: bodybuilding's top competition", "Mr. Olympia is the bodybuilding contest at its highest..."],
+  ["Ronnie Coleman: routine and diet (tribute to the king of bodybuilding)", "Some sounds are part of fitness history. The clack..."],
+  ["Larry Scott", "Larry Scott, «The Legend», was born on 12 October..."],
+];
+
+const masVistos: [string, string][] = [
+  ["The Dorian Yates Series", "In this article we will look at the main training characteristic..."],
+  ["Jeff Seid's routine and diet", "At the request of some users, we bring you the training routine..."],
+  ["Simeon Panda: training routine and diet", "Simeon Panda is the bodybuilding sensation on social..."],
+  ["Jay Cutler's hamstring routine", "Jay Cutler is known as one of the..."],
+];
+
+const ultimos: [string, string][] = [
+  ["Franco Columbu: the training and diet of the giant who defied genetics", "If you think that to be a bodybuilding legend you need to stand one metre ninety tall with the wingspan of a Boeing 747, Franco Columbu is here to destroy your excuses...."],
+  ["Mike Mentzer and Heavy Duty: train less, grow more", "Have you ever felt that spending two hours in the gym, doing set after set until your face goes red, does nothing more for you..."],
+  ["Ronnie Coleman: routine and diet (tribute to the king of bodybuilding)", "Some sounds are part of fitness history. The clack of the dumbbells on a bench press, the whistle of a fast jump rope and then that shout that..."],
+  ["Simeon Panda: training routine and diet", "Simeon Panda is the bodybuilding sensation on social media. British by nationality, Simeon has been training and lifting weights since he was 11 years old and has managed to change his..."],
+  ["Andreia Brazier: diet and training routine", "Andreia Brazier is one of the most famous fitness models around. The Brazilian diva is a two-time WBFF world champion, which has..."],
+  ["Arnold's tricks for building his shoulders", "Tired of being narrow? Widen your shoulders to get a better V-taper by following these advanced training secrets. In the forties, men wore coats with shoulder pads and..."],
+  ["Mr. Olympia winners: bodybuilding's top competition", "Mr. Olympia is the bodybuilding contest at its highest level. It determines who can call themselves the best bodybuilder in the world, at least for the following 364 days. Since..."],
+  ["Shawn Ray: preparing for competition", "Shawn Ray is the most important professional bodybuilder who does not have a Sandow trophy (Mr. Olympia) on a rug in his living room. His competition record is a track record..."],
+  ["Lee Haney's diet", "If you are new to bodybuilding you may not recognise the name Lee Haney and wonder «who the hell is this guy?». Lee Haney holds, no more and no less,..."],
+  ["Jeff Seid's routine and diet", "At the request of some users, we bring you Jeff Seid's training routine and diet. This bulking routine has been translated and adapted from the American website bodybuilding.com, where..."],
+];
+
+const fisicos: [string, string][] = [
+  ["Arnold Schwarzenegger", "Arnold Schwarzenegger's bulking routine and his tricks for building his shoulders."],
+  ["Ronnie Coleman", "Ronnie Coleman, routine and diet: a tribute to the king of bodybuilding."],
+  ["Larry Scott", "Larry Scott, «The Legend», was born on 12 October."],
+  ["Dorian Yates", "The Dorian Yates Series: the main characteristic of his training."],
+  ["Jay Cutler", "Jay Cutler's hamstring routine."],
+  ["Lee Haney", "Lee Haney's diet."],
+  ["Franco Columbu", "The training and diet of the giant who defied genetics."],
+  ["Mike Mentzer", "Mike Mentzer and Heavy Duty: train less, grow more."],
+  ["Shawn Ray", "Shawn Ray: preparing for competition."],
+  ["Jeff Seid", "Jeff Seid's routine and diet."],
+  ["Simeon Panda", "Simeon Panda: training routine and diet."],
+  ["Andreia Brazier", "Andreia Brazier: diet and training routine."],
+];
+
+const secciones = [
+  { href: "/en/training/musculacion", t: "Weight training", d: "Weight training: technique, progression and goal-based programmes." },
+  { href: "/en/training/cardio", t: "Cardiovascular exercise", d: "Cardio, endurance and cardiovascular health within your plan." },
+  { href: "/en/training/lesiones", t: "Injuries and Recovery", d: "Prevention, common conditions and protocols to get back to training." },
+  { href: "/en/training/fisicos-leyenda", t: "Legendary physiques", d: "Analysis of iconic physiques: how they trained and what we can learn." },
+  { href: "/en/training/", t: "All training sections", d: "Back to the training index to see the full content." },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Training</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Legendary physiques</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        In this section you will find analysis, workouts and nutritional keys from some of the
+        <strong>most iconic physiques in the history of fitness and bodybuilding</strong>. From classic bodybuilders to modern reference
+        points, athletes and figures whose physical evolution marked an era.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Learning from the greats, in context</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          It is important to understand that many of these physiques were built in very specific contexts: absolute dedication to
+          training, high work volumes, privileged genetics and, in some cases, the use of chemical substances. That is why the goal here
+          <strong>is not to copy blindly, but to extract realistic lessons</strong> and separate what is applicable from what is not.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          This category aims to inspire, but also to <strong>put things in context</strong>. We look at what lies behind these legendary
+          physiques, what we can learn from the way they trained and ate, and how to adapt those ideas to a healthy, sustainable approach
+          that fits real life.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Recommended articles</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">What it covers</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([t, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;min-width:16rem;">{t}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Most viewed articles</h2>
+        <ul class="list">
+          {masVistos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Latest articles</h2>
+        <ul class="list">
+          {ultimos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          The full section spans 2 pages of legendary physique articles: Arnold Schwarzenegger, Ronnie Coleman, Larry Scott, Dorian Yates,
+          Jay Cutler, Lee Haney, Franco Columbu, Mike Mentzer and more. Page 1 of 2.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Featured physiques</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Physique</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">What you will find</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fisicos.map(([t, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;min-width:16rem;">{t}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Combine it with your training</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Drawing inspiration from the greats only makes sense if you then turn those ideas into a realistic plan: pick your goal, adjust
+          the volume and take care of your technique.
+        </p>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/routine-goals/volumen/" style="color:var(--accent);">Bulking routines</a>,
+          <a href="/en/routine-goals/definicion/" style="color:var(--accent);">Cutting routines</a>,
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a> or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More in training</h2>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {secciones.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

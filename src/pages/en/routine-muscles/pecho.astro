@@ -1,0 +1,223 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const routines = [
+  {
+    title: "Our most effective chest routine",
+    note: "The exercise order breaks with the usual, since we mix multi-joint exercises with isolation exercises. The rep range is wide to work as many muscle fibers as possible.",
+    rows: [
+      ["Smith Machine Incline Press or Barbell Bench Press", "6 *", "15, 15, 8, 8, 6, 20"],
+      ["Machine Chest Flyes", "4", "12, 12, 10, 8"],
+      ["Flat Dumbbell Bench Press or Incline Press", "3", "10"],
+      ["High Cable Crossovers", "3", "15, 12, 12"],
+    ],
+    footnote: "* The first two sets are warm-up sets. On days you do incline press as the first exercise, do the dumbbell press on a flat bench; if you do the barbell bench press, do the dumbbell press on an incline bench.",
+  },
+  {
+    title: "General bulking chest routine",
+    note: "Three crucial variables to gain size: compound exercises (barbell and dumbbell presses and parallel-bar dips), high volume (17 sets in total, including 5 for the first two exercises), and reps between 8 and 12. Weighted dips fall within this rep range, since many people can do more than 12 reps without added resistance.",
+    rows: [
+      ["Incline Barbell Press", "5", "12, 10, 8, 6, 6"],
+      ["Flat Dumbbell Bench Press", "5", "12, 10, 10, 8, 8"],
+      ["Incline Dumbbell Flyes", "4", "12, 10, 8, 8"],
+      ["Weighted Parallel-Bar Dips", "3", "12, 10, 8"],
+    ],
+  },
+  {
+    title: "Chest routine to do at home",
+    note: "At home we usually have limited training equipment. With this routine you will only need dumbbells and an adjustable bench.",
+    rows: [
+      ["Flat Dumbbell Bench Press", "4", "20, 12, 10, 8"],
+      ["Incline Dumbbell Flyes", "4", "20, 12, 12, 10"],
+      ["Decline Bench Push-ups", "4", "To failure"],
+    ],
+  },
+  {
+    title: "Chest routine for beginners",
+    note: "If you are a complete beginner, the main thing is to develop your mind-muscle connection. Machines can be very useful for that.",
+    rows: [
+      ["Plate-Loaded Horizontal Chest Press", "4", "10, 10, 12, 12"],
+      ["Machine Incline Press", "3", "10, 10, 10"],
+      ["Flat Dumbbell Flyes", "3", "10, 10, 10"],
+    ],
+  },
+  {
+    title: "15-minute chest routine",
+    note: "Sometimes we have little time to train; by reducing rest times to a minimum we can get a good chest routine done in just 15 minutes.",
+    rows: [
+      ["Smith Machine Incline Press", "3", "15, 10, 6"],
+      ["Smith Machine Bench Press", "3", "15, 10, 6"],
+      ["Smith Machine Decline Press", "3", "15, 10, 6"],
+      ["Machine Flyes", "1", "50"],
+    ],
+    footnote: "Rest no more than 30 seconds between sets. 2 minutes between exercises.",
+  },
+  {
+    title: "Chest routine in a giant set",
+    note: "Giant sets are a technique that allows us to increase training intensity while reducing total training time. A giant set consists of four or more exercises performed back to back without rest: do one set of each exercise without resting until the end; that is a giant set.",
+    rows: [
+      ["Incline Dumbbell Flyes", "4", "10, 10, 10, 10"],
+      ["Barbell Bench Press", "4", "10, 10, 10, 10"],
+      ["Decline Dumbbell Press", "4", "10, 10, 10, 10"],
+      ["Machine Flyes", "4", "10, 10, 10, 10"],
+    ],
+    footnote: "Rest three minutes between each giant set.",
+  },
+  {
+    title: "Muscular endurance chest routine",
+    note: "By increasing the number of reps and reducing rest between sets we improve our muscles' endurance. Although many people use this kind of routine while cutting, remember that fat loss mainly comes from trimming and cleaning up the diet.",
+    rows: [
+      ["Incline Dumbbell Press", "5", "10, 12, 12, 15, 20"],
+      ["Dumbbell Flyes", "4", "12, 12, 15, 15"],
+      ["Dumbbell Pullover", "4", "15, 15, 20, 20"],
+      ["Weighted Parallel-Bar Dips", "4", "10, 12, 15, 20"],
+    ],
+    footnote: "Rest no more than 45 seconds between sets.",
+  },
+  {
+    title: "Chest routine for strength",
+    note: "We reduce the number of reps and train very heavy to emphasize strength development. We will also gain size, but to a lesser extent.",
+    rows: [
+      ["Barbell Bench Press", "4", "8, 6, 4, 4"],
+      ["Incline Dumbbell Press", "4", "8, 6, 4, 4"],
+      ["Decline Bench Press", "3", "6, 6, 4"],
+      ["Dumbbell Flyes", "3", "6, 6, 4"],
+    ],
+    footnote: "Rest 2 to 3 minutes between sets. We are not chasing the pump; we are chasing strength.",
+  },
+  {
+    title: "Maximum pump routine",
+    note: "If you want to drive as much blood as possible into your muscles, cables are the best option: they add resistance through the entire range of motion of the exercise, with constant tension.",
+    rows: [
+      ["Smith Machine Bench Press", "4", "10, 10, 30, 30"],
+      ["Cable Flyes on Flat Bench", "4", "10, 10, 30, 30"],
+      ["Incline Cable Flyes", "4", "10, 10, 30, 30"],
+    ],
+  },
+  {
+    title: "Routine for the lower chest",
+    note: "Emphasizing a specific area of the chest is difficult, since its muscles act as a «whole». But if you want to try to emphasize the lower part, here is a very effective routine.",
+    rows: [
+      ["Smith Machine Decline Press", "4", "12, 12, 10, 10"],
+      ["Low Cable Crossovers", "4", "10, 10, 8, 8"],
+      ["Flat Dumbbell Bench Press", "3", "10, 12, 15"],
+      ["Chest Dip Machine", "3", "To failure"],
+    ],
+  },
+  {
+    title: "Routine for the upper chest",
+    note: "Routines emphasizing the upper chest will also work the shoulders more. Take breaks from incline exercises from time to time to give your deltoids a rest.",
+    rows: [
+      ["Smith Machine Incline Press", "5", "15, 12, 10, 6"],
+      ["Incline Dumbbell Press", "5", "10, 10, 10"],
+      ["Incline Dumbbell Flyes", "4", "12, 10, 8"],
+      ["Feet-Elevated Push-ups", "3", "To failure"],
+    ],
+  },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Muscle-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Chest routines and training tips</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Chest routines are the favorite of the average gym-goer: a developed chest is the hallmark of a big, strong man.
+        Women can also benefit from these routines: although training cannot increase breast tissue volume, it can improve shape and tone.
+        These routines also usually include a basic movement widely accepted as a measure of strength: the bench press.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">How to make your chest routine a success</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Chest routines can be combined with practically any muscle; Arnold himself trained it with the back, although the most common pairing is with the biceps
+          or a leg muscle. For push-pull routine followers, training chest in the same session as shoulders and triceps can be very effective.
+        </p>
+        <ul class="list">
+          <li><strong>Intensity is key:</strong> if you want bigger, fuller pecs you must train hard. Use the heaviest weight you can with good execution and always focus on activating every muscle fiber. Squeeze on every contraction as if the chest were a sponge you wanted to wring the water out of.</li>
+          <li><strong>Strict form is essential:</strong> the chest needs powerful, controlled movements. Controlling the eccentric (negative) phase is essential to hit the greatest number of fibers, just like the explosive (concentric) upward movements, trying to use as much weight as possible.</li>
+          <li><strong>Do a proper warm-up:</strong> spend five or six minutes on the treadmill or stair climber to raise your body temperature, and start light on the first press exercise. For example, if you press dumbbells for 45 kg x 10 reps, your warm-up should be 20 kg x 12, 30 kg x 6 and 40 kg x 3. The reps decrease because the warm-up should not exhaust your strength.</li>
+          <li><strong>Rest:</strong> for the routines on this page, unless stated otherwise, rest 1 to 1 minute 30 seconds between sets.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Add variety with our <a href="/en/exercises/" style="color:var(--accent);">chest exercises</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">The routines</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          The columns show the number of sets and the reps per set (e.g. <strong>12, 10, 8</strong> = three sets with decreasing reps).
+        </p>
+
+        {routines.map((routine) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{routine.title}</h3>
+            {routine.note && <p style="color:var(--muted);margin:0 0 0.75rem;max-width:75ch;">{routine.note}</p>}
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Reps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {routine.rows.map(([ex, sets, reps]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {routine.footnote && <p style="color:var(--muted);margin-top:0.5rem;">{routine.footnote}</p>}
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Specialized chest routines</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Beyond the routines shown here, these are other chest training plans. Since it is a large muscle that uses auxiliary muscles, we can train it more than
+          once a week without much fear of overtraining.
+        </p>
+        <ul class="list">
+          <li>Arnold Schwarzenegger's chest and triceps dip training</li>
+          <li>Chest volume program with the pyramid system</li>
+          <li>Chest specialization routine</li>
+          <li>Chest routine alternating compound and isolation exercises</li>
+          <li>Two-day-a-week chest routine with the rest-pause technique</li>
+          <li>Upper chest routine, short but intense</li>
+          <li>Chest routine without the bench press</li>
+          <li>Chest routines for beginners</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Advanced tips for your chest training</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          If you want to master the art of building your chest, this selection of topics will let you fully understand how this muscle group works.
+        </p>
+        <ul class="list">
+          <li>Chest anatomy and how to train your weak points</li>
+          <li>Incline exercises for a more complete chest</li>
+          <li>Chest training guide to gain more muscle</li>
+          <li>Guide to improving your bench press strength</li>
+          <li>Machines vs. free weights when training the chest</li>
+          <li>Bench press: more effective with dumbbells or a barbell?</li>
+          <li>Using dumbbells to train the chest</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/exercises/" style="color:var(--accent);font-weight:700;">Exercises</a>,
+          <a href="/en/routines/" style="color:var(--accent);">Routines</a>,
+          <a href="/en/routine-goals/volumen" style="color:var(--accent);">Bulking</a>,
+          <a href="/en/routine-goals/definicion" style="color:var(--accent);">Cutting</a> or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

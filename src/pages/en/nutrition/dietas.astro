@@ -1,0 +1,194 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados = [
+  {
+    t: "Muscle-cutting diets",
+    d: "Nutrition tailored to your individual needs is essential when it comes to getting rid of the extra weight.",
+  },
+  {
+    t: "Muscle definition: how to eat and train to define your muscles",
+    d: "Muscle definition gets to the point where you have to decide what to prioritise: losing fat or keeping your muscle mass.",
+  },
+  {
+    t: "Training program to boost testosterone",
+    d: "This testosterone-boosting program takes every variable into account to maximize this hormone naturally.",
+  },
+  {
+    t: "Diets to gain muscle mass",
+    d: "The basis of any weight-gain diet is covering your daily calorie needs.",
+  },
+  {
+    t: "Muscle hypertrophy diet",
+    d: "To gain weight as muscle mass, a hypertrophy diet and progressive strength training are essential.",
+  },
+  {
+    t: "Diet to gain muscle for ectomorphs",
+    d: "Diet is an essential factor for anyone looking to change their physique.",
+  },
+  {
+    t: "Guide to a perfect bodybuilder cutting diet",
+    d: "These are examples of muscle-cutting diets with calorie increases based on your body weight.",
+  },
+  {
+    t: "Diet for maximum muscle definition",
+    d: "This is a muscle-cutting diet recommended for those who already have a low body-fat percentage.",
+  },
+];
+
+const masVistos = [
+  {
+    t: "3000-calorie bulking diet",
+    d: "Here is an example of a 3000-calorie-a-day bulking diet.",
+  },
+  {
+    t: "Volume and muscle mass training table",
+    d: "If your goal is to gain muscle mass, this is a training table built for it.",
+  },
+  {
+    t: "Fat burning: the ultimate guide to getting rid of it",
+    d: "General, effective guidelines to follow in order to burn fat without losing muscle.",
+  },
+  {
+    t: "Bodybuilder diet: bulking, cutting and maintenance",
+    d: "We will talk about bodybuilder diets with several examples aimed at the four basic programs covering the priorities of any bodybuilder, fitness enthusiast or in-shape person: muscle size, maintenance, cutting and recovery.",
+  },
+];
+
+const ultimos = [
+  {
+    t: "Paleo Diet: what it is, real benefits and how to apply it without living in a cave",
+    d: "You have heard of the Paleo Diet, the one where you are supposedly supposed to eat like a caveman and avoid modern carbohydrates. Of course you have, it is older than you think.",
+  },
+  {
+    t: "The psychology of muscle definition: managing hunger and food anxiety",
+    d: "Losing fat is partly a simple math problem, but staying on track is a real mental war against your own biology. When you cut calories, your brain turns on the alarms.",
+  },
+  {
+    t: "DASH Diet: what it is, how it works and why it is not another absurd fad",
+    d: "You have heard a thousand times about extreme protocols that promise you the physique of your dreams in exchange for chewing ice and losing your will to live. The real problem is elsewhere.",
+  },
+  {
+    t: "Muscle hypertrophy diet",
+    d: "To gain weight as muscle mass, a hypertrophy diet and progressive strength training are essential. Gaining weight is not the most common goal, at least not if you want to do it healthily.",
+  },
+  {
+    t: "Low-fat diet",
+    d: "The best way not to worry about burning fat is, without a doubt, not putting it in. So a low-fat diet is the only path for those who take that approach.",
+  },
+  {
+    t: "Muscle-cutting diets",
+    d: "Nutrition tailored to your individual needs is essential when it comes to getting rid of the extra weight. To do that, you need to know how to build muscle-cutting diets.",
+  },
+  {
+    t: "Guide to a perfect bodybuilder cutting diet",
+    d: "These are examples of muscle-cutting diets with calorie increases based on your body weight. You should pick a diet that matches the number of calories you need for your weight.",
+  },
+  {
+    t: "The Glycemic Index diet",
+    d: "Humans are weak and one of those weaknesses is food. The pace of life, social and work commitments and those little treats we fancy from time to time all shape our choices.",
+  },
+  {
+    t: "Bodybuilder diet: bulking, cutting and maintenance",
+    d: "We will talk about bodybuilder diets with several examples aimed at the four basic programs covering the priorities of any bodybuilder, fitness enthusiast or in-shape person: muscle size, maintenance, cutting and recovery.",
+  },
+  {
+    t: "Bulking diet with foods for maximum energy",
+    d: "Whether you make the most of the whole day or run out of steam early can depend on the fuel you have put in your tank. Our 15 energy foods help you go further.",
+  },
+];
+
+const secciones = [
+  { href: "/en/nutrition/aplicada", t: "Applied nutrition" },
+  { href: "/en/nutrition/alimentos", t: "Functional foods" },
+  { href: "/en/nutrition/dietas", t: "Diets and meal plans" },
+  { href: "/en/nutrition/dietas-volumen", t: "Bulking diets" },
+  { href: "/en/nutrition/dietas-definicion", t: "Cutting and weight-loss diets" },
+  { href: "/en/nutrition/suplementos", t: "Dietary supplements" },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Nutrition</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Diets and meal plans</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Food is a key part of physical progress, but there is no universal diet that works for everyone. Results depend on the goal, the type of training and the
+        personal context, not on following rigid rules or passing fads.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Plans organised by goal</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          In this section you will find <strong>diets and meal plans organised by goals</strong>, such as gaining muscle mass, losing fat or improving performance.
+          Each approach is analysed from a practical, realistic perspective, prioritising sustainability, health and consistency with your training.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          The goal of this category is to help you <strong>understand how to structure your eating</strong>, make better decisions and apply strategies that make
+          sense in the long term, avoiding myths, unnecessary extremes and unrealistic promises.
+        </p>
+        <ul class="list">
+          <li><strong>Gaining muscle mass:</strong> controlled surplus, enough protein and food spread across the day.</li>
+          <li><strong>Losing fat:</strong> moderate deficit, high protein and preserving muscle mass.</li>
+          <li><strong>Improving performance:</strong> carbohydrates oriented towards training and recovery.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          For the first goal, check out the
+          <a href="/en/nutrition/dietas-volumen/" style="color:var(--accent);font-weight:700;">bulking diet</a>
+          and <a href="/en/nutrition/dietas-definicion/" style="color:var(--accent);">cutting and weight-loss diet</a> guides.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Recommended articles</h2>
+        <ul class="list">
+          {recomendados.map((a) => (
+            <li><strong>{a.t}</strong> — {a.d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Most read articles</h2>
+        <ul class="list">
+          {masVistos.map((a) => (
+            <li><strong>{a.t}</strong> — {a.d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          If your goal is to gain muscle, start with the example
+          <a href="/en/nutrition/dietas-volumen/" style="color:var(--accent);font-weight:700;">3000-calorie menu</a>
+          and pair it with a <a href="/en/routine-goals/volumen/" style="color:var(--accent);">bulking routine</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Latest articles</h2>
+        <ul class="list">
+          {ultimos.map((a) => (
+            <li><strong>{a.t}</strong> — {a.d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">Page 1 of 4 of the diets archive.</p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Other nutrition sections</h2>
+        <p style="color:var(--muted);max-width:75ch;">Continue with the rest of the guides in this section:</p>
+        <ul class="list">
+          {secciones.map((s) => (
+            <li><a href={s.href} style="color:var(--accent);font-weight:700;">{s.t}</a></li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Related to training:
+          <a href="/en/routine-goals/volumen/" style="color:var(--accent);">Bulking routines</a>,
+          <a href="/en/routines/" style="color:var(--accent);">Routines</a>,
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a> and
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition index</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

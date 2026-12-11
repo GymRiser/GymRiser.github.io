@@ -1,0 +1,229 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const semanas13: [string, string, number][] = [
+  ["Quads / Glutes", "Leg Press (incline)", 15],
+  ["Hamstrings", "Lying Leg Curl Machine", 15],
+  ["Upper Back", "Seated Cable Row", 15],
+  ["Chest", "Barbell Bench Press", 15],
+  ["Shoulders", "Seated Dumbbell Shoulder Press", 15],
+  ["Traps", "Dumbbell Shrugs", 15],
+  ["Triceps", "Cable Triceps Pushdown", 15],
+  ["Biceps", "Barbell Curl", 15],
+  ["Lower Back", "Back Hyperextensions", 15],
+  ["Calves", "Seated Calf Raise Machine", 15],
+  ["Forearms", "Barbell Wrist Curl", 15],
+  ["Abs", "Lying Abdominal Crunches", 15],
+];
+
+const upper: [string, string, string][] = [
+  ["Chest", "Flat Dumbbell Bench Press", "2 x 10-12"],
+  ["Chest", "Dumbbell Flyes", "1 x 10-12"],
+  ["Upper Back", "Dumbbell Rows", "2 x 10-12"],
+  ["Upper Back", "Seated Cable Row", "1 x 10-12"],
+  ["Shoulders", "Seated Dumbbell Shoulder Press", "2 x 10-12"],
+  ["Shoulders", "Dumbbell Lateral Raises", "1 x 10-12"],
+  ["Traps", "Dumbbell Shrugs", "2 x 10-15"],
+  ["Triceps", "Triceps Pushdown", "2 x 10-12"],
+  ["Biceps", "Barbell Curl", "2 x 10-12"],
+  ["Forearms", "Barbell Wrist Curl", "2 x 10-12"],
+];
+
+const lower: [string, string, string][] = [
+  ["Quads / Glutes", "Smith Machine Squat", "1 x 8-12"],
+  ["Quads", "Leg Extension Machine", "1 x 10-12"],
+  ["Hamstrings", "Lying Leg Curl Machine", "1 x 10-12"],
+  ["Lower Back", "Back Hyperextensions", "1 x 20-30"],
+  ["Calves", "Standing Calf Raise Machine", "1 x 12-15"],
+  ["Abs", "Lying Crunches", "2 x 15-40"],
+  ["Abs", "Reverse Crunches", "2 x 15-30"],
+];
+
+const inter = [
+  { d: "Day 1 · Monday", rows: [["Flat Barbell Bench Press", "5 x 5"], ["Good Mornings (light barbell)", "3 x 12"], ["Overhand Grip Pull-ups", "5 x 5"], ["Squats", "5 x 5"], ["Supinated Grip Pull-ups", "3 x 8"]] },
+  { d: "Day 2 · Wednesday", rows: [["Squats", "5 x 5"], ["45º Barbell Row", "5 x 5"], ["Standing Overhead Press", "5 x 5"], ["Close-Grip Bench Press", "3 x 8"]] },
+  { d: "Day 3 · Friday", rows: [["Deadlift", "5 x 5"], ["Parallel Dips (or between benches)", "5 x 5"], ["Lunges", "3 x 8"], ["Farmer's Walk «until your forearms give out»", "To failure"]] },
+];
+
+const adv = [
+  { d: "Day 1 · Advanced routine", rows: [["Weighted Pull-ups or Lat Pulldown", "5 x 5"], ["Decline Dumbbell Press or Weighted Dips", "5 x 5"], ["Machine or Smith Squat", "5 x 5"]], note: "Five reps, five rounds. Rest 2-3 minutes at the end of each circuit. Finish with lower and upper abs." },
+  { d: "Day 2 · Advanced routine", rows: [["Close-Grip Supinated Weighted Pull-up or V-bar Lat Pulldown", "3 x 8"], ["Flat Barbell Bench Press", "3 x 8"], ["Deadlift", "3 x 8"]], note: "Three reps, eight rounds. Rest 2-3 minutes at the end of each circuit. Finish with 3 sets of calf raises to failure." },
+  { d: "Day 3 · Advanced routine", rows: [["One-arm Row", "5 x 5"], ["Seated Arnold Press or Standing Overhead Press", "5 x 5"], ["Weighted Lunges", "5 x 5"]], note: "Five reps, five rounds. Rest 2-3 minutes at the end of each circuit. Finish with lower and upper abs." },
+];
+
+const th = "text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);";
+const td = "padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);";
+const tbl = "width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;";
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Goal-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Full Body routines</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Full-body routines train the entire body in a single session. They are an extremely effective way to gain muscle,
+        strength and even burn fat: you are in and out of the gym in under an hour and your metabolism stays elevated for the next 48 hours.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Exercise selection</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          With a full-body routine you must be smart about exercise choice: any split can work if it is built on
+          <strong>basic multi-joint exercises</strong> (rows, squats and presses). Men and women benefit equally.
+        </p>
+        <ul class="list">
+          <li><strong>Better hormonal response:</strong> it taxes testosterone, IGF-1 and growth hormone; a heavy whole-body demand raises anabolic levels more than training a few groups.</li>
+          <li><strong>Higher frequency:</strong> every primary muscle group is stimulated at least 3 times per week, versus once per week in split routines.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Beginner full-body routine · Weeks 1-6</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Complete the table on <strong>two non-consecutive days per week</strong>.
+          Weeks 1-3: one set of 15 reps. Weeks 4-6: two sets of 12 reps with a slightly heavier load.
+        </p>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style={tbl}>
+            <thead>
+              <tr>
+                <th style={th}>Body part</th>
+                <th style={th}>Exercise</th>
+                <th style={th}>Weeks 1-3</th>
+                <th style={th}>Weeks 4-6</th>
+              </tr>
+            </thead>
+            <tbody>
+              {semanas13.map(([zona, ej, r1]) => (
+                <tr>
+                  <td style={td}>{zona}</td>
+                  <td style={td}>{ej}</td>
+                  <td style={`${td}white-space:nowrap;color:var(--accent);font-weight:700;`}>1 x {r1}</td>
+                  <td style={`${td}white-space:nowrap;color:var(--accent);font-weight:700;`}>2 x 12</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Weeks 7-12 · Upper / Lower split</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Split the body into two halves (upper and lower), training <strong>three non-consecutive days</strong> (Monday, Wednesday and Friday)
+          alternating between the two routines. Rest <strong>60-90 seconds</strong> between sets.
+        </p>
+        <ul class="list">
+          <li><strong>Week 1:</strong> Monday Routine 1 (upper) · Wednesday Routine 2 (lower) · Friday Routine 1 (upper).</li>
+          <li><strong>Week 2:</strong> Monday Routine 2 (lower) · Wednesday Routine 1 (upper) · Friday Routine 2 (lower).</li>
+        </ul>
+
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <h3 style="margin-bottom:0.5rem;">Routine 1 · Upper body</h3>
+          <table style={tbl}>
+            <thead>
+              <tr><th style={th}>Muscle group</th><th style={th}>Exercise</th><th style={th}>Sets x Reps</th></tr>
+            </thead>
+            <tbody>
+              {upper.map(([z, e, sr]) => (
+                <tr><td style={td}>{z}</td><td style={td}>{e}</td><td style={`${td}white-space:nowrap;color:var(--accent);font-weight:700;`}>{sr}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <h3 style="margin-bottom:0.5rem;">Routine 2 · Lower body</h3>
+          <table style={tbl}>
+            <thead>
+              <tr><th style={th}>Muscle group</th><th style={th}>Exercise</th><th style={th}>Sets x Reps</th></tr>
+            </thead>
+            <tbody>
+              {lower.map(([z, e, sr]) => (
+                <tr><td style={td}>{z}</td><td style={td}>{e}</td><td style={`${td}white-space:nowrap;color:var(--accent);font-weight:700;`}>{sr}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Do <strong>20-30 minutes of aerobic work</strong> after each routine: it is especially important for initial conditioning.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Intermediate full-body routine</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Focused on strength (sarcomeric hypertrophy) but still allowing muscle growth. <strong>Designed to be done at home</strong>
+          with the bare minimum. Three days (usually Monday-Wednesday-Friday) because of the heavy CNS demand (loads above 80%).
+          Add <strong>0.5 kg</strong> to each exercise every week. When you stall, take a <strong>deload week</strong>
+          (same exercises at 60% of 1RM) or keep adding weight while dropping one rep per week down to a minimum of 3 (5×5 → 5×4 → 5×3).
+        </p>
+        {inter.map((day) => (
+          <div style="overflow-x:auto;margin-top:0.75rem;">
+            <h3 style="margin-bottom:0.5rem;">{day.d}</h3>
+            <table style={tbl}>
+              <thead><tr><th style={th}>Exercise</th><th style={th}>Sets x Reps</th></tr></thead>
+              <tbody>
+                {day.rows.map(([e, sr]) => (
+                  <tr><td style={td}>{e}</td><td style={`${td}white-space:nowrap;color:var(--accent);font-weight:700;`}>{sr}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+        <ul class="list" style="margin-top:0.75rem;">
+          <li>On every exercise (especially early on) assume <strong>1-2 warm-up sets</strong> with lighter weight.</li>
+          <li>You can add 20-30 minutes of cardio after each session, plus abs as you like (Good Mornings balance the lower-back work).</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Advanced full-body routine</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          In these routines the most important lifts are the heavy multi-joint ones. The <strong>load</strong> must let you reach the last rep
+          without being able to do one more; the <strong>rest between exercises is minimal</strong> (the time to walk to the next machine),
+          like an intensive circuit: rest 1-2 minutes at the end of each round.
+        </p>
+        {adv.map((day) => (
+          <div style="overflow-x:auto;margin-top:0.75rem;">
+            <h3 style="margin-bottom:0.5rem;">{day.d}</h3>
+            <table style={tbl}>
+              <thead><tr><th style={th}>Exercise</th><th style={th}>Sets x Reps</th></tr></thead>
+              <tbody>
+                {day.rows.map(([e, sr]) => (
+                  <tr><td style={td}>{e}</td><td style={`${td}white-space:nowrap;color:var(--accent);font-weight:700;`}>{sr}</td></tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">{day.note}</p>
+          </div>
+        ))}
+        <ul class="list" style="margin-top:0.75rem;">
+          <li>It is normal not to complete every round in week one; progress is very fast from week two or three.</li>
+          <li>After the first or second month, run deload weeks or full rest: joints accumulate micro-injuries.</li>
+          <li>Stretch well before and after and warm up joints and muscles to avoid injury.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More full-body routines</h2>
+        <ul class="list">
+          <li>Advanced full-body routine with heavy days</li>
+          <li>Full-body routine to get back in shape</li>
+          <li>Full-body routine: smart training</li>
+          <li>Advanced whole-body routine for muscle gain</li>
+          <li>Your first three months in the gym</li>
+          <li>Controlled overtraining routine</li>
+          <li>Fat-loss routine without cardio</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/routines/mixtas/" style="color:var(--accent);">Mixed</a>,
+          <a href="/en/routines/acgym/" style="color:var(--accent);">ACGYM</a> or
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

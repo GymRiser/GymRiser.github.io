@@ -1,0 +1,224 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const routines = [
+  {
+    title: "Rutina de tríceps para tamaño muscular",
+    note: "Ejercicios básicos entrenando relativamente pesado, dentro de los márgenes de repeticiones que producen hipertrofia. Con rangos de 6-12 repeticiones trabajamos la mayor cantidad de fibras musculares.",
+    rows: [
+      ["Press Francés con barra Z", "4", "12, 10, 8, 6"],
+      ["Fondos entre bancos, con lastre", "4", "12, 10, 8, 6"],
+      ["Press de banca agarre cerrado", "4", "12, 10, 8, 6"],
+      ["Jalones con barra recta", "3", "12, 10, 8"],
+    ],
+  },
+  {
+    title: "Entrenamiento de tríceps en serie gigante",
+    note: "Una serie gigante consiste de cuatro o más ejercicios realizados sin descansar, un medio para aumentar la intensidad. Haz una serie de cada ejercicio, seguida de la otra, hasta terminar con todas. Descansa al menos 3 minutos entre cada serie gigante. Escoge un primer ejercicio que te permita usar pesos mayores y pasa después a movimientos más ligeros.",
+    rows: [
+      ["Extensiones acostado, con mancuernas", "4", "10, 10, 10, 10"],
+      ["Extensión sentado, con mancuerna, sobre la cabeza", "4", "10, 10, 10, 10"],
+      ["Patada con mancuernas, a dos brazos", "4", "10, 10, 10, 10"],
+      ["Flexiones con manos juntas", "4", "Fallo"],
+    ],
+  },
+  {
+    title: "Rutina de tríceps para principiantes",
+    note: "Los ejercicios a priori más sencillos para un principiante, pero conseguir una técnica adecuada entrenando el tríceps no es fácil: pide consejo a tu entrenador de sala si tienes dudas.",
+    rows: [
+      ["Jalones con barra V", "4", "10, 10, 12, 12"],
+      ["Patadas con mancuerna", "3", "10, 10, 10"],
+      ["Extensiones a una mano en polea baja", "3", "10, 10, 10"],
+    ],
+  },
+  {
+    title: "Rutina de tríceps casera",
+    note: "Ejercicios donde solo necesitas el peso corporal o algo pesado que puedas agarrar. Ideal para realizar en casa y con efectividad suficiente para hipertrofiar tus tríceps.",
+    rows: [
+      ["Flexiones con manos juntas", "4", "8, 10, 12, 20"],
+      ["Extensiones con mancuernas tumbado", "4", "10, 12, 12, 20"],
+      ["Patadas con mancuerna", "4", "12, 12, 15, 20"],
+    ],
+  },
+  {
+    title: "Entrenamiento de tríceps de 15 minutos",
+    note: "Si tienes poco tiempo, baja los pesos y descansa solo treinta segundos entre series: tus tríceps arderán. No descanséis más de 30 segundos entre series.",
+    rows: [
+      ["Extensiones a una mano en polea baja", "3", "15, 10, 6"],
+      ["Jalones en polea con agarre inverso", "3", "15, 10, 6"],
+      ["Jalones con barra V", "3", "15, 10, 6"],
+    ],
+  },
+  {
+    title: "Rutina para prioridad en la cabeza larga del tríceps",
+    note: "Enfatiza la cabeza larga con ejercicios en los que el brazo está por encima de la cabeza. Alto volumen de entrenamiento, pensada para quienes entrenan sus tríceps una vez a la semana.",
+    rows: [
+      ["Extensión de tríceps con barra Z acostado en ángulo de 45 grados", "4", "12, 12, 10, 10"],
+      ["Extensiones sobre la cabeza, sentado, con mancuerna", "4", "10, 10, 8, 8"],
+      ["Fondos entre bancos, con lastre", "4", "15, 15, 10, 12"],
+      ["Jalones con barra recta", "3", "12, 10, 10"],
+    ],
+  },
+  {
+    title: "Rutina para prioridad en la cabeza lateral del tríceps",
+    note: "Si tu cabeza lateral está retrasada puedes probar ejercicios donde se enfatiza la misma. Aun así trabajarás el tríceps en su totalidad, ya que aislar por completo una zona del músculo es imposible.",
+    rows: [
+      ["Press de banca agarre cerrado", "5", "12, 10, 10, 8, 6"],
+      ["Jalones con cuerda", "3", "12, 10, 8"],
+      ["Extensión sobre la cabeza, sentado y con mancuerna", "3", "12, 10, 8"],
+    ],
+  },
+  {
+    title: "Rutina de tríceps para fuerza",
+    note: "Ejercicios básicos donde puedes cargar mucho peso. La primera serie de los dos primeros ejercicios es de calentamiento: 15 repeticiones con un peso ligero y un intervalo completo de recorrido. Descansa de 2 a 3 minutos entre cada serie.",
+    rows: [
+      ["Press de banca agarre cerrado en multipower", "5", "15, 4, 4, 6, 8"],
+      ["Press Francés", "4", "4, 4, 6, 8"],
+      ["Jalones con barra recta", "4", "4, 4, 6, 8"],
+    ],
+  },
+  {
+    title: "Rutina de tríceps para definición",
+    note: "Entrenamiento enfocado a la creación de lactato en los músculos: el peso NO es lo más importante, la ejecución perfecta y sentir cada repetición SÍ. Descansa de 30 a 45 segundos entre series.",
+    rows: [
+      ["Jalones en polea con agarre inverso", "5", "10, 12, 12, 15, 20"],
+      ["Fondos entre bancos, con lastre", "4", "12, 12, 15, 15"],
+      ["Fondos en paralelas", "4", "Fallo"],
+    ],
+  },
+  {
+    title: "Rutina de tríceps para super congestión",
+    note: "Combinamos dos series pesadas con bajas repeticiones con otras dos series a altas repeticiones en cada ejercicio: sentirás una gran congestión al sobrepasar el umbral de las quince repeticiones. No descanséis más de 30 segundos entre cada serie.",
+    rows: [
+      ["Press Francés", "4", "10, 10, 30, 30"],
+      ["Extensiones a una mano en polea baja", "4", "10, 10, 30, 30"],
+      ["Jalones con barra recta", "4", "10, 10, 30, 30"],
+    ],
+  },
+];
+
+const especializadas = [
+  "Entrenamiento con fondos para pecho y tríceps de Arnold Schwarzenegger",
+  "Programa de entrenamiento de brazos de Lee Haney, el 8 veces Mr. Olympia",
+  "Rutina de especialización de brazos con series antagonistas",
+  "Rutina de volumen para tríceps como herraduras",
+  "Rutina para sorprender a tus tríceps",
+];
+
+const avanzados = [
+  "Anatomía del tríceps",
+  "Ataca la cabeza larga del tríceps",
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas por músculo</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Rutinas de Tríceps y consejos de entrenamiento</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Las rutinas de tríceps son de las más sencillas de realizar tanto en el gimnasio como en casa, debido a la gran cantidad de ejercicios muy efectivos de los que disponemos.
+        Es un grupo muscular de mecánica sencilla: con ejercicios de press y extensiones tenemos cubierto el trabajo de los mismos de forma efectiva. Una extensión del brazo con resistencia
+        es lo único que necesitamos.
+      </p>
+      <p style="color:var(--muted);max-width:75ch;">
+        El entrenamiento del tríceps puede realizarse con cualquier otro músculo, aunque la combinación preferida es junto con la <strong>espalda</strong> o con su grupo antagonista, el <strong>bíceps</strong>.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Cómo entrenar los tríceps en tu rutina</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Si hay una recomendación aplicable virtualmente a todos los ejercicios del tríceps en términos de técnica, ésa es la de <strong>aislar el músculo y minimizar la implicación de los músculos
+          circundantes</strong>, como el pecho y el deltoides: mantén los codos en posición extendida, independientemente de la posición de los brazos. Si permites que se desplacen hacia fuera,
+          en la mayoría de los casos reducirá la efectividad del ejercicio.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          La parte posterior y superior del brazo sólo tiene un músculo, el <strong>tríceps braquial</strong>, compuesto por tres cabezas diferenciadas:
+        </p>
+        <ul class="list">
+          <li><strong>Cabeza lateral:</strong> trabaja más en los press de banca con agarre estrecho; el jalón de tríceps en polea estándar también sitúa un ligero énfasis mayor sobre ella.</li>
+          <li><strong>Cabeza medial:</strong> se estimula con el agarre reverso (jalón de tríceps reverso, press de banca o extensiones tumbado con agarre supino).</li>
+          <li><strong>Cabeza larga:</strong> se estimula más en los ejercicios en los que el brazo está por encima de la cabeza (todas las variaciones de extensiones sobre la cabeza).</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Cómo crear tu rutina de tríceps</h2>
+        <ul class="list">
+          <li><strong>Primer ejercicio de masa:</strong> empieza con un movimiento multiarticular para utilizar más peso y desarrollar más fuerza: flexiones en paralelas con cuerpo recto, flexiones entre bancos con lastre o press de banca con agarre cerrado (agarre de 25 a 30 cm, sin cerrarlo demasiado). Incorpora las tres cabezas con ayuda de pectorales y deltoides.</li>
+          <li><strong>Segundo ejercicio de masa, ángulo diferente:</strong> trabaja los tríceps desde un ángulo distinto con un movimiento de brazos por encima de la cabeza (extensiones con barra Z o mancuerna). Si inicias con un movimiento sobre la cabeza, las variaciones de flexiones en paralela son excelentes para seguir. Escoge pesos que produzcan el fallo muscular entre 8 y 10 repeticiones.</li>
+          <li><strong>Ejercicios de aislamiento desde diferentes ángulos:</strong> jalones, patadas o extensiones en polea con pesos relativamente ligeros, con un movimiento lento y controlado. Apreta los brazos a tope en la posición final durante dos segundos. Los jalones y las patadas trabajan las cabezas lateral y medial; alterna agarre prono y supino, o usa las cuerdas, para cambiar de ritmo.</li>
+          <li><strong>Movimientos a un solo brazo:</strong> con muy poco peso, son excelentes para la congestión final. Mantén un estilo estricto, un intervalo completo de recorrido y sigue las repeticiones hasta que no puedas más.</li>
+          <li><strong>Probad cosas nuevas:</strong> la variedad en el ejercicio es la mejor manera de asegurar un desarrollo equilibrado de los brazos, evitar los puntos de estancamiento y el aburrimiento en la rutina.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Cuándo entrenar los tríceps</h2>
+        <ul class="list">
+          <li>Los tríceps actúan durante el trabajo de <strong>pecho</strong> y <strong>hombros</strong>, sobre todo en los movimientos de press, pero eso no siempre resulta suficiente para producir máximos resultados.</li>
+          <li>No entrenes el tríceps inmediatamente antes de pectorales o deltoides: si la distribución de tu rutina lo permite, destina un mínimo de <strong>dos días de recuperación</strong> entre tu último entrenamiento de tríceps y los siguientes de hombro o pecho.</li>
+          <li>Otra opción es entrenar el tríceps de forma individual o junto con la espalda o el bíceps, donde está fresco y dispuesto para sobrecarga máxima. No obstante, los tríceps no deben sentirse doloridos cuando llegue tu próximo entrenamiento de hombro o pecho.</li>
+          <li><strong>Dolor de codo:</strong> las extensiones de tríceps tumbado (rompecráneos) y el press por encima de la cabeza son biomecánicamente arriesgados para codos, hombros y tendón del tríceps. La solución más clara es dejar de hacer aquello que te produce dolor: aparca el press francés y las extensiones sobre la cabeza y pasate a ejercicios más seguros con los brazos cerca del cuerpo, como el jalón con cuerda, los fondos, las patadas traseras, el press de banca con agarre estrecho y las flexiones.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutinas de tríceps</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Las cifras indican el número de <strong>series</strong> y las <strong>repeticiones</strong> de cada serie (por ejemplo <strong>12, 10, 8, 6</strong> = 4 series con repeticiones decrecientes).
+          Estos entrenamientos no incluyen las series de calentamiento. A menos que se diga lo contrario, descansa de 60 a 90 segundos entre series.
+        </p>
+
+        {routines.map((r) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{r.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Reps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {r.rows.map(([ex, sets, reps]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);margin-top:0.5rem;">{r.note}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutinas de tríceps especializadas</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Además de las rutinas anteriores, estas rutinas avanzadas ofrecen más nivel de detalle y todas las instrucciones que necesitas en caso de dudas:
+        </p>
+        <ul class="list">
+          {especializadas.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Consejos avanzados para tu entrenamiento de tríceps</h2>
+        <ul class="list">
+          {avanzados.map((item) => <li>{item}</li>)}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Explora el catálogo interno: <a href="/es/exercises/" style="color:var(--accent);font-weight:700;">Ejercicios</a>,
+          <a href="/es/routines/" style="color:var(--accent);">Rutinas</a>,
+          <a href="/es/routines/hombres/" style="color:var(--accent);">Hombres</a>,
+          <a href="/es/routines/mujeres/" style="color:var(--accent);">Mujeres</a> o
+          <a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

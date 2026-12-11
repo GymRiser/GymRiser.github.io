@@ -1,0 +1,242 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const intensidadConst = [
+  ["50%", "1 min"],
+  ["60%", "2 min"],
+  ["75%", "24 min"],
+  ["60%", "2 min"],
+  ["50%", "1 min"],
+];
+
+const intervalos = [
+  ["0 a 2", "0º", "Camina a ritmo lento."],
+  ["2 a 5", "5º", "Aumenta la velocidad, trota y mueve energéticamente los brazos."],
+  ["5 a 7", "11º", "Corre fuerte tirando de glúteos y apoyando punteras."],
+  ["7 a 9", "10º", "Baja la velocidad y trota más suave."],
+  ["9 a 11", "12º", "Vuelve a correr fuerte."],
+  ["11 a 13", "10º", "Baja la velocidad y haz zancadas largas."],
+  ["13 a 15", "12º", "De nuevo toca subida, vuelve a apretar el ritmo."],
+  ["15 a 16", "1º", "No bajes el ritmo."],
+  ["16 a 17", "1º", "Un último minuto a tope."],
+  ["17 a 20", "1º", "Ve reduciendo la velocidad hasta acabar con un trote muy suave."],
+];
+
+const equilibrio = [
+  ["50%", "1 min"],
+  ["60%", "1 min"],
+  ["70%", "5 min"],
+  ["75%", "15 min"],
+  ["70%", "5 min"],
+  ["60%", "2 min"],
+  ["50%", "1 min"],
+];
+
+const dividido = [
+  ["50%", "1 min"],
+  ["60%", "1 min"],
+  ["80%", "15 min"],
+  ["60%", "15 min"],
+  ["50%", "1 min"],
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas por objetivo</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Rutinas de cardio para perder grasa</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Las rutinas de entrenamiento cardiovascular o ejercicio aeróbico tienen como objetivo adaptarse a nuestras rutinas de musculación
+        para poder alcanzar nuestros objetivos en el gimnasio. El entrenamiento del sistema cardiorrespiratorio y de la resistencia
+        aeróbica es fundamental para nuestro entrenamiento, tanto si tenemos en cuenta el rendimiento como nuestra salud.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">¿Se pierde masa muscular?</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          En los gimnasios es muy común el debate del equilibrio entre desarrollo muscular y desarrollo cardiovascular. Utilizado de forma
+          inteligente, el ejercicio cardiovascular no solo no nos hará perder músculo, sino que será beneficioso para nuestros objetivos de
+          ganancia de músculo libre de grasa.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          Quienes hacen dieta y se exceden con la actividad aeróbica no se dan cuenta de que una buena parte de su reducción de peso puede
+          deberse a pérdidas musculares: la proteína muscular se convierte en una fuente primordial de combustible cuando hay una
+          ingestión calórica inadecuada. Cuando el cuerpo no consigue la energía suficiente, la saca de las reservas acumuladas, sobre todo
+          en forma de grasa, pero también de proteína, gran parte de la cual se encuentra en el músculo. El único momento de preocupación es
+          antes de las competiciones, cuando se restringe la ingestión calórica y se incrementa la actividad aeróbica; en ese período el
+          entrenamiento cardiovascular ayuda en la síntesis de la proteína muscular y las pérdidas pueden compensarse con un consumo
+          proteico mayor.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Frecuencia cardíaca máxima y volumen</h2>
+        <ul class="list">
+          <li><strong>F.C.M (Frecuencia cardíaca Máxima):</strong> se calcula con la fórmula <strong>F.C.M = 220 – edad</strong>.</li>
+          <li><strong>Para perder grasa:</strong> deberíamos entrenar a un ritmo entre el 70% y el 80% de nuestra F.C.M.</li>
+          <li><strong>Ejemplo:</strong> con 28 años, la F.C.M sería de 192; trabajar entre el 70% y el 80% significa mantenernos entre 135 y 154 pulsaciones por minuto.</li>
+          <li><strong>Cómo medir el pulso:</strong> mide las pulsaciones durante 6 segundos y multiplica por 10, o durante 10 segundos y multiplica por 6 (algo más fiable). Lo ideal es entrenar con un pulsómetro; un practicante intermedio ya puede guiarse por instinto y sensaciones.</li>
+          <li><strong>Volumen de entrenamiento:</strong> es el tiempo o la distancia que empleamos durante el ejercicio. Conviene fijar un volumen total semanal, ya que habrá días que apetezca hacer más y otros menos.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Intensidad constante</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Sea cual sea la máquina elegida, debemos usar la misma intensidad de ejercicio para potenciar la cantidad de grasa eliminada.
+          Las investigaciones demuestran que el máximo consumo de grasa se produce a intensidades del 70% – 80% de las pulsaciones
+          máximas (F.C.M = 220 – edad).
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Intensidad (% máx. FC)</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Tiempo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {intensidadConst.map(([intensity, time]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{intensity}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;">{time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Programa por intervalos</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Aunque entrenar entre el 70% y el 80% de la F.C.M incrementa la cantidad de grasa consumida, puede que para algunas personas no
+          sea la mejor manera de entrenar. El entrenamiento por intervalos consiste en alternar períodos de intensidad comprendida entre
+          el 80 y 90% de la F.C.M con otros cuya intensidad oscile entre el 50 y el 60%. Con este programa, variando la inclinación de la
+          cinta de correr, puedes quemar 250 calorías en 20 minutos; además, el sistema mantiene más elevado el metabolismo una vez se ha
+          terminado de entrenar.
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Minutos</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Inclinación</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Observaciones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {intervalos.map(([mins, incl, note]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{mins}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;">{incl}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{note}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Equilibrio entre grasa y músculo</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Este es uno de los objetivos más difíciles de lograr en culturismo: hacer aerobios pero no perder músculo sino grasa.
+          Puedes probar este programa de bicicleta estática tres veces por semana.
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Intensidad (% máx. FC)</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Tiempo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {equilibrio.map(([intensity, time]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{intensity}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;">{time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Entrenamiento dividido</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          En este entrenamiento alternamos intensidades elevadas durante la primera mitad y luego intensidades bajas durante la segunda mitad.
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Intensidad (% máx. FC)</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Tiempo</th>
+              </tr>
+            </thead>
+            <tbody>
+              {dividido.map(([intensity, time]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{intensity}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;">{time}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.5rem;">Recuerda que el ejercicio aeróbico no sirve para nada sin dieta.</p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Ejercicio aeróbico y entrenamiento con pesas</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Para maximizar la pérdida de grasa con ejercicio aeróbico lo mejor es combinarlo con una rutina de musculación: realizar pesas +
+          ejercicio aeróbico es una bomba de quemar calorías, y si además comemos correctamente los resultados se notarán incluso en una
+          sola semana.
+        </p>
+
+        <h3>Principiantes</h3>
+        <ul class="list">
+          <li><strong>2 días a la semana:</strong> martes, tonificación + 30′ cardiovascular (65% FCMax); jueves, tonificación + 45′ cardiovascular (60% FCMax). Tiempo total: 75 min.</li>
+          <li><strong>3 días a la semana:</strong> lunes, tonificación + 20′ cardiovascular (60% FCMax); miércoles, tonificación + 30′ (60% FCMax); viernes, tonificación + 40′ (55% FCMax). Tiempo total: 90 min.</li>
+          <li><strong>4 días a la semana:</strong> lunes, tonificación + 20′ (60% FCMax); miércoles, tonificación + 20′ (60% FCMax); jueves, tonificación + 15′ (65% FCMax); sábado, 30′ cardiovascular (60% FCMax). Tiempo total: 90 min.</li>
+        </ul>
+
+        <h3>Intermedios</h3>
+        <ul class="list">
+          <li><strong>3 días a la semana:</strong> lunes, fuerza; miércoles, fuerza + 50′ continuo (60%-70% FCMax); viernes, fuerza + 45′ continuo (60%-70% FCMax); domingo, 35′ continuo con cambios de ritmo y subidas y bajadas (60%-80%). Tiempo total: 130 minutos.</li>
+          <li><strong>4 días a la semana:</strong> lunes, fuerza + 30′ de intervalos (3 x (4′ al 70% + 5′ al 60%)); martes, fuerza + 40′ continuo (70% FCMax); jueves, fuerza + 45′ progresivos (60% hasta 75%); sábado, fuerza + 40′ continuo (70% FCMax). Tiempo total: 155 minutos.</li>
+          <li><strong>5 días a la semana:</strong> lunes, fuerza + 21′ de intervalos (3 x (2′ al 80% + 5′ al 60%)); martes, fuerza + 40′ continuo (70% FCMax); jueves, fuerza + 30′ progresivos (60% hasta 75%); viernes, fuerza + 40′ continuo (70% FCMax); domingo, 40′ continuo (60% FCMax). Tiempo total: 171 minutos.</li>
+        </ul>
+
+        <h3>Avanzados</h3>
+        <ul class="list">
+          <li><strong>4 días a la semana:</strong> lunes, fuerza + 20′ de intervalos (2 x (2′ al 80% + 8′ al 70%)) y 20′ continuo (70%); miércoles, fuerza + 45′ progresivos (70% hasta 80%); viernes, fuerza + 30′ de intervalos (3 x (2′ al 80% + 8′ al 70%)); sábado, fuerza + 45′ continuo (70%). Tiempo total: 160 minutos.</li>
+          <li><strong>5 días a la semana:</strong> lunes, fuerza + 20′ de intervalos (2 x (2′ al 80% + 8′ al 70%)) y 10′ continuo (70%); martes, fuerza + 45′ progresivos (60% hasta 80%); jueves, fuerza + 30′ continuo (70%); viernes, fuerza + 30′ progresivos (60% hasta 85%); sábado, 45′ continuo con cambios de ritmo y subidas y bajadas (entre el 70% y el 85%). Tiempo total: 180 minutos.</li>
+          <li><strong>6 días a la semana:</strong> lunes, fuerza + 20′ continuo (70%); martes, 20′ de intervalos (2 x (2′ al 80% + 8′ al 70%)) y 20′ continuo (70%); miércoles, fuerza + 30′ progresivos (70% hasta 80%); jueves, 40′ continuo (70%); viernes, fuerza + 20′ continuo con cambios de ritmo y subidas y bajadas (entre el 70% y el 85%); sábado, fuerza + 30′ continuo (70%). Tiempo total: 180 minutos.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.5rem;"><strong>Nota:</strong> por «entrenamiento de fuerza» nos referimos al entrenamiento con pesas.</p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Más sobre cardio</h2>
+        <ul class="list">
+          <li>Cardio de bajo impacto: entrenar duro para quemar grasa sin destrozar las articulaciones.</li>
+          <li>Guía de entrenamiento HIIT (entrenamiento de intervalos de alta intensidad).</li>
+          <li>Cardio LISS (baja intensidad y larga duración): qué es, beneficios reales y cómo aplicarlo.</li>
+          <li>Programa de mil calorías y rutinas de cardio por máquinas (cinta, bicicleta, elíptica).</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Explora el catálogo interno: <a href="/es/routines/" style="color:var(--accent);font-weight:700;">Rutinas</a>,
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a>,
+          <a href="/es/nutrition/" style="color:var(--accent);font-weight:700;">Nutrición</a> o
+          <a href="/es/rutinas-objetivo/definicion/" style="color:var(--accent);">Rutinas de definición</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

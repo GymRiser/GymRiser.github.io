@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados: [string, string][] = [
+  ["Calorie calculation for maintenance", "Calculating calories is one of the foundations for knowing how much energy you need each day."],
+  ["Carbohydrates: how to master your muscles' fuel", "Carbohydrates (CHO), also known as sugars or carbs, are the main fuel source for your muscles."],
+  ["Caloric deficit: the key to losing weight?", "Let's be honest: you are tired of empty promises. You've tried the fad diet, intermittent fasting and detox shakes."],
+  ["Intermittent fasting applied to weight training", "Intermittent fasting has gained great popularity for its effects on weight loss and metabolic health."],
+  ["Proteins: the complete guide to mastering this macronutrient", "Proteins are the structural nutrients of the body and are essential to repair and build muscle."],
+  ["Fats: which ones should you take and how much?", "Fats, also known as lipids, are a class of nutrients with key hormonal and energetic functions."],
+  ["The best hydration for training", "Water is, without a doubt, the most important substance for performing and recovering between sets."],
+  ["Do you need more protein if you do sports? Find out how much!", "It has always been said that athletes need more protein, but the real amount is worth pinning down."],
+];
+
+const masVistos: [string, string][] = [
+  ["Carb loading and depleting", "For those who have been into bodybuilding for a long time, a carb loading and depleting strategy can be useful before a competition or event."],
+  ["Shakes for muscle gain", "Maximum muscle development is not achieved on shakes alone, but they can close the gaps of a bulking diet."],
+  ["Insulin and bodybuilding: an ally for gaining muscle mass?", "When it comes to optimizing muscle growth, few hormones generate as much controversy as insulin, considered one of the most anabolic in the body."],
+  ["Body recomposition guide: how to lose fat and gain muscle. Is it possible?", "You step on the scale, look at the number and sigh: for weeks you have watched what you eat, yet the figure is not moving as you expected."],
+];
+
+const ultimos: [string, string][] = [
+  ["Almond butter in the fitness diet: when to take it, how much and how to choose it", "Open the pantry of anyone who trains for strength regularly and you will find a jar of nut butter next to the oats and the whey."],
+  ["How sports supplementation can help you reach your goals", "Finding your best physical version is like trying to polish a hidden jewel: it takes dedication, patience and above all a good roadmap."],
+  ["Caloric deficit: the key to losing weight?", "You've tried the fad diet, intermittent fasting, detox shakes and the 'superfoods' that were going to change everything, but the scale won't budge."],
+  ["Egg white protein: your ally for more strength and less fat", "One of the most common challenges in sports nutrition is gaining muscle while reducing body fat percentage."],
+  ["Intermittent fasting applied to weight training", "It has gained great popularity thanks to its benefits for weight loss, metabolic health and longevity."],
+  ["Insulin and bodybuilding: an ally for gaining muscle mass?", "Its role in bodybuilding is still debated: a hugely anabolic hormone that also manages fat storage."],
+  ["The anti-inflammatory diet: keys and essential benefits", "A nutritional strategy based on natural foods to improve health and prevent disease."],
+  ["Sports nutrition: the keys to optimal performance", "Sports nutrition is not just about keeping a healthy diet, but a determining factor that makes the difference between success and stagnation."],
+  ["The best way to control what you eat", "Good eating is the foundation of good health; controlling what you eat is the first step to losing weight sensibly."],
+];
+
+const secciones = [
+  { href: "/en/nutrition/aplicada", t: "Applied nutrition", d: "Practical principles: calories, protein, carbs, fats and hydration." },
+  { href: "/en/nutrition/alimentos", t: "Functional foods", d: "Everyday fitness foods: what they really offer and how to fit them in." },
+  { href: "/en/nutrition/dietas", t: "Diets and meal plans", d: "How to build a plan for your goal, with example daily splits." },
+  { href: "/en/nutrition/dietas-volumen", t: "Bulking diets", d: "Surplus, macros and sample menus to gain quality muscle." },
+  { href: "/en/nutrition/dietas-definicion", t: "Cutting and weight-loss diets", d: "Controlled deficit, high protein and strategies to cut without losing muscle." },
+  { href: "/en/nutrition/suplementos", t: "Dietary supplements", d: "Which supplements have real support and which are pure marketing." },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Nutrition</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Applied nutrition</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Nutrition is not about fads, absurd restrictions or universal rules, but about <strong>applying your eating habits to your training, your
+        body and your real goals</strong>. Understanding what you eat, why you eat it and how it affects your performance makes the difference
+        between moving forward or hitting a plateau.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Putting nutrition into practice</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          This section gathers content designed to <strong>put nutrition into practice</strong>: basic principles, the role of macronutrients, food
+          quality, habits and decisions that directly influence performance, recovery and body composition. All explained with criteria, no
+          marketing and no miracle solutions.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          Whether you train strength, cardio or combine different disciplines, here you will learn to <strong>use nutrition as a tool</strong>,
+          integrated coherently within a sustainable, long-term oriented training strategy.
+        </p>
+        <ul class="list">
+          <li><strong>Calories:</strong> calculating maintenance, deficit and surplus according to your goal.</li>
+          <li><strong>Macronutrients:</strong> protein, carbohydrates and fats — how much and when.</li>
+          <li><strong>Hydration:</strong> water as the basis of performance and recovery.</li>
+          <li><strong>Habits:</strong> intermittent fasting, intake control and body recomposition.</li>
+          <li><strong>Body composition:</strong> losing fat and gaining muscle without falling for empty promises.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Recommended articles</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">What it covers</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([t, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;min-width:16rem;">{t}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Most viewed articles</h2>
+        <ul class="list">
+          {masVistos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Latest articles</h2>
+        <ul class="list">
+          {ultimos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          The full section spans 12 pages of applied nutrition articles: calorie calculation, macros, hydration, intermittent fasting, body
+          recomposition and intake control.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Combine it with your training</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Applied nutrition only makes sense within a complete strategy: pick your goal, adjust the calories and apply what you learn here.
+        </p>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/routine-goals/volumen/" style="color:var(--accent);">Bulking routines</a>,
+          <a href="/en/routine-goals/definicion/" style="color:var(--accent);">Cutting routines</a> or
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More nutrition sections</h2>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {secciones.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

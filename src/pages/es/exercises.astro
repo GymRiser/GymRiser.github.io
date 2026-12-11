@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { exercises } from "../../data/exercises";
+
+const categories = [...new Set(exercises.map((e) => e.categoryEs))];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Técnica</div>
+      <h1>Ejercicios explicados</h1>
+      <p>Catálogo profesional por categorías con músculos trabajados, objetivo y técnica clave. Usa el buscador o filtra por categoría.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.25rem;">
+        <input id="exercise-search" type="search" placeholder="Buscar ejercicio..." style="flex:1;min-width:220px;padding:0.75rem 0.9rem;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);" />
+        <select id="exercise-category" style="padding:0.75rem 0.9rem;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);">
+          <option value="all">Todas las categorías</option>
+          {categories.map((cat) => <option value={cat}>{cat}</option>)}
+        </select>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      {categories.map((cat) => (
+        <div class="exercise-group" data-category={cat} style="margin-bottom:2.5rem;">
+          <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2.4rem;margin:0 0 1rem;color:var(--accent);">{cat}</h2>
+          <div class="grid-3">
+            {exercises.filter((e) => e.categoryEs === cat).map((exercise) => (
+              <a class="card exercise-card" href={`/es/exercises/${exercise.id}/`} data-name={exercise.nameEs.toLowerCase()} data-muscles={exercise.muscleEs.toLowerCase()} data-category={exercise.categoryEs} style="display:block;">
+                <img src={exercise.image} alt={exercise.nameEs} loading="lazy" />
+                <div class="card-body">
+                  <div class="tag">{exercise.muscleEs}</div>
+                  <h3>{exercise.nameEs}</h3>
+                  <p>{exercise.goalEs}</p>
+                  <p style="color:var(--accent);font-weight:700;margin-top:0.75rem;">Ver ficha completa →</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p id="exercise-empty" style="display:none;color:var(--muted);">No se encontraron ejercicios con ese criterio.</p>
+    </div>
+  </section>
+  <script>
+    const searchInput = document.getElementById('exercise-search');
+    const categorySelect = document.getElementById('exercise-category');
+    const cards = Array.from(document.querySelectorAll('.exercise-card'));
+    const groups = Array.from(document.querySelectorAll('.exercise-group'));
+    const emptyState = document.getElementById('exercise-empty');
+
+    function filterExercises() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      const cat = categorySelect?.value || 'all';
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const name = card.dataset.name || '';
+        const muscles = card.dataset.muscles || '';
+        const cardCat = card.dataset.category || '';
+        const matchesText = !q || name.includes(q) || muscles.includes(q);
+        const matchesCat = cat === 'all' || cardCat === cat;
+        const show = matchesText && matchesCat;
+        card.style.display = show ? 'block' : 'none';
+        if (show) visibleCount += 1;
+      });
+
+      groups.forEach((group) => {
+        const groupCat = group.dataset.category || '';
+        const hasVisibleCard = cards.some((card) => card.dataset.category === groupCat && card.style.display !== 'none');
+        const matchesGroupCat = cat === 'all' || groupCat === cat;
+        group.style.display = matchesGroupCat && hasVisibleCard ? 'block' : 'none';
+      });
+
+      if (emptyState) emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    searchInput?.addEventListener('input', filterExercises);
+    categorySelect?.addEventListener('change', filterExercises);
+  </script>
+</BaseLayout>

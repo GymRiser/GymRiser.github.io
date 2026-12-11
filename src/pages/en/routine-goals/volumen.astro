@@ -1,0 +1,170 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const days = [
+  {
+    title: "Monday · Chest – Triceps",
+    rows: [
+      ["Barbell Bench Press", "10, 8, 8, 6"],
+      ["Incline Bench Press", "8, 8, 6"],
+      ["Decline Bench Press", "8, 8, 7"],
+      ["Dumbbell Flyes", "2 x 8"],
+      ["Pullover", "2 x 8"],
+      ["Cable Triceps Extension", "10, 8, 8, 6"],
+      ["French Press (Skullcrusher)", "3 x 10"],
+      ["Dips", "10, 10, 8"],
+    ],
+  },
+  {
+    title: "Tuesday · Back – Biceps",
+    rows: [
+      ["Pull-ups", "3 x 8"],
+      ["One-arm Dumbbell Row", "3 x 8"],
+      ["Seated Cable Row (wide grip)", "2 x 8"],
+      ["Seated Cable Row (close grip)", "2 x 8"],
+      ["Lat Pulldown to Chest", "10, 10, 8"],
+      ["Straight Barbell Curl", "8, 8, 6"],
+      ["Scott Bench Curl", "8, 8, 6"],
+      ["Incline Dumbbell Curl", "2 x 14"],
+      ["Concentration Curl", "2 x 10"],
+    ],
+  },
+  {
+    title: "Thursday · Shoulders – Forearms",
+    rows: [
+      ["Front Barbell Press", "3 x 10"],
+      ["Reverse Flyes", "3 x 10"],
+      ["Arnold Press", "4 x 10"],
+      ["Side Lying Lateral Raise", "2 x 10"],
+      ["Dumbbell Shrugs", "2 x 10"],
+      ["Barbell Upright Row (EZ bar)", "2 x 10"],
+      ["Forearm Curl – supination (front)", "4 x 10"],
+      ["Forearm Curl – pronation (back)", "4 x 10"],
+    ],
+  },
+  {
+    title: "Friday · Legs",
+    rows: [
+      ["Squats", "3 x 8"],
+      ["Leg Extension Machine", "3 x 8"],
+      ["Lying Leg Curl Machine", "3 x 8"],
+      ["Lunges", "3 x 10"],
+      ["Standing Calf Raises", "2 x 10"],
+      ["Seated Calf Raises", "2 x 10"],
+    ],
+  },
+];
+
+const abs = [
+  ["Leg Raises on Flat Bench", "3 x 20"],
+  ["Leg Raises on Flat Bench with Dumbbell between Legs", "3 x 12"],
+  ["Lying Abdominal Crunches", "3 x 20"],
+  ["Cable Triceps Crunch", "3 x 12"],
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Goal-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Bulking routines to gain muscle mass</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        4-day bulking routine (Monday, Tuesday, Thursday and Friday) for hypertrophy: train each muscle group once per week
+        with progressive loads, good technique, and enough recovery.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">The full routine</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Numbers show reps per set (e.g. <strong>3 x 8</strong> = 3 sets of 8 reps) or the rep sequence per set
+          (e.g. <strong>10, 8, 8, 6</strong> = 4 sets with decreasing reps).
+        </p>
+
+        {days.map((day) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{day.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets / Reps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {day.rows.map(([ex, sr]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sr}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+
+        <div style="margin-top:1.5rem;overflow-x:auto;">
+          <h3>Abs (all 4 training days)</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets / Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {abs.map(([ex, sr]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sr}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p style="color:var(--muted);margin-top:0.5rem;">Rest 30 to 45 seconds between ab sets.</p>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">How to run it</h2>
+        <ul class="list">
+          <li><strong>Rest:</strong> 1.5 minutes between sets. 3 minutes between exercises (1:30 for the 2-set exercises).</li>
+          <li><strong>Loads:</strong> train to muscular failure at the prescribed reps. If reps drop, add weight; if they go up, add load.</li>
+          <li><strong>Cardio:</strong> at least 3 days per week, about 20 minutes at low-moderate pace (ideally Monday, Tuesday and Thursday).</li>
+          <li><strong>Diet:</strong> pair it with a bulking diet: enough calories and protein spread across the day (~1.5–2 g/kg).</li>
+          <li><strong>Progression:</strong> change the routine every ~8 weeks to avoid adaptation.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">General bulking guidelines</h2>
+        <ul class="list">
+          <li>3–5 training days per week.</li>
+          <li>Train each muscle 1–2 times per week.</li>
+          <li>Between 9 and 16 hard sets per muscle group per week.</li>
+          <li>Main rep range of 8–12, also mixing lower and higher ranges.</li>
+          <li>Moderate, limited cardio; proper rest and sleep to avoid overtraining.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More bulking routines</h2>
+        <ul class="list">
+          <li>3-month total hypertrophy routine</li>
+          <li>Annual gym training plan</li>
+          <li>Spartan-style training block</li>
+          <li>Arnold Schwarzenegger bulking routine</li>
+          <li>High-volume four-day-per-week routine</li>
+          <li>Volume and muscle mass training tables</li>
+          <li>Upper/lower, push-pull, high frequency and HST routines</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/routines/hombres/" style="color:var(--accent);">Men</a>,
+          <a href="/en/routines/mujeres/" style="color:var(--accent);">Women</a>,
+          <a href="/en/routines/mixtas/" style="color:var(--accent);">Mixed</a>, or
+          <a href="/en/routines/acgym/" style="color:var(--accent);">ACGYM</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

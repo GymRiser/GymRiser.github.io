@@ -1,0 +1,245 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const routines = [
+  {
+    title: "Rutina de abdomen para principiantes",
+    note: "3 series de 15 a 20 repeticiones de cada ejercicio. Sin aparatos: puedes hacerla en cualquier parte.",
+    rows: [
+      ["Encogimientos invertidos (zona inferior)", "3 x 15-20"],
+      ["Encogimiento para oblicuos en suelo", "3 x 15-20"],
+      ["Encogimientos (zona superior)", "3 x 15-20"],
+    ],
+  },
+  {
+    title: "Rutina de abdominales · nivel intermedio",
+    note: "Dos días a la semana son suficientes con una buena dosis de intensidad: entre 12 y 16 series en total, 3 a 4 por ejercicio.",
+    rows: [
+      ["Elevaciones de piernas (en máquina o en suspensión)", "3-4 x 20-25"],
+      ["Encogimientos para oblicuos", "3-4 x 20-25"],
+      ["Encogimientos en banco declinado", "3-4 x 20-25"],
+    ],
+  },
+  {
+    title: "Rutina de abdomen avanzada",
+    note: "Hasta un máximo de 3 días a la semana durante unas seis semanas. 3 series de 25 repeticiones de cada ejercicio y 60 segundos de descanso entre series.",
+    rows: [
+      ["Encogimientos en banco declinado para oblicuos", "3 x 25"],
+      ["Encogimientos tocando los dedos de los pies", "3 x 25"],
+    ],
+  },
+];
+
+const highIntensity = {
+  conventional: [
+    ["Encogimientos invertidos en banco declinado (inferiores)", "3 x 20", "20-45 s"],
+    ["Elevaciones de piernas con giro, en suspensión (oblicuos)", "3 x 20", "20-45 s"],
+  ],
+  trisets: [
+    ["Encogimientos con peso (superiores)", "3 x 20"],
+    ["Elevaciones de piernas, tumbado (inferiores)", "3 x 20"],
+    ["Extensiones traseras en balón de ejercicio (lumbares)", "3 x 20"],
+  ],
+};
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas por músculo</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Rutinas de abdominales con ejercicios muy efectivos</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Llevar a cabo rutinas de abdominales bien planificadas y de forma constante es un requisito indispensable para conseguir un abdomen plano, marcado y fuerte.
+        Para ello hay que realizar una gran variedad de ejercicios que ataquen los músculos del abdomen desde todos los ángulos: inferior, superior y lateral.
+        Introduce tu plan abdominal en tu rutina de entrenamiento: un abdomen fuerte te permite tener un cuerpo más fuerte, equilibrado y menos propenso a las lesiones.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Para qué sirve nuestro abdomen</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          La musculatura abdominal suele tener un carácter <strong>fásico</strong>: suele estar con falta de tono muscular, porque no se ve solicitada en la vida diaria
+          y no se involucra en acciones musculares, sobre todo por los trabajos sedentarios. Si a esto le añadimos que su antagonista (la musculatura lumbar)
+          suele tener un excesivo tono, se produce una descompensación en la región pélvica y lumbar que puede desembocar en problemas posturales como:
+        </p>
+        <ul class="list">
+          <li>Anteversión y antepulsión de la cadera.</li>
+          <li>Hiperlordosis.</li>
+          <li>Problemas de ciáticas.</li>
+          <li>Hernias discales.</li>
+          <li>Sobrecargas lumbares.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Cómo realizar las rutinas de abdominales</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Los músculos abdominales no son físicamente distintos del resto: el entrenamiento de abdominales debe enfocarse de la misma forma,
+          aunque mucha gente crea que tiene que hacer cientos de repeticiones. Si tienes que completar <strong>50 repeticiones antes de sentir la quemazón</strong>
+          en los músculos, es porque estás haciendo algo mal: probablemente tengas que aminorar la marcha y mejorar la ejecución del ejercicio.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">Comprueba tu técnica con estas preguntas:</p>
+        <ul class="list">
+          <li>¿Desplazas la cabeza hacia delante en las elevaciones de tronco?</li>
+          <li>¿Contraes los músculos al máximo en cada repetición?</li>
+          <li>¿Te das impulso con el cuerpo para hacer el ejercicio?</li>
+        </ul>
+        <p style="color:var(--muted);max-width:75ch;">
+          Si trabajas los abdominales de la forma adecuada, sentirás la quemazón de forma inmediata y no tendrás suficiente energía para completar cientos de repeticiones.
+          Si te resulta demasiado fácil, comprueba que haces los ejercicios adecuadamente.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Las tres claves de las rutinas de abdominales</h2>
+        <ul class="list">
+          <li><strong>1) Ejecución correcta:</strong> realiza las rutinas que aquí se muestran y fíjate bien en la forma correcta de ejecutar los ejercicios que componen cada rutina.</li>
+          <li><strong>2) Pierde la grasa abdominal:</strong> realiza ejercicios para adelgazar como caminar, trotar, aeróbicos, nadar o bailar.</li>
+          <li><strong>3) Dieta baja en grasas:</strong> una pequeña capa de grasa hará que todo tu esfuerzo no sea visible.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Pero recuerda: que tengas algo de grasa que tape tus abdominales no elimina los increíbles beneficios de tener un core fuerte y equilibrado.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Orden recomendado de los ejercicios abdominales</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Las investigaciones han demostrado que hay una secuencia en particular dentro de una serie de cada ejercicio que ofrece el máximo de beneficios a todos los músculos afectados.
+          Los abdominales superiores participan también en el trabajo de los inferiores: si los fatigas primero, su cansancio limitará la cantidad de trabajo de los inferiores.
+          Por eso la solución es <strong>ejercitar los abdominales inferiores primero</strong>. Además, los movimientos cruzados (como el cortar troncos en polea) afectan a los abdominales
+          superiores y a los oblicuos, mientras que los movimientos rectos (como el encogimiento en suelo) afectan principalmente a los superiores: por ello los ejercicios cruzados
+          preceden a los rectos.
+        </p>
+        <ul class="list">
+          <li>Ejercicios respiratorios y core.</li>
+          <li>Abdominales inferiores.</li>
+          <li>Inferiores – cruzados.</li>
+          <li>Cruzados.</li>
+          <li>Superiores.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Cómo introducir los ejercicios abdominales en tu rutina</h2>
+        <ul class="list">
+          <li><strong>Prioriza su entrenamiento:</strong> empieza cada rutina del día por este grupo muscular; si los dejas para el final, muchos días los harás sin ganas o directamente no los harás. Ejecuta rutinas cada vez más exigentes y bien planificadas.</li>
+          <li><strong>Hazte un experto de la zona abdominal:</strong> investiga ejercicios para el recto abdominal, para el core, respiratorios, asimétricos… ¡pon foco en dominar este grupo muscular!</li>
+          <li><strong>Haz dieta:</strong> una pequeña capa de grasa en tu abdomen hará que todo tu esfuerzo no sea visible.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Las rutinas, paso a paso</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Las cifras indican repeticiones por serie (por ejemplo <strong>3 x 25</strong> = 3 series de 25 repeticiones).
+        </p>
+
+        {routines.map((routine) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{routine.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series / Reps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {routine.rows.map(([ex, sr]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sr}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);margin-top:0.5rem;">{routine.note}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutina de abdominales de alta intensidad</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Es bastante intensa teniendo en cuenta los reducidos tiempos de descanso entre series, así que puede sacarte de tu estancamiento.
+          Puedes realizarla si ya tienes un nivel intermedio en el entrenamiento del abdomen; según vayas avanzando puedes reducir los tiempos entre series.
+          Se entrena de <strong>2 a 3 días a la semana</strong>: en el abdomen es especialmente importante la variación y progresión de las rutinas,
+          ya que son músculos que se adaptan al esfuerzo rápidamente.
+        </p>
+
+        <div style="margin-top:1.25rem;overflow-x:auto;">
+          <h3>Sets convencionales</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series / Reps</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Descanso</th>
+              </tr>
+            </thead>
+            <tbody>
+              {highIntensity.conventional.map(([ex, sr, rest]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sr}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;">{rest}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div style="margin-top:1.5rem;overflow-x:auto;">
+          <h3>Triseries</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series / Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {highIntensity.trisets.map(([ex, sr]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sr}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p style="color:var(--muted);margin-top:0.5rem;">60 a 90 segundos de descanso entre cada triserie. Realiza de 3 a 5 triseries según tu nivel de entrenamiento.</p>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos específicos de entrenamiento abdominal</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Además de esta guía, estos artículos aportan información adicional muy valiosa sobre el entrenamiento abdominal:
+        </p>
+        <ul class="list">
+          <li>Abdominales isométricos</li>
+          <li>Ejercicios «colgado» de abdominales</li>
+          <li>Ejercicios de abdominales</li>
+          <li>Giros en disco: un peligro para tus vértebras</li>
+          <li>Perder grasa en el abdomen haciendo abdominales, ¿es posible?</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Selección de rutinas de abdominales</h2>
+        <ul class="list">
+          <li>Rutina de abdominales A/B</li>
+          <li>Rutina de abdominales de 4 días a la semana</li>
+          <li>Rutina de abdominales para hipertrofiar tu zona media</li>
+          <li>Rutina y entrenamiento abdominal por Dorian Yates</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Explora el catálogo interno: <a href="/es/exercises/" style="color:var(--accent);font-weight:700;">Ejercicios</a>,
+          <a href="/es/routines/" style="color:var(--accent);">Rutinas</a>,
+          <a href="/es/routines/mixtas/" style="color:var(--accent);">Mixtas</a> o
+          <a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

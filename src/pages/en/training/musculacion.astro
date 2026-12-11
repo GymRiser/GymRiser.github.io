@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados: [string, string][] = [
+  ["Training template (PDF and photos)", "Having a structured, customisable training template can..."],
+  ["Best gym exercises by muscle group", "In our exercises section we have a selection of..."],
+  ["Beginner gym and weight training guide", "The first day you walk into the weight room of..."],
+  ["Resistance band exercises (tubular bands)", "Resistance band exercises have been used for..."],
+  ["How to distribute your training routine", "A training routine is simply your programme of..."],
+  ["How to beat a training plateau in the gym", "If you are into bodybuilding and have been at it for a while..."],
+  ["How to stay consistent with your training", "Possibly few people today remember Bernarr..."],
+  ["Weight training benefits your cardiovascular health", "Lifting weights offers many benefits, such as developing all of the..."],
+];
+
+const masVistos: [string, string][] = [
+  ["The ten best exercises on weight machines", "We all know free weights are great, but..."],
+  ["Gaining muscle mass: the definitive guide to building muscle", "If you want to gain muscle mass you are in the right place..."],
+  ["Tri-sets: examples and a full routine", "Tri-sets are conceptually the same as supersets..."],
+  ["High-intensity training | Tips and techniques", "High-intensity training techniques will involve an..."],
+];
+
+const ultimos: [string, string][] = [
+  ["Muscle memory: what it is, how it works and why you never start from zero", "Stopping training because of an injury or lack of time is scary, especially when you think your effort in the gym has vanished completely. This is where..."],
+  ["AEKE S1 Pro brings AI personal training to home gyms", "The AEKE S1 Pro Smart Home Gym has been one of the clearest recent signs that consumer interest in smart fitness at home is growing..."],
+  ["Personal training at home: how to change your physique without leaving the cave", "Let's face it: most attempts to train at home end up becoming a graveyard of expensive coat racks and app subscriptions you never open. Training between four walls..."],
+  ["Functional training: the pros and cons you should know", "Functional training has gone from being a technique used in physiotherapy and high performance to becoming one of the most popular ways to train..."],
+  ["How your body adapts to weight training", "Weight training is one of the most effective ways to improve strength, endurance and body composition. As the body is subjected to a..."],
+  ["Key reasons why your muscles are not growing", "Achieving effective muscle growth requires a balanced and consistent approach. If you have been training regularly and still cannot gain muscle, chances are one of..."],
+  ["Pronated and supinated grips: differences and main benefits", "Pronated and supinated grips are fundamental techniques in weight lifting and strength training. The choice of grip can significantly influence the muscles worked,..."],
+  ["How to apply the benefits of yoga to bodybuilding", "The myth of the muscular but clumsy bodybuilder has to disappear. Mobility matters; both for those focused on muscle and for dedicated 'yogis' or professional gymnasts. If you lift..."],
+  ["Your first day at the gym: how to survive it and want to come back", "If you are not used to doing any kind of physical activity, or to using any sports facility other than the public pool, the first day at the..."],
+  ["Maximal contraction: benefits and how to apply it to your training", "The secret to success in your physical change is getting the most out of every training session, or in other words, making the most of..."],
+];
+
+const masEnEntrenamiento = [
+  { href: "/en/training/musculacion", t: "Weight training", d: "Hypertrophy, strength, intensity techniques and programming with weights." },
+  { href: "/en/training/cardio", t: "Cardiovascular exercise", d: "Steady-state cardio, intervals, HIIT and their link to fat and endurance." },
+  { href: "/en/training/lesiones", t: "Injuries and recovery", d: "Prevention, diagnosis and coming back to training after a physical problem." },
+  { href: "/en/training/fisicos-leyenda", t: "Legendary physiques", d: "History, methods and lessons from the great physiques in physical culture." },
+  { href: "/en/training/", t: "All training sections", d: "Full index of the training block." },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Training</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Weight training</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Weight training is the foundation for building strength, muscle mass and improving body composition. In this section you will find practical
+        guides, structured routines and fundamental principles for lifting weights effectively and progressing steadily.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Training with weights with criteria</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Here we cover everything from the essential concepts of hypertrophy and strength, to advanced training methods, intensity techniques and
+          programming. Whether you are just starting out in the gym or looking to optimise your performance, this category will help you train with
+          judgement, avoid common mistakes and build muscle intelligently.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          If your goal is to gain muscle mass, improve your physique or really understand how weight training works, this is your
+          <strong>reference base</strong>.
+        </p>
+        <ul class="list">
+          <li><strong>Hypertrophy and strength:</strong> the principles that make muscle grow and how to apply them.</li>
+          <li><strong>Intensity techniques:</strong> tri-sets, sets taken to failure and advanced methods.</li>
+          <li><strong>Programming:</strong> routine split, volume, frequency and progression.</li>
+          <li><strong>Exercises:</strong> selection by muscle group, on machines and with free weights.</li>
+          <li><strong>Consistency:</strong> how to beat a plateau and keep progressing long term.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Recommended articles</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">What it covers</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([t, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;min-width:16rem;">{t}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Most viewed articles</h2>
+        <ul class="list">
+          {masVistos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Latest articles</h2>
+        <ul class="list">
+          {ultimos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          The full section spans 12 pages of weight training articles: hypertrophy, strength, intensity techniques, exercises, programming and
+          consistency in training.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Put it into practice</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Weight training theory only pays off once it goes into a real routine: pick your goal, split the week and check the exercises one by one.
+        </p>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/routine-goals/volumen/" style="color:var(--accent);">Bulking routines</a>,
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a>,
+          <a href="/en/training/cardio" style="color:var(--accent);">Cardiovascular exercise</a> or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More in training</h2>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {masEnEntrenamiento.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,229 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const routines = [
+  {
+    title: "Triceps routine for muscle size",
+    note: "Basic exercises trained relatively heavy, within the rep ranges that produce hypertrophy. With 6-12 rep ranges we work the greatest amount of muscle fibers.",
+    rows: [
+      ["French Press (EZ bar)", "4", "12, 10, 8, 6"],
+      ["Bench Dips, weighted", "4", "12, 10, 8, 6"],
+      ["Close-Grip Bench Press", "4", "12, 10, 8, 6"],
+      ["Straight Bar Pushdowns", "3", "12, 10, 8"],
+    ],
+  },
+  {
+    title: "Triceps giant set workout",
+    note: "A giant set consists of four or more exercises performed without rest, a way to increase intensity. Do one set of each exercise, then the next, until all are done. Rest at least 3 minutes between giant sets. Pick a first exercise that lets you use heavier weights, then move on to lighter movements.",
+    rows: [
+      ["Lying Dumbbell Extensions", "4", "10, 10, 10, 10"],
+      ["Seated Overhead Dumbbell Extension", "4", "10, 10, 10, 10"],
+      ["Two-Arm Dumbbell Kickbacks", "4", "10, 10, 10, 10"],
+      ["Close-Grip Push-ups", "4", "Failure"],
+    ],
+  },
+  {
+    title: "Triceps routine for beginners",
+    note: "The easiest exercises in principle for a beginner, but getting proper technique when training triceps is not simple: ask your trainer for advice if you have doubts.",
+    rows: [
+      ["V-Bar Pushdowns", "4", "10, 10, 12, 12"],
+      ["Dumbbell Kickbacks", "3", "10, 10, 10"],
+      ["Single-Arm Low Pulley Extensions", "3", "10, 10, 10"],
+    ],
+  },
+  {
+    title: "Home triceps routine",
+    note: "Exercises where you only need body weight or something heavy you can grab. Ideal for training at home with enough effectiveness to hypertrophy your triceps.",
+    rows: [
+      ["Close-Grip Push-ups", "4", "8, 10, 12, 20"],
+      ["Lying Dumbbell Extensions", "4", "10, 12, 12, 20"],
+      ["Dumbbell Kickbacks", "4", "12, 12, 15, 20"],
+    ],
+  },
+  {
+    title: "15-minute triceps workout",
+    note: "If you are short on time, lower the weights and rest only thirty seconds between sets: your triceps will burn. Do not rest more than 30 seconds between sets.",
+    rows: [
+      ["Single-Arm Low Pulley Extensions", "3", "15, 10, 6"],
+      ["Reverse-Grip Cable Pushdowns", "3", "15, 10, 6"],
+      ["V-Bar Pushdowns", "3", "15, 10, 6"],
+    ],
+  },
+  {
+    title: "Routine prioritizing the long head of the triceps",
+    note: "Emphasizes the long head with exercises where the arm is overhead. High training volume, designed for people who train their triceps once a week.",
+    rows: [
+      ["Lying EZ-Bar Triceps Extension at 45 degrees", "4", "12, 12, 10, 10"],
+      ["Seated Overhead Dumbbell Extension", "4", "10, 10, 8, 8"],
+      ["Bench Dips, weighted", "4", "15, 15, 10, 12"],
+      ["Straight Bar Pushdowns", "3", "12, 10, 10"],
+    ],
+  },
+  {
+    title: "Routine prioritizing the lateral head of the triceps",
+    note: "If your lateral head is lagging you can try exercises that emphasize it. Even so, you will work the triceps as a whole, since completely isolating one area of the muscle is impossible.",
+    rows: [
+      ["Close-Grip Bench Press", "5", "12, 10, 10, 8, 6"],
+      ["Rope Pushdowns", "3", "12, 10, 8"],
+      ["Seated Overhead Dumbbell Extension", "3", "12, 10, 8"],
+    ],
+  },
+  {
+    title: "Triceps routine for strength",
+    note: "Basic exercises where you can load a lot of weight. The first set of the first two exercises is a warm-up: 15 reps with light weight and a full range of motion. Rest 2 to 3 minutes between sets.",
+    rows: [
+      ["Close-Grip Smith Machine Bench Press", "5", "15, 4, 4, 6, 8"],
+      ["French Press", "4", "4, 4, 6, 8"],
+      ["Straight Bar Pushdowns", "4", "4, 4, 6, 8"],
+    ],
+  },
+  {
+    title: "Triceps routine for definition",
+    note: "A workout focused on lactate buildup in the muscles: the weight is NOT the most important thing, perfect execution and feeling every rep ARE. Rest 30 to 45 seconds between sets.",
+    rows: [
+      ["Reverse-Grip Cable Pushdowns", "5", "10, 12, 12, 15, 20"],
+      ["Bench Dips, weighted", "4", "12, 12, 15, 15"],
+      ["Parallel Bar Dips", "4", "Failure"],
+    ],
+  },
+  {
+    title: "Triceps routine for super congestion",
+    note: "We combine two heavy sets of low reps with two high-rep sets on each exercise: you will feel great congestion as you push past the fifteen-rep threshold. Do not rest more than 30 seconds between sets.",
+    rows: [
+      ["French Press", "4", "10, 10, 30, 30"],
+      ["Single-Arm Low Pulley Extensions", "4", "10, 10, 30, 30"],
+      ["Straight Bar Pushdowns", "4", "10, 10, 30, 30"],
+    ],
+  },
+];
+
+const specialized = [
+  "Arnold Schwarzenegger's chest and triceps dips workout",
+  "Lee Haney's arm training program, the 8-time Mr. Olympia",
+  "Arm specialization routine with antagonist sets",
+  "Horseshoe triceps volume routine",
+  "Routine to surprise your triceps",
+];
+
+const advanced = [
+  "Anatomy of the triceps",
+  "Attack the long head of the triceps",
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Muscle-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Triceps routines and training tips</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Triceps routines are among the easiest to carry out, both in the gym and at home, thanks to the large number of very effective exercises available.
+        It is a muscle group with simple mechanics: pressing and extension exercises cover the work effectively. A resisted arm extension is the only thing you need.
+      </p>
+      <p style="color:var(--muted);max-width:75ch;">
+        Triceps training can be paired with any other muscle, although the preferred combination is with the <strong>back</strong> or with its antagonist group, the <strong>biceps</strong>.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">How to train triceps in your routine</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          If there is one piece of advice applicable to virtually every triceps exercise in terms of technique, it is to <strong>isolate the muscle and minimize the involvement of the surrounding
+          muscles</strong>, such as the chest and deltoids: keep the elbows extended regardless of arm position. If you let them flare out, in most cases it will reduce the effectiveness of the exercise.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          The back and upper part of the arm has only one muscle, the <strong>triceps brachii</strong>, made up of three differentiated heads:
+        </p>
+        <ul class="list">
+          <li><strong>Lateral head:</strong> works more in close-grip bench presses; the standard cable triceps pushdown also places slightly more emphasis on it.</li>
+          <li><strong>Medial head:</strong> is stimulated when using an underhand grip, as in reverse-grip pushdowns, close-grip bench presses or lying extensions.</li>
+          <li><strong>Long head:</strong> is stimulated most in triceps exercises where the arm is overhead (all overhead extension variations).</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">How to build your triceps routine</h2>
+        <ul class="list">
+          <li><strong>First mass exercise:</strong> start with a multi-joint movement to use more weight and build more strength: straight-body parallel bar dips, weighted bench dips or close-grip
+            bench press (grip 25 to 30 cm, without closing it too much). It recruits all three heads with help from the chest and deltoids.</li>
+          <li><strong>Second mass exercise, different angle:</strong> work the triceps from a different angle with an overhead arm movement (EZ-bar or dumbbell extensions). If you start with an
+            overhead movement, any parallel bar dip variation is excellent to follow. Pick weights that produce muscular failure between 8 and 10 reps.</li>
+          <li><strong>Isolation exercises from different angles:</strong> pushdowns, kickbacks or cable extensions with relatively light weights, using a slow and controlled movement. Squeeze the
+            arms hard in the final position for two seconds. Pushdowns and kickbacks work the lateral and medial heads; alternate pronated and supinated grips, or use ropes, to change the stimulus.</li>
+          <li><strong>Single-arm movements:</strong> with very little weight, they are excellent for the final pump. Keep a strict style, a full range of motion and take the reps until you cannot do more.</li>
+          <li><strong>Try new things:</strong> variety in exercise is the best way to ensure balanced arm development, avoid sticking points and keep the routine from getting boring.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">When to train triceps</h2>
+        <ul class="list">
+          <li>The triceps work during <strong>chest</strong> and <strong>shoulder</strong> training, especially in pressing movements, but that is not always enough to produce maximum results.</li>
+          <li>Do not train triceps immediately before chest or deltoids: if your routine layout allows it, leave a minimum of <strong>two recovery days</strong> between your last triceps session and
+            the following shoulder or chest session.</li>
+          <li>Another option is to train triceps on their own or together with back or biceps, when they are fresh and ready for maximum overload. Still, the triceps should not feel sore when your
+            next shoulder or chest session comes around.</li>
+          <li><strong>Elbow pain:</strong> lying triceps extensions (skullcrushers) and overhead presses are biomechanically risky for the elbows, shoulders and triceps tendon. The clearest solution
+            is to stop doing what hurts: park the French press and overhead extensions and switch to safer exercises with the arms close to the body, such as rope pushdowns, dips, kickbacks,
+            close-grip bench press and push-ups.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Triceps routines</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          The numbers show the number of <strong>sets</strong> and the <strong>reps</strong> of each set (e.g. <strong>12, 10, 8, 6</strong> = 4 sets with decreasing reps).
+          These workouts do not include warm-up sets. Unless stated otherwise, rest 60 to 90 seconds between sets.
+        </p>
+
+        {routines.map((r) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{r.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Reps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {r.rows.map(([ex, sets, reps]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);margin-top:0.5rem;">{r.note}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Specialized triceps routines</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Besides the routines above, these advanced routines offer more detail and all the instructions you need if in doubt:
+        </p>
+        <ul class="list">
+          {specialized.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Advanced tips for your triceps training</h2>
+        <ul class="list">
+          {advanced.map((item) => <li>{item}</li>)}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/exercises/" style="color:var(--accent);font-weight:700;">Exercises</a>,
+          <a href="/en/routines/" style="color:var(--accent);">Routines</a>,
+          <a href="/en/routines/hombres/" style="color:var(--accent);">Men</a>,
+          <a href="/en/routines/mujeres/" style="color:var(--accent);">Women</a> or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

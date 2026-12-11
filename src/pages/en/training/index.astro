@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const secciones = [
+  { href: "/en/training/musculacion", t: "Weight training", d: "Practical guides, structured routines and principles for lifting: hypertrophy, strength, intensity techniques and programming." },
+  { href: "/en/training/cardio", t: "Cardiovascular exercise", d: "Cardio with a plan: HIIT, LISS, fat-loss routines, tests and how to combine it with weight training." },
+  { href: "/en/training/lesiones", t: "Injuries and recovery", d: "Prevention, biomechanics, common gym injuries and recovery protocols to train healthy." },
+  { href: "/en/training/fisicos-leyenda", t: "Legendary physiques", d: "Arnold, Ronnie Coleman, Dorian Yates and the rest: their routines, their context and what we can learn from them." },
+];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Training</div>
+      <h1>Train with a plan</h1>
+      <p>The base for building strength, muscle mass and improving body composition: essential hypertrophy and strength concepts, advanced methods, intensity techniques, cardio, injury prevention and the physiques that made history.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="content-block">
+        <h3>Training sections</h3>
+        <p style="color:var(--muted);">Pick a topic to read the full guide.</p>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {secciones.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="content-block">
+        <h3>Put it into practice</h3>
+        <ul class="list">
+          <li><a href="/en/routine-goals/volumen/" style="color:var(--accent);">Bulking routines</a> to gain muscle mass.</li>
+          <li><a href="/en/routine-goals/fuerza/" style="color:var(--accent);">Strength routines</a> and training systems.</li>
+          <li><a href="/en/exercises/" style="color:var(--accent);">Exercise catalog</a> with step-by-step technique.</li>
+          <li><a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a> to support performance and recovery.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

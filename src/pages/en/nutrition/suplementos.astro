@@ -1,0 +1,222 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados = [
+  [
+    "Protein shakes: what they are and which ones to buy",
+    "If you want to buy protein shakes, you are in the right place: what they are, what they are for and which ones are worth it.",
+  ],
+  [
+    "Creatine, the best supplement to gain muscle mass and strength",
+    "The scientific recognition of creatine use makes it the most studied supplement for gaining muscle mass and strength.",
+  ],
+  [
+    "Protein supplements: everything you need to know",
+    "Protein supplements are the star product in the fitness world: types, timing and how to choose them.",
+  ],
+];
+
+const masVistos = [
+  [
+    "Vitargo",
+    "We know carbohydrates play a major role in performance; Vitargo is a high-performance carbohydrate.",
+  ],
+  [
+    "Soy protein vs milk protein: which is more anabolic?",
+    "The main advantage of soy proteins goes head to head with milk proteins in this comparison of anabolic effect.",
+  ],
+  [
+    "The truth about creatine: who can get its benefits?",
+    "In the fitness world trends come and go faster than summer hits; creatine, on the other hand, holds up on evidence.",
+  ],
+  [
+    "The most important vitamins and minerals if you go to the gym",
+    "Most athletes and gym regulars overlook vitamins and minerals, which are key for health and performance.",
+  ],
+];
+
+const ultimos = [
+  [
+    "Common mistakes when taking supplements (telling real value from pure marketing)",
+    "You have been stuck at your lifts for months, you look at the cupboard full of colourful tubs and wonder what is left to buy: the answer is not buying more.",
+  ],
+  [
+    "HMB supplement: what it is, benefits and how to take it (Guide)",
+    "If you have ever walked out of a supplement shop feeling like you were sold \"unicorn dust\", you are not alone.",
+  ],
+  [
+    "The truth about creatine: who can get its benefits?",
+    "Every week a new miracle diet appears promising to transform you; creatine is one of the few things that actually stands up.",
+  ],
+  [
+    "Strengthen your immune system with vitamins and progress more at the gym",
+    "Health and sports performance are closely linked, and the immune system is a central piece: that is where vitamins come in.",
+  ],
+  [
+    "The two best supplements to gain muscle mass",
+    "Few things are as exciting as discovering a new compound that offers even slight prospects of helping you gain muscle mass.",
+  ],
+  [
+    "CBD oil and its benefits for athletes",
+    "Hard as it may be to believe, the sports world has given a warm welcome to CBD (cannabidiol) and its possible benefits.",
+  ],
+  [
+    "GABA, the nootropic for calm and relaxation",
+    "We live in modern and very stressful times: a hectic daily life leaves many people stressed and even depressed.",
+  ],
+  [
+    "How to start taking sports supplements",
+    "There is no fixed rule about when you should start taking sports or food supplements; some people take them with no criteria at all.",
+  ],
+  [
+    "Sustained-release proteins (protein blends)",
+    "A recent innovation: products designed to raise amino acid levels over a prolonged period of time.",
+  ],
+  [
+    "How to improve your physique with these pre- and post-workout shakes",
+    "Supplements can be effective weapons in your search for conditioning and increases in size and strength, although the market offers countless products.",
+  ],
+];
+
+const suplementos = [
+  "Creatine (the most studied for muscle mass and strength)",
+  "Protein powder: whey, soy and sustained-release blends",
+  "Protein shakes: what to buy and why",
+  "High-performance carbohydrates (Vitargo)",
+  "Vitamins and minerals for people who train",
+  "HMB (beta-hydroxy beta-methylbutyrate)",
+  "CBD oil",
+  "GABA (nootropic for calm and relaxation)",
+];
+
+const secciones = [
+  { href: "/en/nutrition/aplicada", t: "Applied nutrition" },
+  { href: "/en/nutrition/alimentos", t: "Functional foods" },
+  { href: "/en/nutrition/dietas", t: "Diets and meal plans" },
+  { href: "/en/nutrition/dietas-volumen", t: "Bulking diets" },
+  { href: "/en/nutrition/dietas-definicion", t: "Cutting and weight-loss diets" },
+  { href: "/en/nutrition/suplementos", t: "Dietary supplements" },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Nutrition</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Dietary supplements</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Dietary supplements can be a useful tool to improve performance, recovery or cover specific deficiencies, but they are neither
+        shortcuts nor substitutes for a good diet.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">What you will find here</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Dietary supplements can be a useful tool to improve performance, recovery or cover specific deficiencies, but
+          <strong>they are neither shortcuts nor substitutes for a good diet</strong>. In this section you will find clear,
+          evidence-based information explained without marketing, so you know <strong>which supplements make sense</strong>,
+          <strong>when to use them</strong> and <strong>when not to</strong>.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          We analyse the supplements most used in strength training and body-composition improvement: from the most studied ones, such as
+          <strong>creatine</strong> and <strong>proteins</strong>, to others whose use raises more doubts than benefits. The goal is not
+          to sell you anything, but to help you <strong>make informed decisions</strong>, avoiding common mistakes, false promises and
+          unnecessary spending.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          If you train consistently and want to optimise results without putting your health at risk, this category will serve as a
+          <strong>reference guide</strong> to understand the real role supplements can play within a well-planned training and nutrition
+          strategy.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Supplements covered</h2>
+        <ul class="list">
+          {suplementos.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Recommended articles</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([title, desc]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;vertical-align:top;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Most-viewed articles</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {masVistos.map(([title, desc]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;vertical-align:top;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Latest articles</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ultimos.map(([title, desc]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;vertical-align:top;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.75rem;">Selection from the first page of the archive (Page 1 of 4).</p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More in nutrition</h2>
+        <ul class="list">
+          {secciones.map((s) => (
+            <li><a href={s.href} style="color:var(--accent);font-weight:700;">{s.t}</a></li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Back supplementation with training and diet: <a href="/en/routine-goals/definicion/" style="color:var(--accent);">Cutting routines</a>,
+          <a href="/en/routines/" style="color:var(--accent);">Routines</a> or
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,278 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados = [
+  {
+    t: "Programa de entrenamiento para aumentar la testosterona",
+    d: "Este programa de aumento de testosterona tiene en cuenta todas las variables para potenciar al máximo esta hormona de forma natural.",
+  },
+  {
+    t: "Dietas para ganar masa muscular",
+    d: "La base de cualquier dieta para aumento de peso es cubrir tus necesidades calóricas diarias.",
+  },
+  {
+    t: "Dieta de Hipertrofia Muscular",
+    d: "Para ganar peso en forma de masa muscular es esencial una dieta de hipertrofia y entrenamiento progresivo de fuerza.",
+  },
+  {
+    t: "Dieta para ganar músculo en ectomorfos",
+    d: "La dieta constituye un factor esencial para cualquiera que busque alterar su forma física.",
+  },
+];
+
+const masVistos = [
+  {
+    t: "Dieta de volumen muscular de 3000 calorías",
+    d: "A continuación tienes un ejemplo de dieta para volumen de 3000 calorías diarias.",
+  },
+  {
+    t: "Tabla de entrenamiento de volumen y masa muscular",
+    d: "Si tu objetivo es aumentar masa muscular, esta es una tabla de entrenamiento pensada para ello.",
+  },
+  {
+    t: "Dieta culturista: Volumen, definición y mantenimiento",
+    d: "Vamos a hablar de dietas culturistas exponiendo varios ejemplos destinados a los cuatro programas básicos que cubren las prioridades de cualquier culturista, fitness o persona en forma: tamaño muscular, mantenimiento, definición y recuperación.",
+  },
+  {
+    t: "Ganar peso (rutina y consejos)",
+    d: "¿Estás cansado de ese cuerpo flaco y esquelético? ¿Comes y comes y no subes ni un kilo?",
+  },
+];
+
+const ultimos = [
+  {
+    t: "Dieta de Hipertrofia Muscular",
+    d: "Para ganar peso en forma de masa muscular es esencial una dieta de hipertrofia y entrenamiento progresivo de fuerza.",
+  },
+  {
+    t: "Dieta culturista: Volumen, definición y mantenimiento",
+    d: "Vamos a hablar de dietas culturistas exponiendo varios ejemplos destinados a los cuatro programas básicos que cubren las prioridades de cualquier culturista, fitness o persona en forma.",
+  },
+  {
+    t: "Dieta de volumen con alimentos para máxima energía",
+    d: "Tanto si sacas partido a todo el día como si te quedas desganado pronto puede depender del combustible que hayas dado a tus depósitos corporales. Nuestros 15 alimentos energéticos te ayudan a llegar más lejos.",
+  },
+  {
+    t: "Dieta Hercúlea de volumen muscular",
+    d: "¿Estás harto de comer siempre lo mismo día tras día? ¿Te has cansado de las pechugas de pollo peladas, el arroz, el atún, los brécoles, la avena y las batatas?",
+  },
+  {
+    t: "Programa de entrenamiento para aumentar la testosterona",
+    d: "Este programa de aumento de testosterona tiene en cuenta todas las variables para potenciar al máximo esta hormona de forma natural.",
+  },
+  {
+    t: "La dieta por objetivos",
+    d: "Dieta. Esta palabra provoca distintas emociones en muchas personas: a algunos les produce terror, a otros nerviosismo, pero a unos cuantos les deja indiferentes.",
+  },
+  {
+    t: "Dieta de Lee Haney",
+    d: "Si eres nuevo en esto del culturismo quizás no te suene el nombre de Lee Haney: ocho veces Mr. Olympia, ni más ni menos.",
+  },
+  {
+    t: "Dieta y consejos nutricionales de Dorian Yates para ganar músculo",
+    d: "Se ha dicho que una alimentación correcta puede ser responsable del éxito de un culturista en un 80%. Para él, el culturismo es una unión de cuatro factores.",
+  },
+  {
+    t: "Dieta para ganar músculo en ectomorfos",
+    d: "La dieta constituye un factor esencial para cualquiera que busque alterar su forma física. Dos son los supuestos que rigen todos los deseos de transformación física.",
+  },
+  {
+    t: "Rutina y dieta de Nick Olsen",
+    d: "Nick Olsen es un conocido modelo y competidor de fitness. En este artículo veremos su rutina de entrenamiento de volumen y una muestra de su dieta diaria.",
+  },
+];
+
+const desayuno = [
+  ["Bebida", "1 vaso de leche semi o yogur líquido sin azúcar si puede ser (sabor de piña)"],
+  ["Cereal", "100 g de All bran, Special K o Corn Flakes"],
+  ["Tostadas", "4 tostadas con miel o mermelada sin azúcar y una pieza de fruta"],
+];
+
+const mediaManana = [
+  ["Opción 1", "2 rebanadas de pan de molde integral o 50 g de pan integral con 80 g de pavo sin grasa"],
+  ["Opción 2", "2 rebanadas de pan de molde integral o 50 g de pan integral con 70 g de jamón serrano"],
+  ["Opción 3", "2 rebanadas de pan de molde integral o 50 g de pan integral con 70 g de jamón York sin grasa"],
+  ["Opción 4", "2 rebanadas de pan de molde integral o 50 g de pan integral con 150 g de queso fresco 0% materia grasa"],
+];
+
+const mediodia = [
+  ["Pan", "100 g de pan integral o pan de Wasa"],
+  ["Entrante", "150 g de pasta, lentejas, garbanzos, alubias o arroz basmati, o 600 g de patata cocida"],
+  ["Plato principal", "150 g de filete de ternera o pechuga de pavo, o 120 g de atún en lata al natural, o 150 g de gambas, merluza, rodaballo o bacalao fresco"],
+  ["Guarnición", "300 g de ensalada mixta (lechuga, tomate y cebolla), o 250 g de setas o berenjena, o 200 g de espárragos de lata o col de Bruselas"],
+  ["Aliño imprescindible", "Un par de cucharadas soperas de aceite de oliva"],
+  ["Postre", "2 plátanos, o 1 manzana, o 2 peras, o 2 naranjas, o 2 kiwis, o 4 o 5 fresas, o 2 Actimel, o 2 yogures desnatados"],
+];
+
+const merienda = [
+  ["Fruta", "Pieza de fruta"],
+  ["Zumo", "300 ml de zumo de la fruta que quieras o puedas"],
+  ["Yogur", "200 ml de yogur líquido"],
+];
+
+const cena = [
+  ["Pan", "80 g de pan de centeno"],
+  ["Entrante", "300 g de patata cocida, o 80 g de pasta o arroz blanco"],
+  ["Plato principal", "150 g de filete de pechuga de pollo, o 120 g de filete de ternera, conejo o buey (solomillo), o 150 g de langostinos o lenguado, o 120 g de salmón o jurel"],
+  ["Guarnición", "300 g de ensalada mixta, o 250 g de calabacín / verduras variadas / champiñones, o 200 g de judías verdes, o 100 g de guisantes frescos"],
+  ["Aliño imprescindible", "Un par de cucharadas soperas de aceite de oliva"],
+  ["Postre", "1 yogur desnatado con fruta, o 1 Actimel, o 1 cuajada"],
+];
+
+const valorNutricional = [
+  ["Proteínas", "164 g", "22%"],
+  ["Hidratos de carbono", "444 g", "60%"],
+  ["Grasas", "62 g", "18%"],
+  ["Calorías totales", "2983 kcal", "—"],
+];
+
+const secciones = [
+  { href: "/es/nutrition/aplicada", t: "Nutrición aplicada" },
+  { href: "/es/nutrition/alimentos", t: "Alimentos funcionales" },
+  { href: "/es/nutrition/dietas", t: "Dietas y planes de alimentación" },
+  { href: "/es/nutrition/dietas-volumen", t: "Dietas de volumen muscular" },
+  { href: "/es/nutrition/dietas-definicion", t: "Dietas de definición y perder peso" },
+  { href: "/es/nutrition/suplementos", t: "Suplementos dietéticos" },
+];
+
+const comidas = [
+  { title: "Desayuno", rows: desayuno },
+  { title: "Media mañana", rows: mediaManana },
+  { title: "Mediodía", rows: mediodia },
+  { title: "Merienda", rows: merienda },
+  { title: "Cena", rows: cena },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Nutrición</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Dietas de volumen muscular</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Ganar masa muscular <strong>no consiste solo en «comer más»</strong>. Un volumen bien planteado requiere estructura, control del <strong>superávit</strong>
+        calórico y coherencia con el entrenamiento, evitando errores comunes que llevan a ganar grasa innecesaria o a estancarse.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Planes orientados al volumen</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          En esta sección se agrupan <strong>dietas y planes de alimentación orientados al volumen muscular</strong>, desde enfoques más clásicos hasta estrategias
+          más ajustadas según el nivel, el tipo de entrenamiento y la experiencia previa. Se analizan la distribución de macronutrientes, el papel de la proteína,
+          el control de calorías y la planificación de comidas a medio plazo.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          El objetivo no es proponer dietas milagro ni volúmenes extremos, sino <strong>ofrecer criterio para ganar masa</strong> de forma progresiva y sostenible,
+          entendiendo qué decisiones nutricionales tienen sentido y cuáles no según el contexto real de cada persona.
+        </p>
+        <ul class="list">
+          <li><strong>Superávit:</strong> come por encima de tu mantenimiento, pero sin volúmenes agresivos que solo sumen grasa.</li>
+          <li><strong>Proteína:</strong> repártela en todas las comidas del día para cubrir la síntesis de proteína muscular.</li>
+          <li><strong>Coherencia:</strong> la dieta tiene que acompañar a la <a href="/es/rutinas-objetivo/volumen/" style="color:var(--accent);">rutina de volumen</a>, no competir con ella.</li>
+          <li><strong>Descanso:</strong> no entrenes más de 4 días a la semana y duerme al menos 8 horas al día.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Ejemplo de dieta de volumen de 3000 calorías</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Este es un ejemplo de <strong>dieta para volumen muscular de 3000 calorías diarias</strong>. Debes combinarla con un entrenamiento de volumen y descansar
+          adecuadamente: no entrenar más de 4 días a la semana y dormir al menos 8 horas al día.
+        </p>
+
+        {comidas.map((meal) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{meal.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Componente</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Opciones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {meal.rows.map(([k, v]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{k}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{v}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+
+        <div style="margin-top:1.5rem;overflow-x:auto;">
+          <h3>Valor nutricional</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Macronutriente</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Cantidad</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">% del total</th>
+              </tr>
+            </thead>
+            <tbody>
+              {valorNutricional.map(([k, q, p]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{k}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{q}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;">{p}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p style="color:var(--muted);margin-top:0.5rem;">
+            Los puntos son opciones: juega con ellas para comer diferente todos los días. En los potajes de lentejas, garbanzos o alubias, elimina el chorizo y la
+            morcilla si los echas.
+          </p>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos recomendados</h2>
+        <ul class="list">
+          {recomendados.map((a) => (
+            <li><strong>{a.t}</strong> — {a.d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos más vistos</h2>
+        <ul class="list">
+          {masVistos.map((a) => (
+            <li><strong>{a.t}</strong> — {a.d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Últimos artículos</h2>
+        <ul class="list">
+          {ultimos.map((a) => (
+            <li><strong>{a.t}</strong> — {a.d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">Página 1 de 2 del archivo de dietas de volumen.</p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Otras secciones de nutrición</h2>
+        <p style="color:var(--muted);max-width:75ch;">Continúa con el resto de guías de la sección:</p>
+        <ul class="list">
+          {secciones.map((s) => (
+            <li><a href={s.href} style="color:var(--accent);font-weight:700;">{s.t}</a></li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Relacionado con el entrenamiento:
+          <a href="/es/rutinas-objetivo/volumen/" style="color:var(--accent);">Rutinas de volumen</a>,
+          <a href="/es/routines/" style="color:var(--accent);">Rutinas</a>,
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a> y
+          <a href="/es/nutrition/" style="color:var(--accent);">Índice de nutrición</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

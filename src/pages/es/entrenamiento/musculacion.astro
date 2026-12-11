@@ -1,0 +1,146 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados: [string, string][] = [
+  ["Plantilla de entrenamiento (PDF y Fotos)", "Tener una plantilla de entrenamiento estructurada y personalizable puede..."],
+  ["Mejores ejercicios de gimnasio por grupo muscular", "En nuestra sección de ejercicios tenemos una selección de..."],
+  ["Guía de Gimnasio y Musculación para principiantes", "El primer día que entres en la sala de..."],
+  ["Ejercicios con bandas de resistencia (tubulares)", "Los ejercicios con bandas de resistencia han sido utilizados..."],
+  ["Distribución de la rutina de entrenamiento", "Una rutina de entrenamiento es simplemente tu programa de..."],
+  ["Como superar el Estancamiento Muscular en el gimnasio", "Si practicáis culturismo y lleváis algún tiempo en este..."],
+  ["Como ser constante en el entrenamiento", "Posiblemente hoy en día pocas personas recuerden a Bernarr..."],
+  ["Las pesas benefician tu salud cardiovascular", "Hacer pesas ofrece muchos beneficios, como el desarrollo de todos los..."],
+];
+
+const masVistos: [string, string][] = [
+  ["Los diez mejores ejercicios en máquina de musculación", "Todos sabemos que los pesos libres son geniales pero..."],
+  ["Ganar masa muscular, la guía definitiva para ganar músculo", "Si quieres ganar masa muscular estás en el lugar..."],
+  ["Triseries, ejemplos y rutina completa", "Las triseries son conceptualmente lo mismo que las superseries..."],
+  ["Entrenamiento de alta intensidad | Consejos y Técnicas", "Las técnicas de entrenamiento de alta intensidad supondrán un..."],
+];
+
+const ultimos: [string, string][] = [
+  ["Memoria muscular: qué es, cómo funciona y por qué nunca empiezas de cero", "Dejar de entrenar por una lesión o falta de tiempo asusta, especialmente cuando crees que tu esfuerzo en el gimnasio se ha esfumado por completo. Sin embargo, aquí es donde..."],
+  ["AEKE S1 Pro lleva el entrenamiento personalizado con IA a los gimnasios domésticos", "El Smart Home Gym AEKE S1 Pro ha sido una de las señales más claras recientes de que el interés de los consumidores por el fitness inteligente en casa está creciendo..."],
+  ["Entrenamiento personalizado en casa: como cambiar tu físico sin dejar la cueva", "Admitámoslo: la mayoría de los intentos de entrenar en casa terminan convirtiéndose en un cementerio de percheros caros y suscripciones a apps que nunca abres. Entrenar entre cuatro paredes..."],
+  ["Entrenamiento funcional: pros y contras que debes conocer", "El entrenamiento funcional (o Functional Training) ha pasado de ser una técnica usada en fisioterapia y alto rendimiento a convertirse en una de las formas más populares de entrenar..."],
+  ["Como se adapta el cuerpo al entrenamiento con pesas", "El entrenamiento con pesas es una de las formas más efectivas de mejorar la fuerza, la resistencia y la composición corporal. A medida que el cuerpo se somete a un..."],
+  ["Motivos clave por los que tus músculos no crecen", "Lograr un crecimiento muscular efectivo requiere de un enfoque equilibrado y consistente. Si has estado entrenando con regularidad y aún no consigues ganar músculo, es probable que alguno de..."],
+  ["Agarres Prono y Supino, diferencias y principales beneficios", "Los agarres prono y agarre supino son técnicas fundamentales en el levantamiento de pesas y el entrenamiento de fuerza. La elección del agarre puede influir significativamente en los músculos trabajados,..."],
+  ["Como aplicar los beneficios del Yoga al culturismo", "El mito del culturista musculoso y torpe tiene que desaparecer. La movilidad importa; tanto para los enfocados en el músculo, como para los «yoguis» dedicados o gimnastas profesionales. Si levantas..."],
+  ["Tu primer día en el gimnasio, como superarlo y querer volver", "Si eres alguien no acostumbrado a hacer actividad física de ningún tipo, ni a utilizar instalación deportiva alguna que no sea la piscina pública, el primer día en el..."],
+  ["Contracción máxima, beneficios y como aplicarla en tu entrenamiento", "El secreto para el éxito en tu cambio físico es obtener los máximos beneficios de cada sesión de entrenamiento, o, lo que es lo mismo, conseguir lo máximo con..."],
+];
+
+const masEnEntrenamiento = [
+  { href: "/es/entrenamiento/musculacion", t: "Musculación", d: "Hipertrofia, fuerza, técnicas de intensidad y programación con pesas." },
+  { href: "/es/entrenamiento/cardio", t: "Ejercicio cardiovascular", d: "Cardio continuo, intervalos, HIIT y su relación con la grasa y la resistencia." },
+  { href: "/es/entrenamiento/lesiones", t: "Lesiones y recuperación", d: "Prevención, diagnóstico y vuelta al entrenamiento tras un problema físico." },
+  { href: "/es/entrenamiento/fisicos-leyenda", t: "Físicos de leyenda", d: "Historia, métodos y lecciones de los grandes físicos de la cultura física." },
+  { href: "/es/entrenamiento/", t: "Todas las secciones de entrenamiento", d: "Índice completo del bloque de entrenamiento." },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Entrenamiento</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Musculación</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        La musculación es la base para desarrollar fuerza, masa muscular y mejorar la composición corporal. En esta sección encontrarás guías
+        prácticas, rutinas estructuradas y principios fundamentales para entrenar con pesas de forma eficaz y progresar de manera constante.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Entrenar con pesas con criterio</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Aquí abordamos desde los conceptos esenciales de la hipertrofia y la fuerza, hasta métodos avanzados de entrenamiento, técnicas de
+          intensidad y programación. Tanto si estás empezando en el gimnasio como si buscas optimizar tu rendimiento, esta categoría te ayudará a
+          entrenar con criterio, evitar errores comunes y construir músculo de forma inteligente.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          Si tu objetivo es ganar masa muscular, mejorar tu físico o entender cómo funciona realmente el entrenamiento con pesas, esta es tu
+          <strong>base de referencia</strong>.
+        </p>
+        <ul class="list">
+          <li><strong>Hipertrofia y fuerza:</strong> los principios que hacen crecer el músculo y cómo aplicarlos.</li>
+          <li><strong>Técnicas de intensidad:</strong> triseries, series llevadas al fallo y métodos avanzados.</li>
+          <li><strong>Programación:</strong> distribución de la rutina, volumen, frecuencia y progresión.</li>
+          <li><strong>Ejercicios:</strong> selección por grupo muscular, en máquina y con pesos libres.</li>
+          <li><strong>Constancia:</strong> cómo superar el estancamiento y mantener el progreso a largo plazo.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos recomendados</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">En qué consiste</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([t, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;min-width:16rem;">{t}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos más vistos</h2>
+        <ul class="list">
+          {masVistos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Últimos artículos</h2>
+        <ul class="list">
+          {ultimos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          La sección completa tiene 12 páginas de artículos sobre musculación: hipertrofia, fuerza, técnicas de intensidad, ejercicios, programación
+          y constancia en el entrenamiento.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Aplica lo aprendido</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          La teoría de la musculación cobra sentido al meterla en una rutina real: elige tu objetivo, reparte la semana y comprueba los ejercicios
+          uno a uno.
+        </p>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Catálogo interno: <a href="/es/routines/" style="color:var(--accent);font-weight:700;">Rutinas</a>,
+          <a href="/es/rutinas-objetivo/volumen/" style="color:var(--accent);">Rutinas de volumen</a>,
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a>,
+          <a href="/es/entrenamiento/cardio" style="color:var(--accent);">Ejercicio cardiovascular</a> o
+          <a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Más en entrenamiento</h2>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {masEnEntrenamiento.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

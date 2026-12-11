@@ -1,0 +1,71 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { nutrition } from "../../../data/nutrition";
+const n = nutrition.es;
+
+const categorias = [
+  { href: "/es/nutrition/aplicada", t: "Nutrición aplicada", d: "Principios prácticos: calorías, proteínas, carbohidratos, grasas y cómo ajustarlos a tu objetivo." },
+  { href: "/es/nutrition/alimentos", t: "Alimentos funcionales", d: "Alimentos que van más allá de la nutrición básica: qué aportan y cómo integrarlos." },
+  { href: "/es/nutrition/dietas", t: "Dietas y planes de alimentación", d: "Cómo montar un plan según tu objetivo, con ejemplos de reparto diario." },
+  { href: "/es/nutrition/dietas-volumen", t: "Dietas de volumen muscular", d: "Superávit, macros y ejemplos de menús para ganar masa muscular de calidad." },
+  { href: "/es/nutrition/dietas-definicion", t: "Dietas de definición y perder peso", d: "Déficit controlado, proteína alta y estrategias para definir sin perder músculo." },
+  { href: "/es/nutrition/suplementos", t: "Suplementos dietéticos", d: "Qué suplementos tienen respaldo (proteína, creatina, cafeína) y cuáles son marketing." },
+];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Nutrición</div>
+      <h1>{n.title}</h1>
+      <p>{n.intro}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="content-block">
+        <h3>{n.calories.title}</h3>
+        <p>{n.calories.text}</p>
+      </div>
+      <div class="content-block">
+        <h3>{n.protein.title}</h3>
+        <p>{n.protein.text}</p>
+      </div>
+      <div class="content-block">
+        <h3>{n.carbs.title}</h3>
+        <p>{n.carbs.text}</p>
+      </div>
+      <div class="content-block">
+        <h3>{n.fats.title}</h3>
+        <p>{n.fats.text}</p>
+      </div>
+      <div class="content-block">
+        <h3>{n.distribution.title}</h3>
+        <ul class="list">
+          {n.distribution.items.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+      {n.resumenExterno && (
+        <div class="content-block">
+          <h3>{n.resumenExterno.title}</h3>
+          <ul class="list">
+            {n.resumenExterno.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      )}
+
+      <div class="content-block">
+        <h3>Secciones de nutrición</h3>
+        <p style="color:var(--muted);">Elige un tema para ver la guía completa.</p>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {categorias.map((c) => (
+            <a class="content-block" style="margin:0;display:block;" href={c.href}>
+              <strong>{c.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{c.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

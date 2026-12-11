@@ -1,0 +1,353 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const tresDias = [
+  {
+    title: "Monday · Legs and abs",
+    rows: [
+      ["Dumbbell Squat", "3×10-12*", "3×8-10", "3×6-8"],
+      ["Romanian Deadlift", "3×10-12", "3×8-10", "3×6-8"],
+      ["Double Split Lunge (back and forth)", "3×10-12", "3×8-10", "3×6-8"],
+      ["Sumo Squat", "3×10-12", "3×8-10", "3×6-8"],
+      ["Standing Calf Raises", "3×10-12", "3×8-10", "3×6-8"],
+      ["Knee Raises (with dumbbell between feet)", "3×12-15", "3×10-12", "3×8-10"],
+      ["Oblique Crunches", "3×20", "3×20", "3×20"],
+    ],
+  },
+  {
+    title: "Wednesday · Shoulders and arms",
+    rows: [
+      ["Arnold Press", "3×10-12", "3×8-10", "3×6-8"],
+      ["Lateral Raises", "3×10-12", "3×8-10", "3×6-8"],
+      ["Dumbbell Reverse Flyes", "3×10-12", "3×8-10", "3×6-8"],
+      ["One-arm Overhead Dumbbell Extension", "3×10-12", "3×8-10", "3×6-8"],
+      ["Incline Dumbbell Curl", "3×10-12", "3×8-12", "3×6-8"],
+      ["Bench Dips", "3×10-12", "3×8-12", "3×6-8"],
+      ["Hammer Curl", "3×10-12", "3×8-12", "3×6-8"],
+    ],
+  },
+  {
+    title: "Friday · Chest and back",
+    rows: [
+      ["Incline Press", "3×10-12", "3×8-10", "3×6-8"],
+      ["One-arm Dumbbell Row", "3×10-12", "3×8-10", "3×6-8"],
+      ["Bench Press", "3×10-12", "3×8-10", "3×6-8"],
+      ["Incline Dumbbell Row", "3×10-12", "3×8-10", "3×6-8"],
+      ["Incline Dumbbell Flyes", "3×10-12", "3×8-12", "3×6-8"],
+      ["Pullover", "3×10-12", "3×8-12", "3×6-8"],
+    ],
+  },
+];
+
+const cuatroDias = [
+  {
+    title: "Day 1 · Chest and biceps",
+    rows: [
+      ["Incline Bench Press", "4", "12, 8, 8, 8", "If you don't have a bench press, do decline-angle push-ups."],
+      ["Dumbbell Press", "4", "12, 9, 9, 11", "First set is a warm-up, the rest to failure."],
+      ["Incline Dumbbell Flyes", "3", "10, 10, 10", "Alternate with flat flyes in the next workout."],
+      ["Standing EZ Bar Curl", "3", "12, 7, 7", "First set is a warm-up, the rest to failure."],
+      ["Dumbbell Scott Bench Curl", "3", "9, 9, 11", "Without a Scott bench, do it on the backrest of an incline bench."],
+      ["Concentration Curl", "3", "12, 10, 10", "—"],
+      ["Seated Alternating Hammer Curl", "2", "10, 10", "—"],
+    ],
+  },
+  {
+    title: "Day 2 · Back and triceps",
+    rows: [
+      ["One-arm Dumbbell Row", "4", "15, 9, 9, *", "First set is a warm-up. Last set with less weight and max reps."],
+      ["Barbell Row", "3", "9, 9, *", "Last set with less weight and max reps."],
+      ["Reverse-grip Barbell Row", "3", "12, 12, 12", "—"],
+      ["Dumbbell Shrugs", "3", "15, 15, 15", "—"],
+      ["EZ Bar French Press", "4", "12, 7, 7, 7", "First set is a warm-up, the rest to muscular failure. Without an EZ bar, use an overhead dumbbell extension."],
+      ["Dumbbell Kickbacks", "3", "9, 9, *", "Last set with less weight and max reps."],
+      ["Close-grip Push-ups", "3", "To failure", "—"],
+    ],
+  },
+  {
+    title: "Day 3 · Shoulders and legs",
+    rows: [
+      ["Seated Dumbbell Military Press", "5", "15, 12, 9, 9, 11", "First two sets are warm-ups, the rest to muscular failure."],
+      ["Front Raise", "3", "10, 10, 10", "—"],
+      ["Rear Delt Flyes", "3", "10, 10, 10", "—"],
+      ["Lateral Raises", "3", "10, 10, 10", "—"],
+      ["Dumbbell Squat superset with Dumbbell Split Squats", "4", "15, 9, 9, 11", "First set is a warm-up, the rest to failure."],
+      ["Barbell Side Lunges superset with Dumbbell Romanian Deadlift", "4", "15, 9, 9, 11", "First set is a warm-up, the rest to failure."],
+      ["Standing Dumbbell Calf Raises", "4", "15, 15, 15, 15", "—"],
+    ],
+  },
+  {
+    title: "Day 4 · Chest and back (optional)",
+    rows: [
+      ["Flat Dumbbell Bench Press", "4", "10", "Super-slow sets."],
+      ["Incline Dumbbell Flyes", "4", "10", "Slow and controlled movement on the negative."],
+      ["Simultaneous Dumbbell Row", "4", "10", "Super-slow sets."],
+      ["Dumbbell Pullover", "4", "10", "—"],
+    ],
+  },
+];
+
+const abs4dias = [
+  ["Leg Raises on Bench", "3 x failure (20-50 reps)"],
+  ["Lying Oblique Crunches", "3 x failure (20-50 reps)"],
+  ["Crunches with Legs at 90º", "3 x failure (20-50 reps)"],
+];
+
+const circuitoBarra = [
+  ["Legs", "Front Squat", "3-4", "12, 10, 8, 8"],
+  ["Chest", "Incline Press", "3-4", "12, 10, 8, 8"],
+  ["Back", "Barbell Row", "3-4", "12, 10, 8, 8"],
+  ["Shoulders", "Standing Barbell Row", "3-4", "12, 10, 8, 8"],
+  ["Biceps", "Barbell Curl", "3-4", "12, 10, 8, 8"],
+  ["Triceps", "French Press", "3-4", "12, 10, 8, 8"],
+  ["Traps", "Barbell Shrugs", "3-4", "12, 10, 8, 8"],
+  ["Waist", "Bench Leg Raises", "3-4", "15, 12, 10, 10"],
+];
+
+const circuitoMancuernas = [
+  ["Legs", "Dumbbell Squat", "3-4", "12, 10, 8, 8"],
+  ["Chest", "Dumbbell Bench Press", "3-4", "12, 10, 8, 8"],
+  ["Back", "One-arm Dumbbell Row", "3-4", "12, 10, 8, 8"],
+  ["Shoulders", "Seated Dumbbell Press", "3-4", "12, 10, 8, 8"],
+  ["Biceps", "Incline Bench Curl", "3-4", "12, 10, 8, 8"],
+  ["Triceps", "Dumbbell French Press", "3-4", "12, 10, 8, 8"],
+  ["Waist", "Weighted Shrugs (holding a light dumbbell on your chest)", "3-4", "15, 12, 10, 10"],
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Goal-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Weight routines and exercises to do at home</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Home weight routines are ideal for those who can't make it to a gym because of time, money or distance.
+        Even without the wide variety of machines a gym offers, we can still make good progress both in muscle mass and fat loss:
+        a pair of dumbbells, a barbell and some plates are enough, plus a pull-up bar if you want one.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Three-day at-home routine (dumbbell training)</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          This three-day-a-week bulking routine can be done at home or in the gym. It is built around a one-month cycle in which you
+          lower the reps and increase the weight as the weeks go by. If you prefer to train 4 or 5 times a week instead of 3, adapt the
+          rep-scheme changes to your program so you can complete your four-week cycle before the month ends.
+        </p>
+
+        {tresDias.map((day) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{day.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Week 1</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Week 2</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Week 3</th>
+                </tr>
+              </thead>
+              <tbody>
+                {day.rows.map(([ex, s1, s2, s3]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{s1}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{s2}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{s3}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          <strong>*</strong> 3 x 10-12 means three sets of 10 to 12 reps. At the end of the cycle you can start the program again,
+          perhaps swapping a few exercises for variety: the system is solid enough to use for months, as long as you keep getting
+          stronger and making progress.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">4-day home training routine</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Many people have a full home gym with benches, a multi-station and a pull-up bar, but this routine is aimed at those with only
+          basic equipment who want to build muscle volume. It is designed for 3 weekly training days (Monday, Wednesday and Friday); if
+          that volume feels too low, try the 4-day version with an optional day 4 where you repeat chest and back (Monday, Tuesday,
+          Thursday and Friday).
+        </p>
+        <p style="color:var(--muted);max-width:75ch;"><strong>Required equipment:</strong></p>
+        <ul class="list">
+          <li>Dumbbells, a barbell and plates of different weights.</li>
+          <li>An adjustable bench (a flat bench is not essential).</li>
+          <li>A cardio machine (bike, elliptical, treadmill…) or going out for a run.</li>
+        </ul>
+        <p style="color:var(--muted);max-width:75ch;">
+          After every workout, do the following ab routine and 25-30 minutes of aerobic exercise.
+        </p>
+
+        <div style="margin-top:1.5rem;overflow-x:auto;">
+          <h3>Abs (after every workout)</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets / Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {abs4dias.map(([ex, sr]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sr}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {cuatroDias.map((day) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{day.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Reps</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                {day.rows.map(([ex, sets, reps, note]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          After these four training days, which must be done consecutively, take two days off from weights; on those rest days you can do cardio.
+        </p>
+
+        <h3>Progression</h3>
+        <ul class="list">
+          <li>This bulking routine is meant to be run for 8 weeks, but if you change the exercise order, execution speed, reps and loads, you can use it indefinitely.</li>
+          <li>In week two, reduce two reps per exercise and increase the weight.</li>
+          <li>In week three, keep week two's loads and go back to the initial number of reps.</li>
+          <li>Repeat like that until you stall in strength; from then on, play with exercise order, execution speed, mixing high and low reps and the distribution of muscle groups.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Full-body routine to do at home</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          An intense workout, few sets and medium-high loads with a strength-hypertrophy goal: build strength gradually with a moderate
+          amount of training, and let that strength gain bring a muscle-volume gain along with it.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;"><strong>Required equipment:</strong> a pair of dumbbells, a straight barbell, a bench to lie on (adjustable is better) and a pull-up bar.</p>
+        <ul class="list">
+          <li><strong>Loads to use:</strong> almost every exercise uses the 4×6 scheme, at around our 8-9 RM. The weight must challenge you for those 4 sets: if in the last set you only get 5 or 4 reps, rest a bit and complete the missing ones.</li>
+          <li><strong>Rest between sets:</strong> between 90 and 120 seconds so the routine doesn't drag on; rest periods of up to 3 minutes are also fine, since the stimulus we want comes from the weight, not from a lack of rest.</li>
+          <li><strong>Monday · Workout A:</strong> squats 3×15 (4×6 if you have a rack) or dumbbell lunges 4×6; flat dumbbell bench press 4×6; barbell row 4×6; barbell biceps curl 4×6; French press 4×6; lateral raises 4×8. Doing the biceps curl and French press as antagonist supersets is highly recommended.</li>
+          <li><strong>Wednesday · Workout B:</strong> squats 3×15 (4×6 if you have a rack) or dumbbell lunges 4×6; calf raises 3×15; pull-ups 4×6; one-arm dumbbell military press 3×8; dumbbell flyes 3×10; one-arm dumbbell row to chest 4×6.</li>
+          <li><strong>Friday:</strong> Workout A. <strong>Saturday and Sunday:</strong> rest. Alternate workouts A and B: if you started a week with B, start the next one with A.</li>
+          <li><strong>Without a rack:</strong> training at home without a support, loading the bar on your back for squats can be tricky; in that case swap the exercise for lunges (the 3×15 squats are lighter for that very reason).</li>
+          <li><strong>Progression:</strong> add one rep on the first and third set of each exercise and then one rep per set; once you manage it, raise the weight 5% and go back to 4×6 (6,6,6,6 → 7,6,7,6 → 7,7,7,7 → 4×6 with 5% more weight…). For a more gradual jump, add only one rep at a time (6,6,6,6 → 7,6,6,6 → 7,6,7,6 → 7,7,7,6 → 7,7,7,7).</li>
+        </ul>
+        <p style="color:var(--muted);max-width:75ch;">
+          For more variety, alternate exercises of the same type for the same muscle group: squats &gt; front squats &gt; lunges &gt; leg press;
+          barbell row &gt; pull-ups &gt; one-arm row &gt; lat pulldowns; bench press &gt; incline &gt; decline; flyes &gt; pec deck &gt; cable crossovers;
+          barbell curl &gt; dumbbell curl; French press &gt; close-grip press. At home it is recommended to do all presses with dumbbells for safety.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Full-body barbell circuit routine</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          <strong>Equipment:</strong> barbell, plates and an adjustable bench (with supports for extra safety on presses). The routine is
+          done as a circuit: instead of finishing all sets of one exercise, do one set of each with as little rest as possible; after
+          completing the circuit, rest 2 to 3 minutes and repeat the circuit 2 to 3 times.
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Muscle</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {circuitoBarra.map(([muscle, ex, sets, reps]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;">{muscle}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Full-body dumbbell circuit routine</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          <strong>Equipment:</strong> dumbbells (adjustable or fixed) and an adjustable bench. This is the dumbbell version of the
+          previous routine, with the same exercises done as a circuit and 3 to 4 rounds of the circuit. To work legs at the suggested
+          reps you need relatively heavy dumbbells; if you don't have them, increase the reps until you reach muscular failure.
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Muscle</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {circuitoMancuernas.map(([muscle, ex, sets, reps]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;">{muscle}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Other home routines mentioned in the source</h2>
+        <ul class="list">
+          <li>Home routine with supersets (beginners/intermediates: chest-back, shoulders-triceps and biceps-leg supersets of 2-3 x 15; advanced: chest tri-set, compound back and shoulder sets, arm superset and leg tri-set, 3-4 sets).</li>
+          <li>Full-body routine using resistance bands (chest press, rows, pulldowns, military presses, extensions and curls: 3-4 sets of 8-15 reps).</li>
+          <li>Dumbbell-only torso routine (Day 1: chest and back; Day 2: shoulders, traps and arms; legs on Day 3).</li>
+          <li>Legs-only barbell routine (front squat, hack squat, barbell split squats and Romanian deadlift).</li>
+          <li>Pulling-only: biceps + back routine with a pull-up bar (wide, close and reverse grips to failure).</li>
+          <li>Dip bar routine: chest + triceps (body leaning forward for chest and upright for triceps, plus bench dips).</li>
+          <li>Push-up-only chest routine (declined, close-grip and wide-grip in extended sets, plus normal push-ups to failure).</li>
+          <li>Antagonist muscle superset routine and the high-volume four-day-per-week routine.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/routines/mixtas/" style="color:var(--accent);">Mixed</a>,
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a> or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

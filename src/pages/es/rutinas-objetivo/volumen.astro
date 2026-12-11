@@ -1,0 +1,170 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const days = [
+  {
+    title: "Lunes · Pecho – Tríceps",
+    rows: [
+      ["Press Banca", "10, 8, 8, 6"],
+      ["Press Banca inclinado", "8, 8, 6"],
+      ["Press Banca declinado", "8, 8, 7"],
+      ["Aperturas con mancuernas", "2 x 8"],
+      ["Pullover", "2 x 8"],
+      ["Extensión tríceps en polea", "10, 8, 8, 6"],
+      ["Press Francés", "3 x 10"],
+      ["Fondos", "10, 10, 8"],
+    ],
+  },
+  {
+    title: "Martes · Espalda – Bíceps",
+    rows: [
+      ["Dominadas", "3 x 8"],
+      ["Remo horizontal a una mano con mancuerna", "3 x 8"],
+      ["Remo sentado en polea con agarre abierto", "2 x 8"],
+      ["Remo sentado en polea con agarre cerrado", "2 x 8"],
+      ["Polea al pecho", "10, 10, 8"],
+      ["Curl bíceps con barra recta", "8, 8, 6"],
+      ["Curl bíceps en banco Scott", "8, 8, 6"],
+      ["Curl inclinado con mancuernas", "2 x 14"],
+      ["Curl concentrado", "2 x 10"],
+    ],
+  },
+  {
+    title: "Jueves · Hombros – Antebrazos",
+    rows: [
+      ["Press frontal con barra", "3 x 10"],
+      ["Pájaros", "3 x 10"],
+      ["Press Arnold", "4 x 10"],
+      ["Elevaciones laterales, acostado de lado", "2 x 10"],
+      ["Encogimientos con mancuernas", "2 x 10"],
+      ["Remo al cuello con barra Z", "2 x 10"],
+      ["Curl antebrazo supinación (frontales)", "4 x 10"],
+      ["Curl antebrazo pronación (trásperos)", "4 x 10"],
+    ],
+  },
+  {
+    title: "Viernes · Piernas",
+    rows: [
+      ["Sentadillas", "3 x 8"],
+      ["Extensiones cuádriceps en máquina", "3 x 8"],
+      ["Curl femoral en máquina", "3 x 8"],
+      ["Zancadas", "3 x 10"],
+      ["Gemelos de pie", "2 x 10"],
+      ["Gemelos sentado", "2 x 10"],
+    ],
+  },
+];
+
+const abs = [
+  ["Elevaciones de piernas en banco plano", "3 x 20"],
+  ["Elevaciones de piernas en banco plano con mancuerna entre las piernas", "3 x 12"],
+  ["Encogimientos abdominales en suelo", "3 x 20"],
+  ["Crunch en polea de tríceps", "3 x 12"],
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas por objetivo</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Rutinas de volumen para ganar masa muscular</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Rutina de volumen muscular de 4 días (Lunes, Martes, Jueves y Viernes) para hipertrofia: entrena cada grupo muscular una vez por semana
+        con cargas progresivas, técnica cuidada y recuperación suficiente.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">La rutina completa</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Las cifras indican repeticiones por serie (por ejemplo <strong>3 x 8</strong> = 3 series de 8 repeticiones) o la secuencia de repeticiones por serie
+          (por ejemplo <strong>10, 8, 8, 6</strong> = 4 series con repeticiones decrecientes).
+        </p>
+
+        {days.map((day) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{day.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series / Reps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {day.rows.map(([ex, sr]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sr}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+
+        <div style="margin-top:1.5rem;overflow-x:auto;">
+          <h3>Abdomen (los 4 días de entrenamiento)</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series / Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {abs.map(([ex, sr]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sr}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p style="color:var(--muted);margin-top:0.5rem;">Descansa de 30 a 45 segundos entre series de abdomen.</p>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Cómo ejecutarla</h2>
+        <ul class="list">
+          <li><strong>Descanso:</strong> 1 minuto y medio entre series. 3 minutos entre cada ejercicio (1:30 en los ejercicios de solo 2 series).</li>
+          <li><strong>Pesos:</strong> se entrena al fallo muscular en las repeticiones propuestas. Si las repeticiones bajan, sube kilos; y viceversa.</li>
+          <li><strong>Cardio:</strong> al menos 3 días por semana, unos 20 minutos a ritmo moderado-bajo (idealmente lunes, martes y jueves).</li>
+          <li><strong>Dieta:</strong> acompañala con una dieta de volumen: calorías suficientes y proteína repartida en el día (~1,5–2 g/kg).</li>
+          <li><strong>Progresión:</strong> cambia la rutina cada ~8 semanas para evitar la adaptación.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Normas generales del volumen</h2>
+        <ul class="list">
+          <li>3 a 5 días de entrenamiento por semana.</li>
+          <li>Cada músculo 1 o 2 veces por semana.</li>
+          <li>Entre 9 y 16 series efectivas por zona muscular por semana.</li>
+          <li>Rango principal de 8–12 repeticiones, alternando también rangos más bajos y más altos.</li>
+          <li>Cardio moderado y limitado; descanso y sueño adecuados para evitar el sobreentrenamiento.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Más rutinas de volumen</h2>
+        <ul class="list">
+          <li>Rutina de hipertrofia total de 3 meses</li>
+          <li>Plan de entrenamiento de gimnasio anual</li>
+          <li>Entrenamiento espartano</li>
+          <li>Rutina de volumen de Arnold Schwarzenegger</li>
+          <li>Rutina de alto volumen de cuatro días a la semana</li>
+          <li>Tabla de entrenamiento de volumen y masa muscular</li>
+          <li>Rutinas torso-pierna, tirón-empujón, alta frecuencia y HST</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Explora el catálogo interno: <a href="/es/routines/" style="color:var(--accent);font-weight:700;">Rutinas</a>,
+          <a href="/es/routines/hombres/" style="color:var(--accent);">Hombres</a>,
+          <a href="/es/routines/mujeres/" style="color:var(--accent);">Mujeres</a>,
+          <a href="/es/routines/mixtas/" style="color:var(--accent);">Mixtas</a> o
+          <a href="/es/routines/acgym/" style="color:var(--accent);">ACGYM</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

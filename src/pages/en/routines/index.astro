@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1.5rem;">Routines</h1>
+      <p style="color:var(--muted);max-width:70ch;margin-bottom:1.5rem;">Choose a category to view routines.</p>
+      <div style="display:grid;gap:1rem;max-width:560px;">
+        <a class="content-block" style="margin:0;display:block;" href="/en/routines/acgym/"><strong>ACGYM Basic Routine</strong><span style="color:var(--muted);display:block;margin-top:0.25rem;">Main ACGYM routines (Men and Women).</span></a>
+        <a class="content-block" style="margin:0;display:block;" href="/en/routines/hombres/"><strong>Men's Routines</strong><span style="color:var(--muted);display:block;margin-top:0.25rem;">Routine catalog for men.</span></a>
+        <a class="content-block" style="margin:0;display:block;" href="/en/routines/mujeres/"><strong>Women's Routines</strong><span style="color:var(--muted);display:block;margin-top:0.25rem;">Routine catalog for women.</span></a>
+        <a class="content-block" style="margin:0;display:block;" href="/en/routines/mixtas/"><strong>Mixed Routines</strong><span style="color:var(--muted);display:block;margin-top:0.25rem;">Routines for everyone.</span></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

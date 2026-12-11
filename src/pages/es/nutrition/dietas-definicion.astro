@@ -1,0 +1,232 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados = [
+  [
+    "Dietas de Definición Muscular",
+    "La nutrición adaptada a tus necesidades individuales será fundamental a la hora de eliminar el peso de más: necesitas saber elaborar dietas de definición muscular.",
+  ],
+  [
+    "Definición muscular, cómo comer y entrenar para definir tus músculos",
+    "El objetivo de definición muscular está en el punto en el que hay que ajustar la alimentación al entrenamiento para mostrar el músculo trabajado.",
+  ],
+  [
+    "Guía para una dieta de definición culturista perfecta",
+    "Ejemplos de dietas de definición muscular con aumento de calorías según tu peso corporal; elige la que se adapte al número de calorías que necesitas.",
+  ],
+  [
+    "Dieta para máxima definición muscular",
+    "Recomendada para quienes ya tienen un nivel bajo de grasa y quieren dar ese último empujón a la dieta para mostrar un físico marcado.",
+  ],
+  [
+    "Perder peso, la guía más completa para adelgazar",
+    "¿Necesitamos perder peso y adelgazar? Esta es la primera guía para entender por dónde empezar.",
+  ],
+  [
+    "Dieta baja en grasas",
+    "La mejor forma de no tener que preocuparse de quemar la grasa es, sin duda, el no introducirla.",
+  ],
+];
+
+const masVistos = [
+  [
+    "Quemar grasa, la guía definitiva para eliminarla",
+    "Directrices generales y efectivas que se deben seguir para quemar grasa y producir una pérdida de peso, teniendo en cuenta la salud: nunca debemos pensar en perder grasa en detrimento del nivel de salud.",
+  ],
+  [
+    "Dieta culturista: Volumen, definición y mantenimiento",
+    "Varios ejemplos destinados a los cuatro programas básicos que cubren las prioridades de cualquier culturista, fitness o persona en forma: tamaño muscular, mantenimiento, definición y más.",
+  ],
+  [
+    "Dieta extrema de definición culturista",
+    "La dieta de definición, como su propio nombre indica, busca eliminar la grasa marcando el músculo; aquí la versión más extrema.",
+  ],
+  [
+    "Dieta DASH: Qué es, cómo funciona y por qué no es una moda absurda más",
+    "Has escuchado mil veces hablar sobre protocolos extremos que prometen el físico de tus sueños a cambio de masticar hielo; DASH es otra cosa.",
+  ],
+];
+
+const ultimos = [
+  [
+    "Dieta DASH: Qué es, cómo funciona y por qué no es una moda absurda más",
+    "Has escuchado mil veces hablar sobre protocolos extremos que prometen el físico de tus sueños a cambio de masticar hielo y perder tus ganas de vivir.",
+  ],
+  [
+    "Dieta baja en grasas",
+    "La mejor forma de no tener que preocuparse de quemar la grasa es, sin duda, el no introducirla; por lo tanto, una dieta baja en grasa es la vía.",
+  ],
+  [
+    "Dietas de Definición Muscular",
+    "La nutrición adaptada a tus necesidades individuales será fundamental a la hora de eliminar el peso de más; necesitas saber elaborar dietas de definición muscular.",
+  ],
+  [
+    "Guía para una dieta de definición culturista perfecta",
+    "Ejemplos de dietas de definición muscular con aumento de calorías según tu peso corporal; debes elegir la dieta que se adapte a las calorías que necesitas.",
+  ],
+  [
+    "La dieta del Índice Glucémico",
+    "El ser humano es débil y una de sus debilidades es la alimentación: el ritmo de vida, los compromisos y los caprichillos juegan en contra.",
+  ],
+  [
+    "Dieta culturista: Volumen, definición y mantenimiento",
+    "Ejemplos para los cuatro programas básicos que cubren las prioridades de cualquier culturista: tamaño muscular, mantenimiento, definición y más.",
+  ],
+  [
+    "Quemar grasa, la guía definitiva para eliminarla",
+    "Directrices generales y efectivas para quemar grasa y producir una pérdida de peso, teniendo en cuenta la salud siempre.",
+  ],
+  [
+    "Dieta Fitness, sencilla y fácil de aplicar",
+    "En realidad somos lo que comemos; no es una programación nutricional enfocada a la competición, sino una dieta fácil de llevar.",
+  ],
+  [
+    "La dieta por objetivos",
+    "La palabra dieta produce emociones distintas en muchas personas; quienes no reaccionan de forma negativa pueden usarla a su favor según su objetivo.",
+  ],
+  [
+    "Dieta para máxima definición muscular",
+    "Recomendada para quienes ya tienen un nivel bajo de grasa y quieren dar ese último empujón a la dieta para mostrar el resultado final.",
+  ],
+];
+
+const tiposDeDieta = [
+  "Dieta de definición muscular (déficit calórico con proteína alta)",
+  "Dieta baja en grasas",
+  "Dieta DASH",
+  "Dieta del Índice Glucémico",
+  "Dieta Fitness, sencilla y fácil de aplicar",
+  "Dieta por objetivos (volumen, definición y mantenimiento)",
+  "Dieta extrema de definición culturista",
+  "Perder peso: guía completa para adelgazar",
+];
+
+const secciones = [
+  { href: "/es/nutrition/aplicada", t: "Nutrición aplicada" },
+  { href: "/es/nutrition/alimentos", t: "Alimentos funcionales" },
+  { href: "/es/nutrition/dietas", t: "Dietas y planes de alimentación" },
+  { href: "/es/nutrition/dietas-volumen", t: "Dietas de volumen muscular" },
+  { href: "/es/nutrition/dietas-definicion", t: "Dietas de definición y perder peso" },
+  { href: "/es/nutrition/suplementos", t: "Suplementos dietéticos" },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Nutrición</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Dietas de definición y perder peso</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Perder grasa de forma eficaz va mucho más allá de reducir calorías sin criterio: una dieta de definición bien planteada equilibra
+        el déficit calórico, el rendimiento y la preservación de masa muscular.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">La guía de definición</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Perder grasa de forma eficaz va mucho más allá de reducir calorías sin criterio. Una <strong>dieta de definición</strong> bien
+          planteada debe buscar un equilibrio entre el déficit calórico, el mantenimiento del rendimiento y la
+          <strong>preservación de masa muscular</strong>, especialmente cuando se entrena con regularidad.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          En esta sección encontrarás dietas y planes de alimentación orientados a la definición y a la pérdida de peso, desde enfoques
+          más técnicos hasta propuestas accesibles para quienes buscan adelgazar entrenando. Se tratan conceptos clave como el
+          <strong>déficit calórico</strong>, el <strong>reparto de macronutrientes</strong>, la adherencia a la dieta y los ajustes
+          necesarios según la carga de entrenamiento.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          El objetivo es ofrecer estrategias realistas y sostenibles, alejadas de soluciones rápidas o restrictivas, que permitan perder
+          grasa de forma progresiva sin comprometer la salud ni el progreso a largo plazo.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Tipos de dieta tratados</h2>
+        <ul class="list">
+          {tiposDeDieta.map((t) => <li>{t}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos recomendados</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([title, desc]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;vertical-align:top;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos más vistos</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              {masVistos.map(([title, desc]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;vertical-align:top;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Últimos artículos</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ultimos.map(([title, desc]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;vertical-align:top;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.75rem;">Selección de la primera página del archivo (Página 1 de 2).</p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Más en nutrición</h2>
+        <ul class="list">
+          {secciones.map((s) => (
+            <li><a href={s.href} style="color:var(--accent);font-weight:700;">{s.t}</a></li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Combina la dieta con la rutina: <a href="/es/rutinas-objetivo/definicion/" style="color:var(--accent);">Rutinas de definición</a>,
+          <a href="/es/routines/" style="color:var(--accent);">Rutinas</a> o
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

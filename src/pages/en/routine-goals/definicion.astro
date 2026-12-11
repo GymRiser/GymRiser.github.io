@@ -1,0 +1,241 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const split = [
+  { d: "Day One", t: "Chest and Back" },
+  { d: "Day Two", t: "Legs" },
+  { d: "Day Three", t: "Rest" },
+  { d: "Day Four", t: "Shoulders and Arms" },
+  { d: "Day Five", t: "Rest" },
+  { d: "Repeat cycle", t: "" },
+];
+
+const day1 = [
+  [
+    ["A1", "6", "Incline Dumbbell Bench Press (30º)", "10 s"],
+    ["A2", "12", "Barbell Bench Press", "10 s"],
+    ["A3", "25", "Incline Dumbbell Flyes (30º)", "2 min"],
+  ],
+  [
+    ["B1", "6", "Weighted Pull-ups", "10 s"],
+    ["B2", "12", "Barbell Row", "10 s"],
+    ["B3", "25", "Seated Cable Row to the Neck", "2 min"],
+  ],
+];
+
+const day2 = [
+  [
+    ["A1", "6", "Squats", "10 s"],
+    ["A2", "12", "Dumbbell or Barbell Lunges", "10 s"],
+    ["A3", "25", "Leg Extension Machine", "2 min"],
+  ],
+  [
+    ["B1", "6", "Romanian Deadlift", "10 s"],
+    ["B2", "12", "Lying Leg Curl Machine", "10 s"],
+    ["B3", "25", "Hyperextensions, Good Mornings or Reverse Hyperextensions", "2 min"],
+  ],
+];
+
+const day4 = [
+  [
+    ["A1", "6", "Dumbbell Shoulder Press", "10 s"],
+    ["A2", "12", "Seated Lateral Raises", "10 s"],
+    ["A3", "25", "Dumbbell Reverse Flyes", "2 min"],
+  ],
+  [
+    ["B1", "6", "Dips or Close-Grip Bench Press", "10 s"],
+    ["B2", "12", "French Press (Skullcrusher)", "10 s"],
+    ["B3", "25", "Cable Triceps Extension", "2 min"],
+  ],
+  [
+    ["C1", "6", "Barbell Curl", "10 s"],
+    ["C2", "12", "Incline Dumbbell Curl", "10 s"],
+    ["C3", "25", "Cable Curl", "2 min"],
+  ],
+];
+
+const thStyle = "text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);";
+const tdStyle = "padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);";
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Goal-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Cutting routines</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Cutting routines aim to lose most of your body fat while keeping as much muscle as possible.
+        Diet is the key piece; weight training and cardio are the other half of the equation.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">What cutting routines are</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Programs focused on reducing body fat percentage while holding on to the muscle built during strength and bulking phases.
+          Do not drop the loads: if you want to keep what you earned, give your muscles a reason to stay.
+          A narrower waist with wide shoulders looks more muscular than a heavy frame loaded with fat.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Routine split (5-day cycle)</h2>
+        <ul class="list">
+          {split.map((s) => (
+            <li><strong>{s.d}</strong>{s.t ? `: ${s.t}` : ""}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);max-width:75ch;margin-top:0.75rem;">
+          Perform each circuit <strong>3 times</strong> per workout and progress to <strong>4 circuits</strong> after two or three weeks.
+          Switch routines after the <strong>eighth week</strong>. Rest a full <strong>2 minutes</strong> between exercise groups.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          Exercises sharing the same letter are done as a <strong>superset</strong> (compound sets for the same muscle group),
+          resting only <strong>10 seconds</strong> between exercises and <strong>2 minutes</strong> after each superset.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h3 style="margin-top:0;">Day One · Chest and Back</h3>
+        {day1.map((block) => (
+          <div style="overflow-x:auto;margin-bottom:0.75rem;">
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style={thStyle}>Circuit</th>
+                  <th style={thStyle}>Reps</th>
+                  <th style={thStyle}>Exercise</th>
+                  <th style={thStyle}>Rest</th>
+                </tr>
+              </thead>
+              <tbody>
+                {block.map((r) => (
+                  <tr>
+                    <td style={`${tdStyle}color:var(--accent);font-weight:700;white-space:nowrap;`}>{r[0]}</td>
+                    <td style={`${tdStyle}white-space:nowrap;`}>{r[1]}</td>
+                    <td style={tdStyle}>{r[2]}</td>
+                    <td style={`${tdStyle}white-space:nowrap;`}>{r[3]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">Repeat the circuit 3 times.</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h3 style="margin-top:0;">Day Two · Legs</h3>
+        {day2.map((block) => (
+          <div style="overflow-x:auto;margin-bottom:0.75rem;">
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style={thStyle}>Circuit</th>
+                  <th style={thStyle}>Reps</th>
+                  <th style={thStyle}>Exercise</th>
+                  <th style={thStyle}>Rest</th>
+                </tr>
+              </thead>
+              <tbody>
+                {block.map((r) => (
+                  <tr>
+                    <td style={`${tdStyle}color:var(--accent);font-weight:700;white-space:nowrap;`}>{r[0]}</td>
+                    <td style={`${tdStyle}white-space:nowrap;`}>{r[1]}</td>
+                    <td style={tdStyle}>{r[2]}</td>
+                    <td style={`${tdStyle}white-space:nowrap;`}>{r[3]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">Repeat the circuit 3 times.</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h3 style="margin-top:0;">Day Four · Shoulders and Arms</h3>
+        {day4.map((block) => (
+          <div style="overflow-x:auto;margin-bottom:0.75rem;">
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style={thStyle}>Circuit</th>
+                  <th style={thStyle}>Reps</th>
+                  <th style={thStyle}>Exercise</th>
+                  <th style={thStyle}>Rest</th>
+                </tr>
+              </thead>
+              <tbody>
+                {block.map((r) => (
+                  <tr>
+                    <td style={`${tdStyle}color:var(--accent);font-weight:700;white-space:nowrap;`}>{r[0]}</td>
+                    <td style={`${tdStyle}white-space:nowrap;`}>{r[1]}</td>
+                    <td style={tdStyle}>{r[2]}</td>
+                    <td style={`${tdStyle}white-space:nowrap;`}>{r[3]}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);font-size:0.9rem;margin-top:0.35rem;">Repeat the circuit 3 times.</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Guidelines to follow</h2>
+        <ul class="list">
+          <li><strong>Training days:</strong> 4–6 per week, to burn more calories than in the bulking phase.</li>
+          <li><strong>Frequency per muscle:</strong> 1–5 times per week (full-body routines raise frequency).</li>
+          <li><strong>Sets and reps:</strong> highly variable by system; do not drop the loads or do endless low-intensity sets.</li>
+          <li><strong>Length:</strong> change the routine every 4–8 weeks at most.</li>
+          <li><strong>Cardio:</strong> essential when cutting: 30–40 minutes of aerobic work 3–5 days a week, or high-intensity intervals (HIIT).</li>
+          <li><strong>High intensity:</strong> supersets, giant sets, tri-sets and drop sets to burn more calories during the session.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Keys to make it work</h2>
+        <ul class="list">
+          <li>Follow basic nutrition principles: eat several times a day with quality macronutrient sources.</li>
+          <li>Reduce carbs except at breakfast and after training; raise protein to avoid catabolism and keep fats moderate.</li>
+          <li>Do 30–40 minutes of cardio 3–5 days a week (or HIIT) on lifting days, after the weights.</li>
+          <li>On rest days, a team sport (tennis, football, basketball) helps burn extra calories.</li>
+          <li>Diet is the biggest part of the battle: without a controlled deficit, the routine will not cut you.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Top cutting routines</h2>
+        <ul class="list">
+          <li>Advanced 3-month cutting routine</li>
+          <li>Push-pull shock routine with high frequency</li>
+          <li>Heavy-loads and cardio cutting routine</li>
+          <li>Spartan training</li>
+          <li>Cutting routine (bulking for ectomorphs)</li>
+          <li>Full Body routines</li>
+          <li>Fat-loss training</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More cutting routines</h2>
+        <ul class="list">
+          <li>How to orient your lifting routine for fat loss</li>
+          <li>Time-saving workouts</li>
+          <li>Tabata method</li>
+          <li>Cutting routine with compound sets and with drop sets</li>
+          <li>Weights + cardio cutting routine · Six-day routine</li>
+          <li>The 100-rep routine · 28-day get-in-shape routine</li>
+          <li>Vacation fat-burning routine and a no-cardio fat-burning routine</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/routines/hombres/" style="color:var(--accent);">Men</a>,
+          <a href="/en/routines/mujeres/" style="color:var(--accent);">Women</a>,
+          <a href="/en/routines/mixtas/" style="color:var(--accent);">Mixed</a>, or
+          <a href="/en/routines/acgym/" style="color:var(--accent);">ACGYM</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

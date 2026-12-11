@@ -1,0 +1,222 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados = [
+  [
+    "Batidos de proteínas, qué son y cuáles debemos comprar",
+    "Si quieres comprar batidos de proteínas, estás en el lugar indicado: qué son, para qué sirven y cuáles merecen la pena.",
+  ],
+  [
+    "Creatina, el mejor suplemento para ganar masa muscular y fuerza",
+    "El reconocimiento de la utilización de creatina por parte de la ciencia la convierte en el suplemento más estudiado para ganar masa muscular y fuerza.",
+  ],
+  [
+    "Suplementos de proteína, todo lo que necesitas saber",
+    "Los suplementos de proteína son el producto estrella en el mundo del fitness: tipos, momentos de toma y cómo elegirlos.",
+  ],
+];
+
+const masVistos = [
+  [
+    "Vitargo",
+    "Sabemos que los carbohidratos poseen un gran nivel de importancia para el rendimiento; Vitargo es un carbohidrato de alto rendimiento.",
+  ],
+  [
+    "Proteína de soja contra proteína de leche. ¿Cuál es más anabólica?",
+    "La principal ventaja de las proteínas de la soja se enfrenta a las de leche en este cara a cara sobre efecto anabólico.",
+  ],
+  [
+    "La Verdad sobre la Creatina, ¿quién puede obtener sus beneficios?",
+    "En el mundo del fitness las modas van y vienen más rápido que las canciones del verano; la creatina, en cambio, se sostiene con evidencia.",
+  ],
+  [
+    "Las vitaminas y minerales más importantes si vas al gimnasio",
+    "La mayoría de los atletas y de los aficionados al gimnasio pasan por alto las vitaminas y los minerales, clave para la salud y el rendimiento.",
+  ],
+];
+
+const ultimos = [
+  [
+    "Errores comunes al tomar suplementos (cómo diferenciar lo realmente bueno del puro marketing)",
+    "Llevas meses estancado en tus marcas, miras el armario lleno de botes de colores y te preguntas qué te falta por comprar: la respuesta no está en comprar más.",
+  ],
+  [
+    "Suplemento HMB: Qué es, beneficios y cómo tomarlo (Guía)",
+    "Si alguna vez has salido de una tienda de suplementos con la sensación de que te han vendido «polvo de unicornio», no estás solo.",
+  ],
+  [
+    "La Verdad sobre la Creatina, ¿quién puede obtener sus beneficios?",
+    "Cada semana aparece una nueva dieta milagrosa que promete transformarte; la creatina es de las pocas cosas que se sostienen.",
+  ],
+  [
+    "Fortalece tu sistema inmune con vitaminas y progresa más en el gimnasio",
+    "La salud y el rendimiento deportivo están estrechamente ligados, y el sistema inmune es una pieza central: ahí entran las vitaminas.",
+  ],
+  [
+    "Los dos mejores suplementos para ganar masa muscular",
+    "Pocas cosas resultan tan emocionantes como descubrir un nuevo compuesto que ofrezca perspectivas de ayuda para ganar masa muscular.",
+  ],
+  [
+    "Aceite de CBD y beneficios para el deportista",
+    "Aunque parezca difícil de creer, el mundo deportivo ha dado una calurosa bienvenida al CBD (cannabidiol) y sus posibles beneficios.",
+  ],
+  [
+    "GABA, el neotrópico para la calma y la relajación",
+    "Vivimos tiempos modernos y muy estresantes: la vida agitada del día a día deja a muchas personas con estrés, e incluso con depresión.",
+  ],
+  [
+    "Cómo empezar a tomar suplementos deportivos",
+    "No existe una regla establecida sobre el momento en el que debes comenzar a tomar suplementos deportivos o alimenticios; hay quienes los consumen sin criterio.",
+  ],
+  [
+    "Proteínas de liberación sostenida (mezclas proteicas)",
+    "Una innovación reciente: productos destinados a elevar los niveles de aminoácidos de forma prolongada en el tiempo.",
+  ],
+  [
+    "Cómo mejorar tu físico con estos batidos pre y post entrenamiento",
+    "Los suplementos pueden ser armas efectivas en tu búsqueda de la puesta en forma y el aumento de tamaño y fuerza, aunque existen numerosos productos en el mercado.",
+  ],
+];
+
+const suplementos = [
+  "Creatina (el más estudiado para masa muscular y fuerza)",
+  "Proteína en polvo: suero de leche, soja y mezclas de liberación sostenida",
+  "Batidos de proteínas: qué comprar y para qué",
+  "Carbohidratos de alto rendimiento (Vitargo)",
+  "Vitaminas y minerales para quien entrena",
+  "HMB (beta-hidroxi beta-metilbutirato)",
+  "Aceite de CBD",
+  "GABA (neotrópico para la calma y la relajación)",
+];
+
+const secciones = [
+  { href: "/es/nutrition/aplicada", t: "Nutrición aplicada" },
+  { href: "/es/nutrition/alimentos", t: "Alimentos funcionales" },
+  { href: "/es/nutrition/dietas", t: "Dietas y planes de alimentación" },
+  { href: "/es/nutrition/dietas-volumen", t: "Dietas de volumen muscular" },
+  { href: "/es/nutrition/dietas-definicion", t: "Dietas de definición y perder peso" },
+  { href: "/es/nutrition/suplementos", t: "Suplementos dietéticos" },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Nutrición</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Suplementos dietéticos</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Los suplementos dietéticos pueden ser una herramienta útil para mejorar el rendimiento, la recuperación o cubrir carencias
+        concretas, pero no son atajos ni sustitutos de una buena alimentación.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Qué encontrarás aquí</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Los suplementos dietéticos pueden ser una herramienta útil para mejorar el rendimiento, la recuperación o cubrir carencias
+          concretas, pero <strong>no son atajos ni sustitutos de una buena alimentación</strong>. En esta sección encontrarás información
+          clara, basada en evidencia y explicada sin marketing, para que sepas <strong>qué suplementos tienen sentido</strong>,
+          <strong>cuándo usarlos</strong> y <strong>cuándo no</strong>.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          Aquí analizamos los suplementos más utilizados en el entrenamiento de fuerza y la mejora de la composición corporal: desde los
+          más estudiados, como la <strong>creatina</strong> o las <strong>proteínas</strong>, hasta otros cuyo uso genera más dudas que
+          beneficios. El objetivo no es venderte nada, sino ayudarte a <strong>tomar decisiones informadas</strong>, evitando errores
+          comunes, falsas promesas y gastos innecesarios.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          Si entrenas con constancia y quieres optimizar resultados sin poner en riesgo tu salud, esta categoría te servirá como
+          <strong>guía de referencia</strong> para entender qué papel real pueden jugar los suplementos dentro de una estrategia bien
+          planteada de entrenamiento y nutrición.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Suplementos analizados</h2>
+        <ul class="list">
+          {suplementos.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos recomendados</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([title, desc]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;vertical-align:top;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos más vistos</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              {masVistos.map(([title, desc]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;vertical-align:top;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Últimos artículos</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Descripción</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ultimos.map(([title, desc]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;vertical-align:top;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{desc}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.75rem;">Selección de la primera página del archivo (Página 1 de 4).</p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Más en nutrición</h2>
+        <ul class="list">
+          {secciones.map((s) => (
+            <li><a href={s.href} style="color:var(--accent);font-weight:700;">{s.t}</a></li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Acompaña la suplementación con entrenamiento y dieta: <a href="/es/rutinas-objetivo/definicion/" style="color:var(--accent);">Rutinas de definición</a>,
+          <a href="/es/routines/" style="color:var(--accent);">Rutinas</a> o
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

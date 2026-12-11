@@ -1,0 +1,41 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { routines } from "../../../data/routines";
+
+export function getStaticPaths() {
+  return routines.map((routine) => ({
+    params: { id: routine.id },
+    props: { routine },
+  }));
+}
+
+const { routine } = Astro.props;
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">{routine.audienceEs} · {routine.levelEs}</div>
+      <h1>{routine.titleEs}</h1>
+      <p>{routine.goalEs}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <img src={routine.image} alt={routine.titleEs} style="width:100%;max-height:420px;object-fit:cover;border-radius:16px;border:1px solid var(--border);margin-bottom:1.5rem;" />
+      <div style="display:grid;gap:1rem;">
+        {routine.days.map((day) => (
+          <div class="content-block" style="margin:0;">
+            <h3 style="margin-top:0;">{day.titleEs}</h3>
+            <ul class="list">
+              {day.exercises.map((ex) => (
+                <li><strong>{ex.nameEs}</strong>{ex.detailEs ? ` — ${ex.detailEs}` : ""}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p style="margin-top:1.5rem;"><a href="/es/routines" style="color:var(--accent);">← Volver a rutinas</a></p>
+    </div>
+  </section>
+</BaseLayout>

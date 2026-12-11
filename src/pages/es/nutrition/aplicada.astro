@@ -1,0 +1,145 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados: [string, string][] = [
+  ["Cálculo calórico para mantenimiento", "El cálculo calórico es una de las bases para saber cuánta energía necesitas cada día."],
+  ["Carbohidratos, cómo dominar el combustible de tus músculos", "Los hidratos de carbono (HC), también denominados glúcidos o carbohidratos, son el combustible principal del músculo."],
+  ["Déficit calórico, ¿la clave para perder peso?", "Seamos honestos: estás cansado de promesas vacías. Has probado la dieta de moda, el ayuno intermitente y los batidos detox."],
+  ["Ayuno intermitente aplicado al entrenamiento con pesas", "El ayuno intermitente ha ganado una gran popularidad por sus efectos sobre la pérdida de peso y la salud metabólica."],
+  ["Proteínas: guía completa para dominar este macronutriente", "Las proteínas son los nutrientes estructurales del organismo y resultan esenciales para reparar y construir músculo."],
+  ["Grasas: ¿cuáles debes tomar y en qué cantidad?", "Las grasas, también denominadas lípidos, son una clase de nutrientes con funciones hormonales y energéticas clave."],
+  ["La mejor hidratación para el entrenamiento", "El agua es, sin lugar a dudas, la sustancia más importante para rendir y recuperar entre series."],
+  ["Necesitas más proteínas si haces deporte, ¡descubre cuántas!", "Aunque siempre se ha dicho que los deportistas necesitan más proteína, conviene afinar la cantidad real."],
+];
+
+const masVistos: [string, string][] = [
+  ["Carga y descarga de hidratos", "Para quienes llevan bastante tiempo dedicándose al culturismo, la estrategia de carga y descarga de carbohidratos puede ser útil antes de una competición o prueba."],
+  ["Batidos para volumen muscular", "El máximo desarrollo muscular no se consigue a base de batidos, pero pueden cerrar los huecos de una dieta de volumen."],
+  ["Insulina y culturismo: ¿aliada para ganar masa muscular?", "Cuando se habla de optimizar el crecimiento muscular, pocas hormonas generan tanta controversia como la insulina, considerada una de las más anabólicas del cuerpo."],
+  ["Guía de recomposición corporal: cómo perder grasa y ganar músculo, ¿es posible?", "Te subes a la báscula, miras el número y suspiras: llevas semanas cuidando lo que comes, pero la cifra no se mueve como esperabas."],
+];
+
+const ultimos: [string, string][] = [
+  ["Crema de almendras en la dieta fitness: cuándo tomarla, cuánta y cómo elegirla", "Abre la despensa de cualquiera que entrene fuerza con regularidad y encontrarás un bote de crema de frutos secos junto a la avena y el suero."],
+  ["Cómo la suplementación deportiva puede ayudar a alcanzar tus objetivos", "Buscar tu mejor versión física es como intentar sacar brillo a una joya oculta: requiere dedicación, paciencia y sobre todo una buena hoja de ruta."],
+  ["Déficit calórico, ¿la clave para perder peso?", "Has probado la dieta de moda, el ayuno intermitente, los batidos detox y los «superalimentos» que iban a cambiarlo todo, pero la balanza no acompaña."],
+  ["La proteína de clara de huevo: tu aliada para más fuerza y menos grasa", "Uno de los retos más comunes en nutrición deportiva es ganar músculo mientras se reduce el porcentaje de grasa corporal."],
+  ["Ayuno intermitente aplicado al entrenamiento con pesas", "Ha ganado gran popularidad por sus beneficios para la pérdida de peso, la salud metabólica y la longevidad."],
+  ["Insulina y culturismo: ¿aliada para ganar masa muscular?", "Su papel en el culturismo sigue generando debate: una hormona enormemente anabólica que también gestiona el almacenamiento de grasa."],
+  ["La dieta antiinflamatoria: claves y beneficios esenciales", "Estrategia nutricional basada en el consumo de alimentos naturales para mejorar la salud y prevenir enfermedades."],
+  ["Nutrición en el deporte: las claves para un rendimiento óptimo", "La nutrición en el deporte no es solo mantener una dieta saludable, sino un factor determinante que marca la diferencia entre el éxito y el estancamiento."],
+  ["La mejor forma de controlar lo que comes", "Una buena alimentación es la base sobre la que se fundamenta una buena salud; controlar lo que comes es el primer paso para perder peso con cabeza."],
+];
+
+const secciones = [
+  { href: "/es/nutrition/aplicada", t: "Nutrición aplicada", d: "Principios prácticos: calorías, proteínas, carbohidratos, grasas e hidratación." },
+  { href: "/es/nutrition/alimentos", t: "Alimentos funcionales", d: "Alimentos habituales en el fitness: qué aportan y cómo integrarlos." },
+  { href: "/es/nutrition/dietas", t: "Dietas y planes de alimentación", d: "Cómo montar un plan según tu objetivo, con ejemplos de reparto diario." },
+  { href: "/es/nutrition/dietas-volumen", t: "Dietas de volumen muscular", d: "Superávit, macros y menús de ejemplo para ganar masa muscular de calidad." },
+  { href: "/es/nutrition/dietas-definicion", t: "Dietas de definición y perder peso", d: "Déficit controlado, proteína alta y estrategias para definir sin perder músculo." },
+  { href: "/es/nutrition/suplementos", t: "Suplementos dietéticos", d: "Qué suplementos tienen respaldo real y cuáles son puro marketing." },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Nutrición</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Nutrición aplicada</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        La nutrición no va de modas, restricciones absurdas o reglas universales, sino de <strong>saber aplicar la alimentación a tu entrenamiento,
+        tu cuerpo y tus objetivos reales</strong>. Entender qué comes, por qué lo comes y cómo influye en tu rendimiento marca la diferencia entre
+        avanzar o estancarte.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Llevar la nutrición a la práctica</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Esta sección reúne contenidos pensados para <strong>llevar la nutrición a la práctica</strong>: principios básicos, papel de los
+          macronutrientes, calidad de los alimentos, hábitos y decisiones que influyen directamente en el rendimiento, la recuperación y la
+          composición corporal. Todo explicado con criterio, sin marketing y sin soluciones milagro.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          Tanto si entrenas fuerza, cardio o combinas distintas disciplinas, aquí aprenderás a <strong>usar la nutrición como una herramienta</strong>,
+          integrada de forma coherente dentro de una estrategia de entrenamiento sostenible y orientada a largo plazo.
+        </p>
+        <ul class="list">
+          <li><strong>Calorías:</strong> cálculo del mantenimiento, déficit y superávit según tu objetivo.</li>
+          <li><strong>Macronutrientes:</strong> proteínas, carbohidratos y grasas, cuánto y cuándo.</li>
+          <li><strong>Hidratación:</strong> el agua como base del rendimiento y la recuperación.</li>
+          <li><strong>Hábitos:</strong> ayuno intermitente, control de la ingesta y recomposición corporal.</li>
+          <li><strong>Composición corporal:</strong> perder grasa y ganar músculo sin caer en promesas vacías.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos recomendados</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">En qué consiste</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([t, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;min-width:16rem;">{t}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos más vistos</h2>
+        <ul class="list">
+          {masVistos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Últimos artículos</h2>
+        <ul class="list">
+          {ultimos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          La sección completa tiene 12 páginas de artículos sobre nutrición aplicada: cálculo calórico, macros, hidratación, ayuno intermitente,
+          recomposición corporal y control de la ingesta.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Combínalo con tu entrenamiento</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          La nutrición aplicada cobra sentido dentro de una estrategia completa: elige tu objetivo, ajusta las calorías y aplica lo aprendido aquí.
+        </p>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Catálogo interno: <a href="/es/routines/" style="color:var(--accent);font-weight:700;">Rutinas</a>,
+          <a href="/es/rutinas-objetivo/volumen/" style="color:var(--accent);">Rutinas de volumen</a>,
+          <a href="/es/rutinas-objetivo/definicion/" style="color:var(--accent);">Rutinas de definición</a> o
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Más secciones de nutrición</h2>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {secciones.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

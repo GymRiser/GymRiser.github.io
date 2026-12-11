@@ -1,0 +1,221 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const routines = [
+  {
+    title: "Nuestra rutina de espalda más efectiva",
+    note: "Como en otros grupos musculares, mezclamos el orden entre los ejercicios de amplitud (jalones, dominadas) y de densidad (remos). Puedes sustituir ejercicios por otros similares —por ejemplo, los jalones frontales por jalones en máquina o el remo con mancuerna por el remo en polea a una mano— y combinar esta rutina con tríceps o con la pierna para un estímulo general más anabólico si sientes que tienes mucha energía.",
+    rows: [
+      ["Jalones Frontales", "4", "12, 10, 8, 6+12 *"],
+      ["Remo con mancuerna", "3", "10, 10, 10+10 *"],
+      ["Pull-over con mancuerna", "3", "10"],
+      ["Dominadas asistidas", "3", "12 (lentas)"],
+      ["Hiperextensiones", "3", "30 (lentas)"],
+    ],
+    footnote: "* El símbolo «+» indica que realizamos una serie descendente para máxima intensidad: terminamos la serie e inmediatamente, y tras coger un peso más ligero, realizamos las repeticiones finales propuestas.",
+  },
+  {
+    title: "Rutina de espalda para volumen general",
+    note: "Basada en ejercicios muy anabólicos donde podemos y debemos cargar bastante peso manteniendo la correcta ejecución de los ejercicios.",
+    rows: [
+      ["Peso Muerto", "5", "12, 10, 8, 6, 6"],
+      ["Remo con barra", "5", "12, 10, 10, 8, 8"],
+      ["Remo sentado en polea", "4", "12, 10, 8, 8"],
+      ["Jalones frontales", "3", "12, 10, 8"],
+    ],
+  },
+  {
+    title: "Rutina de espalda para principiantes",
+    note: "Ejercicios sencillos de ejecutar pero con una efectividad comprobada. Tu principal reto como principiante es conseguir focalizar el esfuerzo en los músculos de la espalda y usar los bíceps únicamente como «ganchos» para mover el peso.",
+    rows: [
+      ["Jalones frontales", "4", "12, 12, 10, 10"],
+      ["Remo en máquina", "3", "10, 10, 10"],
+      ["Remo sentado en polea", "3", "12, 12, 12"],
+    ],
+  },
+  {
+    title: "Rutina casera (solo mancuernas)",
+    note: "Entrenar la espalda en casa es sencillo, aunque se echan en falta unas buenas poleas… algo que se puede suplir con medios elásticos o con la instalación de una barra para dominadas; aquí asumimos que solo tienes lo básico.",
+    rows: [
+      ["Remo con mancuerna a una mano", "4", "20, 12, 10, 8"],
+      ["Remo con mancuernas agarre invertido", "4", "20, 12, 10, 10"],
+      ["Pullover con mancuerna", "4", "20, 12, 8, 8"],
+    ],
+  },
+  {
+    title: "Rutina de 15 minutos",
+    note: "Sencillo, efectivo y para toda la familia: reduce los tiempos de descanso al mínimo y dale un buen «bombeo» a los músculos.",
+    rows: [
+      ["Jalones al pecho agarre cerrado", "3", "15, 10, 6"],
+      ["Jalones en máquina", "3", "15, 10, 6"],
+      ["Remo sentado en polea", "3", "15, 10, 6"],
+    ],
+    footnote: "No descansar más de 30 segundos entre series.",
+  },
+  {
+    title: "Rutina para prioridad en dorsal inferior",
+    rows: [
+      ["Remo con barra y agarre invertido", "4", "12, 12, 10, 10"],
+      ["Jalones polea con agarre cerrado", "4", "10, 10, 8, 8"],
+      ["Jalones en polea con brazos estirados", "3", "15, 12, 10"],
+      ["Dominadas", "3", "Hasta el fallo"],
+    ],
+  },
+  {
+    title: "Rutina para prioridad de dorsal alto",
+    rows: [
+      ["Jalones en polea con agarre abierto", "4", "15, 12, 10, 6"],
+      ["Remo con barra y agarre abierto", "3", "10, 10, 10"],
+      ["Remo sentado en polea, agarre abierto", "3", "12, 10, 8"],
+      ["Dominadas con agarre abierto", "3", "Hasta el fallo"],
+    ],
+  },
+  {
+    title: "Entrenamiento en serie gigante",
+    note: "Una serie gigante consiste en cuatro o más ejercicios realizados sin descansar. Es un medio para aumentar la intensidad de entrenamiento: haz una serie de cada ejercicio, seguida de la otra, hasta terminar con todas.",
+    rows: [
+      ["Peso Muerto", "4", "10, 10, 10, 10"],
+      ["Remo con barra", "4", "10, 10, 10, 10"],
+      ["Remo con mancuernas simultáneo", "4", "10, 10, 10, 10"],
+      ["Dominadas", "4", "Hasta el fallo"],
+    ],
+    footnote: "Descansar al menos 3 minutos entre cada serie gigante.",
+  },
+  {
+    title: "Rutina para fuerza",
+    note: "Repeticiones bajas y tiempos de descanso más amplios. Si haces este tipo de rutinas es importante que tengas un nivel de energía alto y hagas un calentamiento muy completo.",
+    rows: [
+      ["Remo con mancuerna a una mano", "4", "8, 6, 4, 4"],
+      ["Remo en máquina sentado", "4", "8, 6, 4, 4"],
+      ["Remo con barra T", "3", "6, 6, 4"],
+      ["Remo sentado en polea, agarre abierto", "3", "6, 6, 4"],
+    ],
+    footnote: "Descansad 2 a 3 minutos entre cada serie.",
+  },
+  {
+    title: "Rutina para definición",
+    note: "Supuestamente estás en déficit calórico: baja los pesos y encárgate de hacer un entrenamiento más metabólico, con más repeticiones, y concéntrate en sentir la contracción de cada fibra muscular.",
+    rows: [
+      ["Remo en máquina", "5", "20, 15, 12, 12, 10"],
+      ["Jalones en polea brazos estirados", "4", "15, 15, 12, 12"],
+      ["Pullover con mancuerna", "4", "20, 20, 15, 15"],
+      ["Jalones frontales en polea", "4", "20, 15, 12, 10"],
+    ],
+    footnote: "No descanséis más de 30 a 45 segundos entre cada serie.",
+  },
+  {
+    title: "Rutina para super-congestión",
+    note: "Las series de 30 repeticiones parecen fáciles hasta que llega el segundo ejercicio de la lista. Toca sufrir, pero es un buen estímulo para los músculos.",
+    rows: [
+      ["Remo con barra", "4", "10, 10, 30, 30"],
+      ["Remo sentado en polea", "4", "10, 10, 30, 30"],
+      ["Jalones frontales en polea", "4", "10, 10, 30, 30"],
+    ],
+    footnote: "No descanséis más de 30 segundos entre cada serie.",
+  },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas por músculo</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Rutinas de espalda y consejos de entrenamiento</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Las rutinas de espalda son los entrenamientos más extenuantes con permiso del día de piernas: la espalda es un grupo muscular grande y requiere de un gran
+        esfuerzo para una total movilización y trabajo de sus músculos. Tener una espalda amplia y musculada otorgará a tu físico esa proporción de «línea V» tan
+        buscada por los culturistas; el culturismo se basa en las proporciones, y una espalda estrecha hará que el resto de tu físico no parezca a la altura.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Cómo optimizar tus rutinas de espalda</h2>
+        <ul class="list">
+          <li><strong>Amplitud y densidad:</strong> en las rutinas de espalda deben utilizarse ejercicios orientados a la amplitud —como las dominadas y los jalones— pero también ejercicios más orientados a la densidad, como los remos.</li>
+          <li><strong>Combínalos:</strong> en una misma rutina puedes combinar ambos tipos de ejercicios, o trabajar la espalda dos veces a la semana trabajando un día la amplitud y otro día la densidad. La elección es tuya según tu objetivo y capacidad de entrenamiento.</li>
+          <li><strong>Conexión músculo-mental:</strong> la espalda es uno de los grupos musculares más difíciles de congestionar para los principiantes, debido a que debe realizar un intervalo completo de recorrido para estirar y contraer el músculo correctamente. Necesitarás tiempo, pero en unos meses entrenar tu espalda será de tus días favoritos.</li>
+          <li><strong>Descanso:</strong> los entrenamientos de esta página no incluyen las series de calentamiento. A menos que se diga lo contrario, descansad de 60 a 90 segundos entre cada serie.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Revisa nuestra selección de <a href="/es/exercises/" style="color:var(--accent);">ejercicios de espalda</a> para introducir variaciones en las rutinas aquí expuestas.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Las rutinas</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Las columnas indican el número de series y las repeticiones por serie (por ejemplo <strong>12, 10, 8</strong> = tres series con repeticiones decrecientes).
+        </p>
+
+        {routines.map((routine) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{routine.title}</h3>
+            {routine.note && <p style="color:var(--muted);margin:0 0 0.75rem;max-width:75ch;">{routine.note}</p>}
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Repeticiones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {routine.rows.map(([ex, sets, reps]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {routine.footnote && <p style="color:var(--muted);margin-top:0.5rem;">{routine.footnote}</p>}
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutinas de espalda especializadas</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Una completa selección de rutinas de espalda para todo tipo de niveles y para cualquier objetivo. ¿Quieres una espalda más amplia? Hay rutinas basadas en
+          dominadas que te harán parecer un murciélago. ¿Quieres más densidad? Las rutinas basadas en remos pesados te la proporcionarán. Los mejores ejercicios
+          para conseguir una espalda amplia y densa son las dominadas, los jalones y los remos pesados.
+        </p>
+        <ul class="list">
+          <li>Cómo entrenar la espalda en quince minutos</li>
+          <li>Programa de dominadas avanzado</li>
+          <li>Programa de entrenamiento de espalda de amplitud y densidad</li>
+          <li>Rutina de espalda para dorsales más grandes y musculados</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Consejos avanzados para tu entrenamiento de espalda</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          La espalda es un músculo difícil de estimular correctamente, sobre todo al principio, por la conexión músculo-mental. Una vez superados estos problemas es
+          uno de los músculos más agradecidos y con mayor potencial de fuerza y crecimiento.
+        </p>
+        <ul class="list">
+          <li>Amplía tus dorsales</li>
+          <li>Anatomía de la espalda</li>
+          <li>Cómo tener una espalda baja fuerte</li>
+          <li>Consejos para desarrollar tu espalda</li>
+          <li>Ejercicios para fortalecer la espalda y prevenir el dolor</li>
+          <li>Entrenar los trapecios con los hombros o con la espalda</li>
+          <li>La mejor superserie para terminar tu rutina de espalda</li>
+          <li>La postura correcta, un factor importante en nuestro deporte</li>
+          <li>Los mejores ejercicios con mancuernas para espalda</li>
+          <li>Mejores dominadas para amplitud de espalda</li>
+          <li>Mejores jalones para trabajar la parte inferior del dorsal</li>
+          <li>Tipos de agarres en jalones dorsales: ¿cuál es mejor?</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Explora el catálogo interno: <a href="/es/exercises/" style="color:var(--accent);font-weight:700;">Ejercicios</a>,
+          <a href="/es/routines/" style="color:var(--accent);">Rutinas</a>,
+          <a href="/es/rutinas-objetivo/volumen" style="color:var(--accent);">Volumen</a>,
+          <a href="/es/rutinas-objetivo/fuerza" style="color:var(--accent);">Fuerza</a> o
+          <a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

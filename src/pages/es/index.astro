@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { useTranslations } from "../../i18n/ui";
+
+const t = useTranslations("es");
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Entrena con método</div>
+      <h1>{t("hero.title")}</h1>
+      <p>{t("hero.subtitle")}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container grid-3">
+      <a class="card" href="/es/routines">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200" alt="Rutinas de gimnasio" />
+        <div class="card-body">
+          <div class="tag">Rutinas</div>
+          <h3>{t("sections.routinesTitle")}</h3>
+          <p>{t("sections.routinesDesc")}</p>
+        </div>
+      </a>
+      <a class="card" href="/es/nutrition">
+        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200" alt="Alimentación saludable" />
+        <div class="card-body">
+          <div class="tag">Nutrición</div>
+          <h3>{t("sections.nutritionTitle")}</h3>
+          <p>{t("sections.nutritionDesc")}</p>
+        </div>
+      </a>
+      <a class="card" href="/es/exercises">
+        <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=1200" alt="Ejercicios de fuerza" />
+        <div class="card-body">
+          <div class="tag">Ejercicios</div>
+          <h3>{t("sections.exercisesTitle")}</h3>
+          <p>{t("sections.exercisesDesc")}</p>
+        </div>
+      </a>
+    </div>
+  </section>
+</BaseLayout>

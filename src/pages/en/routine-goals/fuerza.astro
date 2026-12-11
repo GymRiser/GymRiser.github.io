@@ -1,0 +1,180 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const diaA = [
+  ["Back Squat", "5 x 5"],
+  ["Flat Barbell Bench Press", "5 x 5"],
+  ["Barbell Row (Pendlay)", "5 x 5"],
+];
+
+const diaB = [
+  ["Back Squat", "5 x 5"],
+  ["Standing Overhead Press", "5 x 5"],
+  ["Conventional Deadlift", "1 x 5 (only one hard set)"],
+];
+
+const thStyle = "text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);";
+const tdStyle = "padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);";
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Goal-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Strength training routines</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Forget the myth that to be the strongest in the room you need the size of a pro bodybuilder in a bulking phase.
+        Real strength does not come from inflating the muscle, but from reprogramming your brain to recruit fibers like a perfect machine.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Hypertrophy vs. maximal strength</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          <strong>Hypertrophy</strong> seeks muscle damage and metabolic stress so the muscle grows in size (structural adaptation).
+          <strong>Maximal strength</strong> is neurological efficiency: teaching the central nervous system to send a signal so powerful that it
+          recruits 100% of available fibers at the same time. That is why some lifters do not look huge but triple their body weight.
+        </p>
+        <ul class="list">
+          <li><strong>Pure strength:</strong> recruiting the most motor units to overcome a maximal resistance, regardless of time.</li>
+          <li><strong>Power:</strong> optimizing the speed at which that force is applied; optimal window around 50–60% of 1RM on compound lifts.</li>
+          <li><strong>Strength loads:</strong> 85–100% of 1RM with intrinsically slow bar speeds. Power forbids failure: stop when bar speed drops more than 10%.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">The 3 non-negotiable rules</h2>
+        <ul class="list">
+          <li><strong>1. Intensity: the load matters.</strong> Work in the 80–100% of your 1RM range with short sets of 1 to 5 reps. If you can do 8 with that weight, you are training something else.</li>
+          <li><strong>2. Long rests.</strong> You deplete ATP and phosphocreatine, which take 3–5 minutes to fully regenerate. Rest until you feel you could nail a perfect set again.</li>
+          <li><strong>3. Compounds rule.</strong> Focus on heavy multi-joint lifts: Squat, Bench Press and Deadlift, plus the Standing Overhead Press. Everything else is accessory work.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Best maximal strength systems and routines</h2>
+        <h3>A · Base systems (beginners / intermediate)</h3>
+        <ul class="list">
+          <li><strong>5×5 (Stronglifts / Madcow):</strong> the gold standard with simple linear progression, adding weight every session using only basic lifts.</li>
+          <li><strong>Starting Strength (Mark Rippetoe):</strong> the direct sibling of 5×5 but working in 3×5 ranges, optimizing nervous-system stress to prolong linear progression.</li>
+        </ul>
+        <h3>B · Advanced systems (periodization and blocks)</h3>
+        <ul class="list">
+          <li><strong>Jim Wendler's 5/3/1:</strong> slow but unstoppable mathematical progression with submaximal percentages in four-week cycles.</li>
+          <li><strong>Bilbo Method:</strong> an initial high-rep set chasing a speed record, inducing strength adaptations without constantly moving maximal loads.</li>
+          <li><strong>Texas Method:</strong> a three-day classic splitting the week into Volume, Recovery and Intensity; perfect to PR every Friday.</li>
+        </ul>
+        <h3>C · Specialization and peaks (elite)</h3>
+        <ul class="list">
+          <li><strong>Smolov / Smolov Jr.:</strong> high frequency and extreme volume to raise squat or bench numbers in weeks. Advanced lifters only.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Sample basic strength routine</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Alternating linear progression system: <strong>3 days per week</strong> (e.g. Monday, Wednesday and Friday), alternating two different sessions.
+        </p>
+
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <h3 style="margin-bottom:0.5rem;">Day A</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style={thStyle}>Exercise</th>
+                <th style={thStyle}>Sets x Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {diaA.map(([ex, sr]) => (
+                <tr>
+                  <td style={tdStyle}>{ex}</td>
+                  <td style={`${tdStyle}white-space:nowrap;color:var(--accent);font-weight:700;`}>{sr}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <h3 style="margin-bottom:0.5rem;">Day B</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style={thStyle}>Exercise</th>
+                <th style={thStyle}>Sets x Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {diaB.map(([ex, sr]) => (
+                <tr>
+                  <td style={tdStyle}>{ex}</td>
+                  <td style={`${tdStyle}white-space:nowrap;color:var(--accent);font-weight:700;`}>{sr}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <h3 style="margin-top:1.25rem;">Instructions</h3>
+        <ul class="list">
+          <li>Challenging load, always leaving 1 rep in reserve (RIR 1).</li>
+          <li>Rest at least 3 minutes between sets. If you fail the 5th rep, you did not rest enough.</li>
+          <li>Do not add biceps, triceps or machine work: that is not the goal of this phase.</li>
+          <li>The secret is the math of how you add weight week to week, plus the warm-ups.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Nutrition and nervous-system recovery</h2>
+        <ul class="list">
+          <li>Your body does not get strong when you lift the bar, but when you rest from having lifted it.</li>
+          <li>No aggressive deficit: keep a maintenance or slight surplus diet to regenerate tissue and keep energy high.</li>
+          <li>Sleeping 7–9 hours is non-negotiable: deep sleep consolidates motor learning.</li>
+          <li>Constant 1RM work depletes neurotransmitters (dopamine, acetylcholine) and disrupts sleep.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">FAQ</h2>
+        <ul class="list">
+          <li><strong>Will I get huge and slow?</strong> No. Massive size requires a huge surplus and a hypertrophy focus; maximal strength makes you stronger and more explosive.</li>
+          <li><strong>Can I train strength every day?</strong> No. CNS fatigue does not feel like soreness but is far more limiting: it needs real rest.</li>
+          <li><strong>What if I fail a lift?</strong> Muscular failure is the enemy of maximal strength; always keep 1–2 reps in reserve (RIR 1–2).</li>
+          <li><strong>Lifting belt?</strong> Not mandatory, but strongly recommended above 80% of 1RM in squat or deadlift: it raises intra-abdominal pressure.</li>
+          <li><strong>Can I mix strength and hypertrophy?</strong> Yes, it is called powerbuilding: a heavy strength lift plus accessories in the 8–12 rep range.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Highlights</h2>
+        <ul class="list">
+          <li><strong>Strength is not size:</strong> it is neurological efficiency and the ability to recruit every fiber at once.</li>
+          <li><strong>Compounds are better:</strong> build training around Squat, Deadlift, Bench Press and Overhead Press.</li>
+          <li><strong>High intensity, low reps:</strong> stay in the 1–5 rep range with 80–100% of 1RM.</li>
+          <li><strong>Long rest:</strong> 3–5 minutes between heavy sets are mandatory.</li>
+          <li><strong>Avoid failure:</strong> failing constantly fries your nervous system and stalls progress.</li>
+          <li><strong>Follow a system, do not improvise:</strong> commit for at least 12 weeks before judging results.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More strength routines</h2>
+        <ul class="list">
+          <li>Powerlifting training</li>
+          <li>Bilbo Method: strength, explosiveness and high reps</li>
+          <li>Jim Wendler's 5/3/1 (strength and power)</li>
+          <li>5×5 routine (Stronglifts and Madcow)</li>
+          <li>6-week 3×2 strength routine</li>
+          <li>Stephan Korte's 3×3 routine</li>
+          <li>Upper-body strength: 12-week program</li>
+          <li>Starting Strength: guide and training tables</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a> or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

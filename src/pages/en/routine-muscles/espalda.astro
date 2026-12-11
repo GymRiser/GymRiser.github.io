@@ -1,0 +1,220 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const routines = [
+  {
+    title: "Our most effective back routine",
+    note: "As with other muscle groups, we like to mix the order between width exercises (pulldowns, pull-ups) and density exercises (rows). You can swap exercises for similar ones — for example, front pulldowns for machine pulldowns, or the dumbbell row for a single-arm cable row — and combine this routine with triceps or legs for a more anabolic overall stimulus if you feel you have plenty of energy.",
+    rows: [
+      ["Front Pulldowns", "4", "12, 10, 8, 6+12 *"],
+      ["Dumbbell Row", "3", "10, 10, 10+10 *"],
+      ["Dumbbell Pullover", "3", "10"],
+      ["Assisted Pull-ups", "3", "12 (slow)"],
+      ["Hyperextensions", "3", "30 (slow)"],
+    ],
+    footnote: "* The «+» symbol means we do a drop set for maximum intensity: finish the set and immediately, after grabbing a lighter weight, perform the final prescribed reps.",
+  },
+  {
+    title: "General bulking back routine",
+    note: "Based on very anabolic exercises where we can and should load quite a bit of weight while keeping the correct execution of the exercises.",
+    rows: [
+      ["Deadlift", "5", "12, 10, 8, 6, 6"],
+      ["Barbell Row", "5", "12, 10, 10, 8, 8"],
+      ["Seated Cable Row", "4", "12, 10, 8, 8"],
+      ["Front Pulldowns", "3", "12, 10, 8"],
+    ],
+  },
+  {
+    title: "Back routine for beginners",
+    note: "Simple exercises to perform but with proven effectiveness. Your main challenge as a beginner is to focus the effort on the back muscles and use the biceps only as «hooks» to move the weight.",
+    rows: [
+      ["Front Pulldowns", "4", "12, 12, 10, 10"],
+      ["Machine Row", "3", "10, 10, 10"],
+      ["Seated Cable Row", "3", "12, 12, 12"],
+    ],
+  },
+  {
+    title: "Home routine (dumbbells only)",
+    note: "Training the back at home is simple, although good cables are missed… something that can be replaced with elastic bands or installing a pull-up bar; here we assume you only have the basics.",
+    rows: [
+      ["One-arm Dumbbell Row", "4", "20, 12, 10, 8"],
+      ["Dumbbell Row with Reverse Grip", "4", "20, 12, 10, 10"],
+      ["Dumbbell Pullover", "4", "20, 12, 8, 8"],
+    ],
+  },
+  {
+    title: "15-minute routine",
+    note: "Simple, effective and for the whole family: reduce rest times to a minimum and give the muscles a good pump.",
+    rows: [
+      ["Close-Grip Lat Pulldown", "3", "15, 10, 6"],
+      ["Machine Pulldown", "3", "15, 10, 6"],
+      ["Seated Cable Row", "3", "15, 10, 6"],
+    ],
+    footnote: "Rest no more than 30 seconds between sets.",
+  },
+  {
+    title: "Routine prioritizing the lower lats",
+    rows: [
+      ["Reverse-Grip Barbell Row", "4", "12, 12, 10, 10"],
+      ["Close-Grip Cable Pulldown", "4", "10, 10, 8, 8"],
+      ["Straight-Arm Cable Pulldown", "3", "15, 12, 10"],
+      ["Pull-ups", "3", "To failure"],
+    ],
+  },
+  {
+    title: "Routine prioritizing the upper lats",
+    rows: [
+      ["Wide-Grip Cable Pulldown", "4", "15, 12, 10, 6"],
+      ["Wide-Grip Barbell Row", "3", "10, 10, 10"],
+      ["Seated Cable Row, wide grip", "3", "12, 10, 8"],
+      ["Wide-Grip Pull-ups", "3", "To failure"],
+    ],
+  },
+  {
+    title: "Giant set training",
+    note: "A giant set consists of four or more exercises performed without rest. It is a way to increase training intensity: do one set of each exercise, followed by the next, until you finish them all.",
+    rows: [
+      ["Deadlift", "4", "10, 10, 10, 10"],
+      ["Barbell Row", "4", "10, 10, 10, 10"],
+      ["Simultaneous Dumbbell Row", "4", "10, 10, 10, 10"],
+      ["Pull-ups", "4", "To failure"],
+    ],
+    footnote: "Rest at least 3 minutes between each giant set.",
+  },
+  {
+    title: "Strength routine",
+    note: "Low reps and longer rest periods. If you do this kind of routine it is important to have a high energy level and do a very thorough warm-up.",
+    rows: [
+      ["One-arm Dumbbell Row", "4", "8, 6, 4, 4"],
+      ["Seated Machine Row", "4", "8, 6, 4, 4"],
+      ["T-Bar Row", "3", "6, 6, 4"],
+      ["Seated Cable Row, wide grip", "3", "6, 6, 4"],
+    ],
+    footnote: "Rest 2 to 3 minutes between sets.",
+  },
+  {
+    title: "Cutting routine",
+    note: "Presumably you are in a calorie deficit… so lower the weight and do a more metabolic workout, with more reps, and focus on feeling the contraction of every muscle fiber.",
+    rows: [
+      ["Machine Row", "5", "20, 15, 12, 12, 10"],
+      ["Straight-Arm Cable Pulldown", "4", "15, 15, 12, 12"],
+      ["Dumbbell Pullover", "4", "20, 20, 15, 15"],
+      ["Front Cable Pulldown", "4", "20, 15, 12, 10"],
+    ],
+    footnote: "Do not rest more than 30 to 45 seconds between sets.",
+  },
+  {
+    title: "Super-pump routine",
+    note: "The 30-rep sets seem easy until you reach the second exercise on the list. It hurts, but it is a good stimulus for the muscles.",
+    rows: [
+      ["Barbell Row", "4", "10, 10, 30, 30"],
+      ["Seated Cable Row", "4", "10, 10, 30, 30"],
+      ["Front Cable Pulldown", "4", "10, 10, 30, 30"],
+    ],
+    footnote: "Do not rest more than 30 seconds between sets.",
+  },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Muscle-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Back routines and training tips</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Back routines are the most exhausting workouts, second only to leg day. The back is a large muscle group and requires great effort to fully mobilize and
+        work its muscles. A wide, muscular back will give your physique that coveted «V-taper» proportion: bodybuilding is based on proportions, and a narrow
+        back will make the rest of your physique look lacking.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">How to optimize your back routines</h2>
+        <ul class="list">
+          <li><strong>Width and density:</strong> back routines should use exercises aimed at width — such as pull-ups and pulldowns — but also exercises geared more toward density, like rows.</li>
+          <li><strong>Combine them:</strong> in the same routine you can mix both types of exercises, or train the back twice a week working width one day and density the other. The choice is yours according to your goal and training capacity.</li>
+          <li><strong>Mind-muscle connection:</strong> the back is one of the hardest muscle groups for beginners to pump, since it must go through a full range of motion to stretch and contract the muscle properly. It will take time, but in a few months training your back will become one of your favorite days.</li>
+          <li><strong>Rest:</strong> the workouts on this page do not include warm-up sets. Unless stated otherwise, rest 60 to 90 seconds between sets.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Check out our selection of <a href="/en/exercises/" style="color:var(--accent);">back exercises</a> to add variety to the routines shown here.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">The routines</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          The columns show the number of sets and the reps per set (e.g. <strong>12, 10, 8</strong> = three sets with decreasing reps).
+        </p>
+
+        {routines.map((routine) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{routine.title}</h3>
+            {routine.note && <p style="color:var(--muted);margin:0 0 0.75rem;max-width:75ch;">{routine.note}</p>}
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Reps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {routine.rows.map(([ex, sets, reps]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {routine.footnote && <p style="color:var(--muted);margin-top:0.5rem;">{routine.footnote}</p>}
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Specialized back routines</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          A complete selection of back routines for every level and any goal. Want a wider back? There are pull-up based routines that will make you look like a
+          bat. Want more density? Heavy row based routines will provide it. The best exercises for a wide, dense back are pull-ups, pulldowns and heavy rows.
+        </p>
+        <ul class="list">
+          <li>How to train the back in fifteen minutes</li>
+          <li>Advanced pull-up program</li>
+          <li>Back width and density training program</li>
+          <li>Back routine for bigger, more muscular lats</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Advanced tips for your back training</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          The back is a hard muscle to stimulate properly, especially at first, because of the mind-muscle connection. Once those issues are solved it is one of
+          the most rewarding muscles, with the greatest potential for strength and growth.
+        </p>
+        <ul class="list">
+          <li>Widen your lats</li>
+          <li>Back anatomy</li>
+          <li>How to build a strong lower back</li>
+          <li>Tips for developing your back</li>
+          <li>Exercises to strengthen the back and prevent pain</li>
+          <li>Training traps with shoulders or with the back</li>
+          <li>The best superset to finish your back routine</li>
+          <li>Proper posture, an important factor in our sport</li>
+          <li>The best dumbbell exercises for the back</li>
+          <li>Best pull-ups for back width</li>
+          <li>Best pulldowns for the lower lat</li>
+          <li>Grip types on lat pulldowns: which is best?</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/exercises/" style="color:var(--accent);font-weight:700;">Exercises</a>,
+          <a href="/en/routines/" style="color:var(--accent);">Routines</a>,
+          <a href="/en/routine-goals/volumen" style="color:var(--accent);">Bulking</a>,
+          <a href="/en/routine-goals/fuerza" style="color:var(--accent);">Strength</a> or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

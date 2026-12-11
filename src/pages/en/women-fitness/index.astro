@@ -1,0 +1,529 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const frequencies = [
+  ["1 session/week", "Better than not training at all. Enough for athletes who already train and a good start for beginners with little free time. No recovery issues."],
+  ["2 sessions/week", "A good minimum. Spread sessions as far apart as possible (e.g. Monday and Thursday) or, at a minimum, keep the pattern of one training day followed by one rest day."],
+  ["3 sessions/week", "The recommended goal after one or two months. Balance the week (Monday, Wednesday and Friday, or Tuesday, Thursday and Saturday); avoid three days in a row followed by four rest days."],
+  ["4 sessions/week", "An advanced strategy, not for beginners. If you train two days in a row, make sure one session focuses on the upper body and the other on the lower body."],
+  ["More than 4 sessions/week", "Not recommended. Overtraining harms your progress more than under-training; only high-level athletes benefit from more than four."],
+];
+
+const sets = [
+  ["Most important muscles (quadriceps, hamstrings, glutes)", "2–3 sets", "3–4 sets", "5–6 sets"],
+  ["Complex musculature (back, shoulders, abs)", "1–2 sets", "2–3 sets", "3–4 sets"],
+  ["Less important muscles (chest, biceps, triceps, forearms, calves)", "1 set", "1–2 sets", "1–3 sets"],
+];
+
+const duration = [
+  "If you are a beginner, ideal sessions last 15 to 20 minutes.",
+  "After one or two months of training, try 20 to 30 minutes.",
+  "After six months of training, 30 to 45 minutes should be enough.",
+  "A good weights session lasts at least 30 minutes and at most 45; if you go past an hour, your effort is not intense enough.",
+  "Never skip workouts: a short session is far better than doing nothing, and consistency is crucial.",
+];
+
+const sessionOrder = [
+  "The six main body regions: legs (quadriceps, hamstrings, glutes and calves), abs, back, chest, arms (biceps and triceps) and shoulders.",
+  "Make the most of indirect work: bench press recruits triceps and front delts; lat pulldowns and rows work biceps and rear delts. You can cut down on or skip direct arm and shoulder exercises.",
+  "Never train arms before back or chest: your biceps and triceps would be too tired to handle the load needed. Train arms at the end of the session, or not at all.",
+  "The same applies to legs: starting with calves reduces your strength for the main leg exercises, and the indirect stimulation from quadriceps and hamstrings already covers much of the work.",
+  "Your program has to reflect your goals: if you prioritise glutes and legs, spend more time on the lower body, but without neglecting any area.",
+  "Focus on your weak areas at the start of the week and use the rotation principle: do not start every session with the same body part.",
+];
+
+const glutes = [
+  ["Glute bridge", "Lying on your back, knees bent and feet on the floor; raise your hips until your body forms a straight line from shoulders to knees, then lower slowly.", "Push through your heels and hold the contraction 2–3 seconds at the top. Great as activation or warm-up."],
+  ["Deep squat", "Feet shoulder-width apart; lower until your glutes are close to the floor with a straight back and your weight on your heels.", "Open your knees slightly outwards so they do not collapse inward; if balance fails, place a weight plate under your heels."],
+  ["Hip thrust", "Upper back supported on a bench with a bar over your hips; drive up by squeezing your glutes, eyes looking forward.", "Pause for a second at the top to maximise the contraction and do not arch your lower back."],
+  ["Romanian deadlift", "With a barbell or dumbbells, lower the weight under control while pushing your hips back and keeping your knees slightly bent.", "Push your hips back rather than dropping your torso, and keep the weight close to your body to protect your lower back."],
+  ["Weighted lunges", "Step forward with dumbbells and lower until both knees form a 90° angle; alternate legs.", "Do not let the front knee pass your toes; push through the heel to activate more glutes."],
+  ["Bulgarian split squat", "The top of one foot resting on a bench behind you; lower until the rear knee almost touches the floor with a dumbbell in each hand.", "Let the front leg carry most of the weight and set the bench height to your flexibility."],
+  ["Weighted step-up", "Step onto a bench or platform with one leg while holding dumbbells and lower under control, alternating.", "Do not push off with the rear leg: the effort should come from the leg on the bench."],
+  ["Sumo deadlift", "Feet wider than usual and toes pointing out; lower the barbell with a straight back and aligned knees.", "Keep your shoulders over the bar and your torso straight; practise with light weights first to master the technique."],
+  ["Good morning (barbell)", "Barbell on your traps; hinge forward from the hips with a straight back until you feel a stretch in glutes and hamstrings.", "Start with little weight and avoid arching your back; return to the start by squeezing your glutes."],
+  ["Cable/machine kickbacks", "Low cable around your ankle; push the leg back focusing on the glute contraction and return slowly.", "Keep your torso upright with no swinging, and use a slow, deliberate movement. Perfect for activating before compound lifts."],
+];
+
+const gluteErrors = [
+  "Not activating the glutes before training: if they are “switched off” after hours of sitting, quadriceps and lower back take over. Activate with bridges, clam shells or banded kickbacks.",
+  "Using too much weight too soon: it ruins technique, shifts the effort to secondary muscles and raises injury risk. Master the technique before increasing load.",
+  "Limited range of motion: shallow squats or a hip thrust without fully extending the hips reduce activation. Squat until your hips are at least level with your knees.",
+  "Overloading the quads or lower back through poor form: push through your heels and keep your back straight.",
+  "Lack of variation: alternate compounds (squats, deadlifts) with isolations (kickbacks, bridges) and change foot position or tools.",
+  "Not balancing both sides: include unilateral work such as Bulgarian split squats or lunges.",
+  "Ignoring breathing: exhale during the hardest part of the movement (on the way up) and inhale when returning to the start.",
+  "Not leaving at least 48 hours between intense glute sessions: without enough recovery there is overtraining and a higher risk of injury.",
+];
+
+const gluteTips = [
+  "Frequency of 2 to 3 times per week, alternating days to allow recovery; in full-body routines, prioritise glutes at the start of the session.",
+  "Balance compounds (squats, deadlifts) with isolations (kickbacks, bridges) to maximise the impact and correct imbalances.",
+  "Gradual progression: increase weight, reps or difficulty progressively (bands, elevated feet on the bridge).",
+  "Technique over weight: use a mirror or record your exercises to check your posture.",
+  "Prior activation (clam shells, glute bridge) before compound exercises.",
+  "Rest and a protein-rich diet so muscles repair and grow faster.",
+  "Keep a log of reps, sets and weights to adjust the routine and stay motivated.",
+  "Beyond the gym: take the stairs, walk uphill and carry objects with an awareness of glute activation.",
+];
+
+const gluteBenefits = [
+  "Stability and posture: strong glutes keep your posture correct and help avoid problems such as lower back pain.",
+  "Sports performance: from running faster to lifting more weight, glutes are essential in any athletic activity.",
+  "Injury prevention: plantar fasciitis, knee problems or ankle sprains can come from weak glutes.",
+  "Functional strength: climbing stairs, carrying heavy bags or keeping balance on uneven ground gets easier.",
+  "Better metabolism: being one of the body's largest muscle groups, training them with compound lifts burns more calories even at rest.",
+  "Aesthetics and confidence: a more toned, firm appearance improves how you see yourself.",
+];
+
+const comboBenefits = [
+  "Toning without excessive bulk: strength work defines and shapes your body without making you look “big”.",
+  "Effective body-fat reduction: cardio burns on the spot and weights speed up your metabolism even at rest.",
+  "Less cellulite and sagging: firm muscle beneath the skin noticeably improves body appearance.",
+  "More energy, better mood and greater confidence: training releases endorphins.",
+  "Improved posture and hormonal wellbeing, key in stages such as menopause.",
+  "Alternating disciplines breaks the routine and lets you adapt training to each moment of the month according to your hormonal cycle.",
+];
+
+const cardioOrder = [
+  "If your priority is gaining muscle or toning: start with weights, when you have the most energy and can focus on the exercises that shape your body.",
+  "If you want to lose weight quickly: you can start with cardio or make it the main part of the workout, always paired with strength work to avoid losing muscle mass.",
+  "If you are after balance and general health: alternate or vary it by day; the ideal is to do some strength work at least 3 days a week.",
+];
+
+const cardioTypes = [
+  "Low-intensity cardio (LISS): brisk walking, stationary bike or gentle elliptical. Ideal for beginners, low-energy days or active recovery; it burns fat without exhausting the body.",
+  "High-intensity cardio (HIIT): sprint intervals, jumps, burpees or stairs. It takes less time (15–20 minutes), burns a lot of calories and speeds up fat loss.",
+  "Alternating both styles is most effective: HIIT when you have energy, and gentle outdoor cardio on the lazier days.",
+];
+
+const cardioFrequency = [
+  ["Tone up and lose fat", "3 strength days + 2 cardio days (one intense, one easy)"],
+  ["Gain muscle", "4 weights days + 1 day of easy cardio or mobility work"],
+  ["Stay in shape", "3 combined, active workouts every week"],
+];
+
+const weeklyRoutine = [
+  ["Monday", "Legs and glutes + 15 min HIIT"],
+  ["Tuesday", "Long walk or bike ride (40 min)"],
+  ["Wednesday", "Upper body + moderate cardio"],
+  ["Thursday", "Yoga or active rest"],
+  ["Friday", "Full body + short intervals"],
+  ["Saturday", "Outdoor bike or functional circuit"],
+  ["Sunday", "Full rest or mobility"],
+];
+
+const comboErrors = [
+  "Doing only cardio out of fear of weights: the result is muscle loss, a slow metabolism and sagging.",
+  "Not eating enough protein: key for tone and recovery.",
+  "Skipping rest days thinking more is better.",
+  "Using the same type of exercise all the time.",
+  "Forgetting that training should adapt to your hormonal cycle: do not demand the same of yourself every day.",
+];
+
+const recommended = [
+  ["Weight-training routines for women", "For a long time, weight training was men's territory..."],
+  ["Women's Fitness training guide", "Do you want to be a fit woman? Do you not like your body and want to change it? To do it healthily and make progress you have to start lifting weights."],
+  ["Weights and training for women", "Nowadays more and more women are deciding to use weights and bodybuilding routines to improve their bodies and sculpt their curves."],
+  ["Fitness girls, a lifestyle", "The term “fitness girl” has become popular to describe women who have adopted a lifestyle based on health and exercise."],
+  ["Full-body routine for women", "Excellent full-body training routine for women..."],
+  ["How to round your glutes", "Rounding the glutes is one of the most common goals when we want to improve our physical appearance."],
+  ["Diets for women who go to the gym", "If you train consistently but your plate leaves you with questions, here are guides and menus depending on your goal."],
+  ["Glute exercises", "The glutes are not only the largest muscles in the body, they are also key to improving your physical performance, posture and even preventing injuries."],
+];
+
+const mostViewed = [
+  ["3-day split routine for beginner women", "This split routine for women consists of 3 days..."],
+  ["Gym routine for women", "This weights routine is designed to achieve something..."],
+  ["Circuit weight training", "Circuit training provides a very versatile structure..."],
+  ["Routine for hard, toned glutes", "This is a women's routine designed to be done..."],
+];
+
+const latest = [
+  ["Strength training and the menstrual cycle", "Following the same exercise table all month regardless of how you feel is literally fighting against your own nature."],
+  ["How to combine cardio and weights for women and get real results", "Female training has evolved. Gone are the myths that said weights were “only for men” or that cardio was the only way to slim down."],
+  ["Women's Fitness training guide", "Do you want to be a fit woman? Do you not like your body and want to change it? To do it healthily and make progress you have to start lifting weights."],
+  ["Weights and training for women", "Nowadays more and more women are deciding to use weights and bodybuilding routines to improve their bodies and sculpt their curves."],
+  ["Calf routines for more aesthetic, toned pantyhose legs", "We would all like to enhance the seven curves that, in my opinion, enhance the female silhouette, because they provide that modern, athletic, dynamic and sensual image of an Amazon."],
+  ["Fitness girls, a lifestyle", "The term “fitness girl” has become popular to describe women who have adopted a lifestyle based on health and exercise."],
+  ["How to round your glutes", "Rounding the glutes is one of the most common goals when we want to improve our physical appearance. Rounding and firming them is relatively easy if you are consistent."],
+  ["Removing localized fat from the glutes", "Is it possible to reduce cellulite locally by specifically working the legs or glutes?"],
+  ["High heels, cellulite and other problems", "If you overdo high heels you might want to rethink things. Wearing them comes with a series of problems."],
+  ["Glute exercises", "The glutes are not only the largest muscles in the body, they are also key to improving your physical performance, posture and even preventing injuries."],
+];
+
+const sections = [
+  { href: "/en/women-fitness/", t: "Women fitness", d: "Training, nutrition and health from a women-specific angle." },
+  { href: "/en/routines/mujeres/", t: "Women routines", d: "Weight-training programs designed for women, from beginner to advanced." },
+  { href: "/en/routine-goals/volumen", t: "Bulking routines", d: "Gain quality muscle mass with a controlled surplus." },
+  { href: "/en/routine-goals/definicion", t: "Cutting routines", d: "Lose fat while keeping your strength and tone." },
+  { href: "/en/nutrition/", t: "Nutrition", d: "Calories, protein, carbs, fats and plans for your goal." },
+  { href: "/en/exercises/", t: "Exercises", d: "Complete guide to gym exercises with technique and tips." },
+  { href: "/en/training/", t: "Training", d: "Principles, frequency, intensity and progression of your training." },
+];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Women fitness</div>
+      <h1>Fitness and wellness for women</h1>
+      <p>
+        Fitness is not just about training hard, and wellness is not about feeling good without any
+        criteria. In this section we cover training, nutrition and health from a perspective built
+        specifically for women, taking into account the physiological, hormonal and contextual factors
+        that can influence results. The goal is to improve your physique without losing sight of your
+        health: useful, realistic and applicable information, to train with purpose, look after
+        yourself in the long term and make informed decisions, without myths, without extremes and
+        without unrealistic promises.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="content-block">
+        <h3>Women's Fitness training guide</h3>
+        <p>
+          Before setting foot in a gym or setting up a home workout space, you need a training
+          strategy: a plan of your own that will change your life for the better. The first step is to
+          identify realistic short-to-medium term goals and measure your progress with patience and
+          consistency, because change is a slow process. Avoid vague goals like “I want to get in
+          shape”; be as specific as possible: lose 3 kg, increase your strength by 10 % or fit into
+          clothes you have not worn in a while.
+        </p>
+        <p style="color:var(--muted);">
+          To track your progress, taking photos at least once a month from several angles is usually
+          more reliable than the scale or measurements: same time of day, same place, same lighting and
+          same clothes. As long as you train regularly and follow a healthy, balanced diet, fat will
+          go down and muscle will develop, although the rate of progress varies from woman to woman.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h3>How many days to train per week</h3>
+        <p style="color:var(--muted);">
+          General rule for beginners: one weight-training day should be followed by at least one day of
+          rest from that type of work (the next day you can do cardio).
+        </p>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Frequency</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">How to spread it</th>
+              </tr>
+            </thead>
+            <tbody>
+              {frequencies.map(([f, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{f}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          If you want to build muscle mass and strength, do not overdo the cardio: once or twice a week
+          is enough; to start for health reasons, three cardio sessions are plenty. Lifting weights more
+          than once a day is not recommended, and alternating intense with lighter sessions helps
+          recovery: women face a higher risk of tendon injuries (collagen synthesis in tendons after
+          resistance exercise is about 50 % lower than in men), so they need longer rest periods between
+          intense sessions. A drop in strength is the main sign of overtraining.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h3>Exercises, sets and reps by body area</h3>
+        <p style="color:var(--muted);">
+          To start, one exercise per main muscle (the one you feel works your musculature best); after a
+          few weeks, add a second for quadriceps, hamstrings and glutes. For arms and chest one is
+          enough, and for back, shoulders and abs you can decide according to the importance you give
+          them.
+        </p>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Muscle category</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Beginner</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">After 2 months</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">After 6 months</th>
+              </tr>
+            </thead>
+            <tbody>
+              {sets.map(([cat, a, b, c]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{cat}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{a}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{b}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{c}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          These totals do not include warm-up sets. For reps: to tone muscle, between 10 and 20 reps with
+          heavier loads; if you only want to burn calories and fat, between 30 and 50 with lighter loads.
+          You can use the pyramid system: a first light set with many reps, a second with a load that
+          allows 12–15, and a third adding weight down to 10 reps.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h3>Session duration</h3>
+        <ul class="list">
+          {duration.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Rest between sets</h3>
+        <ul class="list">
+          <li><strong>To tone:</strong> 30 to 45 seconds of rest is enough; at first you may need longer because of low cardiovascular endurance, but shorten it as you progress.</li>
+          <li><strong>To burn calories and fat:</strong> a faster pace, only 10 to 20 seconds between sets; once you master it, move on to circuits, where the rest is just the time it takes to change exercise.</li>
+          <li><strong>Between exercises:</strong> do not add voluntary rest on top of the time you are forced to wait for a machine or adjust equipment. Moving fast burns more calories and cuts your time in the gym.</li>
+          <li>Women produce less lactic acid than men at a similar load and need less rest between sets; time yourself so you do not rest too long.</li>
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Order of muscle work in each session</h3>
+        <ul class="list">
+          {sessionOrder.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Glute exercises</h3>
+        <p>
+          The glutes are not only the largest muscles in the body: they are made up of the gluteus
+          maximus, medius and minimus, and they are key to physical performance, posture and injury
+          prevention. It is hard to isolate them from the rest of the legs, and that is good news: as
+          you improve your glutes you will also improve your quadriceps, hamstrings and the inner
+          muscles of the hip.
+        </p>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Technique</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Advanced tip</th>
+              </tr>
+            </thead>
+            <tbody>
+              {glutes.map(([ex, technique, tip]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{technique}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{tip}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h3>Common mistakes when training glutes</h3>
+        <ul class="list">
+          {gluteErrors.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Why strengthening your glutes matters</h3>
+        <ul class="list">
+          {gluteBenefits.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Practical tips for your weekly glute routine</h3>
+        <ul class="list">
+          {gluteTips.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Cardio and weights for women</h3>
+        <p>
+          Female training has evolved: gone are the myths that said weights were “only for men” or that
+          cardio was the only way to slim down. Today we know that combining both is a winning formula:
+          tone up, lose fat, get stronger and feel better. Combining them means adding cardiovascular
+          resistance work (walking, running, cycling or HIIT) to strength work (free weights, machines
+          or your own bodyweight), whether in the same session, split into two sessions or on separate
+          days. The point is not to do “more”, but to do it strategically.
+        </p>
+        <ul class="list">
+          {comboBenefits.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>What comes first: cardio or weights?</h3>
+        <ul class="list">
+          {cardioOrder.map((item) => <li>{item}</li>)}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Footwear matters too: for lifting you need a stable, firm shoe, ideally with a flat sole; for
+          cardio you need cushioning, grip and flexibility. A low-drop trainer is a versatile option for
+          the gym.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h3>Which type of cardio is best for women?</h3>
+        <ul class="list">
+          {cardioTypes.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Cardio and weights frequency</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Goal</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Weekly guide</th>
+              </tr>
+            </thead>
+            <tbody>
+              {cardioFrequency.map(([goal, plan]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{goal}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{plan}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Stick to a frequency you can maintain over time: consistency is fundamental, and small
+          sustainable habits give the best long-term results.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h3>Weekly routine for women: a practical example</h3>
+        <p style="color:var(--muted);">
+          This schedule is flexible: adapt it to your pace and listen to your daily energy. Remember that
+          training smart beats training more.
+        </p>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Day</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Session</th>
+              </tr>
+            </thead>
+            <tbody>
+              {weeklyRoutine.map(([day, session]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{day}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{session}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h3>Common mistakes when combining cardio and weights</h3>
+        <ul class="list">
+          {comboErrors.map((item) => <li>{item}</li>)}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          The secret is not training more, but training better: strategy, consistency and
+          self-knowledge are your best allies.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h3>Recommended articles</h3>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Summary</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recommended.map(([title, excerpt]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{excerpt}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h3>Most viewed articles</h3>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Summary</th>
+              </tr>
+            </thead>
+            <tbody>
+              {mostViewed.map(([title, excerpt]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{excerpt}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h3>Latest articles</h3>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Article</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Summary</th>
+              </tr>
+            </thead>
+            <tbody>
+              {latest.map(([title, excerpt]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{title}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{excerpt}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More sections</h2>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {sections.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>

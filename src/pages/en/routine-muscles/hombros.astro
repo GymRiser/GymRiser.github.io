@@ -1,0 +1,227 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const routines = [
+  {
+    title: "Shoulder routine for muscle volume",
+    note: "Exercises of proven effectiveness with set and rep ranges aimed at hypertrophy. Simple and effective.",
+    rows: [
+      ["Standing Barbell Military Press", "5", "6, 6, 8, 10, 12"],
+      ["Standing Barbell Upright Row", "5", "8, 8, 10, 10, 12"],
+      ["Lateral Raises", "4", "8, 8, 10, 12"],
+      ["Cable Rear Delt Flyes (Face Pulls)", "3", "8, 10, 12"],
+    ],
+  },
+  {
+    title: "Shoulder routine for beginners",
+    note: "Beginners should start by developing the mind-muscle connection: this moderate number of sets and reps is more than enough to make progress.",
+    rows: [
+      ["Machine Shoulder Press", "3", "10, 10, 12"],
+      ["Cable Lateral Raises", "2", "10, 10"],
+      ["Plate Front Raises", "2", "12, 12"],
+      ["Machine Reverse Flyes", "2", "12, 15"],
+    ],
+  },
+  {
+    title: "Home shoulder routine",
+    note: "The shoulder is the easiest muscle to train at home: you can hammer it to the max with the most basic training equipment.",
+    rows: [
+      ["Arnold Press", "4", "8, 10, 12, 20"],
+      ["Seated Lateral Raise", "4", "10, 12, 12, 20"],
+      ["Front Raises", "3", "12, 15, 15"],
+      ["Seated Rear Delt Flyes", "3", "12, 15, 15"],
+    ],
+  },
+  {
+    title: "15-minute shoulder routine",
+    note: "9 sets with 30-second rests. All three exercises use the same equipment (dumbbells and a low-back bench), so you never have to change position and all three heads of the shoulder get full attention. Do not rest more than 30 seconds between sets.",
+    rows: [
+      ["Seated Dumbbell Shoulder Press", "3", "6, 10, 15"],
+      ["Seated Lateral Raise", "3", "6, 10, 15"],
+      ["Seated Rear Delt Flyes", "3", "6, 10, 15"],
+    ],
+  },
+  {
+    title: "Shoulder routine prioritizing the front delt",
+    note: "These exercises are very well suited to emphasize the front part of the shoulder.",
+    rows: [
+      ["Neutral-Grip Dumbbell Press", "4", "10, 10, 12, 12"],
+      ["Arnold Press", "4", "8, 8, 10, 10"],
+      ["Barbell Front Raise", "3", "10, 12, 15"],
+      ["Machine Reverse Flyes", "3", "10, 12, 15"],
+    ],
+  },
+  {
+    title: "Shoulder routine prioritizing the side delt and traps",
+    note: "The medial head of the shoulder is what gives the arms the desired look: good biceps and triceps will never look complete without a striated, wide deltoid.",
+    rows: [
+      ["Smith Machine Shoulder Press", "4", "6, 10, 12, 15"],
+      ["Lateral Raises", "3", "10, 10, 10"],
+      ["Wide-Grip Upright Row on Smith Machine", "3", "8, 10, 12"],
+      ["Cable Rear Delt Flyes", "3", "8, 10, 12"],
+      ["Barbell Shrugs", "3", "8, 10, 12"],
+    ],
+  },
+  {
+    title: "Shoulder giant set routine",
+    note: "Brutal intensity in just over 20-25 minutes. A giant set consists of four or more exercises performed back to back with no rest; do one set of each without stopping until the end. Rest three minutes between giant sets.",
+    rows: [
+      ["Seated Dumbbell Press", "4", "10, 10, 10, 10"],
+      ["Seated Lateral Raise", "4", "10, 10, 10, 10"],
+      ["Dumbbell Front Raise", "4", "10, 10, 10, 10"],
+      ["Seated Rear Delt Flyes", "4", "10, 10, 10, 10"],
+    ],
+  },
+  {
+    title: "Shoulder routine for strength",
+    note: "Strong shoulders are essential to boost the strength of the rest of your muscles, since they act as stabilizers in many other exercises. Rest 2 to 3 minutes between sets.",
+    rows: [
+      ["Standing Barbell Military Press", "4", "4, 4, 6, 8"],
+      ["Upright Row", "4", "4, 4, 6, 8"],
+      ["Cable Lateral Raise", "3", "4, 6, 6"],
+      ["Machine Reverse Flyes", "3", "4, 6, 6"],
+    ],
+  },
+  {
+    title: "Shoulder routine for definition",
+    note: "We are looking to create a higher calorie burn during the workout: increase sets and reps, shorten rests and keep every movement strict. Do not rest more than 30 seconds between sets.",
+    rows: [
+      ["Smith Machine Shoulder Press", "5", "10, 12, 12, 15, 20"],
+      ["Cable Front Raise", "4", "12, 12, 15, 15"],
+      ["Cable Lateral Raise", "4", "15, 15, 20, 20"],
+      ["Dumbbell Shrugs", "4", "10, 12, 15, 20"],
+    ],
+  },
+  {
+    title: "Maximum congestion shoulder routine",
+    note: "The 30-rep sets will make you scream: a new challenge for your shoulders. Do not rest more than 30 seconds between sets.",
+    rows: [
+      ["Machine Shoulder Press", "4", "10, 10, 30, 30"],
+      ["Machine Lateral Raises", "4", "10, 10, 30, 30"],
+      ["Machine Reverse Flyes", "4", "10, 10, 30, 30"],
+    ],
+  },
+];
+
+const specialized = [
+  "How to train the rear deltoid",
+  "Shoulder specialization routine",
+  "Routine for lagging front deltoids",
+  "Routine to train your shoulders completely",
+  "Free-weight shoulder routines",
+];
+
+const advanced = [
+  "Anatomy of the shoulder",
+  "How to train the rear deltoid",
+  "How to stretch your shoulders in the gym",
+  "Trap training",
+  "Training traps with shoulders or with the back",
+  "Grip width in the upright row",
+  "Arnold's tricks for building his shoulders",
+  "Military press vs. behind-the-neck press",
+  "Routine to train your shoulders completely",
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Muscle-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Shoulder routines and training tips</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Shoulder routines are among the most requested by bodybuilding practitioners because the shoulder is usually one of the most lagging muscles.
+        Shoulder routines should be built from <strong>basic exercises</strong>, such as heavy shoulder presses, and also from <strong>isolation exercises</strong>, such as lateral raises.
+      </p>
+      <p style="color:var(--muted);max-width:75ch;">
+        Muscularly speaking, the shoulder is made up of a muscle group called the <strong>deltoid</strong>, formed by three heads: the <strong>anterior</strong> (front),
+        the <strong>medial</strong> (side) and the <strong>posterior</strong> (rear).
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">The importance of a proper shoulder routine</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          The shoulders are one of the most important muscle groups in human anatomy, especially for the bodybuilder.
+        </p>
+        <ul class="list">
+          <li><strong>From an aesthetic point of view:</strong> the shoulders play an essential role in shaping the admired V-taper of the torso: when fully developed they greatly increase the
+            width of the upper trunk, magnifying the difference between shoulders and waist.</li>
+          <li><strong>From a functional point of view:</strong> the shoulders are the pivot point for every upper-body exercise, so they can be a limiting factor or a driver of back, chest and arm
+            development: this joint, with 360º of rotation, is the pressing axis of most torso exercises.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">How to build your shoulder routine</h2>
+        <ul class="list">
+          <li><strong>Start with a compound exercise:</strong> begin your workout with a compound movement, some kind of military press, after warming up. Intermediate and advanced bodybuilders
+            can add a second compound exercise if they want.</li>
+          <li><strong>Include isolation exercises per region:</strong> include one exercise that works each of the three heads of the deltoid. Since the posterior head barely works in presses,
+            it tends to be used less than the other two and should be trained first: add a second rear delt exercise if that area is lagging. Then continue with one exercise for each of the other
+            two heads, rotating the priority order every week or every two weeks.</li>
+          <li><strong>Sets and reps:</strong> for compound exercises, 2 to 4 sets of 8 to 10 reps; lighter movements, with less weight, 2 to 3 sets of 10 to 15 reps.</li>
+          <li><strong>Warm-up and rest:</strong> these workouts do not include warm-up sets. Unless stated otherwise, rest 1 to 1 minute 30 seconds between sets.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Shoulder routines</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          The numbers show the number of <strong>sets</strong> and the <strong>reps</strong> of each set (e.g. <strong>6, 6, 8, 10, 12</strong> = 5 sets with decreasing reps).
+        </p>
+
+        {routines.map((r) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{r.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Reps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {r.rows.map(([ex, sets, reps]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p style="color:var(--muted);margin-top:0.5rem;">{r.note}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Specialized shoulder routines</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          The following shoulder routines come with detailed explanations and use advanced training techniques. If you are an advanced lifter, these routines are for you:
+        </p>
+        <ul class="list">
+          {specialized.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Advanced tips for your shoulder routines</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          The more you know about shoulders, the better your results will be with a deep understanding of their training:
+        </p>
+        <ul class="list">
+          {advanced.map((item) => <li>{item}</li>)}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/exercises/" style="color:var(--accent);font-weight:700;">Exercises</a>,
+          <a href="/en/routines/" style="color:var(--accent);">Routines</a>,
+          <a href="/en/routines/hombres/" style="color:var(--accent);">Men</a>,
+          <a href="/en/routines/mujeres/" style="color:var(--accent);">Women</a> or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

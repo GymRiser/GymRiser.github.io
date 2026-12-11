@@ -1,0 +1,45 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const secciones = [
+  { href: "/es/entrenamiento/musculacion", t: "Musculación", d: "Guías prácticas, rutinas estructuradas y principios para entrenar con pesas: hipertrofia, fuerza, técnicas de intensidad y programación." },
+  { href: "/es/entrenamiento/cardio", t: "Ejercicio cardiovascular", d: "Cardio con criterio: HIIT, LISS, rutinas para perder grasa, tests y combinación con el entrenamiento de pesas." },
+  { href: "/es/entrenamiento/lesiones", t: "Lesiones y recuperación", d: "Prevención, biomecánica, patologías frecuentes del gimnasio y protocolos de recuperación para entrenar con salud." },
+  { href: "/es/entrenamiento/fisicos-leyenda", t: "Físicos de leyenda", d: "Arnold, Ronnie Coleman, Dorian Yates y los demás: sus rutinas, su contexto y qué podemos aprender de ellos." },
+];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Entrenamiento</div>
+      <h1>Entrena con criterio</h1>
+      <p>La base para desarrollar fuerza, masa muscular y mejorar la composición corporal: conceptos esenciales de hipertrofia y fuerza, métodos avanzados, técnicas de intensidad, cardio, prevención de lesiones y los físicos que marcaron la historia.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="content-block">
+        <h3>Secciones de entrenamiento</h3>
+        <p style="color:var(--muted);">Elige un tema para leer la guía completa.</p>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {secciones.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="content-block">
+        <h3>Aplica lo que aprendas</h3>
+        <ul class="list">
+          <li><a href="/es/rutinas-objetivo/volumen/" style="color:var(--accent);">Rutinas de volumen</a> para ganar masa muscular.</li>
+          <li><a href="/es/rutinas-objetivo/fuerza/" style="color:var(--accent);">Rutinas de fuerza</a> y sistemas de entrenamiento.</li>
+          <li><a href="/es/exercises/" style="color:var(--accent);">Catálogo de ejercicios</a> con técnica paso a paso.</li>
+          <li><a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a> para apoyar el rendimiento y la recuperación.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,38 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import { exercises } from "../../../data/exercises";
+
+export function getStaticPaths() {
+  return exercises.map((exercise) => ({
+    params: { id: exercise.id },
+    props: { exercise },
+  }));
+}
+
+const { exercise } = Astro.props;
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">{exercise.categoryEn}</div>
+      <h1>{exercise.nameEn}</h1>
+      <p>{exercise.goalEn}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container" style="display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start;">
+      <img src={exercise.image} alt={exercise.nameEn} style="width:100%;border-radius:16px;border:1px solid var(--border);object-fit:cover;max-height:460px;" />
+      <div class="content-block" style="margin:0;">
+        <h3 style="margin-top:0;">Details</h3>
+        <p><strong>Muscles:</strong> {exercise.muscleEn}</p>
+        <p><strong>Goal:</strong> {exercise.goalEn}</p>
+        <h3>Correct technique</h3>
+        <ul class="list">
+          {exercise.howToEn.map((step) => <li>{step}</li>)}
+        </ul>
+        <p style="margin-top:1rem;"><a href="/en/exercises" style="color:var(--accent);">← Back to exercises</a></p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

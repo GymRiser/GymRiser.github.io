@@ -1,0 +1,82 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import { exercises } from "../../data/exercises";
+
+const categories = [...new Set(exercises.map((e) => e.categoryEn))];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Technique</div>
+      <h1>Exercises explained</h1>
+      <p>Professional catalog by category with muscles worked, goals, and coaching cues. Use search or filter by category.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:0.75rem;margin-top:1.25rem;">
+        <input id="exercise-search" type="search" placeholder="Search exercise..." style="flex:1;min-width:220px;padding:0.75rem 0.9rem;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);" />
+        <select id="exercise-category" style="padding:0.75rem 0.9rem;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--text);">
+          <option value="all">All categories</option>
+          {categories.map((cat) => <option value={cat}>{cat}</option>)}
+        </select>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      {categories.map((cat) => (
+        <div class="exercise-group" data-category={cat} style="margin-bottom:2.5rem;">
+          <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2.4rem;margin:0 0 1rem;color:var(--accent);">{cat}</h2>
+          <div class="grid-3">
+            {exercises.filter((e) => e.categoryEn === cat).map((exercise) => (
+              <a class="card exercise-card" href={`/en/exercises/${exercise.id}/`} data-name={exercise.nameEn.toLowerCase()} data-muscles={exercise.muscleEn.toLowerCase()} data-category={exercise.categoryEn} style="display:block;">
+                <img src={exercise.image} alt={exercise.nameEn} loading="lazy" />
+                <div class="card-body">
+                  <div class="tag">{exercise.muscleEn}</div>
+                  <h3>{exercise.nameEn}</h3>
+                  <p>{exercise.goalEn}</p>
+                  <p style="color:var(--accent);font-weight:700;margin-top:0.75rem;">View full guide →</p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      ))}
+      <p id="exercise-empty" style="display:none;color:var(--muted);">No exercises found for that criteria.</p>
+    </div>
+  </section>
+  <script>
+    const searchInput = document.getElementById('exercise-search');
+    const categorySelect = document.getElementById('exercise-category');
+    const cards = Array.from(document.querySelectorAll('.exercise-card'));
+    const groups = Array.from(document.querySelectorAll('.exercise-group'));
+    const emptyState = document.getElementById('exercise-empty');
+
+    function filterExercises() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      const cat = categorySelect?.value || 'all';
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const name = card.dataset.name || '';
+        const muscles = card.dataset.muscles || '';
+        const cardCat = card.dataset.category || '';
+        const matchesText = !q || name.includes(q) || muscles.includes(q);
+        const matchesCat = cat === 'all' || cardCat === cat;
+        const show = matchesText && matchesCat;
+        card.style.display = show ? 'block' : 'none';
+        if (show) visibleCount += 1;
+      });
+
+      groups.forEach((group) => {
+        const groupCat = group.dataset.category || '';
+        const hasVisibleCard = cards.some((card) => card.dataset.category === groupCat && card.style.display !== 'none');
+        const matchesGroupCat = cat === 'all' || groupCat === cat;
+        group.style.display = matchesGroupCat && hasVisibleCard ? 'block' : 'none';
+      });
+
+      if (emptyState) emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    }
+
+    searchInput?.addEventListener('input', filterExercises);
+    categorySelect?.addEventListener('change', filterExercises);
+  </script>
+</BaseLayout>

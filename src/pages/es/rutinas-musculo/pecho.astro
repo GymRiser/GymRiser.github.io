@@ -1,0 +1,224 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const routines = [
+  {
+    title: "Nuestra rutina de pecho más efectiva",
+    note: "El orden de los ejercicios se sale del habitual, ya que mezclamos ejercicios multiarticulares con ejercicios de aislamiento. El rango de repeticiones es amplio para trabajar la mayor cantidad de fibras musculares posibles.",
+    rows: [
+      ["Press Inclinado en Multipower o Press de Banca", "6 *", "15, 15, 8, 8, 6, 20"],
+      ["Aperturas de pecho en máquina", "4", "12, 12, 10, 8"],
+      ["Press en banco plano con mancuernas o Inclinado", "3", "10"],
+      ["Cruces en polea alta", "3", "15, 12, 12"],
+    ],
+    footnote: "* Las dos primeras series son de calentamiento. Los días que hagas press inclinado como primer ejercicio, realiza el press con mancuerna en banco plano; si haces press de banca, realiza el press con mancuerna en banco inclinado.",
+  },
+  {
+    title: "Rutina de pecho para volumen general",
+    note: "Tres variables cruciales para aumentar de tamaño: ejercicios compuestos (presses con barra y mancuernas y flexiones en paralelas), volumen elevado (17 series en total, incluidas 5 para los dos primeros ejercicios) y repeticiones entre 8 y 12. Las flexiones en paralelas con peso añadido se incluyen en este intervalo, ya que muchas personas superan las 12 repeticiones sin resistencia extra.",
+    rows: [
+      ["Press Inclinado", "5", "12, 10, 8, 6, 6"],
+      ["Press con mancuernas en banco plano", "5", "12, 10, 10, 8, 8"],
+      ["Aperturas en banco inclinado", "4", "12, 10, 8, 8"],
+      ["Fondos en paralelas con lastre", "3", "12, 10, 8"],
+    ],
+  },
+  {
+    title: "Rutina de pecho para hacer en casa",
+    note: "En casa solemos contar con un equipo de entrenamiento limitado. Con esta rutina solo necesitarás mancuernas y un banco ajustable.",
+    rows: [
+      ["Press con mancuernas en banco plano", "4", "20, 12, 10, 8"],
+      ["Aperturas en banco inclinado", "4", "20, 12, 12, 10"],
+      ["Flexiones en banco declinado", "4", "Al fallo"],
+    ],
+  },
+  {
+    title: "Rutina de pecho para principiantes",
+    note: "Si eres un completo principiante lo principal es que vayas desarrollando tu conexión músculo-mental. Para ello, las máquinas pueden ser muy útiles.",
+    rows: [
+      ["Press de pecho en máquina de discos", "4", "10, 10, 12, 12"],
+      ["Press Inclinado en máquina", "3", "10, 10, 10"],
+      ["Aperturas con mancuernas en banco plano", "3", "10, 10, 10"],
+    ],
+  },
+  {
+    title: "Rutina de pecho de 15 minutos",
+    note: "A veces tenemos poco tiempo para entrenar; reduciendo los tiempos de descanso al mínimo podremos realizar una buena rutina de pecho en tan solo 15 minutos.",
+    rows: [
+      ["Press Inclinado en Multipower", "3", "15, 10, 6"],
+      ["Press de banca en Multipower", "3", "15, 10, 6"],
+      ["Press Declinado en Multipower", "3", "15, 10, 6"],
+      ["Aperturas en máquina", "1", "50"],
+    ],
+    footnote: "No descansar más de 30 segundos entre series. 2 minutos entre ejercicios.",
+  },
+  {
+    title: "Rutina de pecho en serie gigante",
+    note: "El uso de series gigantes es una técnica que nos permite aumentar la intensidad del entrenamiento y además reducir el tiempo del mismo. Una serie gigante consiste en cuatro o más ejercicios realizados seguidos sin descanso: haz una serie de cada ejercicio sin descansar hasta el final; eso es una serie gigante.",
+    rows: [
+      ["Aperturas en banco inclinado", "4", "10, 10, 10, 10"],
+      ["Press de Banca", "4", "10, 10, 10, 10"],
+      ["Press declinado con mancuernas", "4", "10, 10, 10, 10"],
+      ["Aperturas en máquina", "4", "10, 10, 10, 10"],
+    ],
+    footnote: "Descansad tres minutos entre cada serie gigante.",
+  },
+  {
+    title: "Rutina de pecho de resistencia muscular",
+    note: "Aumentando el número de repeticiones y reduciendo el descanso entre series incidimos en la resistencia muscular de nuestros músculos. Aunque mucha gente utiliza este tipo de rutinas en época de definición, recuerda que la pérdida de grasa se produce fundamentalmente recortando y limpiando la dieta.",
+    rows: [
+      ["Press Inclinado con mancuernas", "5", "10, 12, 12, 15, 20"],
+      ["Aperturas con mancuernas", "4", "12, 12, 15, 15"],
+      ["Pullover con mancuernas", "4", "15, 15, 20, 20"],
+      ["Fondos en paralelas con lastre", "4", "10, 12, 15, 20"],
+    ],
+    footnote: "No descansar más de 45 segundos entre cada serie.",
+  },
+  {
+    title: "Rutina de pecho para fuerza",
+    note: "Reduciremos el número de repeticiones y entrenaremos muy pesado para enfatizar el desarrollo de la fuerza. También ganaremos volumen, pero en menor medida.",
+    rows: [
+      ["Press de Banca", "4", "8, 6, 4, 4"],
+      ["Press Inclinado con mancuernas", "4", "8, 6, 4, 4"],
+      ["Press de banca declinado", "3", "6, 6, 4"],
+      ["Aperturas con mancuernas", "3", "6, 6, 4"],
+    ],
+    footnote: "Descansa de 2 a 3 minutos entre series. No buscamos la congestión, buscamos obtener fuerza.",
+  },
+  {
+    title: "Rutina de congestión máxima",
+    note: "Si quieres llevar toda la sangre posible a tus músculos lo mejor es el uso de poleas, que añaden resistencia en todo el intervalo de recorrido del ejercicio, con una tensión constante.",
+    rows: [
+      ["Press de banca en Multipower", "4", "10, 10, 30, 30"],
+      ["Aperturas en polea, en banco plano", "4", "10, 10, 30, 30"],
+      ["Aperturas en polea, banco inclinado", "4", "10, 10, 30, 30"],
+    ],
+  },
+  {
+    title: "Rutina de pecho para pectoral inferior",
+    note: "Enfatizar una zona en concreto del pecho es difícil, ya que los músculos del mismo actúan como un «todo». Pero si quieres intentar enfatizar la parte inferior aquí tienes una rutina muy efectiva.",
+    rows: [
+      ["Press declinado en Multipower", "4", "12, 12, 10, 10"],
+      ["Cruces en polea baja", "4", "10, 10, 8, 8"],
+      ["Press con mancuernas en banco plano", "3", "10, 12, 15"],
+      ["Fondos en máquina de pecho", "3", "Hasta el fallo"],
+    ],
+  },
+  {
+    title: "Rutina de pecho para pectoral superior",
+    note: "Realizar rutinas con énfasis en pectoral superior también supondrá un mayor trabajo de los hombros. Descansa de vez en cuando de ejercicios inclinados para dar un respiro a tus deltoides.",
+    rows: [
+      ["Press Inclinado en Multipower", "5", "15, 12, 10, 6"],
+      ["Press Inclinado con mancuernas", "5", "10, 10, 10"],
+      ["Aperturas en banco inclinado", "4", "12, 10, 8"],
+      ["Flexiones de brazos con pies elevados", "3", "Al fallo"],
+    ],
+  },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas por músculo</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Rutinas de pecho y consejos de entrenamiento</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Las rutinas de pecho son las preferidas por el usuario medio del gimnasio: un pectoral desarrollado es la seña de identidad de un hombre grande y fuerte.
+        También las mujeres pueden obtener beneficios de ellas: aunque no se puede aumentar el volumen de la mama con entrenamiento, sí que se puede mejorar
+        la forma y la tonificación. Además, estas rutinas suelen incluir un movimiento básico muy aceptado como medida de la fuerza: el press de banca.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Cómo llevar al éxito tu rutina de pecho</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Las rutinas de pecho se pueden combinar prácticamente con cualquier músculo; el propio Arnold lo entrenaba con la espalda, aunque lo más normal es
+          entrenarla junto con el bíceps o algún músculo de pierna. Para los seguidores de las rutinas tirón-empujón, entrenar el pecho en la misma sesión con
+          el hombro y el tríceps puede ser muy efectivo.
+        </p>
+        <ul class="list">
+          <li><strong>La intensidad es clave:</strong> si quieres unos pectorales más grandes y llenos debes entrenar con mucha dureza. Utiliza el mayor peso posible con buena ejecución y concéntrate en activar todas las fibras musculares; aprieta en cada contracción como si el pecho fuera una esponja y quisieras extraer el agua.</li>
+          <li><strong>El estilo estricto es fundamental:</strong> el pecho necesita movimientos potentes y controlados. El control de la fase excéntrica (negativa) resulta esencial para atacar al mayor número de fibras, lo mismo que los movimientos explosivos (concéntricos) de subida, intentando usar el máximo peso posible.</li>
+          <li><strong>Realizar un buen calentamiento:</strong> pasa cinco o seis minutos en la máquina de andar o en la de escaleras para aumentar la temperatura corporal y empieza con poco peso en el primer ejercicio de press. Por ejemplo, si realizas un press con mancuernas de 45 kilos y 10 repeticiones, el calentamiento debe ser 20 kg x 12, 30 kg x 6 y 40 kg x 3. Las repeticiones son descendentes porque el calentamiento no debe agotar tu fuerza.</li>
+          <li><strong>Descanso:</strong> para las rutinas de esta página, si no se indica lo contrario, descansa de 1 minuto a 1 minuto 30 segundos entre series.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Introduce variaciones con nuestros <a href="/es/exercises/" style="color:var(--accent);">ejercicios de pecho</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Las rutinas</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Las columnas indican el número de series y las repeticiones por serie (por ejemplo <strong>12, 10, 8</strong> = tres series con repeticiones decrecientes).
+        </p>
+
+        {routines.map((routine) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{routine.title}</h3>
+            {routine.note && <p style="color:var(--muted);margin:0 0 0.75rem;max-width:75ch;">{routine.note}</p>}
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Repeticiones</th>
+                </tr>
+              </thead>
+              <tbody>
+                {routine.rows.map(([ex, sets, reps]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {routine.footnote && <p style="color:var(--muted);margin-top:0.5rem;">{routine.footnote}</p>}
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutinas de pecho especializadas</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Además de las rutinas aquí expuestas, estos son otros planes de entrenamiento para pecho. Al ser un músculo grande y que utiliza otros músculos
+          auxiliares, podremos entrenarlo más de una vez a la semana sin demasiado temor a caer en el sobreentrenamiento.
+        </p>
+        <ul class="list">
+          <li>Entrenamiento con fondos para pecho y tríceps de Arnold Schwarzenegger</li>
+          <li>Programa de pecho de volumen muscular con sistema de pirámide</li>
+          <li>Rutina de especialización de pecho</li>
+          <li>Rutina de pecho alternando ejercicios compuestos y de aislamiento</li>
+          <li>Rutina de pecho de dos días a la semana con técnica descanso-pausa</li>
+          <li>Rutina de pecho para pectoral superior, breve pero intensa</li>
+          <li>Rutina de pecho sin press de banca</li>
+          <li>Rutinas de pecho para principiantes</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Consejos avanzados para tu entrenamiento de pecho</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Si quieres dominar el arte de desarrollar el pecho, esta selección de temas te permitirá conocer a fondo cómo funciona el mecanismo de este grupo muscular.
+        </p>
+        <ul class="list">
+          <li>Anatomía del pecho y cómo entrenar tus puntos débiles</li>
+          <li>Ejercicios inclinados para un pecho más completo</li>
+          <li>Guía de entrenamiento de pecho para ganar más músculo</li>
+          <li>Guía para mejorar tu fuerza en el press de banca</li>
+          <li>Máquinas vs. pesos libres al entrenar el pecho</li>
+          <li>Press de banca: ¿más efectivo con mancuernas o con barra?</li>
+          <li>Utilizar mancuernas al entrenar el pecho</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Explora el catálogo interno: <a href="/es/exercises/" style="color:var(--accent);font-weight:700;">Ejercicios</a>,
+          <a href="/es/routines/" style="color:var(--accent);">Rutinas</a>,
+          <a href="/es/rutinas-objetivo/volumen" style="color:var(--accent);">Volumen</a>,
+          <a href="/es/rutinas-objetivo/definicion" style="color:var(--accent);">Definición</a> o
+          <a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

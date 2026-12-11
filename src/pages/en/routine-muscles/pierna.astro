@@ -1,0 +1,124 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const legTraining = [
+  "Anatomy of the hamstrings",
+  "Anatomy of the calves and soleus",
+  "Anatomy of the glutes and other hip muscles",
+  "Anatomy and training of the tibialis anterior",
+  "Benefits of hip thrust routines",
+  "How to warm up for your glute workout",
+  "How to build calf size",
+  "How to protect your knees in quad training",
+  "How to tone and build muscle in your calves",
+  "In the squat, eyes forward",
+  "Big calves… standing or seated raises?",
+  "Hamstring and tendon training guide",
+  "Best quad exercises",
+  "Myths in quad training",
+  "Muscles and anatomy of the quadriceps",
+  "Foot position on the leg press",
+  "Calf routines for aesthetic, toned pantorillas",
+  "Box squat: it's a matter of height",
+  "Squat and leg press, the best for your legs",
+  "Static lunges vs. walking lunges: which is more effective?",
+];
+
+const legRoutines = [
+  "How to build calf size",
+  "Train your hamstrings to the max",
+  "Train your legs in 15 minutes",
+  "Leg specialization routine",
+  "Jay Cutler's hamstring routine",
+  "Complete leg routine for muscle volume",
+  "Leg routine with a light day and a heavy day",
+  "Old-school squat leg routine",
+  "Double-split leg routine",
+  "Quad routines for specific goals",
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Muscle-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Leg routines and training</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        In this section we have several leg routines, the hardest workouts you can do in a weight room.
+        We have split the leg routines into two groups: on one side, those routines that work the whole leg —quads, hamstrings, glutes and calves—
+        and on the other, leg routines focused on a specific part of it. We will keep updating these sections with new training routines periodically.
+      </p>
+      <p style="color:var(--muted);max-width:75ch;">
+        When it comes to training legs some exercises are more effective than others: whether you are a man or a woman, whether you want muscle size or a toned body,
+        the exercises that should never be missing from your routine are <strong>squats</strong> and the <strong>Romanian deadlift</strong>.
+        Other very effective exercises are <strong>lunges</strong> or the <strong>leg press</strong>.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Why you must train legs to the max</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Leg exercises can get you results in half the time. If you want a top physique, do not forget the legs.
+        </p>
+        <ul class="list">
+          <li><strong>The canary syndrome:</strong> many gym-goers want arms, chest, shoulders and abs, but forget their legs thinking that running or cycling is enough.
+            Big mistake. Many women do the same: they want leaner legs and fear getting bulky, so they hammer the (useless) glute and abduction machines but skip the basic leg exercises.
+            Big mistake.</li>
+          <li><strong>Gaining muscle and losing fat:</strong> leg exercises make you gain muscle and lose fat. We all know the formula for muscle growth: you apply effort,
+            muscle fibers "tear" and your body rebuilds them bigger; for that magic to happen you need the right nutrients (protein and carbs) and certain hormones circulating in your blood —
+            growth hormone, testosterone and insulin after eating. In the anabolic state carbs fuel the muscles, not the fat cells, and protein is used as the bricks to build them.</li>
+          <li><strong>The biggest muscles in the body:</strong> legs are our support for any other exercise, and the biggest muscles in the body live there. When you squat you recruit far more
+            fiber than doing arms or chest, burning more energy and releasing more anabolic hormones. This effect does not stay in the legs: gaining muscle in the legs helps gain muscle
+            in the rest of the body.</li>
+          <li><strong>The squat is fundamental:</strong> the most basic exercise, the one that delivers the best results and the most forgotten. Bodybuilders and weightlifters squat at least
+            one and a half times their body weight. It is hard and takes time to learn: if you keep bad posture or try to lift too much weight you can seriously injure your back or knees.</li>
+          <li><strong>Train legs with the same frequency and intensity as the rest of the muscle groups:</strong> training them hard will give you better results in the upper body, since the body
+            tends to "compensate"; besides, exercises like the squat have a strong general anabolic effect on the whole body.</li>
+        </ul>
+        <p style="color:var(--muted);max-width:75ch;margin-top:0.75rem;">
+          <strong>Never skip leg day again.</strong>
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Key leg exercises</h2>
+        <ul class="list">
+          <li><strong>Squat:</strong> the main exercise for quads, glutes and overall mass. Learn the technique properly before adding weight.</li>
+          <li><strong>Romanian deadlift:</strong> the best complement for hamstrings.</li>
+          <li><strong>Lunges:</strong> unilateral leg work with great hypertrophy potential.</li>
+          <li><strong>Leg press:</strong> heavy loading with lower technical demand to complete your volume.</li>
+          <li><strong>Calves and tibialis anterior:</strong> do not neglect them: standing and seated raises, plus the work on the front of the lower leg.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Check the exercises in the internal catalog: <a href="/en/exercises/" style="color:var(--accent);font-weight:700;">Exercises</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Leg training guides</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Anatomy and training guides for each area of the leg:
+        </p>
+        <ul class="list">
+          {legTraining.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Leg routines</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Complete leg routines and routines focused on specific areas:
+        </p>
+        <ul class="list">
+          {legRoutines.map((item) => <li>{item}</li>)}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/routines/hombres/" style="color:var(--accent);">Men</a>,
+          <a href="/en/routines/mujeres/" style="color:var(--accent);">Women</a>,
+          <a href="/en/routine-goals/volumen/" style="color:var(--accent);">Bulking</a> or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

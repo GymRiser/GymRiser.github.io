@@ -1,0 +1,400 @@
+:root {
+  --bg: #0b0d10;
+  --surface: #141821;
+  --surface-2: #1b2130;
+  --text: #e8edf7;
+  --muted: #a9b3c9;
+  --accent: #f2b705;
+  --accent-2: #ff7a18;
+  --border: #2a3245;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  background: radial-gradient(circle at top right, rgba(242,183,5,0.12), transparent 30%), var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.container {
+  width: min(1120px, 92vw);
+  margin: 0 auto;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(11,13,16,0.85);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0;
+}
+
+.brand {
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.06em;
+  font-size: 2rem;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.brand-logo { display: block; width: 34px; height: 34px; }
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.nav a {
+  color: var(--muted);
+}
+.nav a:hover { color: var(--text); }
+.nav-dd { position: relative; }
+.nav-dd-btn {
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+}
+.nav-dd-btn:hover { color: var(--text); }
+.nav-dd-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 300px;
+  max-height: min(70vh, 560px);
+  overflow: auto;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem;
+  margin-top: 10px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  z-index: 50;
+}
+.nav-dd.is-open .nav-dd-menu { display: block; }
+.nav-dd-menu a {
+  display: block;
+  padding: 0.35rem 0.25rem;
+  border-radius: 8px;
+}
+.nav-dd-menu a:hover {
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+}
+.nav-dd-title {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0.35rem 0;
+}
+.nav-dd-sep { height: 1px; background: var(--border); margin: 0.55rem 0; }
+
+/* Acciones de cabecera: idioma + hamburguesa (móvil) */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.nav-burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 42px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.nav-burger span {
+  display: block;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--text);
+  transition: transform 0.25s ease, opacity 0.2s ease;
+}
+.nav-backdrop { display: none; }
+
+/* Selector de idioma tradicional (submenú) */
+.lang-dd-btn {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 0.5rem 0.85rem;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-weight: 600;
+}
+.lang-dd-btn:hover { border-color: var(--accent); }
+.lang-ico { font-size: 0.95rem; line-height: 1; }
+.lang-caret { font-size: 0.75rem; color: var(--muted); }
+.lang-dd-menu {
+  left: auto;
+  right: 0;
+  min-width: 190px;
+  padding: 0.6rem;
+}
+.lang-opt {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.6rem !important;
+  border-radius: 8px;
+  color: var(--muted);
+  cursor: pointer;
+  font-weight: 600;
+}
+a.lang-opt:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+.lang-opt.is-active {
+  color: var(--accent);
+  background: rgba(242,183,5,0.1);
+}
+.lang-check { color: var(--accent); }
+
+.hero {
+  padding: 5rem 0 3rem;
+}
+
+.eyebrow {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.hero h1, h2, h3 {
+  font-family: "Bebas Neue", sans-serif;
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+}
+
+.hero h1 {
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  margin: 0.4rem 0 1rem;
+  max-width: 10ch;
+}
+
+.hero p {
+  max-width: 65ch;
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.section {
+  padding: 2rem 0 3rem;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), transparent), var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 1.25rem;
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: 0.8rem;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.card h3 {
+  font-size: 2rem;
+  margin: 0 0 0.5rem;
+}
+
+.card p, .card li {
+  color: var(--muted);
+}
+
+.list {
+  padding-left: 1.1rem;
+}
+
+.content-block {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.content-block h3 {
+  font-size: 2rem;
+  margin-top: 0;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+  padding: 2rem 0 2.5rem;
+  color: var(--muted);
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 2.5rem;
+}
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.06em;
+  font-size: 1.7rem;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+}
+.footer-about p { max-width: 62ch; font-size: 0.97rem; }
+.footer-tag {
+  color: var(--accent);
+  font-weight: 700;
+  margin-top: 0.8rem;
+}
+.footer-contact h4 {
+  color: var(--text);
+  font-family: "Bebas Neue", sans-serif;
+  letter-spacing: 0.06em;
+  font-size: 1.3rem;
+  margin: 0 0 0.7rem;
+}
+.footer-contact p { margin: 0.35rem 0; font-size: 0.97rem; }
+.footer-label { color: var(--text); font-weight: 600; margin-right: 0.25rem; }
+.footer-created strong { color: var(--text); }
+.footer-contact a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.footer-contact a:hover { color: var(--accent-2); }
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  font-size: 0.9rem;
+}
+.footer-bottom p { margin: 0; }
+
+@media (max-width: 720px) {
+  .hero { padding-top: 3.5rem; }
+  .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+  .lang-dd-menu { right: auto; left: 0; }
+
+  /* Menú móvil: hamburguesa + panel lateral */
+  .nav-wrap { flex-direction: row; align-items: center; justify-content: space-between; }
+  .nav-burger { display: flex; }
+
+  .nav {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(84vw, 330px);
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.15rem;
+    padding: 5.25rem 1.25rem 2rem;
+    overflow-y: auto;
+    background: var(--surface);
+    border-left: 1px solid var(--border);
+    box-shadow: -18px 0 40px rgba(0, 0, 0, 0.45);
+    z-index: 60;
+    transform: translateX(105%);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s;
+  }
+  html.nav-open .nav { transform: translateX(0); visibility: visible; }
+
+  .nav a,
+  .nav-dd-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.65rem 0.25rem;
+    font-size: 1.03rem;
+  }
+  .nav-dd { width: 100%; }
+  .nav-dd-menu {
+    position: static;
+    display: none;
+    min-width: 0;
+    max-height: none;
+    background: transparent;
+    border: 0;
+    border-left: 2px solid var(--border);
+    border-radius: 0;
+    box-shadow: none;
+    margin: 0 0 0.4rem;
+    padding: 0.2rem 0.5rem 0.5rem;
+    overflow: visible;
+  }
+  .nav-dd.is-open .nav-dd-menu { display: block; }
+
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s;
+    z-index: 55;
+  }
+  html.nav-open .nav-backdrop { opacity: 1; visibility: visible; }
+  html.nav-open .site-header { z-index: 61; }
+  html.nav-open { overflow: hidden; }
+
+  .brand { font-size: 1.6rem; }
+  .brand-logo { width: 28px; height: 28px; }
+  .lang-dd-btn { padding: 0.45rem 0.7rem; }
+  .lang-current { max-width: 7.5ch; overflow: hidden; text-overflow: ellipsis; }
+}

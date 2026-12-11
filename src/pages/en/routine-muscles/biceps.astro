@@ -1,0 +1,198 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const routines = [
+  {
+    title: "Biceps routine for muscle size",
+    note: "Basic exercises, heavy loads and high training volume: the keys to bulking. If you are advanced and know the secrets of training at maximum intensity you can drop one set from each exercise.",
+    rows: [
+      ["Standing Straight Bar Curl", "4", "6, 8, 10, 12"],
+      ["EZ Bar Preacher Curl", "4", "6, 8, 10, 12"],
+      ["Incline Dumbbell Curl", "3", "8, 8, 10"],
+      ["High Cable Curl", "3", "8, 10, 12"],
+    ],
+  },
+  {
+    title: "Biceps routine for beginners",
+    note: "Easy-to-perform exercises with quick results: the best choice for beginners.",
+    rows: [
+      ["Standing EZ Bar Curl", "3", "10, 12, 12"],
+      ["Standing Dumbbell Curl", "3", "10, 10, 10"],
+      ["Biceps Machine Curl", "3", "10, 10, 10"],
+    ],
+  },
+  {
+    title: "Biceps routine at home",
+    note: "A barbell and two dumbbells are all you need to smash your biceps at home.",
+    rows: [
+      ["Standing Dumbbell Curl", "4", "10, 12, 12, 20"],
+      ["Curl «21» *", "4", "21"],
+      ["Concentration Curl", "4", "12, 12, 15, 20"],
+    ],
+    footnote: "* Do seven reps per set of only the lower half of the range, followed by seven reps of the upper half of the range, finishing with seven full reps.",
+  },
+  {
+    title: "15-minute biceps routine",
+    note: "Short on time? Minimize recovery time and get home fast with a huge pump.",
+    rows: [
+      ["Low Cable Curl", "3", "6, 10, 15"],
+      ["High Cable Curl", "3", "6, 10, 15"],
+      ["Concentration Curl", "3", "6, 10, 15"],
+    ],
+    footnote: "Rest no more than 30 seconds between sets.",
+  },
+  {
+    title: "Routine prioritizing the outer head of the biceps (peak)",
+    note: "We know the so-called «peak» is mostly genetics. But if it runs in your genes, this routine can optimize the results.",
+    rows: [
+      ["Standing Close-Grip Barbell Curl", "4", "10, 10, 12, 12"],
+      ["Incline Dumbbell Curl", "4", "8, 8, 10, 10"],
+      ["Alternating Hammer Curl", "4", "10, 12, 15, 15"],
+      ["Low Cable Curl", "3", "10, 10, 12"],
+    ],
+  },
+  {
+    title: "Routine prioritizing the short head of the biceps",
+    note: "A selection of exercises that emphasize the short head of the biceps without neglecting overall biceps development.",
+    rows: [
+      ["Dumbbell Preacher Curl", "4", "6, 10, 12, 15"],
+      ["EZ Bar Preacher Curl", "3", "10, 10, 10"],
+      ["Standing Dumbbell Curl", "3", "8, 10, 12"],
+      ["Wide-Grip Barbell Curl", "3", "8, 10, 12"],
+    ],
+  },
+  {
+    title: "Biceps giant set training",
+    note: "If you really want to suffer, try this giant set: your biceps will burn by the time you finish the fourth exercise. Even so, it is not suitable as a routine habit. A giant set consists of four or more exercises performed without rest, as a way to increase training intensity.",
+    rows: [
+      ["Standing Straight Bar Curl", "4", "10, 10, 10, 10"],
+      ["EZ Bar Preacher Curl", "4", "10, 10, 10, 10"],
+      ["Incline Dumbbell Curl", "4", "10, 10, 10, 10"],
+      ["Standing Dumbbell Curl", "4", "10, 10, 10, 10"],
+    ],
+    footnote: "Rest at least 3 minutes between each giant set.",
+  },
+  {
+    title: "Biceps routine for strength",
+    note: "Heavy weight, basic exercises and longer recovery: there are no more secrets to increasing your biceps strength.",
+    rows: [
+      ["Standing EZ Bar Curl", "4", "4, 4, 6, 8"],
+      ["Drag Curl with Barbell", "4", "4, 4, 6, 8"],
+      ["Alternating Hammer Curl", "4", "6, 6, 8"],
+    ],
+    footnote: "Two to three minutes of rest between sets.",
+  },
+  {
+    title: "Biceps routine for cutting",
+    note: "Lighter weights and a few extra calories burned, since we assume you are fully on top of your cutting diet: true definition comes from the diet, not from the way you train.",
+    rows: [
+      ["Seated Alternating Dumbbell Curl", "5", "10, 12, 12, 15, 20"],
+      ["EZ Bar Preacher Curl", "4", "12, 12, 15, 15"],
+      ["Dumbbell Curl «21» *", "4", "21"],
+    ],
+    footnote: "Rest no more than 30 to 45 seconds between sets. * Seven reps of only the lower half of the range, seven of the upper half and seven full reps.",
+  },
+  {
+    title: "Biceps super-pump routine",
+    note: "Useful for breaking a plateau. If the giant set felt too easy, try sets with longer rep ranges. Pump guaranteed, although this does not always mean growth: you decide.",
+    rows: [
+      ["Standing Straight Bar Curl", "3", "10, 10, 30, 30"],
+      ["Low Cable Curl", "3", "10, 10, 30, 30"],
+      ["Hammer Curl", "3", "10, 10, 30, 30"],
+    ],
+    footnote: "Do not rest more than 30 seconds between sets.",
+  },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Muscle-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Biceps routines and training tips</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        The biceps is a fairly simple muscle, but it leaves some room for emphasizing training on one of its two heads. You can train it on the same day as its
+        antagonist muscle, the triceps, or combined with any other muscle such as the chest or the back.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Tips to make your biceps routines a success</h2>
+        <ul class="list">
+          <li><strong>Basic exercises first:</strong> there is only one main type of exercise for the biceps, the curl, where the elbow stays fixed against the resistance. Since virtually all biceps exercises are single-joint movements, do first those that let you lift the most weight (the barbell and dumbbell curl), then move on to exercises like the preacher curl and concentration curl — with the upper arms stabilized for greater isolation — and leave cable and machine curls for the end.</li>
+          <li><strong>Avoid overtraining:</strong> it is a small muscle, but many people tend to overtrain it, doing more sets and reps than for large muscles like the chest, back or quadriceps. Keep in mind that it is also stimulated during back training and is an auxiliary muscle when training chest and shoulders.</li>
+          <li><strong>Forearms at the end of the workout:</strong> being the smaller of the two muscle groups, they should be trained after the biceps, usually in the same workout due to the anatomical proximity of both areas.</li>
+          <li><strong>Vary your workouts:</strong> by manipulating set and rep ranges you can focus more on strength or on muscle volume, or even a mix of both. For example, instead of pyramid-down sets with more reps, you can do them ascending, starting with higher reps.</li>
+          <li><strong>Rest:</strong> the workouts on this page do not include warm-up sets. Unless stated otherwise, rest 60 to 90 seconds between sets.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Add variety with our <a href="/en/exercises/" style="color:var(--accent);">biceps exercises</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">The routines</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          The columns show the number of sets and the reps per set (e.g. <strong>12, 10, 8</strong> = three sets with decreasing reps).
+        </p>
+
+        {routines.map((routine) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{routine.title}</h3>
+            {routine.note && <p style="color:var(--muted);margin:0 0 0.75rem;max-width:75ch;">{routine.note}</p>}
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Exercise</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Sets</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Reps</th>
+                </tr>
+              </thead>
+              <tbody>
+                {routine.rows.map(([ex, sets, reps]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {routine.footnote && <p style="color:var(--muted);margin-top:0.5rem;">{routine.footnote}</p>}
+          </div>
+        ))}
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">How to train biceps and forearms</h2>
+        <ul class="list">
+          <li>Anatomy and muscles of the biceps and forearm</li>
+          <li>Bigger biceps in six phases</li>
+          <li>Tips to increase your biceps</li>
+          <li>Get big arms by leaving out the brachialis</li>
+          <li>Shared arm flexion</li>
+          <li>Wrist position in the biceps curl</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Specialized biceps and forearm routines</h2>
+        <ul class="list">
+          <li>Biceps training for bodybuilders</li>
+          <li>Lee Haney's arm training program, the 8-time Mr. Olympia</li>
+          <li>10-minute forearm routine</li>
+          <li>Strict-form biceps routine</li>
+          <li>Negative-rep routine to build the biceps</li>
+          <li>Arm specialization routine with antagonist sets</li>
+          <li>Routine to build your arms</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/exercises/" style="color:var(--accent);font-weight:700;">Exercises</a>,
+          <a href="/en/routines/" style="color:var(--accent);">Routines</a>,
+          <a href="/en/routine-goals/volumen" style="color:var(--accent);">Bulking</a>,
+          <a href="/en/routine-muscles/triceps" style="color:var(--accent);">Triceps</a> or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

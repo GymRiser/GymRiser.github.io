@@ -1,0 +1,160 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const dia1: [string, string, string][] = [
+  ["Sentadilla con barra", "2-3-3-4", "15-12-15-12"],
+  ["Remo con barra", "2-3-3-4", "15-12-15-12"],
+  ["Press en banco inclinado", "2-3-3-4", "15-12-15-12"],
+  ["Press militar", "2-3-3-4", "15-12-15-12"],
+  ["Curl de bíceps con barra", "2-3-3-4", "15-12-15-12"],
+  ["Jalones de tríceps en polea", "2-3-3-4", "15-12-15-12"],
+  ["Elevación de talones de pie", "2-3-3-4", "15-20-20-20"],
+  ["Encogimientos abdominales", "2-3-3-3", "15-15-20-20"],
+];
+
+const dia3: [string, string, string][] = [
+  ["Prensa", "2-3-3-4", "15-12-15-12"],
+  ["Remo sentado en polea (remo Gironda)", "2-3-3-4", "15-12-15-12"],
+  ["Press de banca con barra", "2-3-3-4", "15-12-15-12"],
+  ["Remo con barra de pie", "2-3-3-4", "5-12-15-12"],
+  ["Curl de bíceps Scott", "2-3-3-4", "15-12-15-12"],
+  ["Patada trasera de tríceps", "2-3-3-4", "15-12-15-12"],
+  ["Encogimientos abdominales", "2-3-3-3", "15-15-20-20"],
+];
+
+const dia5: [string, string, string][] = [
+  ["Extensión de piernas", "2-3-3-4", "15-12-15-12"],
+  ["Flexión femoral acostado", "2-3-3-4", "15-12-15-12"],
+  ["Jalones frontales con agarre abierto", "2-3-3-4", "15-12-15-12"],
+  ["Aperturas con mancuernas", "2-3-3-4", "15-12-15-12"],
+  ["Elevaciones laterales", "2-3-3-4", "15-12-15-12"],
+  ["Curl bíceps banco inclinado con mancuernas", "2-3-3-4", "15-12-15-12"],
+  ["Extensión de tríceps", "2-3-3-3", "15-20-20-20"],
+  ["Elevación de talones de pie", "2-3-3-3", "15-20-20-20"],
+  ["Encogimientos abdominales", "2-3-3-3", "15-15-20-20"],
+];
+
+const th = "text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);";
+const td = "padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);";
+const tbl = "width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;";
+const serieStyle = `${td}white-space:nowrap;color:var(--accent);font-weight:700;`;
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas por objetivo</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Rutinas de pesas para principiantes</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Como principiante debes asistir al gimnasio <strong>solo tres veces por semana</strong> durante los primeros dos o tres meses:
+        no hay mejor camino al fracaso que asistir todos los días.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">La alimentación es la base</h2>
+        <ul class="list">
+          <li>Cualquiera puede entrenar duro una hora y media 3 o 4 veces por semana; la alimentación significa hasta un <strong>80%</strong> de los resultados.</li>
+          <li>Eventualmente tendrás que comer <strong>5 veces al día</strong> y olvidarte de los hábitos alimenticios habituales.</li>
+          <li>Ningún suplemento por sí solo te ayudará si no va ligado a un programa de entrenamiento y nutrición bien diseñado.</li>
+          <li>Las rutinas full body han demostrado una efectividad superior para ganar masa muscular que las divididas en principiantes.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutina para principiantes 100% efectiva</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Consigue rápido y seguro una base de fuerza y masa muscular. A medida que progresas, los ejercicios pasan de los movimientos
+          más complejos (más músculos y articulaciones) a los más simples. Clave: <strong>principio de sobrecarga</strong>.
+        </p>
+        <ul class="list">
+          <li>Si en el primer mes haces <strong>menos de 15 repeticiones</strong>, el kilaje es excesivo y hay que rebajarlo.</li>
+          <li>Si <strong>superas</strong> ese número, los pesos son demasiado bajos.</li>
+          <li>Los kilajes deben empezar a incrementarse casi de inmediato durante el primer mes, aunque las repeticiones sean las mismas.</li>
+          <li>No importa tanto el peso como el <strong>estilo estricto</strong> al realizar el ejercicio.</li>
+        </ul>
+
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <h3 style="margin-bottom:0.5rem;">Día 1 · Pesas</h3>
+          <table style={tbl}>
+            <thead><tr><th style={th}>Ejercicio</th><th style={th}>Series</th><th style={th}>Reps</th></tr></thead>
+            <tbody>
+              {dia1.map(([e, s, r]) => (
+                <tr><td style={td}>{e}</td><td style={serieStyle}>{s}</td><td style={`${td}white-space:nowrap;`}>{r}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-block" style="margin-top:1rem;">
+          <h3 style="margin-top:0;">Día 2 · Aerobios</h3>
+          <p style="color:var(--muted);max-width:75ch;margin:0;">
+            De <strong>30 a 60 minutos</strong> en una bicicleta estática, trabajando entre el <strong>65% y el 85%</strong> de tus pulsaciones máximas.
+          </p>
+        </div>
+
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <h3 style="margin-bottom:0.5rem;">Día 3 · Pesas</h3>
+          <table style={tbl}>
+            <thead><tr><th style={th}>Ejercicio</th><th style={th}>Series</th><th style={th}>Reps</th></tr></thead>
+            <tbody>
+              {dia3.map(([e, s, r]) => (
+                <tr><td style={td}>{e}</td><td style={serieStyle}>{s}</td><td style={`${td}white-space:nowrap;`}>{r}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-block" style="margin-top:1rem;">
+          <h3 style="margin-top:0;">Día 4 · Aerobios</h3>
+          <p style="color:var(--muted);max-width:75ch;margin:0;">
+            <strong>45 minutos</strong> en bicicleta estática, trabajando al <strong>85%</strong> de tus pulsaciones máximas.
+          </p>
+        </div>
+
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <h3 style="margin-bottom:0.5rem;">Día 5 · Pesas</h3>
+          <table style={tbl}>
+            <thead><tr><th style={th}>Ejercicio</th><th style={th}>Series</th><th style={th}>Reps</th></tr></thead>
+            <tbody>
+              {dia5.map(([e, s, r]) => (
+                <tr><td style={td}>{e}</td><td style={serieStyle}>{s}</td><td style={`${td}white-space:nowrap;`}>{r}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="list" style="margin-top:1rem;">
+          <li>Descansa lo mínimo posible (<strong>entre 30 y 45 segundos</strong>) entre series y ejercicios.</li>
+          <li>Todos los entrenamientos con pesas deben comenzar con <strong>10 minutos de calentamiento</strong> de bicicleta estática.</li>
+          <li>Pulsaciones máximas para el trabajo aeróbico: <strong>220 – tu edad</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Otras rutinas para principiantes</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          No hay un método universal para principiantes: elige la rutina que mejor se adapte a tus necesidades y horarios
+          y <strong>modifícala como máximo cada 8 semanas</strong>.
+        </p>
+        <ul class="list">
+          <li>Dos rutinas de pesas para principiantes (PDF)</li>
+          <li>Entrenamiento de pesas en circuito</li>
+          <li>Guía de gimnasio y musculación para principiantes</li>
+          <li>Programa de ejercicio intensivo para principiantes</li>
+          <li>Programa para principiantes de volumen</li>
+          <li>Rutina de cuerpo completo para recuperar la forma</li>
+          <li>Primeros tres meses en el gimnasio</li>
+          <li>Rutina de mantenimiento</li>
+          <li>Rutina de volumen progresiva de 4 días</li>
+          <li>Rutina para principiantes ABAB y rutina de cinco semanas</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Explora el catálogo interno: <a href="/es/routines/" style="color:var(--accent);font-weight:700;">Rutinas</a>,
+          <a href="/es/rutinas-objetivo/full-body/" style="color:var(--accent);">Full Body</a>,
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a> o
+          <a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

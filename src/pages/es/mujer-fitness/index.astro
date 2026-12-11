@@ -1,0 +1,531 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const frecuencias = [
+  ["1 sesión/semana", "Mejor que no entrenar nada. Suficiente para deportistas que ya se entrenan y buen inicio para principiantes con poco tiempo. Sin problemas de recuperación."],
+  ["2 sesiones/semana", "Un buen mínimo. Separa las sesiones lo máximo posible (p. ej. lunes y jueves) o, como mínimo, respeta el patrón de un día de entrenamiento y otro de descanso."],
+  ["3 sesiones/semana", "Objetivo recomendado tras uno o dos meses. Equilibra la semana (lunes, miércoles y viernes, o martes, jueves y sábado); evita tres días seguidos y cuatro de descanso."],
+  ["4 sesiones/semana", "Estrategia avanzada, no para principiantes. Si haces dos sesiones seguidas, asegúrate de que una se centra en el tren superior y la otra en el inferior."],
+  ["Más de 4 sesiones/semana", "No recomendado. El sobreentrenamiento daña más que no entrenar lo suficiente; solo los deportistas de alto nivel sacan provecho de más de cuatro."],
+];
+
+const series = [
+  ["Músculos más importantes (cuádriceps, isquiotibiales, glúteos)", "2–3 series", "3–4 series", "5–6 series"],
+  ["Musculatura compleja (espalda, hombros, abdominales)", "1–2 series", "2–3 series", "3–4 series"],
+  ["Músculos menos importantes (pecho, bíceps, tríceps, antebrazos, gemelos)", "1 serie", "1–2 series", "1–3 series"],
+];
+
+const duracion = [
+  "Si eres principiante, lo ideal es una sesión de 15 a 20 minutos.",
+  "Después de uno o dos meses de entrenamiento, prueba con 20 a 30 minutos.",
+  "Después de seis meses de entrenamiento, entre 30 y 45 minutos deberían bastar.",
+  "Una buena sesión de pesas dura como mínimo 30 minutos y como máximo 45; si pasas de una hora, es señal de que el esfuerzo no es lo bastante intenso.",
+  "No te saltes entrenamientos: un entrenamiento breve es mucho mejor que no hacer nada, y la regularidad es crucial.",
+];
+
+const ordenSesion = [
+  "Las seis regiones corporales: piernas (cuádriceps, isquiotibiales, glúteos y gemelos), abdomen, espalda, región pectoral, brazos (bíceps y tríceps) y hombros.",
+  "Aprovecha el trabajo indirecto: el press de pecho recluta tríceps y hombro anterior; el jalón al pecho y el remo movilizan bíceps y hombro posterior. Puedes reducir o saltarte ejercicios directos de brazos y hombros.",
+  "Nunca entrenes los brazos antes que la espalda o el pecho: los bíceps y tríceps quedarían demasiado cansados para manejar la carga necesaria. Entrena los brazos al final de la sesión, o no los entrenes.",
+  "Con las piernas pasa lo mismo: empezar por los gemelos reduce la fuerza para los ejercicios básicos, y la estimulación indirecta de los cuádriceps e isquiotibiales ya cubre buena parte del trabajo.",
+  "Tu programa tiene que reflejar tus metas: si priorizas glúteos y piernas, invierte más tiempo en el tren inferior, pero sin descuidar ninguna zona.",
+  "Céntrate en tus zonas débiles al principio de la semana y aplica el principio de rotación: no empieces cada sesión por la misma parte del cuerpo.",
+];
+
+const gluteos = [
+  ["Puente de glúteos", "Boca arriba, rodillas flexionadas y pies en el suelo; eleva las caderas hasta formar una línea recta de hombros a rodillas y baja lentamente.", "Empuja con los talones y mantén la contracción 2–3 segundos arriba. Ideal como activación o calentamiento."],
+  ["Sentadilla profunda", "Pies a la altura de los hombros; baja el cuerpo hasta que los glúteos se acerquen al suelo con la espalda recta y el peso en los talones.", "Abre ligeramente las rodillas hacia fuera para que no colapsen; si falla el equilibrio, apoya los talones en una placa de peso."],
+  ["Hip thrust", "Espalda alta apoyada en un banco y barra sobre las caderas; empuja hacia arriba contrayendo los glúteos, mirada al frente.", "Detén un segundo la parte alta para maximizar la contracción y no arquees la zona lumbar."],
+  ["Peso muerto rumano", "Con barra o mancuernas, baja el peso controladamente llevando las caderas hacia atrás y las rodillas ligeramente flexionadas.", "Empuja las caderas atrás, no bajes el torso, y mantén el peso cerca del cuerpo para proteger la espalda baja."],
+  ["Zancadas con peso", "Da un paso adelante con mancuernas y baja hasta que ambas rodillas formen un ángulo de 90°; alterna las piernas.", "No dejes que la rodilla delantera sobrepase los dedos; empuja con el talón para activar más los glúteos."],
+  ["Sentadilla búlgara", "Empeine de un pie apoyado en un banco detrás de ti; baja hasta que la rodilla trasera casi toque el suelo con una mancuerna en cada mano.", "Que la pierna delantera soporte la mayor parte del peso y ajusta la altura del banco a tu flexibilidad."],
+  ["Step-up con peso", "Sube a un banco o plataforma con una pierna sosteniendo mancuernas y baja controlado, alternando.", "No te impulses con la pierna trasera: el esfuerzo debe venir de la pierna que está en el banco."],
+  ["Peso muerto sumo", "Pies más separados de lo normal y dedos hacia afuera; baja la barra con la espalda recta y las rodillas alineadas.", "Hombros por encima de la barra y torso recto; practica primero con pesos ligeros para dominar la técnica."],
+  ["Good morning (buenos días con barra)", "Barra sobre los trapecios; inclina el torso hacia adelante desde las caderas con la espalda recta hasta sentir estiramiento en glúteos e isquiotibiales.", "Empieza con poco peso y evita arquear la espalda; vuelve a la posición inicial apretando los glúteos."],
+  ["Kickbacks en máquina o con polea", "Correa baja en el tobillo; empuja la pierna hacia atrás enfocándote en la contracción del glúteo y regresa lentamente.", "Torso erguido, sin balanceos, y movimiento lento y deliberado. Perfecto para activar antes de ejercicios compuestos."],
+];
+
+const erroresGluteos = [
+  "No activar los glúteos antes del entrenamiento: si están «apagados» tras horas sentada, cuádriceps y espalda baja asumen el trabajo. Activa con puentes, clam shells o kickbacks con bandas.",
+  "Usar demasiado peso demasiado pronto: afecta la técnica, desvía el esfuerzo a músculos secundarios y aumenta el riesgo de lesión. Domina la técnica antes de subir carga.",
+  "Rango de movimiento limitado: sentadillas poco profundas o hip thrust sin extender del todo las caderas reducen la activación. Baja hasta que las caderas estén al menos al nivel de las rodillas.",
+  "Sobrecargar cuádriceps o espalda baja por mala ejecución: empuja desde los talones y mantén la espalda recta.",
+  "Falta de variación: alterna compuestos (sentadilla, peso muerto) con aislados (kickbacks, puentes) y cambia la posición de los pies o las herramientas.",
+  "No equilibrar ambos lados: incorpora trabajo unilateral como la sentadilla búlgara o las zancadas.",
+  "Ignorar la respiración: exhala en la fase más difícil (al subir) e inhala al volver a la posición inicial.",
+  "No dejar de 48 horas entre sesiones intensas de glúteos: sin recuperación suficiente hay sobreentrenamiento y más riesgo de lesiones.",
+];
+
+const consejosGluteos = [
+  "Frecuencia de 2 a 3 veces por semana, alternando días para permitir la recuperación; en rutinas de cuerpo completo, prioriza los glúteos al inicio de la sesión.",
+  "Equilibra compuestos (sentadillas, peso muerto) con aislados (kickbacks, puentes) para maximizar el impacto y corregir desequilibrios.",
+  "Progresión gradual: aumenta peso, repeticiones o dificultad de forma progresiva (bandas, pies elevados en el puente).",
+  "Prioriza la técnica sobre la cantidad de peso: usa un espejo o graba tus ejercicios para revisar la postura.",
+  "Activación previa (clam shells, puente de glúteos) antes de los ejercicios compuestos.",
+  "Descanso y alimentación rica en proteínas para que los músculos se reparen y crezcan.",
+  "Lleva un registro de repeticiones, series y pesos para ajustar la rutina y mantener la motivación.",
+  "Más allá del gimnasio: sube escaleras, camina en pendiente y carga objetos con conciencia de activación de los glúteos.",
+];
+
+const beneficiosGluteos = [
+  "Estabilidad y postura: glúteos fuertes mantienen una postura adecuada y evitan problemas como el dolor lumbar.",
+  "Rendimiento deportivo: de correr más rápido a levantar más peso, los glúteos son esenciales en cualquier actividad atlética.",
+  "Prevención de lesiones: fascitis plantar, problemas de rodilla o esguinces de tobillo pueden originarse por glúteos débiles.",
+  "Fuerza funcional: subir escaleras, cargar bolsas pesadas o mantener el equilibrio se vuelve más fácil.",
+  "Mejora del metabolismo: siendo uno de los grupos más grandes del cuerpo, entrenarlos con compuestos quema más calorías incluso en reposo.",
+  "Estética y confianza: una apariencia más tonificada y firme mejora la percepción de uno mismo.",
+];
+
+const beneficiosCombo = [
+  "Tonificación sin volumen excesivo: la fuerza define y moldea el cuerpo sin que te veas «grande».",
+  "Reducción efectiva de grasa corporal: el cardio quema en el momento y las pesas aceleran el metabolismo incluso en reposo.",
+  "Prevención de celulitis y flacidez: una musculatura firme mejora notablemente la apariencia corporal.",
+  "Más energía, mejor humor y mayor confianza: los entrenamientos liberan endorfinas.",
+  "Mejora de la postura y del bienestar hormonal, algo clave en etapas como la menopausia.",
+  "Alternar disciplinas rompe la rutina y permite adaptar el entrenamiento a cada momento del mes según el ciclo hormonal.",
+];
+
+const ordenCardio = [
+  "Si tu prioridad es ganar músculo o tonificar: comienza con pesas, cuando tienes más energía y puedes enfocarte en los ejercicios que moldean el cuerpo.",
+  "Si quieres bajar de peso rápidamente: puedes iniciar con cardio o incluirlo como parte principal, siempre acompañado de fuerza para evitar perder masa muscular.",
+  "Si buscas equilibrio y salud general: alterna o varía según el día; lo ideal es hacer al menos 3 días por semana algo de fuerza.",
+];
+
+const tiposCardio = [
+  "Cardio de baja intensidad (LISS): caminar rápido, bicicleta estática o elíptica suave. Ideal para principiantes, días de menor energía o recuperación activa; quema grasa sin agotar al cuerpo.",
+  "Cardio de alta intensidad (HIIT): intervalos de sprint, saltos, burpees o escaleras. Requiere menos tiempo (15–20 minutos), quema muchas calorías y acelera la pérdida de grasa.",
+  "Alternar ambos estilos es lo más eficaz: HIIT cuando tienes energía y cardio suave al aire libre en los días más flojos.",
+];
+
+const frecuenciaCardio = [
+  ["Tonificar y perder grasa", "3 días de fuerza + 2 días de cardio (uno intenso y otro suave)"],
+  ["Ganar músculo", "4 días de pesas + 1 día de cardio suave o movilidad"],
+  ["Mantenerte en forma", "3 entrenamientos combinados y activos cada semana"],
+];
+
+const rutinaSemanal = [
+  ["Lunes", "Piernas y glúteos + 15 min HIIT"],
+  ["Martes", "Caminata larga o bici (40 min)"],
+  ["Miércoles", "Tren superior + cardio moderado"],
+  ["Jueves", "Yoga o descanso activo"],
+  ["Viernes", "Full body + intervalos cortos"],
+  ["Sábado", "Bici al aire libre o circuito funcional"],
+  ["Domingo", "Descanso total o movilidad"],
+];
+
+const erroresCombo = [
+  "Hacer solo cardio por miedo a las pesas: resultado, pérdida de músculo, metabolismo lento y flacidez.",
+  "No comer suficiente proteína: clave para mantener el tono y la recuperación.",
+  "Saltarse los días de descanso creyendo que más es mejor.",
+  "Usar el mismo tipo de ejercicio todo el tiempo.",
+  "Olvidar que el entrenamiento debe adaptarse al ciclo hormonal: no te exijas igual todos los días.",
+];
+
+const recomendados = [
+  ["Rutinas de ejercicios con pesas para mujeres", "Durante mucho tiempo, el entrenamiento con pesas fue territorio..."],
+  ["Guía de entrenamiento para mujeres Fitness", "¿Quieres ser una mujer fitness? ¿No te gusta tu cuerpo y quieres cambiarlo? Para hacerlo con salud y obtener progresos tienes que empezar a entrenar con pesas."],
+  ["Pesas y entrenamiento en mujeres", "Actualmente cada vez más mujeres deciden utilizar las pesas y las rutinas de musculación para mejorar sus cuerpos y esculpir sus curvas."],
+  ["Chicas Fitness, un estilo de vida", "El término «chica fitness» se ha vuelto popular para describir a mujeres que han adoptado un estilo de vida basado en la salud y el ejercicio."],
+  ["Rutina de cuerpo completo para mujer", "Excelente rutina de entrenamiento para mujer de cuerpo completo..."],
+  ["Como redondear tus glúteos", "Redondear los glúteos es uno de los objetivos más comunes cuando queremos mejorar nuestra apariencia física."],
+  ["Dietas para mujeres que van al gimnasio", "Si entrenas con constancia pero tu plato te genera dudas, aquí encontrarás guías y menús según tu objetivo."],
+  ["Ejercicios de glúteos", "Los glúteos no solo son los músculos más grandes del cuerpo, también son clave para mejorar tu rendimiento físico, postura y hasta prevenir lesiones."],
+];
+
+const masVistos = [
+  ["Rutina dividida de 3 días para mujer principiante", "Esta rutina dividida para mujer consta de 3 días..."],
+  ["Rutina de gimnasio para mujer", "Esta rutina de pesas está diseñada para conseguir algo..."],
+  ["Entrenamiento de pesas en circuito", "El entrenamiento en circuito supone una estructura muy polivalente..."],
+  ["Rutina para unos glúteos duros y tonificados", "Esta es una rutina para mujer pensada para realizar..."],
+];
+
+const ultimos = [
+  ["Entrenamiento de fuerza y ciclo menstrual", "Seguir la misma tabla de ejercicios todo el mes sin importar cómo te sientes es, literalmente, pelear contra tu propia naturaleza."],
+  ["Cómo combinar cardio y pesas para mujeres y lograr resultados reales", "El entrenamiento femenino ha evolucionado. Atrás quedaron los mitos que decían que las pesas eran «solo para hombres» o que el cardio era la única forma de adelgazar."],
+  ["Guía de entrenamiento para mujeres Fitness", "¿Quieres ser una mujer fitness? ¿No te gusta tu cuerpo y quieres cambiarlo? Para hacerlo con salud y obtener progresos tienes que empezar a entrenar con pesas."],
+  ["Pesas y entrenamiento en mujeres", "Actualmente cada vez más mujeres deciden utilizar las pesas y las rutinas de musculación para mejorar sus cuerpos y esculpir sus curvas."],
+  ["Rutinas de gemelos para unas pantorrillas más estéticas y tonificadas", "Todas querríamos potenciar las siete curvas que, en mi opinión, potencian la silueta femenina, porque son las que proporcionan esa imagen de amazona moderna, atlética, dinámica y sensual."],
+  ["Chicas Fitness, un estilo de vida", "El término «chica fitness» se ha vuelto popular para describir a mujeres que han adoptado un estilo de vida basado en la salud y el ejercicio."],
+  ["Como redondear tus glúteos", "Redondear los glúteos es uno de los objetivos más comunes cuando queremos mejorar nuestra apariencia física. Redondearlos y ganar firmeza es relativamente sencillo si se es constante."],
+  ["Eliminar grasa localizada de los glúteos", "¿Es posible reducir la celulitis de manera localizada trabajando específicamente las piernas o los glúteos?"],
+  ["Tacones, celulitis y otros problemas", "Si abusas del uso del tacón quizás deberías replanteártelo. El uso de tacones altos conlleva una serie de problemas."],
+  ["Ejercicios de glúteos", "Los glúteos no solo son los músculos más grandes del cuerpo, también son clave para mejorar tu rendimiento físico, postura y hasta prevenir lesiones."],
+];
+
+const secciones = [
+  { href: "/es/mujer-fitness/", t: "Mujer Fitness", d: "Entrenamiento, nutrición y salud desde un enfoque específico para mujeres." },
+  { href: "/es/routines/mujeres/", t: "Rutinas mujeres", d: "Programas de pesas pensados para mujeres, de principiantes a avanzadas." },
+  { href: "/es/rutinas-objetivo/volumen/", t: "Rutinas de volumen", d: "Gana masa muscular de calidad con superávit controlado." },
+  { href: "/es/rutinas-objetivo/definicion/", t: "Rutinas de definición", d: "Pierde grasa manteniendo la fuerza y el tono muscular." },
+  { href: "/es/nutrition/", t: "Nutrición", d: "Calorías, proteínas, carbohidratos, grasas y planes según tu objetivo." },
+  { href: "/es/exercises/", t: "Ejercicios", d: "Guía completa de ejercicios de gimnasio con técnica y consejos." },
+  { href: "/es/entrenamiento/", t: "Entrenamiento", d: "Principios, frecuencia, intensidad y progresión de tus entrenamientos." },
+];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Mujer Fitness</div>
+      <h1>Fitness y bienestar para mujeres</h1>
+      <p>
+        El fitness no se limita solo a entrenar duro ni el bienestar a sentirse bien sin criterio.
+        En esta sección abordamos el entrenamiento, la nutrición y la salud desde un enfoque
+        específico para mujeres, teniendo en cuenta factores fisiológicos, hormonales y de contexto
+        que pueden influir en los resultados. El objetivo es mejorar la forma física sin perder de
+        vista la salud: información útil, realista y aplicable, para entrenar con sentido, cuidarse
+        a largo plazo y tomar decisiones informadas, sin mitos, sin extremos y sin promesas irreales.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+
+      <div class="content-block">
+        <h3>Guía de entrenamiento para mujeres</h3>
+        <p>
+          Antes de pisar un gimnasio o montar un espacio de ejercicio en casa hay que desarrollar una
+          estrategia de entrenamiento: un plan propio que cambiará tu vida para mejor. Lo primero es
+          identificar metas realistas a corto-medio plazo y medir los progresos con paciencia y
+          constancia, porque el cambio es un proceso lento. Evita objetivos vagos como «quiero ponerme
+          en forma»; sé lo más precisa posible: perder 3 kg, aumentar la fuerza un 10 % o volver a
+          ropa que no te cabía.
+        </p>
+        <p style="color:var(--muted);">
+          Para medir los avances, fotografiarte al menos una vez al mes desde varios ángulos suele ser
+          más fiable que el peso o las medidas: misma hora del día, mismo sitio, mismas condiciones de
+          luz y misma ropa. Si entrenas con regularidad y llevas una dieta saludable, la grasa
+          disminuirá y el músculo se desarrollará, aunque el ritmo de progreso varía de una mujer a otra.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h3>Cuántos días entrenar a la semana</h3>
+        <p style="color:var(--muted);">
+          Regla general para principiantes: un día de entrenamiento con pesas debe verse seguido de al
+          menos un día de descanso de ese tipo de trabajo (el día siguiente puedes hacer cardio).
+        </p>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Frecuencia</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Cómo distribuirla</th>
+              </tr>
+            </thead>
+            <tbody>
+              {frecuencias.map(([f, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{f}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Si quieres ganar masa muscular y fuerza, no te pases con el cardio: bastan una o dos veces a
+          la semana; para empezar por razones de salud, tres sesiones de cardio son suficientes. No se
+          recomienda entrenar con pesas más de una vez al día, y conviene alternar sesiones intensas y
+          más ligeras para favorecer la recuperación: las mujeres tienen un riesgo de lesiones
+          tendinosas más elevado (la síntesis de colágeno en los tendones tras el ejercicio contra
+          resistencia es aproximadamente un 50 % menor que en los hombres), por lo que necesitan
+          períodos de descanso más largos entre sesiones intensas. Una pérdida de fuerza es el
+          principal signo de sobreentrenamiento.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h3>Ejercicios, series y repeticiones por zona corporal</h3>
+        <p style="color:var(--muted);">
+          Para empezar, un solo ejercicio por músculo principal (el que sientas que trabaja mejor tu
+          musculatura); después de unas semanas, añade un segundo para cuádriceps, isquiotibiales y
+          glúteos. Para brazos y región pectoral basta con uno, y en espalda, hombros y abdomen puedes
+          decidir según la importancia que les concedas.
+        </p>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Categoría muscular</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Principiante</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Tras 2 meses</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Tras 6 meses</th>
+              </tr>
+            </thead>
+            <tbody>
+              {series.map(([cat, a, b, c]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{cat}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{a}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{b}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{c}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          El total no incluye las series de calentamiento. En repeticiones: para tonificación muscular,
+          entre 10 y 20 repeticiones con cargas más pesadas; si solo te interesa quemar calorías y
+          grasa, entre 30 y 50 con cargas más ligeras. Puedes usar el sistema de pirámide: primera
+          serie ligera y con muchas repeticiones, segunda con carga para 12–15, y tercera añadiendo
+          carga hasta 10 repeticiones.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h3>Duración de la sesión</h3>
+        <ul class="list">
+          {duracion.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Descansos entre series</h3>
+        <ul class="list">
+          <li><strong>Para tonificar:</strong> de 30 a 45 segundos de descanso bastan; al principio puedes descansar más por falta de resistencia cardiovascular, pero acorta el tiempo a medida que progreses.</li>
+          <li><strong>Para quemar calorías y grasa:</strong> ritmo más rápido, de 10 a 20 segundos entre series; cuando domines este ritmo, pasa a los circuitos, donde el descanso es solo el tiempo de cambiar de ejercicio.</li>
+          <li><strong>Entre ejercicios:</strong> no añadas un descanso voluntario al tiempo obligatorio de esperar la máquina o ajustar el material. Moverse rápido quema más calorías y reduce el tiempo en el gimnasio.</li>
+          <li>Las mujeres producen menos ácido láctico que los hombres con una carga similar y requieren menos descanso entre series; cronómetrate para no descansar en exceso.</li>
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Orden de trabajo de los músculos en cada sesión</h3>
+        <ul class="list">
+          {ordenSesion.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Ejercicios de glúteos</h3>
+        <p>
+          Los glúteos no solo son los músculos más grandes del cuerpo: están compuestos por glúteo
+          mayor, medio y menor, y son clave para el rendimiento físico, la postura y la prevención de
+          lesiones. Es complicado aislarlos de otras piernas, y es buena noticia: al mejorar tus
+          glúteos también mejorarás cuádriceps, isquiotibiales y la musculatura interna de la cadera.
+        </p>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Técnica</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Consejo avanzado</th>
+              </tr>
+            </thead>
+            <tbody>
+              {gluteos.map(([ex, tecnica, consejo]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{tecnica}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{consejo}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h3>Errores comunes al entrenar los glúteos</h3>
+        <ul class="list">
+          {erroresGluteos.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Por qué fortalecer los glúteos es clave</h3>
+        <ul class="list">
+          {beneficiosGluteos.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Consejos prácticos para tu rutina semanal de glúteos</h3>
+        <ul class="list">
+          {consejosGluteos.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Cardio y pesas para mujeres</h3>
+        <p>
+          El entrenamiento femenino ha evolucionado: atrás quedaron los mitos que decían que las pesas
+          eran «solo para hombres» o que el cardio era la única forma de adelgazar. Hoy sabemos que la
+          combinación de ambos es una fórmula ganadora: tonificar, perder grasa, ganar fuerza y sentirse
+          mejor. Combinarlos significa integrar ejercicios de resistencia cardiovascular (caminar, correr,
+          bicicleta o HIIT) con trabajo de fuerza (pesas libres, máquinas o peso corporal), ya sea en la
+          misma sesión, en doble sesión o en días separados. Lo importante no es hacer «más», sino hacerlo
+          estratégicamente.
+        </p>
+        <ul class="list">
+          {beneficiosCombo.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>¿Qué va primero: cardio o pesas?</h3>
+        <ul class="list">
+          {ordenCardio.map((item) => <li>{item}</li>)}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          El calzado también importa: para pesas necesitas un zapato estable y firme, idealmente de
+          suela plana; para cardio, amortiguación, agarre y flexibilidad. Un zapato deportivo con poco
+          drop es una opción versátil para el gimnasio.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h3>¿Qué tipo de cardio es mejor para mujeres?</h3>
+        <ul class="list">
+          {tiposCardio.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="content-block">
+        <h3>Frecuencia de cardio y pesas</h3>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Objetivo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Guía semanal</th>
+              </tr>
+            </thead>
+            <tbody>
+              {frecuenciaCardio.map(([obj, plan]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{obj}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{plan}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Mantén una frecuencia que puedas sostener en el tiempo: la constancia es fundamental y los
+          pequeños hábitos sostenidos dan los mejores resultados a largo plazo.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h3>Rutina semanal para mujeres: ejemplo práctico</h3>
+        <p style="color:var(--muted);">
+          Este esquema es flexible: adáptalo a tu ritmo y escucha tu energía diaria. Recordar que
+          entrenar con inteligencia es mejor que entrenar más.
+        </p>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Día</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Sesión</th>
+              </tr>
+            </thead>
+            <tbody>
+              {rutinaSemanal.map(([dia, sesion]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{dia}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{sesion}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h3>Errores frecuentes al combinar cardio y pesas</h3>
+        <ul class="list">
+          {erroresCombo.map((item) => <li>{item}</li>)}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          El secreto no está en entrenar más, sino en entrenar mejor: estrategia, consistencia y
+          autoconocimiento son tus mejores aliadas.
+        </p>
+      </div>
+
+      <div class="content-block">
+        <h3>Artículos recomendados</h3>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Entradilla</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([titulo, entradilla]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{titulo}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{entradilla}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h3>Artículos más vistos</h3>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Entradilla</th>
+              </tr>
+            </thead>
+            <tbody>
+              {masVistos.map(([titulo, entradilla]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{titulo}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{entradilla}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block">
+        <h3>Últimos artículos</h3>
+        <div style="overflow-x:auto;margin-top:0.75rem;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Entradilla</th>
+              </tr>
+            </thead>
+            <tbody>
+              {ultimos.map(([titulo, entradilla]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{titulo}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{entradilla}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Más secciones</h2>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {secciones.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+    </div>
+  </section>
+</BaseLayout>

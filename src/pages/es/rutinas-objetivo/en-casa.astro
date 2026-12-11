@@ -1,0 +1,353 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const tresDias = [
+  {
+    title: "Lunes · Piernas y abdominales",
+    rows: [
+      ["Sentadilla", "3×10-12*", "3×8-10", "3×6-8"],
+      ["Peso muerto rumano", "3×10-12", "3×8-10", "3×6-8"],
+      ["Tijera doble (atrás y adelante)", "3×10-12", "3×8-10", "3×6-8"],
+      ["Sentadilla Sumo", "3×10-12", "3×8-10", "3×6-8"],
+      ["Elevación de talones de pie", "3×10-12", "3×8-10", "3×6-8"],
+      ["Rodillas arriba (con mancuerna entre los pies)", "3×12-15", "3×10-12", "3×8-10"],
+      ["Encogimientos para oblicuos", "3×20", "3×20", "3×20"],
+    ],
+  },
+  {
+    title: "Miércoles · Hombros y brazos",
+    rows: [
+      ["Press Arnold", "3×10-12", "3×8-10", "3×6-8"],
+      ["Elevaciones laterales", "3×10-12", "3×8-10", "3×6-8"],
+      ["Pájaros con mancuernas", "3×10-12", "3×8-10", "3×6-8"],
+      ["Extensiones a un brazo sobre la cabeza", "3×10-12", "3×8-10", "3×6-8"],
+      ["Curl de bíceps en banco inclinado", "3×10-12", "3×8-12", "3×6-8"],
+      ["Fondos entre bancos", "3×10-12", "3×8-12", "3×6-8"],
+      ["Curl de bíceps agarre martillo", "3×10-12", "3×8-12", "3×6-8"],
+    ],
+  },
+  {
+    title: "Viernes · Pecho y espalda",
+    rows: [
+      ["Press inclinado", "3×10-12", "3×8-10", "3×6-8"],
+      ["Remo con mancuerna a una mano", "3×10-12", "3×8-10", "3×6-8"],
+      ["Press de banca", "3×10-12", "3×8-10", "3×6-8"],
+      ["Remo con mancuernas en banco inclinado", "3×10-12", "3×8-10", "3×6-8"],
+      ["Aperturas en banco inclinado", "3×10-12", "3×8-12", "3×6-8"],
+      ["Pull-over", "3×10-12", "3×8-12", "3×6-8"],
+    ],
+  },
+];
+
+const cuatroDias = [
+  {
+    title: "Día 1 · Pecho y bíceps",
+    rows: [
+      ["Press de banca inclinado", "4", "12, 8, 8, 8", "Si no hay press de banca, realiza «flexiones de brazos en ángulo declinado»."],
+      ["Press con mancuernas", "4", "12, 9, 9, 11", "Primera serie de calentamiento, resto al fallo."],
+      ["Aperturas en banco inclinado", "3", "10, 10, 10", "Alternar con planas en el siguiente entrenamiento."],
+      ["Curl de brazos con barra Z de pie", "3", "12, 7, 7", "Primera serie de calentamiento, resto al fallo."],
+      ["Curl con mancuernas en banco Scott", "3", "9, 9, 11", "Sin banco Scott, hazlo en el respaldo del banco reclinable."],
+      ["Curl concentrado con mancuerna", "3", "12, 10, 10", "—"],
+      ["Curl martillo sentado y alterno", "2", "10, 10", "—"],
+    ],
+  },
+  {
+    title: "Día 2 · Espalda y tríceps",
+    rows: [
+      ["Remo mancuerna a una mano", "4", "15, 9, 9, *", "Primera serie de calentamiento. Última serie con menos peso y máximo de repeticiones."],
+      ["Remo con barra", "3", "9, 9, *", "Última serie con menos peso y máximo de repeticiones."],
+      ["Remo con barra agarre invertido", "3", "12, 12, 12", "—"],
+      ["Encogimientos con mancuerna", "3", "15, 15, 15", "—"],
+      ["Press Francés con barra Z", "4", "12, 7, 7, 7", "Primera serie de calentamiento, resto al fallo muscular. Sin barra Z, sustituir por extensión con mancuerna por encima de la cabeza."],
+      ["Patadas con mancuerna", "3", "9, 9, *", "Última serie con menos peso y máximo de repeticiones."],
+      ["Flexiones de brazos con agarre cerrado", "3", "Al fallo", "—"],
+    ],
+  },
+  {
+    title: "Día 3 · Hombro y pierna",
+    rows: [
+      ["Press militar con mancuernas", "5", "15, 12, 9, 9, 11", "Dos primeras series de calentamiento, resto al fallo muscular."],
+      ["Elevación frontal", "3", "10, 10, 10", "—"],
+      ["Elevaciones posteriores", "3", "10, 10, 10", "—"],
+      ["Elevaciones laterales", "3", "10, 10, 10", "—"],
+      ["Sentadilla con mancuernas en superserie con splits con mancuerna", "4", "15, 9, 9, 11", "Primera serie de calentamiento, resto al fallo."],
+      ["Splits con barra lateral en superserie con peso muerto rumano con mancuernas", "4", "15, 9, 9, 11", "Primera serie de calentamiento, resto al fallo."],
+      ["Gemelo de pie con mancuernas", "4", "15, 15, 15, 15", "—"],
+    ],
+  },
+  {
+    title: "Día 4 · Pecho y espalda (opcional)",
+    rows: [
+      ["Press de banca plano con mancuernas", "4", "10", "Series superlentas."],
+      ["Aperturas inclinadas con mancuerna", "4", "10", "Movimiento lento y controlado en la negativa."],
+      ["Remo con mancuernas simultáneo", "4", "10", "Series superlentas."],
+      ["Pull-over con mancuerna", "4", "10", "—"],
+    ],
+  },
+];
+
+const abs4dias = [
+  ["Elevaciones de piernas en banco", "3 x fallo (20-50 repeticiones)"],
+  ["Encogimientos para oblicuos en suelo", "3 x fallo (20-50 repeticiones)"],
+  ["Encogimientos con piernas a 90º", "3 x fallo (20-50 repeticiones)"],
+];
+
+const circuitoBarra = [
+  ["Piernas", "Sentadilla frontal", "3-4", "12, 10, 8, 8"],
+  ["Pecho", "Press inclinado", "3-4", "12, 10, 8, 8"],
+  ["Espalda", "Remo con barra", "3-4", "12, 10, 8, 8"],
+  ["Hombros", "Remo con barra de pie", "3-4", "12, 10, 8, 8"],
+  ["Bíceps", "Curl de brazos con barra", "3-4", "12, 10, 8, 8"],
+  ["Tríceps", "Press Francés", "3-4", "12, 10, 8, 8"],
+  ["Trapecio", "Encogimientos con barra", "3-4", "12, 10, 8, 8"],
+  ["Cintura", "Encogimientos de piernas en banco", "3-4", "15, 12, 10, 10"],
+];
+
+const circuitoMancuernas = [
+  ["Piernas", "Sentadilla con mancuernas", "3-4", "12, 10, 8, 8"],
+  ["Pecho", "Press de banca con mancuernas", "3-4", "12, 10, 8, 8"],
+  ["Espalda", "Remo con mancuerna a una mano", "3-4", "12, 10, 8, 8"],
+  ["Hombros", "Press sentado con mancuernas", "3-4", "12, 10, 8, 8"],
+  ["Bíceps", "Flexiones en banco inclinado", "3-4", "12, 10, 8, 8"],
+  ["Tríceps", "Press Francés con mancuerna", "3-4", "12, 10, 8, 8"],
+  ["Cintura", "Encogimientos con peso (sujetando una mancuerna ligera sobre el pecho)", "3-4", "15, 12, 10, 10"],
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Rutinas por objetivo</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Rutinas de pesas y ejercicios para hacer en casa</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        Las rutinas de pesas en casa son ideales para quienes no pueden ir a un gimnasio por tiempo, dinero o distancia.
+        Aunque no tenemos tanta variedad de aparatos, sí podemos lograr buenos progresos tanto en masa muscular como en pérdida de grasa:
+        basta con unas mancuernas, una barra y unos discos, y si quieres, una barra de dominadas.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutina en casa de tres días (entrenamiento con mancuernas)</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Esta rutina de volumen de tres días por semana puede hacerse en casa o en el gimnasio. Está construida sobre un ciclo de un mes
+          en el que bajas las repeticiones e incrementas el peso a medida que pasan las semanas. Si prefieres entrenar 4 o 5 veces por
+          semana en vez de 3, adapta los cambios del esquema de repeticiones para completar tu ciclo de cuatro semanas antes de que termine el mes.
+        </p>
+
+        {tresDias.map((day) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{day.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Semana 1</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Semana 2</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Semana 3</th>
+                </tr>
+              </thead>
+              <tbody>
+                {day.rows.map(([ex, s1, s2, s3]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{s1}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{s2}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{s3}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          <strong>*</strong> 3 x 10-12 significa tres series de 10 a 12 repeticiones. Al final del ciclo puedes empezar de nuevo el programa,
+          cambiando quizás algunos ejercicios para añadir variedad: el sistema es lo bastante sólido para utilizarlo durante meses,
+          siempre que te fortalezcas y hagas progresos.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutina de entrenamiento casera de 4 días</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Mucha gente tiene montado un pequeño gimnasio en casa con bancos, multiestación o barra de dominadas, pero esta rutina está
+          pensada para quienes solo disponen de un equipo básico y quieren ganar volumen muscular. Está diseñada para 3 días de
+          entrenamiento semanales (lunes, miércoles y viernes); si el volumen te queda corto, prueba la versión de 4 días con el día 4
+          opcional, en el que repites pecho y espalda (lunes, martes, jueves y viernes).
+        </p>
+        <p style="color:var(--muted);max-width:75ch;"><strong>Equipo necesario:</strong></p>
+        <ul class="list">
+          <li>Mancuernas, barra y discos de varios kilajes diferentes.</li>
+          <li>Un banco reclinable (una banca no imprescindible).</li>
+          <li>Aparato de cardio (bicicleta, elíptica, cinta…) o salir a correr a la calle.</li>
+        </ul>
+        <p style="color:var(--muted);max-width:75ch;">
+          Después de cada entrenamiento realiza la siguiente rutina de abdominales y 25-30 minutos de ejercicio aeróbico.
+        </p>
+
+        <div style="margin-top:1.5rem;overflow-x:auto;">
+          <h3>Abdominales (después de cada entrenamiento)</h3>
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series / Reps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {abs4dias.map(([ex, sr]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sr}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        {cuatroDias.map((day) => (
+          <div style="margin-top:1.25rem;overflow-x:auto;">
+            <h3 style="margin-bottom:0.5rem;">{day.title}</h3>
+            <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+              <thead>
+                <tr>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Rep.</th>
+                  <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Comentarios</th>
+                </tr>
+              </thead>
+              <tbody>
+                {day.rows.map(([ex, sets, reps, note]) => (
+                  <tr>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                    <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{note}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        ))}
+
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Tras estos cuatro días de entrenamiento, que deben hacerse seguidos, descansa dos días de las pesas; en esos días de descanso puedes hacer cardio.
+        </p>
+
+        <h3>La progresión</h3>
+        <ul class="list">
+          <li>Esta rutina de volumen está pensada para hacerla durante 8 semanas; si cambias el orden de los ejercicios, la velocidad de ejecución, las repeticiones y los kilajes, puedes usarla de forma indefinida.</li>
+          <li>En la segunda semana reduce dos repeticiones por ejercicio y aumenta los kilajes.</li>
+          <li>En la tercera semana mantén los kilajes de la semana 2 y vuelve al número de repeticiones inicial.</li>
+          <li>Repite así hasta el estancamiento en fuerza; a partir de ahí juega con el orden de los ejercicios, la velocidad de ejecución, la combinación de altas y bajas repeticiones y la distribución de grupos musculares.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutina full-body para hacer en casa</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Un entrenamiento intenso, pocas series y un peso medio-alto con objetivo de fuerza-hipertrofia: subir en fuerza poco a poco con
+          una cantidad moderada de entrenamiento, para que el aumento de fuerza traiga consigo el de nuestro volumen muscular.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;"><strong>Equipamiento necesario:</strong> un par de mancuernas, una barra recta, un banco donde tumbarnos (mejor reclinable) y una barra de dominadas.</p>
+        <ul class="list">
+          <li><strong>Peso a utilizar:</strong> en casi todos los ejercicios se usa el esquema 4×6, con kilajes en torno a nuestro 8 o 9 RM. El peso tiene que ser un desafío para esas 4 series: si en la última solo consigues 5 o 4 repeticiones, descansa y completa las que faltan.</li>
+          <li><strong>Descanso entre series:</strong> entre 90 y 120 segundos para que la rutina no se alargue; tampoco hay problema con descansos de hasta 3 minutos, porque el estímulo buscado viene del peso y no de la falta de descanso.</li>
+          <li><strong>Lunes · Entrenamiento A:</strong> sentadillas 3×15 (4×6 si hay soporte) o zancadas con mancuerna 4×6; press de banca plano con mancuernas 4×6; remo con barra 4×6; curl bíceps con barra 4×6; press francés 4×6; elevaciones laterales 4×8. Muy recomendable hacer curl bíceps y press francés en superseries antagónicas.</li>
+          <li><strong>Miércoles · Entrenamiento B:</strong> sentadillas 3×15 (4×6 si hay soporte) o zancadas con mancuerna 4×6; elevaciones de gemelos 3×15; dominadas 4×6; press militar con mancuerna a una mano 3×8; aperturas con mancuerna 3×10; remo al pecho con mancuerna 4×6.</li>
+          <li><strong>Viernes:</strong> Entrenamiento A. <strong>Sábado y domingo:</strong> descanso. Se van alternando los entrenamientos A y B: si una semana empezaste por el B, la siguiente empieza por el A.</li>
+          <li><strong>Sin soporte para la barra:</strong> si entrenas en casa y no tienes un soporte, cuesta cargar la barra a la espalda para sentadillas; en ese caso sustituye el ejercicio por zancadas (las sentadillas 3×15 son más livianas por ese mismo motivo).</li>
+          <li><strong>Progresión:</strong> añade una repetición en la primera y tercera serie de cada ejercicio y luego una en cada serie; cuando lo consigas, sube el peso un 5% y vuelve a 4×6 (6,6,6,6 → 7,6,7,6 → 7,7,7,7 → 4×6 con 5% más de peso…). Si quieres un salto más progresivo, añade solo una repetición cada vez (6,6,6,6 → 7,6,6,6 → 7,6,7,6 → 7,7,7,6 → 7,7,7,7).</li>
+        </ul>
+        <p style="color:var(--muted);max-width:75ch;">
+          Para dar más variedad, alterna ejercicios del mismo tipo y para el mismo grupo muscular: sentadillas &gt; sentadillas frontales &gt; zancadas &gt; prensa de piernas;
+          remo con barra &gt; dominadas &gt; remo a una mano &gt; jalones; press de banca &gt; inclinado &gt; declinado; aperturas &gt; peck deck &gt; cruces de cables;
+          curl con barra &gt; curl con mancuernas; press francés &gt; press cerrado. En casa se recomienda hacer todos los presses con mancuernas por seguridad.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutina con barra en circuito para todo el cuerpo</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          <strong>Equipo:</strong> barra, discos y un banco ajustable (con soportes para mayor seguridad en presses). La rutina se hace en
+          circuito: en lugar de terminar todas las series de un ejercicio, haz una serie de cada uno con el mínimo descanso posible;
+          tras completar el circuito, descansa 2 a 3 minutos y repite el circuito 2 a 3 veces.
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Músculo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Repeticiones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {circuitoBarra.map(([muscle, ex, sets, reps]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;">{muscle}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Rutina con mancuernas para todo el cuerpo</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          <strong>Equipo:</strong> mancuernas (ajustables o fijas) y banco ajustable. Es la versión con mancuernas de la rutina anterior,
+          con los mismos ejercicios en circuito y 3 a 4 repeticiones del circuito. Para hacer piernas con las repeticiones sugeridas
+          hacen falta mancuernas relativamente pesadas; si no las tienes, aumenta las repeticiones hasta alcanzar el fallo muscular.
+        </p>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Músculo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Ejercicio</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Series</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);white-space:nowrap;">Repeticiones</th>
+              </tr>
+            </thead>
+            <tbody>
+              {circuitoMancuernas.map(([muscle, ex, sets, reps]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;">{muscle}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);">{ex}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{sets}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);white-space:nowrap;color:var(--accent);font-weight:700;">{reps}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Otras rutinas caseras mencionadas en la fuente</h2>
+        <ul class="list">
+          <li>Rutina de ejercicios en casa con superseries (principiantes/intermedios: superseries de pecho-espalda, hombros-tríceps y bíceps-pierna 2-3 x 15; avanzados: triserie de pecho, series compuestas de espalda y hombros, superserie de brazos y triserie de piernas, 3-4 series).</li>
+          <li>Rutina para todo el cuerpo usando bandas elásticas (press de pecho, remos, jalones, presses militares, extensiones y curls: 3-4 series de 8-15 repeticiones).</li>
+          <li>Rutina para el torso solo con mancuernas (Día 1: pecho y espalda; Día 2: hombros, trapecios y brazos; piernas el Día 3).</li>
+          <li>Rutina de piernas solo con barra (sentadilla frontal, sentadilla hack, tijera con barra y peso muerto rumano).</li>
+          <li>Solo «tirón»: rutina de bíceps + espalda con una barra de dominadas (agarres abierto, cerrado e invertido hasta el fallo).</li>
+          <li>Rutina de flexión en paralelas: pecho + tríceps (flexiones con peso inclinado al frente para pecho y con cuerpo erguido para tríceps, más fondos entre bancos).</li>
+          <li>Rutina de pecho solo a base de flexiones (declinadas, agarre estrecho y agarre amplio en series extendidas, más normales hasta el fallo).</li>
+          <li>Rutina de superseries de músculos antagonistas y rutina de alto volumen de cuatro días a la semana.</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Explora el catálogo interno: <a href="/es/routines/" style="color:var(--accent);font-weight:700;">Rutinas</a>,
+          <a href="/es/routines/mixtas/" style="color:var(--accent);">Mixtas</a>,
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a> o
+          <a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

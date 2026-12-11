@@ -1,0 +1,175 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados: [string, string][] = [
+  ["Rutina de volumen de Arnold Schwarzenegger", "Si has llegado aquí es que estás buscando la..."],
+  ["Ganadores del Mr.Olympia, máxima competición culturista", "El Mr.Olympia es el concurso culturista en su máximo..."],
+  ["Ronnie Coleman, rutina y dieta (Tributo al rey del culturismo)", "Hay sonidos que son historia del fitness. El clack..."],
+  ["Larry Scott", "Larry Scott, «La leyenda», nació el 12 de octubre..."],
+];
+
+const masVistos: [string, string][] = [
+  ["La Serie de Dorian Yates", "En este artículo veremos la principal característica de entrenamiento..."],
+  ["Rutina y dieta de Jeff Seid", "Por petición de algunos usuarios, os traemos la rutina de entrenamiento..."],
+  ["Simeon Panda, rutina de entrenamiento y dieta", "Simeon Panda es el culturista sensación en las redes..."],
+  ["Rutina de Femorales de Jay Cutler", "Se conoce a Jay Cutler como una de las..."],
+];
+
+const ultimos: [string, string][] = [
+  ["Franco Columbu: El entrenamiento y la dieta del gigante que desafió a la genética", "Si crees que para ser una leyenda del culturismo necesitas medir metro noventa y tener la envergadura de un Boeing 747, Franco Columbu está aquí para destrozar tus excusas...."],
+  ["Mike Mentzer y el Heavy Duty: Entrena menos y crece más", "¿Alguna vez has sentido que pasar dos horas en el gimnasio, haciendo series y series hasta que se te pone cara de velocidad, no te sirve para nada más..."],
+  ["Ronnie Coleman, rutina y dieta (Tributo al rey del culturismo)", "Hay sonidos que son historia del fitness. El clack de las mancuernas en un press de banca, el silbido de una comba rápida y, luego, está ese grito que..."],
+  ["Simeon Panda, rutina de entrenamiento y dieta", "Simeon Panda es el culturista sensación en las redes sociales. De nacionalidad Inglesa, Simeon lleva entrenando y levantado pesas desde que tenía 11 años y ha conseguido cambiar su..."],
+  ["Andreia Brazier, dieta y rutina de entrenamiento", "Andreia Brazier es una de las modelos de fitness más famosas de la actualidad. La diva brasileña es bicampeona del mundo de la WBFF con lo cuál se ha..."],
+  ["Los trucos de Arnold para desarrollar sus hombros", "¿Cansado de ser estrecho? Amplía tus hombros para conseguir una línea uve mejor siguiendo estos secretos de entrenamiento avanzado. En los años cuarenta, los hombres llevaban abrigos con hombreras y..."],
+  ["Ganadores del Mr.Olympia, máxima competición culturista", "El Mr.Olympia es el concurso culturista en su máximo exponente. Determina quien puede considerarse a si mismo el mejor culturista del mundo, al menos, durante los 364 días siguientes. Desde..."],
+  ["Shawn Ray, preparando la competición", "Shawn Ray es el culturista profesional más importante que no tiene un trofeo Sandow (Mr.Olympia) sobre un tapete en su sala de estar. Su historial de competición es un cúmulo..."],
+  ["Dieta de Lee Haney", "Si eres nuevo en esto del culturismo quizás no te suene el nombre de Lee Haney y pienses «¿Quien demonios es este tío?». Lee Haney obstenta, ni más ni menos,..."],
+  ["Rutina y dieta de Jeff Seid", "Por petición de algunos usuarios, os traemos la rutina de entrenamiento y dieta de Jeff Seid. Está rutina de volumen ha sido traducida y adaptada de la web americana bodybuilding.com donde se..."],
+];
+
+const fisicos: [string, string][] = [
+  ["Arnold Schwarzenegger", "Rutina de volumen de Arnold Schwarzenegger y sus trucos para desarrollar los hombros."],
+  ["Ronnie Coleman", "Ronnie Coleman, rutina y dieta: tributo al rey del culturismo."],
+  ["Larry Scott", "Larry Scott, «La leyenda», nació el 12 de octubre."],
+  ["Dorian Yates", "La Serie de Dorian Yates: la principal característica de su entrenamiento."],
+  ["Jay Cutler", "Rutina de Femorales de Jay Cutler."],
+  ["Lee Haney", "Dieta de Lee Haney."],
+  ["Franco Columbu", "El entrenamiento y la dieta del gigante que desafió a la genética."],
+  ["Mike Mentzer", "Mike Mentzer y el Heavy Duty: entrena menos y crece más."],
+  ["Shawn Ray", "Shawn Ray, preparando la competición."],
+  ["Jeff Seid", "Rutina y dieta de Jeff Seid."],
+  ["Simeon Panda", "Simeon Panda, rutina de entrenamiento y dieta."],
+  ["Andreia Brazier", "Andreia Brazier, dieta y rutina de entrenamiento."],
+];
+
+const secciones = [
+  { href: "/es/entrenamiento/musculacion", t: "Musculación", d: "Entrenamiento con pesas: técnica, progresión y programas por objetivo." },
+  { href: "/es/entrenamiento/cardio", t: "Ejercicio cardiovascular", d: "Cardio, resistencia y salud cardiovascular dentro de tu plan." },
+  { href: "/es/entrenamiento/lesiones", t: "Lesiones y Recuperación", d: "Prevención, patologías frecuentes y protocolos para volver a entrenar." },
+  { href: "/es/entrenamiento/fisicos-leyenda", t: "Físicos de leyenda", d: "Análisis de físicos icónicos: cómo entrenaban y qué podemos aprender." },
+  { href: "/es/entrenamiento/", t: "Todas las secciones de entrenamiento", d: "Vuelve al índice de entrenamiento para ver el contenido completo." },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Entrenamiento</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Físicos de leyenda</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        En esta sección encontrarás análisis, entrenamientos y claves nutricionales de algunos de los
+        <strong>físicos más icónicos de la historia del fitness y el culturismo</strong>. Desde grandes culturistas clásicos hasta
+        referentes modernos, atletas y figuras cuya evolución física ha marcado una época.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Aprender de los grandes, con contexto</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Es importante entender que muchos de estos físicos se han construido en contextos muy concretos: dedicación absoluta al
+          entrenamiento, altos volúmenes de trabajo, genética privilegiada y, en algunos casos, uso de sustancias químicas. Por eso, el
+          objetivo aquí <strong>no es copiar sin criterio, sino extraer aprendizajes realistas</strong> y separar lo aplicable de lo que no
+          lo es.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          Esta categoría busca inspirar, pero también <strong>poner contexto</strong>. Analizamos qué hay detrás de estos físicos de
+          leyenda, qué podemos aprender de su forma de entrenar y alimentarse, y cómo adaptar esas ideas a un enfoque saludable,
+          sostenible y coherente con la vida real.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos recomendados</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">En qué consiste</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([t, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;min-width:16rem;">{t}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos más vistos</h2>
+        <ul class="list">
+          {masVistos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Últimos artículos</h2>
+        <ul class="list">
+          {ultimos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          La sección completa tiene 2 páginas de artículos sobre físicos de leyenda: Arnold Schwarzenegger, Ronnie Coleman, Larry Scott,
+          Dorian Yates, Jay Cutler, Lee Haney, Franco Columbu, Mike Mentzer y más. Página 1 de 2.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Físicos destacados</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Físico</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Qué encontrarás</th>
+              </tr>
+            </thead>
+            <tbody>
+              {fisicos.map(([t, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;min-width:16rem;">{t}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Combínalo con tu entrenamiento</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Inspirarse en los grandes tiene sentido si después traduces esas ideas en un plan realista: elige tu objetivo, ajusta el volumen
+          y cuida la técnica.
+        </p>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Catálogo interno: <a href="/es/routines/" style="color:var(--accent);font-weight:700;">Rutinas</a>,
+          <a href="/es/rutinas-objetivo/volumen/" style="color:var(--accent);">Rutinas de volumen</a>,
+          <a href="/es/rutinas-objetivo/definicion/" style="color:var(--accent);">Rutinas de definición</a>,
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a> o
+          <a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Más en entrenamiento</h2>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {secciones.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

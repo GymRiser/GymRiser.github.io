@@ -1,0 +1,160 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const dia1: [string, string, string][] = [
+  ["Barbell Back Squat", "2-3-3-4", "15-12-15-12"],
+  ["Barbell Row", "2-3-3-4", "15-12-15-12"],
+  ["Incline Bench Press", "2-3-3-4", "15-12-15-12"],
+  ["Overhead Press", "2-3-3-4", "15-12-15-12"],
+  ["Barbell Curl", "2-3-3-4", "15-12-15-12"],
+  ["Cable Triceps Pushdown", "2-3-3-4", "15-12-15-12"],
+  ["Standing Calf Raises", "2-3-3-4", "15-20-20-20"],
+  ["Abdominal Crunches", "2-3-3-3", "15-15-20-20"],
+];
+
+const dia3: [string, string, string][] = [
+  ["Leg Press", "2-3-3-4", "15-12-15-12"],
+  ["Seated Cable Row (Gironda row)", "2-3-3-4", "15-12-15-12"],
+  ["Barbell Bench Press", "2-3-3-4", "15-12-15-12"],
+  ["Standing Barbell Row", "2-3-3-4", "5-12-15-12"],
+  ["Scott Bench Curl", "2-3-3-4", "15-12-15-12"],
+  ["Triceps Kickback", "2-3-3-4", "15-12-15-12"],
+  ["Abdominal Crunches", "2-3-3-3", "15-15-20-20"],
+];
+
+const dia5: [string, string, string][] = [
+  ["Leg Extension", "2-3-3-4", "15-12-15-12"],
+  ["Lying Leg Curl", "2-3-3-4", "15-12-15-12"],
+  ["Wide-Grip Front Pulldown", "2-3-3-4", "15-12-15-12"],
+  ["Dumbbell Flyes", "2-3-3-4", "15-12-15-12"],
+  ["Lateral Raises", "2-3-3-4", "15-12-15-12"],
+  ["Incline Dumbbell Curl", "2-3-3-4", "15-12-15-12"],
+  ["Triceps Extension", "2-3-3-3", "15-20-20-20"],
+  ["Standing Calf Raises", "2-3-3-3", "15-20-20-20"],
+  ["Abdominal Crunches", "2-3-3-3", "15-15-20-20"],
+];
+
+const th = "text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);";
+const td = "padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);";
+const tbl = "width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;";
+const serieStyle = `${td}white-space:nowrap;color:var(--accent);font-weight:700;`;
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Goal-based routines</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Weight routines for beginners</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        As a beginner you should go to the gym <strong>only three times a week</strong> during the first two or three months:
+        there is no faster path to failure than going every single day.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Nutrition is the base</h2>
+        <ul class="list">
+          <li>Anyone can train hard for an hour and a half 3 or 4 times a week; nutrition accounts for up to <strong>80%</strong> of your results.</li>
+          <li>Eventually you will need to eat <strong>5 times a day</strong> and leave normal eating habits behind.</li>
+          <li>No supplement on its own will help unless it is tied to a well-designed training and nutrition program.</li>
+          <li>Full-body routines have proven more effective for gaining muscle than split routines in beginners.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">100% effective beginner routine</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Builds a solid strength and muscle base quickly and safely. As you progress, exercises go from the most complex movements
+          (more muscles and joints) to the simplest. Key point: the <strong>overload principle</strong>.
+        </p>
+        <ul class="list">
+          <li>If in the first month you can do <strong>fewer than 15 reps</strong>, the weight is too heavy and must come down.</li>
+          <li>If you <strong>go past</strong> that number, the weight is too light.</li>
+          <li>Loads should start going up almost immediately during the first month, even with the same reps.</li>
+          <li>The weight matters less than <strong>strict form</strong> when performing the exercise.</li>
+        </ul>
+
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <h3 style="margin-bottom:0.5rem;">Day 1 · Weights</h3>
+          <table style={tbl}>
+            <thead><tr><th style={th}>Exercise</th><th style={th}>Sets</th><th style={th}>Reps</th></tr></thead>
+            <tbody>
+              {dia1.map(([e, s, r]) => (
+                <tr><td style={td}>{e}</td><td style={serieStyle}>{s}</td><td style={`${td}white-space:nowrap;`}>{r}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-block" style="margin-top:1rem;">
+          <h3 style="margin-top:0;">Day 2 · Aerobics</h3>
+          <p style="color:var(--muted);max-width:75ch;margin:0;">
+            <strong>30 to 60 minutes</strong> on a stationary bike, working between <strong>65% and 85%</strong> of your max heart rate.
+          </p>
+        </div>
+
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <h3 style="margin-bottom:0.5rem;">Day 3 · Weights</h3>
+          <table style={tbl}>
+            <thead><tr><th style={th}>Exercise</th><th style={th}>Sets</th><th style={th}>Reps</th></tr></thead>
+            <tbody>
+              {dia3.map(([e, s, r]) => (
+                <tr><td style={td}>{e}</td><td style={serieStyle}>{s}</td><td style={`${td}white-space:nowrap;`}>{r}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="content-block" style="margin-top:1rem;">
+          <h3 style="margin-top:0;">Day 4 · Aerobics</h3>
+          <p style="color:var(--muted);max-width:75ch;margin:0;">
+            <strong>45 minutes</strong> on a stationary bike, working at <strong>85%</strong> of your max heart rate.
+          </p>
+        </div>
+
+        <div style="overflow-x:auto;margin-top:1rem;">
+          <h3 style="margin-bottom:0.5rem;">Day 5 · Weights</h3>
+          <table style={tbl}>
+            <thead><tr><th style={th}>Exercise</th><th style={th}>Sets</th><th style={th}>Reps</th></tr></thead>
+            <tbody>
+              {dia5.map(([e, s, r]) => (
+                <tr><td style={td}>{e}</td><td style={serieStyle}>{s}</td><td style={`${td}white-space:nowrap;`}>{r}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+
+        <ul class="list" style="margin-top:1rem;">
+          <li>Rest as little as possible (<strong>30 to 45 seconds</strong>) between sets and exercises.</li>
+          <li>Every weight session must start with a <strong>10-minute warm-up</strong> on the stationary bike.</li>
+          <li>Max heart rate for aerobic work: <strong>220 – your age</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">More beginner routines</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          There is no universal method for beginners: pick the routine that best fits your needs and schedule
+          and <strong>change it at most every 8 weeks</strong>.
+        </p>
+        <ul class="list">
+          <li>Two beginner weight routines (PDF)</li>
+          <li>Circuit weight training</li>
+          <li>Gym and bodybuilding guide for beginners</li>
+          <li>Intensive exercise program for beginners</li>
+          <li>Beginner bulking program</li>
+          <li>Full-body routine to get back in shape</li>
+          <li>Your first three months in the gym</li>
+          <li>Maintenance routine</li>
+          <li>4-day progressive bulking routine</li>
+          <li>ABAB beginner routine and 5-week beginner routine</li>
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Browse the internal catalog: <a href="/en/routines/" style="color:var(--accent);font-weight:700;">Routines</a>,
+          <a href="/en/routine-goals/full-body/" style="color:var(--accent);">Full Body</a>,
+          <a href="/en/exercises/" style="color:var(--accent);">Exercises</a> or
+          <a href="/en/nutrition/" style="color:var(--accent);">Nutrition</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

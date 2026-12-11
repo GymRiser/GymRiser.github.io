@@ -1,0 +1,146 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+
+const recomendados: [string, string][] = [
+  ["Rutinas de cardio para perder grasa", "Las rutinas de entrenamiento cardiovascular o ejercicio aeróbico tienen como objetivo adaptarse a..."],
+  ["Fundamentos del ejercicio aeróbico", "El ejercicio aeróbico, o cardiovascular, es mucho más que..."],
+  ["Guía de Entrenamiento HIIT (Entrenamiento de Intervalos de Alta Intensidad)", "Probablemente hayas sudado la gota gorda frente a un..."],
+  ["Cardio LISS (Baja Intensidad y Larga Duración): Qué es, beneficios reales y cómo aplicarlo", "Durante años nos han vendido la idea de que..."],
+  ["Cardio en ayunas. ¿El momento más beneficioso?", "La realización del cardio en ayunas sigue siendo objeto..."],
+  ["Las pesas benefician tu salud cardiovascular", "Hacer pesas ofrece muchos beneficios, como el desarrollo de todos los..."],
+];
+
+const masVistos: [string, string][] = [
+  ["Rutina de entrenamiento de natación de 3 días a la semana", "Al contrario que correr o montar en bici la natación..."],
+  ["Test de Cooper: Evalúa tu resistencia aeróbica", "El Test de Cooper es una herramienta sencilla y..."],
+  ["Cómo combinar natación y pesas sin perder músculo", "Muchos entusiastas del hierro temen que tocar el agua..."],
+  ["Bicicleta elíptica Vs. Bicicleta Estática ¿Cuál es mejor?", "El ejercicio en bicicleta, sea cual sea su modalidad,..."],
+];
+
+const ultimos: [string, string][] = [
+  ["Cardio de bajo impacto: Cómo entrenar duro para quemar grasa sin destrozar tus articulaciones", "Te han vendido la moto de que para estar en forma hay que correr hasta escupir un pulmón o destrozarse las rodillas saltando cajones. Falso. Hacer cardio de bajo impacto..."],
+  ["Guía de Entrenamiento HIIT (Entrenamiento de Intervalos de Alta Intensidad)", "Probablemente hayas sudado la gota gorda frente a un vídeo de internet creyendo que hacías alta intensidad. La realidad es que la inmensa mayoría de rutinas que prometen resultados..."],
+  ["Cardio LISS (Baja Intensidad y Larga Duración): Qué es, beneficios reales y cómo aplicarlo", "Durante años nos han vendido la idea de que si no acabas tirado en el suelo sobre un charco de sudor, tu entrenamiento no ha servido absolutamente para nada. Esta..."],
+  ["Bicicletas eléctricas: ¿Realmente sirven para perder peso y mejorar tu salud cardiovascular?", "Seguramente has escuchado a algún purista del pedal decir que usar motor es «hacer trampa» o que eso no es ejercicio de verdad. Es el típico discurso de quien..."],
+  ["Beneficios de la Bicicleta de Aire y cómo entrenar con ella", "Seguramente has visto ese extraño artefacto en la esquina del gimnasio que parece una mezcla entre una bicicleta de los años 80 y un ventilador industrial gigante. Mientras algunos..."],
+  ["Cómo combinar natación y pesas sin perder músculo", "Muchos entusiastas del hierro temen que tocar el agua sea sinónimo de perder masa muscular de forma instantánea, como si el cloro fuera capaz de disolver los bíceps. Esta..."],
+  ["Cómo combinar cardio y pesas para mujeres y lograr resultados reales", "El entrenamiento femenino ha evolucionado. Atrás quedaron los mitos que decían que las pesas eran «solo para hombres» o que el cardio era la única forma de adelgazar. Hoy sabemos..."],
+  ["Bicicleta estática vs. Cinta de correr: ¿Cuál es mejor para ti?", "Si alguna vez te has preguntado si es mejor entrenar con bicicleta estática o con una cinta de correr, la respuesta no es tan simple como parece. Ambas opciones tienen..."],
+  ["Kayak y Paddle Surf, dos actividades con grandes beneficios para tu físico", "Existe una gran variedad de ejercicios y deportes con los que puedes mejorar tu salud y capacidad aeróbica. No obstante, nos solemos limitar a las aburridas sesiones de cardio..."],
+  ["Bicicleta elíptica Vs. Bicicleta Estática ¿Cuál es mejor?", "El ejercicio en bicicleta, sea cual sea su modalidad, es efectivo y beneficioso para tus objetivos de puesta en forma y es unos de los ejercicios cardiovasculares más practicados..."],
+];
+
+const masEnEntrenamiento = [
+  { href: "/es/entrenamiento/musculacion", t: "Musculación", d: "Hipertrofia, fuerza, técnicas de intensidad y programación con pesas." },
+  { href: "/es/entrenamiento/cardio", t: "Ejercicio cardiovascular", d: "Cardio continuo, intervalos, HIIT y su relación con la grasa y la resistencia." },
+  { href: "/es/entrenamiento/lesiones", t: "Lesiones y recuperación", d: "Prevención, diagnóstico y vuelta al entrenamiento tras un problema físico." },
+  { href: "/es/entrenamiento/fisicos-leyenda", t: "Físicos de leyenda", d: "Historia, métodos y lecciones de los grandes físicos de la cultura física." },
+  { href: "/es/entrenamiento/", t: "Todas las secciones de entrenamiento", d: "Índice completo del bloque de entrenamiento." },
+];
+---
+
+<BaseLayout>
+  <section class="section" style="padding-top:2.5rem;">
+    <div class="container">
+      <div class="eyebrow">Entrenamiento</div>
+      <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">Ejercicio Cardiovascular</h1>
+      <p style="color:var(--muted);max-width:75ch;">
+        El ejercicio cardiovascular es una de las herramientas más eficaces para mejorar la salud, aumentar el gasto calórico y potenciar el
+        rendimiento físico, pero <strong>no todo el cardio es igual ni sirve para los mismos objetivos</strong>. En esta categoría encontrarás
+        información clara y práctica para entender <strong>qué tipo de cardio hacer</strong>, <strong>cuándo hacerlo</strong> y
+        <strong>cómo integrarlo correctamente</strong> dentro de una rutina de entrenamiento bien planteada.
+      </p>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Un cardio basado en evidencia</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          Aquí abordamos el cardio desde un enfoque realista y basado en evidencia: entrenamiento continuo, intervalos, HIIT, cardio de baja
+          intensidad y su relación con la pérdida de grasa, la resistencia, la recuperación y el trabajo de fuerza. Sin mitos, sin fórmulas mágicas
+          y sin enfoques extremos que acaban siendo insostenibles.
+        </p>
+        <p style="color:var(--muted);max-width:75ch;">
+          Si buscas mejorar tu condición cardiovascular sin comprometer masa muscular, rendimiento ni salud, esta sección te servirá como
+          <strong>guía de referencia</strong> para usar el ejercicio cardiovascular de forma inteligente y adaptada a tus objetivos.
+        </p>
+        <ul class="list">
+          <li><strong>Tipos de cardio:</strong> continuo, intervalos, HIIT y baja intensidad, cuándo usar cada uno.</li>
+          <li><strong>Pérdida de grasa:</strong> qué dice la evidencia sobre el cardio y la composición corporal.</li>
+          <li><strong>Resistencia:</strong> tests, progresión y mejora de la capacidad aeróbica.</li>
+          <li><strong>Recuperación:</strong> cómo encajar el cardio sin frenar el trabajo de fuerza.</li>
+          <li><strong>Equipamiento:</strong> bicicleta, elíptica, cinta, remo, natación y actividades al aire libre.</li>
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos recomendados</h2>
+        <div style="overflow-x:auto;">
+          <table style="width:100%;border-collapse:collapse;background:var(--panel,#111);border:1px solid var(--border,#333);border-radius:8px;overflow:hidden;">
+            <thead>
+              <tr>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">Artículo</th>
+                <th style="text-align:left;padding:0.5rem 0.75rem;border-bottom:2px solid var(--border,#333);">En qué consiste</th>
+              </tr>
+            </thead>
+            <tbody>
+              {recomendados.map(([t, d]) => (
+                <tr>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);font-weight:700;min-width:16rem;">{t}</td>
+                  <td style="padding:0.4rem 0.75rem;border-bottom:1px solid var(--border,#333);color:var(--muted);">{d}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Artículos más vistos</h2>
+        <ul class="list">
+          {masVistos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Últimos artículos</h2>
+        <ul class="list">
+          {ultimos.map(([t, d]) => (
+            <li><strong>{t}.</strong> {d}</li>
+          ))}
+        </ul>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          La sección completa tiene 4 páginas de artículos sobre ejercicio cardiovascular: HIIT, cardio LISS, cardio en ayunas, bajo impacto,
+          equipamiento y combinación de cardio con pesas.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Combínalo con tu entrenamiento</h2>
+        <p style="color:var(--muted);max-width:75ch;">
+          El cardio entra en una rutina cuando tiene un propósito claro: capacidad aeróbica, recuperación o gasto calórico. Decide primero el
+          objetivo y después elige el tipo de sesión.
+        </p>
+        <p style="color:var(--muted);margin-top:0.75rem;">
+          Catálogo interno: <a href="/es/routines/" style="color:var(--accent);font-weight:700;">Rutinas</a>,
+          <a href="/es/rutinas-objetivo/volumen/" style="color:var(--accent);">Rutinas de volumen</a>,
+          <a href="/es/exercises/" style="color:var(--accent);">Ejercicios</a>,
+          <a href="/es/entrenamiento/musculacion" style="color:var(--accent);">Musculación</a> o
+          <a href="/es/nutrition/" style="color:var(--accent);">Nutrición</a>.
+        </p>
+      </div>
+
+      <div class="content-block" style="margin-top:1.25rem;">
+        <h2 style="margin-top:0;">Más en entrenamiento</h2>
+        <div style="display:grid;gap:0.75rem;margin-top:0.75rem;">
+          {masEnEntrenamiento.map((s) => (
+            <a class="content-block" style="margin:0;display:block;" href={s.href}>
+              <strong>{s.t}</strong>
+              <span style="color:var(--muted);display:block;margin-top:0.25rem;">{s.d}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
