@@ -1,7 +1,11 @@
 /* GymRiser service worker.
  *
- * Plantilla leída por scripts/generate-sw.mjs, que sustituye __BUILD__ y
- * __PRECACHE__ y escribe el resultado en dist/sw.js.
+ * Plantilla leída por scripts/generate-sw.mjs, que sustituye aquí mismo los
+ * marcadores de build y de precache y escribe el resultado en dist/sw.js.
+ * OJO: ese script reemplaza TODAS las apariciones; si este comentario
+ * volviera a contener los marcadores literales, el reemplazo se comería
+ * esta línea y el código de abajo quedaría sin sustituir (el SW moriría
+ * con un ReferenceError y no habría modo offline en absoluto).
  *
  * Estrategia:
  *   - install : se precachea TODO el sitio. Si un archivo no cambió respecto

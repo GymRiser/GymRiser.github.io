@@ -46,9 +46,15 @@ jobs:
         with:
           fetch-depth: 0
 
+      # El workspace montado en el contenedor puede aparecer como propiedad
+      # de otro usuario y git se niega a leerlo ("dubious ownership"); sin
+      # historia no se puede contar los commits y se caería al nº de run.
       - name: Sellar versión (versionCode = nº de commits)
         id: version
-        run: node scripts/set-twa-version.mjs
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          echo "commits=$(git rev-list --count HEAD)"
+          node scripts/set-twa-version.mjs
 
       # Los pasos siguientes son POSIX puro: en contenedores GitHub ejecuta
       # los `run` con sh, y dash no entiende `set -o pipefail` (sale con 2).

@@ -79,7 +79,25 @@ async function main() {
     0
   );
 
-  const sw = template.replace("__BUILD__", build).replace("__PRECACHE__", list);
+  // replace() con patrón de cadena solo toca la PRIMERA aparición. Si los
+  // marcadores aparecen más de una vez (p. ej. en un comentario), la
+  // sustitución se come el comentario y el código queda intacto: el SW
+  // revienta con un ReferenceError y no llega a instalarse. Por eso se
+  // reemplazan todas las apariciones y se comprueba el resultado.
+  const sw = template
+    .replaceAll("__BUILD__", build)
+    .replaceAll("__PRECACHE__", list);
+
+  const quedan = ["__BUILD__", "__PRECACHE__"].filter((m) => sw.includes(m));
+  if (quedan.length) {
+    throw new Error(`Marcadores sin sustituir en sw.js: ${quedan.join(", ")}`);
+  }
+  if (!sw.includes("const PRECACHE = [{")) {
+    throw new Error("sw.js no contiene la lista de precache en el código");
+  }
+  if (!sw.includes(`const BUILD = "${build}"`)) {
+    throw new Error("sw.js no contiene el hash de build en el código");
+  }
 
   await writeFile(path.join(DIST, "sw.js"), sw, "utf8");
 

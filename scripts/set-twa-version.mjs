@@ -23,12 +23,18 @@ function versionCode() {
     const out = execFileSync("git", ["rev-list", "--count", "HEAD"], {
       cwd: ROOT,
       encoding: "utf8",
-      stdio: ["ignore", "pipe", "ignore"],
+      stdio: ["ignore", "pipe", "pipe"],
     }).trim();
     const n = Number.parseInt(out, 10);
     if (Number.isInteger(n) && n > 0) return { code: n, src: "git rev-list" };
-  } catch {
-    /* sin git → respaldo */
+    throw new Error(out || "sin salida");
+  } catch (err) {
+    // Se emite como anotación para poder detectarlo desde la API pública.
+    console.log(
+      "::warning::git rev-list --count HEAD falló (" +
+        String(err && err.message ? err.message : err).split("\n")[0] +
+        "); se usará el nº de run"
+    );
   }
 
   const run = Number.parseInt(process.env.GITHUB_RUN_NUMBER ?? "", 10);
