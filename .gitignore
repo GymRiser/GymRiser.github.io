@@ -7,6 +7,9 @@ dist/
 # y la clave: twa/twa-manifest.json + twa/android.keystore)
 twa/android/
 
+# binarios generados en CI para el artefacto y la Release
+release/
+
 # dependencies
 node_modules/
 

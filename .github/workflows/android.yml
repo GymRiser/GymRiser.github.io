@@ -10,7 +10,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  # contents: write para publicar la Release con el APK.
+  contents: write
 
 concurrency:
   group: android-apk
@@ -46,6 +47,7 @@ jobs:
           fetch-depth: 0
 
       - name: Sellar versión (versionCode = nº de commits)
+        id: version
         run: node scripts/set-twa-version.mjs
 
       # Los pasos siguientes son POSIX puro: en contenedores GitHub ejecuta
@@ -114,6 +116,8 @@ jobs:
           # Clave y contraseñas versionadas a propósito en el repo.
           BUBBLEWRAP_KEYSTORE_PASSWORD: gymriser
           BUBBLEWRAP_KEY_PASSWORD: gymriser
+          # versionName (1.0.<nº de commits>) que calculó el paso anterior.
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
           rc=0
           cd twa/android
@@ -125,17 +129,38 @@ jobs:
               done
           fi
           tail -n 200 /tmp/bw.log
-          if [ "$rc" -eq 0 ]; then
-            ls -lh app-release-signed.apk app-release-bundle.aab
+          if [ "$rc" -ne 0 ]; then
+            exit $rc
           fi
-          exit $rc
+          # Nombra los binarios como gymriser-<versión> y los deja en
+          # $GITHUB_WORKSPACE/release para el artefacto y la Release.
+          out="$GITHUB_WORKSPACE/release"
+          mkdir -p "$out"
+          cp app-release-signed.apk "$out/gymriser-$VERSION.apk"
+          cp app-release-bundle.aab  "$out/gymriser-$VERSION.aab"
+          ls -lh "$out"
+          sha256sum "$out"/* | tee "$out/SHA256SUMS.txt"
 
       - name: Subir APK
         uses: actions/upload-artifact@v4
         with:
-          name: GymRiser-apk
-          path: |
-            twa/android/app-release-signed.apk
-            twa/android/app-release-bundle.aab
+          name: GymRiser-${{ steps.version.outputs.version }}
+          path: release/
           if-no-files-found: error
           retention-days: 90
+
+      # Publica (o actualiza, si se re-ejecuta el mismo commit) una Release
+      # con el APK, el AAB y sus checksums.
+      - name: Publicar Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          name: GymRiser ${{ steps.version.outputs.version }}
+          files: |
+            release/gymriser-*.apk
+            release/gymriser-*.aab
+            release/SHA256SUMS.txt
+          fail_on_unmatched_files: true
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -10,7 +10,7 @@
  * Si no hay historia de git disponible (checkout sin `--depth 0`, contenedor
  * sin git…) se usa GITHUB_RUN_NUMBER como respaldo.
  */
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, appendFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
@@ -49,9 +49,14 @@ async function main() {
 
   // Android exige versionCode estrictamente creciente entre actualizaciones.
   manifest.appVersionCode = code;
-  manifest.appVersion = String(code);
+  manifest.appVersion = "1.0." + code;
 
   await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n", "utf8");
+
+  // El workflow la usa para nombrar el APK y el artefacto.
+  if (process.env.GITHUB_OUTPUT) {
+    await appendFile(process.env.GITHUB_OUTPUT, `version=${manifest.appVersion}\n`);
+  }
 
   console.log(`twa/twa-manifest.json → versionCode ${prev} → ${code} (${src})`);
   console.log(`                        versionName ${manifest.appVersion}`);
