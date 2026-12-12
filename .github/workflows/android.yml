@@ -41,12 +41,27 @@ jobs:
       - name: Sellar versión (versionCode = nº de commits)
         run: node scripts/set-twa-version.mjs
 
+      # Los pasos siguientes son POSIX puro: en contenedores GitHub ejecuta
+      # los `run` con sh, que no entiende `set -o pipefail` (sale con 2).
+      # La salida se copia al resumen del job para poder leerla sin token.
       - name: Generar proyecto Android
         run: |
-          set -euo pipefail
+          rc=0
           mkdir -p twa/android
           cd twa/android
-          bubblewrap update --manifest=../twa-manifest.json --directory=.
+          bubblewrap update --manifest=../twa-manifest.json --directory=. \
+            > /tmp/bw-update.log 2>&1 || rc=$?
+          {
+            printf '### Entorno\n\n```\n'
+            printf 'shell=%s bash=%s bubblewrap=%s\n' "$0" \
+              "$(command -v bash || echo no)" "$(command -v bubblewrap || echo no)"
+            bubblewrap --version 2>&1 || true
+            printf '```\n\n### bubblewrap update\n\n```\n'
+            cat /tmp/bw-update.log
+            printf '\n```\n\nexit code: `%s`\n' "$rc"
+          } >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/bw-update.log
+          exit $rc
 
       - name: Compilar y firmar APK
         env:
@@ -54,10 +69,20 @@ jobs:
           BUBBLEWRAP_KEYSTORE_PASSWORD: gymriser
           BUBBLEWRAP_KEY_PASSWORD: gymriser
         run: |
-          set -euo pipefail
+          rc=0
           cd twa/android
-          bubblewrap build --manifest=../twa-manifest.json
-          ls -lh app-release-signed.apk app-release-bundle.aab
+          bubblewrap build --manifest=../twa-manifest.json \
+            > /tmp/bw-build.log 2>&1 || rc=$?
+          {
+            printf '### bubblewrap build\n\n```\n'
+            tail -n 300 /tmp/bw-build.log
+            printf '\n```\n\nexit code: `%s`\n' "$rc"
+          } >> "$GITHUB_STEP_SUMMARY"
+          tail -n 300 /tmp/bw-build.log
+          if [ "$rc" -eq 0 ]; then
+            ls -lh app-release-signed.apk app-release-bundle.aab
+          fi
+          exit $rc
 
       - name: Subir APK
         uses: actions/upload-artifact@v4
