@@ -80,6 +80,35 @@ jobs:
           cat /tmp/bw.log
           exit $rc
 
+      # La imagen solo trae los command-line tools: Gradle auto-instala
+      # platforms;android-36 y build-tools;35.0.0, pero se niega si las
+      # licencias del SDK no están aceptadas. Se aceptan aquí (hashes
+      # oficiales + sdkmanager si existe en la imagen).
+      - name: Aceptar licencias del Android SDK
+        run: |
+          sdk=$(node -p "JSON.parse(require('fs').readFileSync('/root/.bubblewrap/config.json','utf8')).androidSdkPath")
+          echo "androidSdkPath=$sdk"
+          if [ -z "$sdk" ] || [ ! -d "$sdk" ]; then
+            printf '::error::androidSdkPath invalido o inexistente: %s\n' "$sdk"
+            exit 1
+          fi
+          mkdir -p "$sdk/licenses"
+          if [ ! -f "$sdk/licenses/android-sdk-license" ] || \
+             ! grep -q 24333f8a63b6825ea9c5514f83c2829b004d1fee "$sdk/licenses/android-sdk-license" 2>/dev/null; then
+            printf '%s\n' \
+              8933bad161af4178b1185d1a37fbf41ea5269c55 \
+              d56f5187479451eabf01fb78af6dfcb131a6481e \
+              24333f8a63b6825ea9c5514f83c2829b004d1fee >> "$sdk/licenses/android-sdk-license"
+            echo "licencia android-sdk-license aceptada"
+          fi
+          printf '%s\n' 84831b9409646a918e30573bab4c9c91346d8abd >> "$sdk/licenses/android-sdk-preview-license"
+          sm=$(find "$sdk" -name sdkmanager 2>/dev/null | head -n1)
+          echo "sdkmanager=$sm"
+          if [ -n "$sm" ]; then
+            yes | timeout 600 "$sm" --sdk_root="$sdk" --licenses || true
+          fi
+          ls -l "$sdk/licenses" "$sdk" 2>&1 || true
+
       - name: Compilar y firmar APK
         env:
           # Clave y contraseñas versionadas a propósito en el repo.
