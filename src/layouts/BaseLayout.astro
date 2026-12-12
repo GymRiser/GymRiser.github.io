@@ -47,7 +47,7 @@ const otherUrl = `/${otherLang}${translatedPath === "/" ? "" : translatedPath}`;
         <nav class="nav" id="main-nav">
           <a href={`/${lang}/`}>{t("nav.home")}</a>
           <div class="nav-dd">
-            <button class="nav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false">{t("nav.routines")} ▾</button>
+            <button class="nav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false"><span>{t("nav.routines")}</span><span class="nav-dd-caret" aria-hidden="true">▾</span></button>
             <div class="nav-dd-menu" role="menu">
               <div class="nav-dd-title">{lang === "es" ? "En esta web" : "On this site"}</div>
               <a role="menuitem" href={`/${lang}/routines/acgym`}>{lang === "es" ? "ACGYM Rutina Básica" : "ACGYM Basic Routine"}</a>
@@ -75,7 +75,7 @@ const otherUrl = `/${otherLang}${translatedPath === "/" ? "" : translatedPath}`;
             </div>
           </div>
           <div class="nav-dd">
-            <button class="nav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false">{t("nav.nutrition")} ▾</button>
+            <button class="nav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false"><span>{t("nav.nutrition")}</span><span class="nav-dd-caret" aria-hidden="true">▾</span></button>
             <div class="nav-dd-menu" role="menu">
               <div class="nav-dd-title">{lang === "es" ? "Secciones" : "Sections"}</div>
               <a role="menuitem" href={`/${lang}/nutrition`}>{lang === "es" ? "Nutrición (inicio)" : "Nutrition (home)"}</a>
@@ -90,7 +90,7 @@ const otherUrl = `/${otherLang}${translatedPath === "/" ? "" : translatedPath}`;
             </div>
           </div>
           <div class="nav-dd">
-            <button class="nav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false">{lang === "es" ? "Entrenamiento" : "Training"} ▾</button>
+            <button class="nav-dd-btn" type="button" aria-haspopup="true" aria-expanded="false"><span>{lang === "es" ? "Entrenamiento" : "Training"}</span><span class="nav-dd-caret" aria-hidden="true">▾</span></button>
             <div class="nav-dd-menu" role="menu">
               <div class="nav-dd-title">{lang === "es" ? "Secciones" : "Sections"}</div>
               <a role="menuitem" href={`/${lang === "es" ? "es/entrenamiento" : "en/training"}`}>{lang === "es" ? "Entrenamiento (inicio)" : "Training (home)"}</a>
