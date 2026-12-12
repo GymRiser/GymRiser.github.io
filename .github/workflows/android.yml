@@ -24,6 +24,13 @@ jobs:
       (github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
+    # En trabajos con contenedor GitHub apunta HOME a /github/home, y
+    # Bubblewrap guarda su configuración (ruta del JDK y del Android SDK,
+    # ya instalados en la imagen) en ~/.bubblewrap/config.json. Sin HOME
+    # correcto vuelve a preguntar "Do you want Bubblewrap to install the
+    # JDK?" y, al no haber TTY, inquirer muere con SIGINT (exit 130).
+    env:
+      HOME: /root
     # Contenedor oficial: node + openjdk-17 + Android SDK ya instalados.
     # Sin él habría que montar el entorno de Android a mano en cada corrida.
     container:
@@ -58,8 +65,11 @@ jobs:
           } > /tmp/bw.log 2>&1 || rc=$?
           if [ "$rc" -ne 0 ]; then
             {
-              printf 'shell=%s bash=%s bubblewrap=%s\n' "$0" \
-                "$(command -v bash || echo no)" "$(command -v bubblewrap || echo no)"
+              printf 'shell=%s bash=%s bubblewrap=%s HOME=%s\n' "$0" \
+                "$(command -v bash || echo no)" "$(command -v bubblewrap || echo no)" "$HOME"
+              printf 'config: '
+              cat /root/.bubblewrap/config.json 2>&1 || echo "(no encontrada)"
+              printf '\n'
               bubblewrap --version 2>&1 || true
               printf '\n'
               tail -n 50 /tmp/bw.log
