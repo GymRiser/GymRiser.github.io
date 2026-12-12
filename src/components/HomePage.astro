@@ -1,43 +1,235 @@
 ---
-import { useTranslations } from "../i18n/ui";
+import { useTranslations, type Lang } from "../i18n/ui";
+import { exercises } from "../data/exercises";
 
-// Portada compartida: se renderiza en /es/ y también en la raíz /
-const t = useTranslations("es");
+// Portada compartida: se renderiza en /es/ y en /en/
+interface Props {
+  lang?: Lang;
+}
+const { lang = "es" } = Astro.props;
+const t = useTranslations(lang);
+const isEs = lang === "es";
+const base = `/${lang}`;
+
+// Las 5 secciones principales del sitio, cada una con su imagen local
+const sections = [
+  {
+    href: `${base}/routines`,
+    img: "/img/home/routines.jpg",
+    tag: t("nav.routines"),
+    title: t("sections.routinesTitle"),
+    desc: t("sections.routinesDesc"),
+    alt: isEs ? "Cuaderno de entrenamiento en un banco de gimnasio" : "Training notebook on a gym bench",
+  },
+  {
+    href: `${base}/nutrition`,
+    img: "/img/home/nutrition.jpg",
+    tag: t("nav.nutrition"),
+    title: t("sections.nutritionTitle"),
+    desc: t("sections.nutritionDesc"),
+    alt: isEs ? "Plato equilibrado con pollo, arroz y verduras" : "Balanced plate with chicken, rice and vegetables",
+  },
+  {
+    href: isEs ? "/es/entrenamiento" : "/en/training",
+    img: "/img/home/training.jpg",
+    tag: isEs ? "Entrenamiento" : "Training",
+    title: t("sections.trainingTitle"),
+    desc: t("sections.trainingDesc"),
+    alt: isEs ? "Entrenamiento con barra en un gimnasio oscuro" : "Barbell training in a dark gym",
+  },
+  {
+    href: `${base}/exercises`,
+    img: "/img/home/exercises.jpg",
+    tag: t("nav.exercises"),
+    title: t("sections.exercisesTitle"),
+    desc: t("sections.exercisesDesc"),
+    alt: isEs ? "Ejercicio de fuerza con mancuerna" : "Dumbbell strength exercise",
+  },
+  {
+    href: isEs ? "/es/mujer-fitness" : "/en/women-fitness",
+    img: "/img/home/women.jpg",
+    tag: isEs ? "Mujer fitness" : "Women fitness",
+    title: t("sections.womenTitle"),
+    desc: t("sections.womenDesc"),
+    alt: isEs ? "Mujer entrenando con una pesa rusa" : "Woman training with a kettlebell",
+  },
+];
+
+// Rutinas más consultadas
+const goalHref = (slug: string) => (isEs ? `/es/rutinas-objetivo/${slug}` : `/en/routine-goals/${slug}`);
+const featuredRoutines = [
+  {
+    href: `${base}/routines/acgym`,
+    name: isEs ? "ACGYM Rutina Básica" : "ACGYM Basic Routine",
+    desc: isEs ? "La rutina base para empezar con orden y método." : "The base routine to start with order and method.",
+    level: isEs ? "Base" : "Base",
+  },
+  {
+    href: goalHref("volumen"),
+    name: isEs ? "Rutina de volumen" : "Bulking routine",
+    desc: isEs ? "Gana masa muscular con progresión semanal." : "Build muscle mass with weekly progression.",
+    level: isEs ? "Intermedio" : "Intermediate",
+  },
+  {
+    href: goalHref("definicion"),
+    name: isEs ? "Rutina de definición" : "Cutting routine",
+    desc: isEs ? "Pierde grasa manteniendo el músculo conseguido." : "Lose fat while keeping the muscle you built.",
+    level: isEs ? "Intermedio" : "Intermediate",
+  },
+  {
+    href: goalHref("principiantes"),
+    name: isEs ? "Rutina para principiantes" : "Beginners routine",
+    desc: isEs ? "Primeras semanas: técnica primero, cargas después." : "First weeks: technique first, load later.",
+    level: isEs ? "Iniciación" : "Beginner",
+  },
+  {
+    href: goalHref("en-casa"),
+    name: isEs ? "Rutina en casa" : "At-home routine",
+    desc: isEs ? "Sin material: solo tu cuerpo y algo de espacio." : "No equipment: just your body and some space.",
+    level: isEs ? "Todos" : "All levels",
+  },
+  {
+    href: goalHref("fuerza"),
+    name: isEs ? "Rutina de fuerza" : "Strength routine",
+    desc: isEs ? "Bloques de fuerza sobre los ejercicios básicos." : "Strength blocks built on the main lifts.",
+    level: isEs ? "Avanzado" : "Advanced",
+  },
+];
+
+// Ejercicios destacados, tomados del catálogo para mantener nombre e imagen reales
+const featuredIds = [
+  "press-banca-barra",
+  "sentadilla-barra",
+  "dominadas-agarre-ancho",
+  "peso-muerto-convencional",
+  "curl-barra-z",
+  "press-hombro-mancuernas-sentado",
+  "press-frances",
+  "elevaciones-piernas-banco",
+];
+const featuredExercises = featuredIds
+  .map((id) => exercises.find((e) => e.id === id))
+  .filter((e): e is NonNullable<typeof e> => Boolean(e));
+
+const steps = [
+  { title: t("home.step1Title"), desc: t("home.step1Desc") },
+  { title: t("home.step2Title"), desc: t("home.step2Desc") },
+  { title: t("home.step3Title"), desc: t("home.step3Desc") },
+];
 ---
 
 <section class="hero">
+  <img class="hero-bg" src="/img/home/hero.jpg" alt="" aria-hidden="true" width="1600" height="900" />
   <div class="container">
-    <div class="eyebrow">Entrena con método</div>
+    <div class="eyebrow">{isEs ? "Entrena con método" : "Train with purpose"}</div>
     <h1>{t("hero.title")}</h1>
     <p>{t("hero.subtitle")}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href={`${base}/routines`}>{t("hero.cta1")} <span aria-hidden="true">→</span></a>
+      <a class="btn" href={`${base}/exercises`}>{t("hero.cta2")}</a>
+    </div>
   </div>
 </section>
 
 <section class="section">
-  <div class="container grid-3">
-    <a class="card" href="/es/routines">
-      <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200" alt="Rutinas de gimnasio" />
-      <div class="card-body">
-        <div class="tag">Rutinas</div>
-        <h3>{t("sections.routinesTitle")}</h3>
-        <p>{t("sections.routinesDesc")}</p>
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>{t("home.stepsTitle")}</h2>
+        <p>{t("home.stepsSub")}</p>
       </div>
-    </a>
-    <a class="card" href="/es/nutrition">
-      <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200" alt="Alimentación saludable" />
-      <div class="card-body">
-        <div class="tag">Nutrición</div>
-        <h3>{t("sections.nutritionTitle")}</h3>
-        <p>{t("sections.nutritionDesc")}</p>
+    </div>
+    <div class="steps">
+      {
+        steps.map((s, i) => (
+          <div class="step">
+            <div class="step-num" aria-hidden="true">{i + 1}</div>
+            <h3>{s.title}</h3>
+            <p>{s.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>{t("home.sectionsTitle")}</h2>
+        <p>{t("home.sectionsSub")}</p>
       </div>
-    </a>
-    <a class="card" href="/es/exercises">
-      <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=1200" alt="Ejercicios de fuerza" />
-      <div class="card-body">
-        <div class="tag">Ejercicios</div>
-        <h3>{t("sections.exercisesTitle")}</h3>
-        <p>{t("sections.exercisesDesc")}</p>
+    </div>
+    <div class="sections-grid">
+      {
+        sections.map((s) => (
+          <a class="card" href={s.href}>
+            <img src={s.img} alt={s.alt} loading="lazy" width="1200" height="800" />
+            <div class="card-body">
+              <div class="tag">{s.tag}</div>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+              <span class="card-link">
+                {t("home.viewSection")} <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>{t("home.routinesTitle")}</h2>
+        <p>{t("home.routinesSub")}</p>
       </div>
-    </a>
+      <a class="section-more" href={`${base}/routines`}>
+        {t("home.viewAll")} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="routine-grid">
+      {
+        featuredRoutines.map((r) => (
+          <a class="routine-card" href={r.href}>
+            <span class="routine-level">{r.level}</span>
+            <h3>{r.name}</h3>
+            <p>{r.desc}</p>
+            <span class="card-link" aria-hidden="true">→</span>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <h2>{t("home.exercisesTitle")}</h2>
+        <p>{t("home.exercisesSub")}</p>
+      </div>
+      <a class="section-more" href={`${base}/exercises`}>
+        {t("home.viewAll")} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="ex-grid">
+      {
+        featuredExercises.map((e) => (
+          <a class="ex-card" href={`${base}/exercises/${e.id}`}>
+            <img src={e.image} alt={isEs ? e.nameEs : e.nameEn} loading="lazy" width="600" height="450" />
+            <div class="ex-body">
+              <span class="ex-cat">{isEs ? e.categoryEs : e.categoryEn}</span>
+              <span class="ex-name">{isEs ? e.nameEs : e.nameEn}</span>
+            </div>
+          </a>
+        ))
+      }
+    </div>
   </div>
 </section>
