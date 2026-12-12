@@ -33,13 +33,13 @@ function ex(nameEs: string, nameEn: string, detailEs = "3x10", detailEn = "3x10"
   return { nameEs, nameEn, detailEs, detailEn };
 }
 
-const IMG_MEN = "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?w=1200";
-const IMG_MEN2 = "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1200";
-const IMG_MEN3 = "https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=1200";
-const IMG_WOMEN = "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=1200";
-const IMG_WOMEN2 = "https://images.unsplash.com/photo-1434608519344-49d77a699e1d?w=1200";
-const IMG_WOMEN3 = "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1200";
-const IMG_MIX = "https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?w=1200";
+const IMG_MEN = "/img/routines/men.jpg";
+const IMG_MEN2 = "/img/routines/men2.jpg";
+const IMG_MEN3 = "/img/routines/men3.jpg";
+const IMG_WOMEN = "/img/routines/women.jpg";
+const IMG_WOMEN2 = "/img/routines/women2.jpg";
+const IMG_WOMEN3 = "/img/routines/women3.jpg";
+const IMG_MIX = "/img/routines/mix.jpg";
 
 export const routines: Routine[] = [
   // ===================== HOMBRES (20) =====================
