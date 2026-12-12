@@ -1,3 +1,11 @@
 ---
-return Astro.redirect("/es/");
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HomePage from "../components/HomePage.astro";
+
+// La raíz muestra la portada en español directamente: sin redirección ni texto de aviso.
+// canonical hacia /es/ para que los buscadores no la consideren duplicada.
 ---
+
+<BaseLayout canonical="/es/">
+  <HomePage />
+</BaseLayout>
