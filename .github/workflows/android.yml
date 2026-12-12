@@ -42,25 +42,32 @@ jobs:
         run: node scripts/set-twa-version.mjs
 
       # Los pasos siguientes son POSIX puro: en contenedores GitHub ejecuta
-      # los `run` con sh, que no entiende `set -o pipefail` (sale con 2).
-      # La salida se copia al resumen del job para poder leerla sin token.
+      # los `run` con sh, y dash no entiende `set -o pipefail` (sale con 2).
+      # Si algo falla, la cola del log se emite como anotación de check-run,
+      # que sí se puede leer desde la API pública sin permisos de admin.
       - name: Generar proyecto Android
         run: |
           rc=0
-          mkdir -p twa/android
-          cd twa/android
-          bubblewrap update --manifest=../twa-manifest.json --directory=. \
-            > /tmp/bw-update.log 2>&1 || rc=$?
           {
-            printf '### Entorno\n\n```\n'
-            printf 'shell=%s bash=%s bubblewrap=%s\n' "$0" \
-              "$(command -v bash || echo no)" "$(command -v bubblewrap || echo no)"
-            bubblewrap --version 2>&1 || true
-            printf '```\n\n### bubblewrap update\n\n```\n'
-            cat /tmp/bw-update.log
-            printf '\n```\n\nexit code: `%s`\n' "$rc"
-          } >> "$GITHUB_STEP_SUMMARY"
-          cat /tmp/bw-update.log
+            mkdir -p twa/android
+            cd twa/android
+            # timeout por si Bubblewrap se queda esperando una pregunta en
+            # stdin (no hay TTY en el contenedor): mejor cortar y ver el log.
+            timeout 900 bubblewrap update --manifest=../twa-manifest.json \
+              --directory=. --skipVersionUpgrade
+          } > /tmp/bw.log 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            {
+              printf 'shell=%s bash=%s bubblewrap=%s\n' "$0" \
+                "$(command -v bash || echo no)" "$(command -v bubblewrap || echo no)"
+              bubblewrap --version 2>&1 || true
+              printf '\n'
+              tail -n 50 /tmp/bw.log
+            } | while IFS= read -r l; do
+                printf '::error::%s\n' "$(printf '%s' "$l" | sed -e 's/%/%25/g' -e 's/\r//')"
+              done
+          fi
+          cat /tmp/bw.log
           exit $rc
 
       - name: Compilar y firmar APK
@@ -71,14 +78,14 @@ jobs:
         run: |
           rc=0
           cd twa/android
-          bubblewrap build --manifest=../twa-manifest.json \
-            > /tmp/bw-build.log 2>&1 || rc=$?
-          {
-            printf '### bubblewrap build\n\n```\n'
-            tail -n 300 /tmp/bw-build.log
-            printf '\n```\n\nexit code: `%s`\n' "$rc"
-          } >> "$GITHUB_STEP_SUMMARY"
-          tail -n 300 /tmp/bw-build.log
+          timeout 3000 bubblewrap build --manifest=../twa-manifest.json \
+            > /tmp/bw.log 2>&1 || rc=$?
+          if [ "$rc" -ne 0 ]; then
+            tail -n 50 /tmp/bw.log | while IFS= read -r l; do
+                printf '::error::%s\n' "$(printf '%s' "$l" | sed -e 's/%/%25/g' -e 's/\r//')"
+              done
+          fi
+          tail -n 200 /tmp/bw.log
           if [ "$rc" -eq 0 ]; then
             ls -lh app-release-signed.apk app-release-bundle.aab
           fi
