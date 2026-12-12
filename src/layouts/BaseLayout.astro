@@ -1,6 +1,6 @@
 ---
 import "../styles/global.css";
-import { getLangFromUrl, useTranslations, languages } from "../i18n/ui";
+import { getLangFromUrl, useTranslations } from "../i18n/ui";
 
 const lang = getLangFromUrl(Astro.url);
 const t = useTranslations(lang);
@@ -23,6 +23,11 @@ const translatedPath = path
   .map((seg) => segMap[seg] ?? seg)
   .join("/");
 const otherUrl = `/${otherLang}${translatedPath === "/" ? "" : translatedPath}`;
+
+// Rutas de cada idioma para el selector (ambas clicables, la activa con aria-current)
+const currentUrl = Astro.url.pathname;
+const esUrl = lang === "es" ? currentUrl : otherUrl;
+const enUrl = lang === "en" ? currentUrl : otherUrl;
 
 // Canonical opcional (usado en la raíz / para apuntar a /es/)
 const canonical = Astro.props.canonical
@@ -110,33 +115,14 @@ const canonical = Astro.props.canonical
           <a href={`/${lang === "es" ? "es/mujer-fitness" : "en/women-fitness"}`}>{lang === "es" ? "Mujer Fitness" : "Women fitness"}</a>
         </nav>
         <div class="nav-actions">
-        <div class="nav-dd lang-dd">
-          <button class="nav-dd-btn lang-dd-btn" type="button" aria-haspopup="true" aria-expanded="false">
-            <span class="lang-ico" aria-hidden="true">🌐</span>
-            <span class="lang-current">{languages[lang]}</span>
-            <span class="lang-caret">▾</span>
+        <div class="lang-select">
+          <button class="lang-switch" type="button" aria-haspopup="menu" aria-expanded="false" aria-label={lang === "es" ? "Seleccionar idioma" : "Select language"}>
+            <span aria-hidden="true">🌐</span> {lang.toUpperCase()} <span class="lang-caret" aria-hidden="true">▾</span>
           </button>
-          <div class="nav-dd-menu lang-dd-menu" role="menu">
-            <div class="nav-dd-title">{t("footer.langTitle")}</div>
-            {lang === "es" ? (
-              <span class="lang-opt is-active" role="menuitemradio" aria-checked="true">
-                <span>Español</span><span class="lang-check">✓</span>
-              </span>
-            ) : (
-              <a class="lang-opt" role="menuitemradio" aria-checked="false" href={otherUrl}>
-                <span>Español</span>
-              </a>
-            )}
-            {lang === "en" ? (
-              <span class="lang-opt is-active" role="menuitemradio" aria-checked="true">
-                <span>English</span><span class="lang-check">✓</span>
-              </span>
-            ) : (
-              <a class="lang-opt" role="menuitemradio" aria-checked="false" href={otherUrl}>
-                <span>English</span>
-              </a>
-            )}
-          </div>
+          <ul class="lang-menu" role="menu">
+            <li role="none"><a role="menuitem" href={esUrl} aria-current={lang === "es" ? "true" : undefined}><span>Español</span><small>ES</small></a></li>
+            <li role="none"><a role="menuitem" href={enUrl} aria-current={lang === "en" ? "true" : undefined}><span>English</span><small>EN</small></a></li>
+          </ul>
         </div>
           <button class="nav-burger" type="button" aria-label={lang === "es" ? "Abrir menú" : "Open menu"} aria-expanded="false" aria-controls="main-nav">
             <span></span><span></span><span></span>
@@ -200,6 +186,22 @@ const canonical = Astro.props.canonical
         dds.forEach((dd) => { if (!dd.contains(e.target)) closeDd(dd); });
       });
 
+      // Selector de idioma (estilo OlympusWoW)
+      const langSelect = document.querySelector('.lang-select');
+      const langBtn = langSelect?.querySelector('.lang-switch');
+      const closeLang = () => {
+        langSelect?.classList.remove('open');
+        langBtn?.setAttribute('aria-expanded', 'false');
+      };
+      langBtn?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = langSelect?.classList.toggle('open');
+        langBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+      document.addEventListener('click', (e) => {
+        if (!langSelect?.contains(e.target)) closeLang();
+      });
+
       // Menú móvil: hamburguesa + panel lateral
       const burger = document.querySelector('.nav-burger');
       const backdrop = document.querySelector('.nav-backdrop');
@@ -214,7 +216,9 @@ const canonical = Astro.props.canonical
       });
       if (backdrop) backdrop.addEventListener('click', () => setNav(false));
       document.querySelectorAll('#main-nav a').forEach((a) => a.addEventListener('click', () => setNav(false)));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setNav(false); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') { setNav(false); closeLang(); }
+      });
       window.addEventListener('resize', () => { if (!isMobile()) setNav(false); });
     </script>
   </body>
