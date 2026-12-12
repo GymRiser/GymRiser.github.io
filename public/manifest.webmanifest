@@ -1,0 +1,62 @@
+{
+  "name": "GymRiser — Rutinas, ejercicios y nutrición",
+  "short_name": "GymRiser",
+  "description": "Rutinas de entrenamiento, más de 250 ejercicios y guías de nutrición. Todo el contenido disponible sin conexión.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#141821",
+  "theme_color": "#141821",
+  "lang": "es",
+  "dir": "ltr",
+  "categories": ["fitness", "health", "sports"],
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/icons/monochrome-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "monochrome"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ejercicios",
+      "short_name": "Ejercicios",
+      "url": "/es/exercises",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Rutinas",
+      "short_name": "Rutinas",
+      "url": "/es/rutinas-objetivo/principiantes",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "Nutrición",
+      "short_name": "Nutrición",
+      "url": "/es/nutrition",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

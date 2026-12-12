@@ -1,0 +1,70 @@
+name: Android APK
+
+# Compila un APK real (TWA firmado) a partir de la web ya desplegada.
+# Espera a que "Deploy to GitHub Pages" termine bien porque Bubblewrap
+# descarga los iconos y el manifest desde el sitio en vivo.
+on:
+  workflow_run:
+    workflows: ["Deploy to GitHub Pages"]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: android-apk
+  cancel-in-progress: false
+
+jobs:
+  apk:
+    name: Build signed APK
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    # Contenedor oficial: node + openjdk-17 + Android SDK ya instalados.
+    # Sin él habría que montar el entorno de Android a mano en cada corrida.
+    container:
+      image: ghcr.io/googlechromelabs/bubblewrap:1.28.1
+    steps:
+      # La imagen no trae git; hace falta para versionar por nº de commits.
+      - name: Instalar git
+        run: apt-get update -qq && apt-get install -y -qq git >/dev/null
+
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Sellar versión (versionCode = nº de commits)
+        run: node scripts/set-twa-version.mjs
+
+      - name: Generar proyecto Android
+        run: |
+          set -euo pipefail
+          mkdir -p twa/android
+          cd twa/android
+          bubblewrap update --manifest=../twa-manifest.json --directory=.
+
+      - name: Compilar y firmar APK
+        env:
+          # Clave y contraseñas versionadas a propósito en el repo.
+          BUBBLEWRAP_KEYSTORE_PASSWORD: gymriser
+          BUBBLEWRAP_KEY_PASSWORD: gymriser
+        run: |
+          set -euo pipefail
+          cd twa/android
+          bubblewrap build --manifest=../twa-manifest.json
+          ls -lh app-release-signed.apk app-release-bundle.aab
+
+      - name: Subir APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GymRiser-apk
+          path: |
+            twa/android/app-release-signed.apk
+            twa/android/app-release-bundle.aab
+          if-no-files-found: error
+          retention-days: 90

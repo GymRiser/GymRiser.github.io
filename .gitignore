@@ -3,6 +3,10 @@ dist/
 # generated types
 .astro/
 
+# proyecto Android generado por bubblewrap en CI (solo se versiona el manifiesto
+# y la clave: twa/twa-manifest.json + twa/android.keystore)
+twa/android/
+
 # dependencies
 node_modules/
 

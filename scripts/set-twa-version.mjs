@@ -1,0 +1,63 @@
+/**
+ * Sella la versión de la app Android en twa/twa-manifest.json.
+ *
+ *   node scripts/set-twa-version.mjs
+ *
+ * appVersionCode = número de commits del repo (monótono creciente, exigido
+ * por Android para poder actualizar la app instalada) y appVersion = lo mismo
+ * como cadena, que es lo que se muestra en Ajustes.
+ *
+ * Si no hay historia de git disponible (checkout sin `--depth 0`, contenedor
+ * sin git…) se usa GITHUB_RUN_NUMBER como respaldo.
+ */
+import { readFile, writeFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const MANIFEST = path.join(ROOT, "twa", "twa-manifest.json");
+
+function versionCode() {
+  try {
+    const out = execFileSync("git", ["rev-list", "--count", "HEAD"], {
+      cwd: ROOT,
+      encoding: "utf8",
+      stdio: ["ignore", "pipe", "ignore"],
+    }).trim();
+    const n = Number.parseInt(out, 10);
+    if (Number.isInteger(n) && n > 0) return { code: n, src: "git rev-list" };
+  } catch {
+    /* sin git → respaldo */
+  }
+
+  const run = Number.parseInt(process.env.GITHUB_RUN_NUMBER ?? "", 10);
+  if (Number.isInteger(run) && run > 0) {
+    return { code: run, src: "GITHUB_RUN_NUMBER" };
+  }
+
+  throw new Error(
+    "No se pudo calcular appVersionCode (ni historia de git ni GITHUB_RUN_NUMBER)."
+  );
+}
+
+async function main() {
+  const { code, src } = versionCode();
+
+  const manifest = JSON.parse(await readFile(MANIFEST, "utf8"));
+  const prev = manifest.appVersionCode;
+
+  // Android exige versionCode estrictamente creciente entre actualizaciones.
+  manifest.appVersionCode = code;
+  manifest.appVersion = String(code);
+
+  await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n", "utf8");
+
+  console.log(`twa/twa-manifest.json → versionCode ${prev} → ${code} (${src})`);
+  console.log(`                        versionName ${manifest.appVersion}`);
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});

@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.gymriser.app",
+      "sha256_cert_fingerprints": [
+        "48:A6:D6:61:39:6A:34:0F:D9:50:3B:F0:E8:DD:88:B0:98:83:2F:9E:1E:9A:C4:67:E2:03:E6:FE:06:7D:1F:27"
+      ]
+    }
+  }
+]

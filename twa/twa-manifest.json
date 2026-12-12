@@ -1,0 +1,48 @@
+{
+  "packageId": "io.github.gymriser.app",
+  "host": "gymriser.github.io",
+  "name": "GymRiser â€” Rutinas, ejercicios y nutriciÃ³n",
+  "launcherName": "GymRiser",
+  "display": "standalone",
+  "themeColor": "#141821",
+  "themeColorDark": "#141821",
+  "navigationColor": "#141821",
+  "navigationColorDark": "#141821",
+  "navigationDividerColor": "#2a3245",
+  "navigationDividerColorDark": "#2a3245",
+  "backgroundColor": "#141821",
+  "enableNotifications": false,
+  "enableSiteSettingsShortcut": true,
+  "startUrl": "/",
+  "iconUrl": "https://gymriser.github.io/icons/icon-512.png",
+  "maskableIconUrl": "https://gymriser.github.io/icons/maskable-512.png",
+  "monochromeIconUrl": "https://gymriser.github.io/icons/monochrome-192.png",
+  "splashScreenFadeOutDuration": 300,
+  "signingKey": {
+    "path": "../android.keystore",
+    "alias": "android"
+  },
+  "appVersion": "1",
+  "appVersionCode": 1,
+  "generatorApp": "bubblewrap-cli",
+  "webManifestUrl": "https://gymriser.github.io/manifest.webmanifest",
+  "fullScopeUrl": "https://gymriser.github.io/",
+  "orientation": "default",
+  "minSdkVersion": 24,
+  "fallbackType": "customtabs",
+  "features": {},
+  "alphaDependencies": {
+    "enabled": false
+  },
+  "isChromeOSOnly": false,
+  "isMetaQuest": false,
+  "additionalTrustedOrigins": [],
+  "retainedBundles": [],
+  "shortcuts": [],
+  "fingerprints": [
+    {
+      "name": "GymRiser (release)",
+      "value": "48:A6:D6:61:39:6A:34:0F:D9:50:3B:F0:E8:DD:88:B0:98:83:2F:9E:1E:9A:C4:67:E2:03:E6:FE:06:7D:1F:27"
+    }
+  ]
+}
