@@ -1,11 +1,21 @@
 ---
-import BaseLayout from "../layouts/BaseLayout.astro";
-import HomePage from "../components/HomePage.astro";
-
-// La raíz muestra la portada en español directamente: sin redirección ni texto de aviso.
-// canonical hacia /es/ para que los buscadores no la consideren duplicada.
+// Redirección instantánea e invisible desde la raíz hacia /es/.
+// - No muestra ningún texto ("Redirecting from / to /es/" ya no aparece).
+// - La barra de dirección termina en https://gymriser.github.io/es/.
+const esHome = "/es/";
+const target = new URL(esHome, Astro.site).href;
+const redirectJs = `location.replace("${esHome}");`;
 ---
 
-<BaseLayout canonical="/es/">
-  <HomePage />
-</BaseLayout>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GymRiser</title>
+    <link rel="canonical" href={target} />
+    <meta http-equiv="refresh" content={`0;url=${esHome}`} />
+    <script is:inline set:html={redirectJs}></script>
+  </head>
+  <body></body>
+</html>
