@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!-- Tema base: oscuro, igual que la web. El fondo de ventana es #141821
+         para que ni la app ni el arranque parpadeen en blanco. -->
+    <style name="AppTheme" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimaryDark</item>
+        <item name="colorAccent">@color/colorAccent</item>
+        <item name="android:windowBackground">@color/gymriser_surface</item>
+        <item name="android:statusBarColor">@color/gymriser_surface</item>
+        <item name="android:navigationBarColor">@color/gymriser_surface</item>
+    </style>
+
+    <style name="AppTheme.NoActionBar" parent="Theme.AppCompat.DayNight.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+        <item name="android:windowBackground">@color/gymriser_surface</item>
+        <item name="android:statusBarColor">@color/gymriser_surface</item>
+        <item name="android:navigationBarColor">@color/gymriser_surface</item>
+    </style>
+
+    <!-- Pantalla de arranque. `@drawable/splash` resuelve a las imágenes que
+         genera @capacitor/assets (drawable-<orientación>-<densidad>/splash.png),
+         ya en horizontal y vertical. En Android 12+ el sistema además pinta el
+         fondo de `windowSplashScreenBackground` mientras carga. -->
+    <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
+        <item name="android:windowBackground">@drawable/splash</item>
+        <item name="android:background">@drawable/splash</item>
+        <item name="windowSplashScreenBackground">@color/gymriser_surface</item>
+        <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
+    </style>
+</resources>

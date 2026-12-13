@@ -13,6 +13,7 @@ const enToEs: Record<string, string> = {
   "women-fitness": "mujer-fitness",
   "routine-goals": "rutinas-objetivo",
   "routine-muscles": "rutinas-musculo",
+  "settings": "ajustes",
 };
 const esToEn: Record<string, string> = Object.fromEntries(
   Object.entries(enToEs).map(([en, es]) => [es, en])
@@ -53,6 +54,14 @@ const canonical = Astro.props.canonical
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="GymRiser" />
+    <!-- Tamaño de texto elegido en Ajustes: se aplica antes del primer pintado
+         para que no salte. Todo el CSS va en rem, basta el font-size raíz. -->
+    <script is:inline>
+      try {
+        var escala = localStorage.getItem('gymriser:textScale');
+        if (escala && escala !== '16') document.documentElement.style.fontSize = escala + 'px';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -119,6 +128,7 @@ const canonical = Astro.props.canonical
           </div>
           <a href={`/${lang}/exercises`}>{t("nav.exercises")}</a>
           <a href={`/${lang === "es" ? "es/mujer-fitness" : "en/women-fitness"}`}>{lang === "es" ? "Mujer Fitness" : "Women fitness"}</a>
+          <a href={`/${lang === "es" ? "es/ajustes" : "en/settings"}`}>{t("nav.settings")}</a>
         </nav>
         <div class="nav-actions">
         <div class="lang-select">
@@ -230,12 +240,19 @@ const canonical = Astro.props.canonical
     <script>
       // PWA: registra el service worker que precachea todo el sitio.
       // Solo en build de producción: en `astro dev` no debe cachear nada.
+      // Tampoco dentro de la app Android (Capacitor): ahí el contenido ya
+      // viaja dentro del APK y registrar un SW solo duplicaría 18,9 MB de
+      // caché contra el servidor local del WebView.
       //
       // Se registra YA, sin esperar al evento `load`: con 18,9 MB de fotos
       // la página puede tardar mucho en completar (o no completar) la carga
       // y el SW no llegaría a registrarse nunca, dejando la app sin modo
       // offline. Un `<script>` diferido ya corre con el DOM parseado.
-      if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+      if (
+        import.meta.env.PROD &&
+        'serviceWorker' in navigator &&
+        !('Capacitor' in window)
+      ) {
         navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((err) => {
           console.warn('Service worker no disponible:', err);
         });

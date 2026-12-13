@@ -1,0 +1,301 @@
+---
+/**
+ * Panel de Ajustes compartido por /es/ajustes y /en/settings.
+ * Todo se guarda en localStorage del propio dispositivo y funciona sin red;
+ * dentro de la app Android (Capacitor) se añade además la versión nativa.
+ */
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+const es = lang === "es";
+
+const otherUrl = es ? "/en/settings" : "/es/ajustes";
+
+const textos = {
+  es: {
+    eyebrow: "Ajustes",
+    title: "Ajustes",
+    lead: "Preferencias de GymRiser. Se guardan en este dispositivo y se aplican sin conexión.",
+    langTitle: "Idioma",
+    langDesc: "Idioma de la interfaz y de todo el contenido.",
+    langEs: "Español",
+    langEn: "English",
+    textSize: "Tamaño de texto",
+    textSizeDesc: "Cambia la lectura sin recortar ni agrandar las imágenes.",
+    sizes: [
+      ["15", "Pequeño"],
+      ["16", "Normal"],
+      ["18", "Grande"],
+      ["20", "Muy grande"],
+    ],
+    data: "Datos",
+    dataDesc: "Borra las preferencias guardadas en este dispositivo (tamaño de texto y demás). El contenido no se ve afectado.",
+    dataBtn: "Borrar datos guardados",
+    dataOk: "Datos borrados.",
+    version: "Versión",
+    vApp: "Aplicación",
+    vVersion: "Versión",
+    vBuild: "Compilación",
+    vRuntime: "Entorno",
+    vAppValue: "GymRiser",
+    vPending: "…",
+    vWeb: "Web (gymriser.github.io)",
+    vNative: "App Android",
+    about: "Acerca de GymRiser",
+    about1:
+      "GymRiser es un proyecto <strong>sin fines de lucro</strong>: sin publicidad de pago, sin suscripciones y sin ánimo de lucro, porque el conocimiento sobre tu cuerpo y tu entrenamiento debe estar al alcance de cualquiera.",
+    about2:
+      "Esta app reúne exactamente el mismo contenido de la web —rutinas, nutrición, ejercicios y entrenamiento— guardado dentro del dispositivo, así que funciona sin conexión y sin necesidad de un navegador.",
+    createdBy: "Creado por",
+    author: "Jorge Luis Ramirez Lorenzo",
+    contact: "Contacto",
+  },
+  en: {
+    eyebrow: "Settings",
+    title: "Settings",
+    lead: "GymRiser preferences. They are stored on this device and apply offline.",
+    langTitle: "Language",
+    langDesc: "Language of the interface and of all the content.",
+    langEs: "Español",
+    langEn: "English",
+    textSize: "Text size",
+    textSizeDesc: "Changes readability without cropping or enlarging images.",
+    sizes: [
+      ["15", "Small"],
+      ["16", "Normal"],
+      ["18", "Large"],
+      ["20", "Extra large"],
+    ],
+    data: "Data",
+    dataDesc: "Deletes the preferences stored on this device (text size and so on). Your content is not affected.",
+    dataBtn: "Clear saved data",
+    dataOk: "Data cleared.",
+    version: "Version",
+    vApp: "Application",
+    vVersion: "Version",
+    vBuild: "Build",
+    vRuntime: "Environment",
+    vAppValue: "GymRiser",
+    vPending: "…",
+    vWeb: "Web (gymriser.github.io)",
+    vNative: "Android app",
+    about: "About GymRiser",
+    about1:
+      "GymRiser is a <strong>non-profit</strong> project: no paid ads, no subscriptions and no profit motive, because knowledge about your body and your training should be within everyone's reach.",
+    about2:
+      "This app holds exactly the same content as the website — routines, nutrition, exercises and training — stored on the device, so it works offline and without a browser.",
+    createdBy: "Created by",
+    author: "Jorge Luis Ramirez Lorenzo",
+    contact: "Contact",
+  },
+}[lang];
+---
+
+<section class="section" style="padding-top:2.5rem;">
+  <div class="container">
+    <div class="eyebrow">{textos.eyebrow}</div>
+    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">{textos.title}</h1>
+    <p style="color:var(--muted);max-width:75ch;">{textos.lead}</p>
+
+    <div class="content-block">
+      <h3>{textos.langTitle}</h3>
+      <p style="color:var(--muted);margin-bottom:.75rem;">{textos.langDesc}</p>
+      <div class="seg" role="group" aria-label={textos.langTitle}>
+        <a class={es ? "on" : ""} href="/es/ajustes/" aria-current={es ? "true" : undefined}>{textos.langEs}</a>
+        <a class={!es ? "on" : ""} href={otherUrl} aria-current={!es ? "true" : undefined}>{textos.langEn}</a>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <h3>{textos.textSize}</h3>
+      <p style="color:var(--muted);margin-bottom:.75rem;">{textos.textSizeDesc}</p>
+      <div class="seg" id="text-scale" role="group" aria-label={textos.textSize}>
+        {textos.sizes.map(([px, label]) => (
+          <button type="button" data-px={px} aria-pressed="false">{label}</button>
+        ))}
+      </div>
+    </div>
+
+    <div class="content-block">
+      <h3>{textos.data}</h3>
+      <p style="color:var(--muted);margin-bottom:.75rem;">{textos.dataDesc}</p>
+      <button type="button" class="danger" id="clear-data">{textos.dataBtn}</button>
+      <span id="clear-ok" role="status" aria-live="polite" data-ok={textos.dataOk}></span>
+    </div>
+
+    <div class="content-block">
+      <h3>{textos.version}</h3>
+      <dl class="ver">
+        <div><dt>{textos.vApp}</dt><dd>{textos.vAppValue}</dd></div>
+        <div><dt>{textos.vVersion}</dt><dd id="v-version">{textos.vPending}</dd></div>
+        <div><dt>{textos.vBuild}</dt><dd id="v-build">{textos.vPending}</dd></div>
+        <div><dt>{textos.vRuntime}</dt><dd id="v-runtime" data-web={textos.vWeb}>{textos.vPending}</dd></div>
+      </dl>
+    </div>
+
+    <div class="content-block">
+      <h3>{textos.about}</h3>
+      <p set:html={textos.about1}></p>
+      <p set:html={textos.about2}></p>
+      <p><strong>{textos.createdBy}</strong> {textos.author}</p>
+      <p>
+        <strong>{textos.contact}:</strong>
+        <a href="mailto:jorgeluisramirezlorenzo@gmail.com">jorgeluisramirezlorenzo@gmail.com</a>
+        ·
+        <a href="https://wa.me/5358160709" target="_blank" rel="noopener">WhatsApp +53 5816 0709</a>
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .seg {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .seg a,
+  .seg button {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 0.5rem 1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--muted);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
+  }
+  .seg a:hover,
+  .seg button:hover {
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .seg .on,
+  .seg button[aria-pressed="true"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #141821;
+    font-weight: 600;
+  }
+  .danger {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: #ff8f8f;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .danger:hover {
+    border-color: #ff8f8f;
+    background: rgba(255, 143, 143, 0.12);
+  }
+  #clear-ok {
+    margin-left: 0.75rem;
+    color: var(--accent);
+    font-size: 0.9rem;
+  }
+  .ver {
+    margin: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .ver div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+    max-width: 32rem;
+  }
+  .ver dt {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .ver dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+</style>
+
+<script>
+  // Tamaño de texto: se guarda en localStorage y se aplica al instante
+  // (la raíz va en rem, así que basta cambiar el font-size de <html>).
+  const CLAVE = "gymriser:textScale";
+  const grupo = document.getElementById("text-scale");
+  const leer = () => {
+    try {
+      return localStorage.getItem(CLAVE) || "16";
+    } catch {
+      return "16";
+    }
+  };
+  const aplicar = (px: string, guardar: boolean) => {
+    document.documentElement.style.fontSize = px === "16" ? "" : px + "px";
+    if (guardar) {
+      try {
+        localStorage.setItem(CLAVE, px);
+      } catch {
+        /* almacenamiento no disponible */
+      }
+    }
+    grupo?.querySelectorAll("button").forEach((b) =>
+      b.setAttribute("aria-pressed", String((b as HTMLElement).dataset.px === px))
+    );
+  };
+  aplicar(leer(), false);
+  grupo?.querySelectorAll("button").forEach((b) =>
+    b.addEventListener("click", () => aplicar((b as HTMLElement).dataset.px || "16", true))
+  );
+
+  // Borrar preferencias guardadas en este dispositivo.
+  const btnBorrar = document.getElementById("clear-data");
+  const aviso = document.getElementById("clear-ok");
+  btnBorrar?.addEventListener("click", () => {
+    try {
+      Object.keys(localStorage)
+        .filter((k) => k.startsWith("gymriser:"))
+        .forEach((k) => localStorage.removeItem(k));
+    } catch {
+      /* nada que borrar */
+    }
+    aplicar("16", false);
+    if (aviso) aviso.textContent = aviso.dataset.ok || "OK";
+  });
+
+  // Versión: dentro de la app Android la trae el sistema; en la web se
+  // indica que es la web. El import es dinámico para no arrastrar el
+  // puente de Capacitor al resto de páginas.
+  const marcar = (id: string, valor: string) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = valor;
+  };
+  (async () => {
+    const cap = (window as any).Capacitor;
+    const nativa = !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
+    if (!nativa) {
+      marcar("v-version", "—");
+      marcar("v-build", "—");
+      const runtime = document.getElementById("v-runtime");
+      marcar("v-runtime", runtime?.dataset.web || "Web");
+      return;
+    }
+    try {
+      const { App } = await import("@capacitor/app");
+      const info = await App.getInfo();
+      marcar("v-version", info.version);
+      marcar("v-build", String(info.build));
+      marcar("v-runtime", "Android");
+    } catch {
+      marcar("v-version", "—");
+      marcar("v-build", "—");
+      marcar("v-runtime", "Android");
+    }
+  })();
+</script>

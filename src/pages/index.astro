@@ -2,9 +2,13 @@
 // Redirección instantánea e invisible desde la raíz hacia /es/.
 // - No muestra ningún texto ("Redirecting from / to /es/" ya no aparece).
 // - La barra de dirección termina en https://gymriser.github.io/es/.
+//
+// Dentro de la app Android (Capacitor) este mismo documento se sirve para
+// cualquier ruta sin extensión, así que además se reescribe la ruta al
+// index.html real de la carpeta correspondiente. El fondo oscuro evita el
+// destello blanco en ese salto.
 const esHome = "/es/";
 const target = new URL(esHome, Astro.site).href;
-const redirectJs = `location.replace("${esHome}");`;
 ---
 
 <!doctype html>
@@ -14,8 +18,23 @@ const redirectJs = `location.replace("${esHome}");`;
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>GymRiser</title>
     <link rel="canonical" href={target} />
+    <meta name="theme-color" content="#141821" />
+    <meta name="color-scheme" content="dark" />
+    <style is:inline>html { background: #141821; }</style>
+    <script is:inline>
+      (function () {
+        var p = location.pathname;
+        var enApp = "Capacitor" in window;
+        if (p && p !== "/" && p !== "/index.html" && !/\.[a-z0-9]+$/i.test(p)) {
+          // Ruta sin extensión: al index.html de esa carpeta.
+          location.replace(p.replace(/\/?$/, "/index.html"));
+          return;
+        }
+        // Raíz: en la web, /es/; en la app, directo al index.html real.
+        location.replace(enApp ? "/es/index.html" : "/es/");
+      })();
+    </script>
     <meta http-equiv="refresh" content={`0;url=${esHome}`} />
-    <script is:inline set:html={redirectJs}></script>
   </head>
   <body></body>
 </html>

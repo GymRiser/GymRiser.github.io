@@ -1,14 +1,15 @@
 /**
- * Sella la versión de la app Android en twa/twa-manifest.json.
+ * Sella la versión de la app Android nativa en android/gradle.properties.
  *
- *   node scripts/set-twa-version.mjs
+ *   node scripts/set-android-version.mjs
  *
  * appVersionCode = número de commits del repo (monótono creciente, exigido
- * por Android para poder actualizar la app instalada) y appVersion = lo mismo
- * como cadena, que es lo que se muestra en Ajustes.
+ * por Android para poder actualizar la app instalada) y appVersionName =
+ * 1.0.<lo mismo>, que es lo que se muestra en Ajustes.
  *
  * Si no hay historia de git disponible (checkout sin `--depth 0`, contenedor
- * sin git…) se usa GITHUB_RUN_NUMBER como respaldo.
+ * sin git…) se usa GITHUB_RUN_NUMBER como respaldo y se emite una anotación
+ * para poder detectarlo desde la API pública.
  */
 import { readFile, writeFile, appendFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
@@ -16,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const MANIFEST = path.join(ROOT, "twa", "twa-manifest.json");
+const PROPS = path.join(ROOT, "android", "gradle.properties");
 
 function versionCode() {
   try {
@@ -29,7 +30,6 @@ function versionCode() {
     if (Number.isInteger(n) && n > 0) return { code: n, src: "git rev-list" };
     throw new Error(out || "sin salida");
   } catch (err) {
-    // Se emite como anotación para poder detectarlo desde la API pública.
     console.log(
       "::warning::git rev-list --count HEAD falló (" +
         String(err && err.message ? err.message : err).split("\n")[0] +
@@ -49,23 +49,34 @@ function versionCode() {
 
 async function main() {
   const { code, src } = versionCode();
+  const name = "1.0." + code;
 
-  const manifest = JSON.parse(await readFile(MANIFEST, "utf8"));
-  const prev = manifest.appVersionCode;
+  const raw = await readFile(PROPS, "utf8");
+  const prev = /^appVersionCode=(.*)$/m.exec(raw)?.[1];
 
-  // Android exige versionCode estrictamente creciente entre actualizaciones.
-  manifest.appVersionCode = code;
-  manifest.appVersion = "1.0." + code;
+  // Se reescriben solo esas dos claves: el resto de gradle.properties (jvmargs,
+  // androidx…) se conserva tal cual.
+  const limpio = raw
+    .split(/\r?\n/)
+    .filter((l) => !/^appVersionCode=/.test(l) && !/^appVersionName=/.test(l))
+    .join("\n")
+    .replace(/\n*$/, "\n");
 
-  await writeFile(MANIFEST, JSON.stringify(manifest, null, 2) + "\n", "utf8");
+  await writeFile(
+    PROPS,
+    `${limpio}appVersionCode=${code}\nappVersionName=${name}\n`,
+    "utf8"
+  );
 
-  // El workflow la usa para nombrar el APK y el artefacto.
   if (process.env.GITHUB_OUTPUT) {
-    await appendFile(process.env.GITHUB_OUTPUT, `version=${manifest.appVersion}\n`);
+    await appendFile(
+      process.env.GITHUB_OUTPUT,
+      `version=${name}\nversionCode=${code}\n`
+    );
   }
 
-  console.log(`twa/twa-manifest.json → versionCode ${prev} → ${code} (${src})`);
-  console.log(`                        versionName ${manifest.appVersion}`);
+  console.log(`android/gradle.properties → versionCode ${prev ?? "-"} → ${code} (${src})`);
+  console.log(`                             versionName ${name}`);
 }
 
 main().catch((err) => {

@@ -1,12 +1,14 @@
 name: Android APK
 
-# Compila un APK real (TWA firmado) a partir de la web ya desplegada.
-# Espera a que "Deploy to GitHub Pages" termine bien porque Bubblewrap
-# descarga los iconos y el manifest desde el sitio en vivo.
+# Compila la app Android nativa (Capacitor): el sitio completo se empaqueta
+# dentro del APK, así que funciona sin red y sin navegador.
+#
+# A diferencia del antiguo TWA (que abría Chrome), aquí no hace falta
+# contenedor de Bubblewrap: basta Node, el JDK y el Android SDK que ya
+# trae el runner de GitHub.
 on:
-  workflow_run:
-    workflows: ["Deploy to GitHub Pages"]
-    types: [completed]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -14,138 +16,80 @@ permissions:
   contents: write
 
 concurrency:
-  group: android-apk
+  group: android-app
   cancel-in-progress: false
 
 jobs:
   apk:
     name: Build signed APK
-    if: >-
-      github.event_name == 'workflow_dispatch' ||
-      (github.event.workflow_run.conclusion == 'success' &&
-       github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
-    # En trabajos con contenedor GitHub apunta HOME a /github/home, y
-    # Bubblewrap guarda su configuración (ruta del JDK y del Android SDK,
-    # ya instalados en la imagen) en ~/.bubblewrap/config.json. Sin HOME
-    # correcto vuelve a preguntar "Do you want Bubblewrap to install the
-    # JDK?" y, al no haber TTY, inquirer muere con SIGINT (exit 130).
-    env:
-      HOME: /root
-    # Contenedor oficial: node + openjdk-17 + Android SDK ya instalados.
-    # Sin él habría que montar el entorno de Android a mano en cada corrida.
-    container:
-      image: ghcr.io/googlechromelabs/bubblewrap:1.28.1
     steps:
-      # La imagen no trae git; hace falta para versionar por nº de commits.
-      - name: Instalar git
-        run: apt-get update -qq && apt-get install -y -qq git >/dev/null
-
       - name: Checkout
         uses: actions/checkout@v4
         with:
+          # La historia completa hace falta para el versionCode (= nº de commits).
           fetch-depth: 0
 
-      # El workspace montado en el contenedor puede aparecer como propiedad
-      # de otro usuario y git se niega a leerlo ("dubious ownership"); sin
-      # historia no se puede contar los commits y se caería al nº de run.
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Compilar el sitio
+        run: npm run build
+
+      # cap sync copia dist/ dentro de los assets de Android; después se
+      # reescriben los enlaces internos para que apunten a index.html, que
+      # es lo único que el servidor local de Capacitor sabe resolver.
+      - name: Empaquetar en la app
+        run: |
+          npx cap sync android
+          node scripts/app-fix-links.mjs
+
+      # El runner trae el SDK y las licencias aceptadas, pero no siempre la
+      # plataforma exacta que pide `compileSdk` (android-37). Si falta, AGP la
+      # descargaría solo si las licencias siguen aceptadas: aquí se asegura de
+      # las dos cosas y no falla si el paso resulta innecesario.
+      - name: Android SDK (plataforma y licencias)
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [ ! -x "$SDKMANAGER" ]; then
+            SDKMANAGER="$(find "$ANDROID_HOME" -name sdkmanager -type f | head -n1)"
+          fi
+          echo "sdkmanager: $SDKMANAGER"
+          yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
+          "$SDKMANAGER" --install "platforms;android-37" "build-tools;37.0.0" >/dev/null 2>&1 || true
+          "$SDKMANAGER" --list_installed 2>/dev/null | grep -E "platforms;android-|build-tools;" || true
+
       - name: Sellar versión (versionCode = nº de commits)
         id: version
-        run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          echo "commits=$(git rev-list --count HEAD)"
-          node scripts/set-twa-version.mjs
-
-      # Los pasos siguientes son POSIX puro: en contenedores GitHub ejecuta
-      # los `run` con sh, y dash no entiende `set -o pipefail` (sale con 2).
-      # Si algo falla, la cola del log se emite como anotación de check-run,
-      # que sí se puede leer desde la API pública sin permisos de admin.
-      - name: Generar proyecto Android
-        run: |
-          rc=0
-          {
-            mkdir -p twa/android
-            cd twa/android
-            # timeout por si Bubblewrap se queda esperando una pregunta en
-            # stdin (no hay TTY en el contenedor): mejor cortar y ver el log.
-            timeout 900 bubblewrap update --manifest=../twa-manifest.json \
-              --directory=. --skipVersionUpgrade
-          } > /tmp/bw.log 2>&1 || rc=$?
-          if [ "$rc" -ne 0 ]; then
-            {
-              printf 'shell=%s bash=%s bubblewrap=%s HOME=%s\n' "$0" \
-                "$(command -v bash || echo no)" "$(command -v bubblewrap || echo no)" "$HOME"
-              printf 'config: '
-              cat /root/.bubblewrap/config.json 2>&1 || echo "(no encontrada)"
-              printf '\n'
-              bubblewrap --version 2>&1 || true
-              printf '\n'
-              tail -n 50 /tmp/bw.log
-            } | while IFS= read -r l; do
-                printf '::error::%s\n' "$(printf '%s' "$l" | sed -e 's/%/%25/g' -e 's/\r//')"
-              done
-          fi
-          cat /tmp/bw.log
-          exit $rc
-
-      # La imagen solo trae los command-line tools: Gradle auto-instala
-      # platforms;android-36 y build-tools;35.0.0, pero se niega si las
-      # licencias del SDK no están aceptadas. Se aceptan aquí (hashes
-      # oficiales + sdkmanager si existe en la imagen).
-      - name: Aceptar licencias del Android SDK
-        run: |
-          sdk=$(node -p "JSON.parse(require('fs').readFileSync('/root/.bubblewrap/config.json','utf8')).androidSdkPath")
-          echo "androidSdkPath=$sdk"
-          if [ -z "$sdk" ] || [ ! -d "$sdk" ]; then
-            printf '::error::androidSdkPath invalido o inexistente: %s\n' "$sdk"
-            exit 1
-          fi
-          mkdir -p "$sdk/licenses"
-          if [ ! -f "$sdk/licenses/android-sdk-license" ] || \
-             ! grep -q 24333f8a63b6825ea9c5514f83c2829b004d1fee "$sdk/licenses/android-sdk-license" 2>/dev/null; then
-            printf '%s\n' \
-              8933bad161af4178b1185d1a37fbf41ea5269c55 \
-              d56f5187479451eabf01fb78af6dfcb131a6481e \
-              24333f8a63b6825ea9c5514f83c2829b004d1fee >> "$sdk/licenses/android-sdk-license"
-            echo "licencia android-sdk-license aceptada"
-          fi
-          printf '%s\n' 84831b9409646a918e30573bab4c9c91346d8abd >> "$sdk/licenses/android-sdk-preview-license"
-          sm=$(find "$sdk" -name sdkmanager 2>/dev/null | head -n1)
-          echo "sdkmanager=$sm"
-          if [ -n "$sm" ]; then
-            yes | timeout 600 "$sm" --sdk_root="$sdk" --licenses || true
-          fi
-          ls -l "$sdk/licenses" "$sdk" 2>&1 || true
+        run: node scripts/set-android-version.mjs
 
       - name: Compilar y firmar APK
-        env:
-          # Clave y contraseñas versionadas a propósito en el repo.
-          BUBBLEWRAP_KEYSTORE_PASSWORD: gymriser
-          BUBBLEWRAP_KEY_PASSWORD: gymriser
-          # versionName (1.0.<nº de commits>) que calculó el paso anterior.
-          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          rc=0
-          cd twa/android
-          timeout 3000 bubblewrap build --manifest=../twa-manifest.json \
-            > /tmp/bw.log 2>&1 || rc=$?
-          if [ "$rc" -ne 0 ]; then
-            tail -n 50 /tmp/bw.log | while IFS= read -r l; do
-                printf '::error::%s\n' "$(printf '%s' "$l" | sed -e 's/%/%25/g' -e 's/\r//')"
-              done
-          fi
-          tail -n 200 /tmp/bw.log
-          if [ "$rc" -ne 0 ]; then
-            exit $rc
-          fi
-          # Nombra los binarios como gymriser-<versión> y los deja en
-          # $GITHUB_WORKSPACE/release para el artefacto y la Release.
-          out="$GITHUB_WORKSPACE/release"
-          mkdir -p "$out"
-          cp app-release-signed.apk "$out/gymriser-$VERSION.apk"
-          cp app-release-bundle.aab  "$out/gymriser-$VERSION.aab"
-          ls -lh "$out"
-          sha256sum "$out"/* | tee "$out/SHA256SUMS.txt"
+          chmod +x android/gradlew
+          cd android
+          ./gradlew --no-daemon --stacktrace assembleRelease bundleRelease
+
+      - name: Nombrar los binarios
+        run: |
+          mkdir -p release
+          cp android/app/build/outputs/apk/release/app-release.apk \
+             "release/gymriser-${{ steps.version.outputs.version }}.apk"
+          cp android/app/build/outputs/bundle/release/app-release.aab \
+             "release/gymriser-${{ steps.version.outputs.version }}.aab"
+          ls -lh release
+          sha256sum release/* | tee release/SHA256SUMS.txt
 
       - name: Subir APK
         uses: actions/upload-artifact@v4

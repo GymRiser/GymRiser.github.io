@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Paleta GymRiser: la misma que la web (fondo #141821, acento #f2b705).
+         Se declaran aquí para que sobrescriban los valores por defecto de la
+         librería de Capacitor y para que el arranque nunca sea blanco. -->
+    <color name="colorPrimary">#f2b705</color>
+    <color name="colorPrimaryDark">#141821</color>
+    <color name="colorAccent">#f2b705</color>
+
+    <color name="gymriser_surface">#141821</color>
+    <color name="gymriser_border">#2a3245</color>
+    <color name="gymriser_accent">#f2b705</color>
+</resources>
