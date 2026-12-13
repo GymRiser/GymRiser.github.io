@@ -139,12 +139,33 @@ a { color: inherit; text-decoration: none; }
 .nav::-webkit-scrollbar-track,
 .nav-dd-menu::-webkit-scrollbar-track { background: transparent; }
 
-/* Acciones de cabecera: idioma + hamburguesa (móvil) */
+/* Acciones de cabecera: tuerca de ajustes (solo app) + idioma + hamburguesa */
 .nav-actions {
   display: flex;
   align-items: center;
   gap: 0.7rem;
 }
+/* Botón de tuerca de Ajustes: solo dentro de la app (en la web lo oculta
+   html[data-ui="web"] .nav-settings). Mismo tamaño que la hamburguesa. */
+.nav-gear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 38px;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.nav-gear:hover {
+  color: var(--accent);
+  border-color: rgba(242, 183, 5, 0.5);
+  background: rgba(242, 183, 5, 0.06);
+}
+.nav-gear svg { display: block; }
 .nav-burger {
   display: none;
   flex-direction: column;
@@ -614,6 +635,19 @@ table::-webkit-scrollbar-track { background: transparent; }
     white-space: normal !important;
     font-size: 0.87rem !important;
     padding: 0.4rem 0.55rem !important;
+  }
+}
+
+/* Móvil: muchos contenidos imponen min-width:16rem en línea a la primera
+   columna; sumado a la segunda, la tabla desborda el contenedor y el texto
+   sale cortado por la derecha. Se anula el mínimo para que las columnas
+   se estrechen y el texto envuelva dentro de la tarjeta (el !important
+   vence al estilo en línea). */
+@media (max-width: 720px) {
+  table th,
+  table td {
+    min-width: 0 !important;
+    overflow-wrap: anywhere;
   }
 }
 
