@@ -33,6 +33,22 @@ const textos = {
     dataDesc: "Borra las preferencias guardadas en este dispositivo (tamaño de texto y demás). El contenido no se ve afectado.",
     dataBtn: "Borrar datos guardados",
     dataOk: "Datos borrados.",
+    upd: "Actualizar aplicación",
+    updDesc:
+      "Comprueba si hay una versión nueva publicada en GitHub, la descarga dentro de la app y abre el instalador de Android. Solo hace falta red para consultar y descargar.",
+    updCurrent: "Instalada",
+    updLatest: "Última publicada",
+    updCheck: "Buscar actualización",
+    updDownload: "Descargar e instalar",
+    updChecking: "Buscando la última versión publicada…",
+    updAvailable: "Hay una versión nueva: {v}.",
+    updUptodate: "Tienes la última versión ({v}).",
+    updDownloading: "Descargando…",
+    updInstaller: "Instalador abierto. Confirma la instalación para terminar.",
+    updPermission:
+      "Android pide permiso para instalar apps de esta fuente. Concede el permiso y vuelve a pulsar «Descargar e instalar».",
+    updError: "No se pudo completar la operación.",
+    updMbSep: ",",
     version: "Versión",
     vApp: "Aplicación",
     vVersion: "Versión",
@@ -71,6 +87,22 @@ const textos = {
     dataDesc: "Deletes the preferences stored on this device (text size and so on). Your content is not affected.",
     dataBtn: "Clear saved data",
     dataOk: "Data cleared.",
+    upd: "Update app",
+    updDesc:
+      "Checks for a new version published on GitHub, downloads it inside the app and opens the Android installer. Network is only needed to check and download.",
+    updCurrent: "Installed",
+    updLatest: "Latest published",
+    updCheck: "Check for updates",
+    updDownload: "Download and install",
+    updChecking: "Looking for the latest published version…",
+    updAvailable: "A new version is available: {v}.",
+    updUptodate: "You have the latest version ({v}).",
+    updDownloading: "Downloading…",
+    updInstaller: "Installer opened. Confirm the installation to finish.",
+    updPermission:
+      "Android requires permission to install apps from this source. Grant it and press “Download and install” again.",
+    updError: "The operation could not be completed.",
+    updMbSep: ".",
     version: "Version",
     vApp: "Application",
     vVersion: "Version",
@@ -124,6 +156,39 @@ const textos = {
       <span id="clear-ok" role="status" aria-live="polite" data-ok={textos.dataOk}></span>
     </div>
 
+    <!-- Actualizar la app: solo se muestra dentro de la app Android (la web
+         redirige /es/ajustes al inicio). El JS lo desoculta si hay puente
+         nativo y entonces consulta el último release de GitHub. -->
+    <div
+      class="content-block"
+      id="upd-block"
+      hidden
+      data-checking={textos.updChecking}
+      data-available={textos.updAvailable}
+      data-uptodate={textos.updUptodate}
+      data-downloading={textos.updDownloading}
+      data-installer={textos.updInstaller}
+      data-permission={textos.updPermission}
+      data-error={textos.updError}
+      data-dl-label={textos.updDownload}
+      data-mb-sep={textos.updMbSep}
+    >
+      <h3>{textos.upd}</h3>
+      <p style="color:var(--muted);margin-bottom:.75rem;">{textos.updDesc}</p>
+      <dl class="ver">
+        <div><dt>{textos.updCurrent}</dt><dd id="upd-current">{textos.vPending}</dd></div>
+        <div><dt>{textos.updLatest}</dt><dd id="upd-latest">{textos.vPending}</dd></div>
+      </dl>
+      <div class="upd-actions">
+        <button type="button" class="btn-upd" id="upd-check">{textos.updCheck}</button>
+        <button type="button" class="btn-upd primary" id="upd-download" hidden>
+          {textos.updDownload}
+        </button>
+      </div>
+      <div class="upd-bar" id="upd-bar" hidden><span id="upd-bar-fill"></span></div>
+      <p id="upd-status" role="status" aria-live="polite"></p>
+    </div>
+
     <div class="content-block">
       <h3>{textos.version}</h3>
       <dl class="ver">
@@ -139,12 +204,20 @@ const textos = {
       <p set:html={textos.about1}></p>
       <p set:html={textos.about2}></p>
       <p><strong>{textos.createdBy}</strong> {textos.author}</p>
-      <p>
-        <strong>{textos.contact}:</strong>
-        <a href="mailto:jorgeluisramirezlorenzo@gmail.com">jorgeluisramirezlorenzo@gmail.com</a>
-        ·
-        <a href="https://wa.me/5358160709" target="_blank" rel="noopener">WhatsApp +53 5816 0709</a>
-      </p>
+      <!-- Contacto: una línea por canal y en amarillo, igual que el acento
+           de la web. -->
+      <div class="contact">
+        <span class="contact-label">{textos.contact}:</span>
+        <a class="contact-link" href="mailto:jorgeluisramirezlorenzo@gmail.com"
+          >jorgeluisramirezlorenzo@gmail.com</a
+        >
+        <a
+          class="contact-link"
+          href="https://wa.me/5358160709"
+          target="_blank"
+          rel="noopener">WhatsApp +53 5816 0709</a
+        >
+      </div>
     </div>
   </div>
 </section>
@@ -222,6 +295,101 @@ const textos = {
     font-variant-numeric: tabular-nums;
     text-align: right;
   }
+
+  /* Contacto: un canal por línea y en el amarillo de la marca. */
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+  }
+  .contact-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .contact-link {
+    color: var(--accent);
+    font-weight: 600;
+    width: fit-content;
+  }
+  .contact-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Actualizar aplicación (solo app Android). */
+  .upd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+  }
+  .btn-upd {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+  }
+  .btn-upd:hover {
+    border-color: var(--accent);
+    background: rgba(242, 183, 5, 0.08);
+  }
+  .btn-upd.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #141821;
+    font-weight: 600;
+  }
+  .btn-upd.primary:hover {
+    background: #ffc72c;
+    border-color: #ffc72c;
+  }
+  .btn-upd:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .btn-upd:disabled:hover {
+    border-color: var(--border);
+    background: transparent;
+  }
+  .btn-upd.primary:disabled:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .upd-bar {
+    max-width: 32rem;
+    height: 8px;
+    margin-top: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .upd-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.2s;
+  }
+  #upd-status {
+    min-height: 1.2em;
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  #upd-status.ok {
+    color: var(--accent);
+  }
+  #upd-status.err {
+    color: #ff8f8f;
+  }
 </style>
 
 <script>
@@ -297,5 +465,139 @@ const textos = {
       marcar("v-build", "—");
       marcar("v-runtime", "Android");
     }
+  })();
+
+  // Actualizar la app (solo dentro de la app Android): consulta el último
+  // release de GitHub, descarga el APK con progreso y abre el instalador.
+  // El import es dinámico y está guardado por `nativa`: en la web
+  // @capacitor/core no llega a cargarse (definiría window.Capacitor y el
+  // service worker dejaría de registrarse).
+  (async () => {
+    const cap = (window as any).Capacitor;
+    const nativa = !!(
+      cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()
+    );
+    const bloque = document.getElementById("upd-block");
+    if (!nativa || !bloque) return;
+    bloque.hidden = false;
+
+    const ds = (bloque as HTMLElement).dataset;
+    const el = (id: string) => document.getElementById(id);
+    const estado = el("upd-status");
+    const btnCheck = el("upd-check") as HTMLButtonElement | null;
+    const btnDl = el("upd-download") as HTMLButtonElement | null;
+    const barra = el("upd-bar");
+    const relleno = el("upd-bar-fill");
+    const cActual = el("upd-current");
+    const cUltima = el("upd-latest");
+
+    const decir = (txt: string, clase = "") => {
+      if (estado) {
+        estado.textContent = txt;
+        estado.className = clase;
+      }
+    };
+    const mb = (bytes: number) => {
+      const sep = ds.mbSep || ".";
+      return (bytes / 1048576).toFixed(1).replace(".", sep) + " MB";
+    };
+    const numeros = (v: string) =>
+      (v || "")
+        .replace(/^v/, "")
+        .split(".")
+        .map((n) => parseInt(n, 10) || 0);
+    // ¿`a` es una versión más nueva que `b`? (1.0.21 > 1.0.9)
+    const masNueva = (a: string, b: string) => {
+      const A = numeros(a);
+      const B = numeros(b);
+      for (let i = 0; i < Math.max(A.length, B.length); i++) {
+        const x = A[i] || 0;
+        const y = B[i] || 0;
+        if (x > y) return true;
+        if (x < y) return false;
+      }
+      return false;
+    };
+
+    let url = "";
+    let actual = "";
+
+    const { registerPlugin } = await import("@capacitor/core");
+    const Updater = registerPlugin<any>("Updater");
+
+    // Progreso de la descarga (evento nativo «progress»).
+    try {
+      await Updater.addListener("progress", (p: any) => {
+        if (!p || typeof p.percent !== "number" || p.percent < 0) return;
+        if (relleno) relleno.style.width = p.percent + "%";
+        decir((ds.downloading || "Descargando…") + " " + p.percent + "%");
+      });
+    } catch {
+      /* sin eventos de progreso: el aviso final sigue funcionando */
+    }
+
+    async function comprobar() {
+      if (btnCheck) btnCheck.disabled = true;
+      decir(ds.checking || "");
+      try {
+        try {
+          const { App } = await import("@capacitor/app");
+          const info = await App.getInfo();
+          actual = info.version || "";
+        } catch {
+          /* sin versión local se compara contra la vacía */
+        }
+        if (cActual) cActual.textContent = actual ? "v" + actual : "—";
+
+        const res = await Updater.checkLatest();
+        const ultima = (res && res.tag) || "";
+        url = (res && res.apkUrl) || "";
+        if (cUltima) cUltima.textContent = ultima || "—";
+
+        if (url && masNueva(ultima, actual)) {
+          if (btnDl) {
+            btnDl.hidden = false;
+            const tam = res && res.apkSize ? " (" + mb(res.apkSize) + ")" : "";
+            btnDl.textContent = (ds.dlLabel || "Descargar e instalar") + tam;
+          }
+          decir((ds.available || "").replace("{v}", ultima), "ok");
+        } else {
+          if (btnDl) btnDl.hidden = true;
+          decir((ds.uptodate || "").replace("{v}", ultima || actual || "—"), "ok");
+        }
+      } catch (e: any) {
+        if (cUltima) cUltima.textContent = "—";
+        if (btnDl) btnDl.hidden = true;
+        decir((e && e.message) || ds.error || "", "err");
+      } finally {
+        if (btnCheck) btnCheck.disabled = false;
+      }
+    }
+
+    btnCheck?.addEventListener("click", comprobar);
+
+    btnDl?.addEventListener("click", async () => {
+      if (!url) return;
+      if (btnDl) btnDl.disabled = true;
+      if (barra) barra.hidden = false;
+      if (relleno) relleno.style.width = "0%";
+      decir(ds.downloading || "");
+      try {
+        await Updater.downloadAndInstall({ url });
+        if (relleno) relleno.style.width = "100%";
+        decir(ds.installer || "", "ok");
+      } catch (e: any) {
+        if (barra) barra.hidden = true;
+        if (relleno) relleno.style.width = "0%";
+        if (e && e.code === "needs_permission") decir(ds.permission || "", "err");
+        else decir((e && e.message) || ds.error || "", "err");
+      } finally {
+        if (btnDl) btnDl.disabled = false;
+      }
+    });
+
+    // Se comprueba al abrir la pantalla; si no hay red, el aviso lo indica y
+    // el botón permite reintentarlo.
+    comprobar();
   })();
 </script>

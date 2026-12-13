@@ -89,6 +89,11 @@ jobs:
           mkdir -p release
           cp android/app/build/outputs/apk/release/app-release.apk \
              "release/gymriser-${{ steps.version.outputs.version }}.apk"
+          # Alias fijo sin versión: es el que usa el botón de la página de
+          # descarga (…/releases/latest/download/gymriser.apk) como
+          # respaldo cuando la API de GitHub no responde.
+          cp "release/gymriser-${{ steps.version.outputs.version }}.apk" \
+             release/gymriser.apk
           cp android/app/build/outputs/bundle/release/app-release.aab \
              "release/gymriser-${{ steps.version.outputs.version }}.aab"
           ls -lh release
@@ -111,6 +116,7 @@ jobs:
           name: GymRiser ${{ steps.version.outputs.version }}
           files: |
             release/gymriser-*.apk
+            release/gymriser.apk
             release/gymriser-*.aab
             release/SHA256SUMS.txt
           fail_on_unmatched_files: true

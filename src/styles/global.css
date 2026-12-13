@@ -782,3 +782,12 @@ table::-webkit-scrollbar-track { background: transparent; }
   .brand-logo { width: 28px; height: 28px; }
   .lang-switch { padding: 0.45rem 0.7rem; }
 }
+
+/* ---------- Web vs app Android ----------
+   El atributo data-ui lo fija un script inline en <head> (detecta el
+   WebView de la app, que sirve todo desde localhost) antes del primer
+   pintado: la web no enlaza Ajustes (exclusivos de la app) y la app no
+   enlaza Descarga (el APK ya viene empaquetado dentro). */
+html[data-ui="web"] .nav-settings { display: none; }
+html[data-ui="app"] .nav-download,
+html[data-ui="app"] .hero-download { display: none; }

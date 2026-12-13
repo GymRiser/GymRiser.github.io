@@ -1,0 +1,280 @@
+---
+/**
+ * Página de descarga de la app Android (web).
+ *
+ * Muestra la información del APK publicado en el último release de GitHub
+ * (versión, tamaño, fecha y SHA-256) y un botón que lo descarga. Los datos
+ * se consultan en tiempo de ejecución a la API pública de GitHub; si falla,
+ * el botón sigue apuntando al alias fijo `gymriser.apk` del último release.
+ */
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+const es = lang === "es";
+
+// Alias estable que sube el workflow de Android en cada release: sirve de
+// respaldo cuando la API de GitHub no responde.
+const FALLBACK =
+  "https://github.com/GymRiser/GymRiser.github.io/releases/latest/download/gymriser.apk";
+
+const textos = {
+  es: {
+    eyebrow: "Descarga",
+    title: "Descarga GymRiser",
+    lead: "La app Android con todo el contenido de la web —rutinas, nutrición, ejercicios y entrenamiento— guardado dentro del dispositivo: funciona sin conexión y sin navegador.",
+    fVersion: "Versión",
+    fSize: "Tamaño",
+    fReleased: "Publicado",
+    fSha: "SHA-256",
+    fPackage: "Paquete",
+    fRequires: "Requiere",
+    cardTitle: "Archivo APK",
+    packageValue: "io.github.gymriser.app",
+    requiresValue: "Android 8.0 o superior",
+    pending: "…",
+    checking: "Consultando la última versión publicada…",
+    fallback:
+      "No se pudo consultar GitHub ahora mismo; el botón descarga la última versión publicada.",
+    dl: "Descargar APK",
+    releases: "Ver todas las versiones",
+    note1:
+      "Al abrir el archivo, Android pedirá permiso para instalar apps de tu navegador: es normal y solo ocurre la primera vez.",
+    note2:
+      "¿Ya tienes la app? En Ajustes → Actualizar aplicación puedes comprobar las novedades e instalarlas sin salir de la app.",
+    locale: "es-ES",
+    mbSep: ",",
+  },
+  en: {
+    eyebrow: "Download",
+    title: "Download GymRiser",
+    lead: "The Android app with the full content of the site — routines, nutrition, exercises and training — stored on the device: it works offline and without a browser.",
+    fVersion: "Version",
+    fSize: "Size",
+    fReleased: "Published",
+    fSha: "SHA-256",
+    fPackage: "Package",
+    fRequires: "Requires",
+    cardTitle: "APK file",
+    packageValue: "io.github.gymriser.app",
+    requiresValue: "Android 8.0 or newer",
+    pending: "…",
+    checking: "Checking the latest published version…",
+    fallback:
+      "GitHub could not be reached right now; the button downloads the latest published version.",
+    dl: "Download APK",
+    releases: "See all versions",
+    note1:
+      "When you open the file, Android will ask for permission to install apps from your browser: that is normal and only happens the first time.",
+    note2:
+      "Already have the app? In Settings → Update app you can check for news and install it without leaving the app.",
+    locale: "en-GB",
+    mbSep: ".",
+  },
+}[lang];
+---
+
+<section class="section" style="padding-top:2.5rem;">
+  <div class="container">
+    <div class="eyebrow">{textos.eyebrow}</div>
+    <h1 class="dl-title">{textos.title}</h1>
+    <p class="dl-lead">{textos.lead}</p>
+
+    <div
+      class="content-block"
+      id="dl-card"
+      data-checking={textos.checking}
+      data-fallback={textos.fallback}
+      data-locale={textos.locale}
+      data-mb-sep={textos.mbSep}
+    >
+      <h3>{textos.cardTitle}</h3>
+      <dl class="dl-info">
+        <div>
+          <dt>{textos.fVersion}</dt>
+          <dd id="dl-version">{textos.pending}</dd>
+        </div>
+        <div>
+          <dt>{textos.fSize}</dt>
+          <dd id="dl-size">{textos.pending}</dd>
+        </div>
+        <div>
+          <dt>{textos.fReleased}</dt>
+          <dd id="dl-date">{textos.pending}</dd>
+        </div>
+        <div>
+          <dt>{textos.fSha}</dt>
+          <dd id="dl-sha" class="dl-sha">{textos.pending}</dd>
+        </div>
+        <div>
+          <dt>{textos.fPackage}</dt>
+          <dd class="dl-pkg">{textos.packageValue}</dd>
+        </div>
+        <div>
+          <dt>{textos.fRequires}</dt>
+          <dd>{textos.requiresValue}</dd>
+        </div>
+      </dl>
+
+      <p id="dl-status" role="status" aria-live="polite">{textos.checking}</p>
+
+      <div class="dl-actions">
+        <a class="btn btn-primary" id="dl-btn" href={FALLBACK}>
+          <span id="dl-btn-label" data-label={textos.dl}>{textos.dl}</span>
+          <span aria-hidden="true">↓</span>
+        </a>
+        <a
+          class="btn"
+          href="https://github.com/GymRiser/GymRiser.github.io/releases"
+          target="_blank"
+          rel="noopener">{textos.releases}</a
+        >
+      </div>
+
+      <p class="dl-note">{textos.note1}</p>
+      <p class="dl-note">{textos.note2}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .dl-title {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 0.95;
+    margin: 0.4rem 0 1rem;
+  }
+  .dl-lead {
+    color: var(--muted);
+    max-width: 75ch;
+    margin-bottom: 1.75rem;
+  }
+  .dl-info {
+    margin: 0;
+    display: grid;
+    gap: 0.4rem;
+    max-width: 40rem;
+  }
+  .dl-info div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .dl-info dt {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .dl-info dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+  .dl-sha {
+    max-width: 62%;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.78rem;
+    word-break: break-all;
+  }
+  .dl-pkg {
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+  }
+  #dl-status {
+    min-height: 1.2em;
+    margin: 0.9rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  .dl-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 0.4rem;
+  }
+  .dl-note {
+    max-width: 75ch;
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+</style>
+
+<script>
+  // Consulta el último release publicado y rellena la ficha del APK. Sin
+  // red o con la API caída, el botón sigue funcionando: apunta al alias
+  // fijo `gymriser.apk` del último release.
+  const API =
+    "https://api.github.com/repos/GymRiser/GymRiser.github.io/releases/latest";
+
+  const card = document.getElementById("dl-card") as HTMLElement | null;
+  const btn = document.getElementById("dl-btn") as HTMLAnchorElement | null;
+  const btnLabel = document.getElementById("dl-btn-label");
+  const status = document.getElementById("dl-status");
+
+  const ds = card?.dataset;
+  const set = (id: string, valor: string) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = valor;
+  };
+  const mb = (bytes: number) =>
+    ((bytes || 0) / 1048576).toFixed(1).replace(".", ds?.mbSep || ".") + " MB";
+  const fecha = (iso: string) => {
+    try {
+      return new Date(iso).toLocaleDateString(ds?.locale || "es-ES", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+      });
+    } catch {
+      return "—";
+    }
+  };
+
+  (async () => {
+    try {
+      const res = await fetch(API, {
+        headers: { Accept: "application/vnd.github+json" },
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      const rel = await res.json();
+      const assets: any[] = Array.isArray(rel.assets) ? rel.assets : [];
+      const apk =
+        assets.find((a) => /^gymriser-.+\.apk$/.test(a.name || "")) ||
+        assets.find((a) => String(a.name || "").endsWith(".apk"));
+      if (!apk) throw new Error("sin apk");
+
+      set("dl-version", rel.tag_name || "—");
+      set("dl-size", mb(apk.size));
+      set("dl-date", fecha(rel.published_at));
+
+      if (btn && apk.browser_download_url) {
+        btn.href = apk.browser_download_url;
+        if (btnLabel && btnLabel.dataset.label) {
+          btnLabel.textContent = btnLabel.dataset.label + " (" + mb(apk.size) + ")";
+        }
+      }
+      if (status) status.textContent = "";
+
+      // SHA-256 publicado junto al APK en SHA256SUMS.txt (mejora: si la
+      // descarga de ese fichero falla, la ficha sigue siendo válida).
+      const sums = assets.find((a) => a.name === "SHA256SUMS.txt");
+      if (sums && sums.browser_download_url) {
+        try {
+          const txt = await fetch(sums.browser_download_url).then((r) =>
+            r.ok ? r.text() : ""
+          );
+          const linea = txt
+            .split(/\r?\n/)
+            .find((l) => l.includes(String(apk.name)));
+          if (linea) set("dl-sha", linea.trim().split(/\s+/)[0]);
+        } catch {
+          /* sin checksum no se estorba el resto de la ficha */
+        }
+      }
+    } catch {
+      if (status) status.textContent = ds?.fallback || "";
+    }
+  })();
+</script>

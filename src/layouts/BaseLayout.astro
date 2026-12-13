@@ -14,6 +14,7 @@ const enToEs: Record<string, string> = {
   "routine-goals": "rutinas-objetivo",
   "routine-muscles": "rutinas-musculo",
   "settings": "ajustes",
+  "download": "descargar",
 };
 const esToEn: Record<string, string> = Object.fromEntries(
   Object.entries(enToEs).map(([en, es]) => [es, en])
@@ -61,6 +62,21 @@ const canonical = Astro.props.canonical
         var escala = localStorage.getItem('gymriser:textScale');
         if (escala && escala !== '16') document.documentElement.style.fontSize = escala + 'px';
       } catch (e) {}
+    </script>
+    <!-- Entorno: dentro de la app Android (Capacitor) el WebView sirve todo
+         desde localhost. En la web se oculta el enlace a Ajustes (son
+         exclusivos de la app) y en la app el de Descarga (ya viene
+         empaquetado). Además, en la web /es/ajustes y /en/settings
+         redirigen al inicio. Se decide aquí, antes del primer pintado. -->
+    <script is:inline>
+      (function () {
+        var enApp = location.hostname === 'localhost';
+        document.documentElement.dataset.ui = enApp ? 'app' : 'web';
+        if (!enApp && /\/(es\/ajustes|en\/settings)\/?$/.test(location.pathname)) {
+          var m = location.pathname.match(/^\/(es|en)\//);
+          location.replace('/' + (m ? m[1] : 'es') + '/');
+        }
+      })();
     </script>
   </head>
   <body>
@@ -128,7 +144,8 @@ const canonical = Astro.props.canonical
           </div>
           <a href={`/${lang}/exercises`}>{t("nav.exercises")}</a>
           <a href={`/${lang === "es" ? "es/mujer-fitness" : "en/women-fitness"}`}>{lang === "es" ? "Mujer Fitness" : "Women fitness"}</a>
-          <a href={`/${lang === "es" ? "es/ajustes" : "en/settings"}`}>{t("nav.settings")}</a>
+          <a class="nav-download" href={`/${lang === "es" ? "es/descargar" : "en/download"}`}>{t("nav.download")}</a>
+          <a class="nav-settings" href={`/${lang === "es" ? "es/ajustes" : "en/settings"}`}>{t("nav.settings")}</a>
         </nav>
         <div class="nav-actions">
         <div class="lang-select">

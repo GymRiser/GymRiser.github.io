@@ -127,6 +127,9 @@ const steps = [
     <div class="hero-actions">
       <a class="btn btn-primary" href={`${base}/routines`}>{t("hero.cta1")} <span aria-hidden="true">→</span></a>
       <a class="btn" href={`${base}/exercises`}>{t("hero.cta2")}</a>
+      <!-- Abre la página con la información del APK; dentro de la app se
+           oculta (el botón de actualizar está en Ajustes). -->
+      <a class="btn hero-download" href={isEs ? "/es/descargar" : "/en/download"}>{t("hero.cta3")} <span aria-hidden="true">↓</span></a>
     </div>
   </div>
 </section>
