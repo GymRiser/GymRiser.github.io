@@ -30,10 +30,11 @@ jobs:
           # La historia completa hace falta para el versionCode (= nº de commits).
           fetch-depth: 0
 
-      - name: Node 22
+      # @capacitor/cli exige Node >= 24 y su binario aborta si no se cumple.
+      - name: Node 24
         uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: npm
 
       - name: JDK 21
@@ -53,6 +54,7 @@ jobs:
       # es lo único que el servidor local de Capacitor sabe resolver.
       - name: Empaquetar en la app
         run: |
+          node --version
           npx cap sync android
           node scripts/app-fix-links.mjs
 
@@ -68,7 +70,8 @@ jobs:
           fi
           echo "sdkmanager: $SDKMANAGER"
           yes | "$SDKMANAGER" --licenses >/dev/null 2>&1 || true
-          "$SDKMANAGER" --install "platforms;android-37" "build-tools;37.0.0" >/dev/null 2>&1 || true
+          "$SDKMANAGER" "platforms;android-37" >/dev/null 2>&1 || true
+          "$SDKMANAGER" "build-tools;37.0.0" >/dev/null 2>&1 || true
           "$SDKMANAGER" --list_installed 2>/dev/null | grep -E "platforms;android-|build-tools;" || true
 
       - name: Sellar versión (versionCode = nº de commits)
