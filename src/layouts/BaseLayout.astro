@@ -230,11 +230,14 @@ const canonical = Astro.props.canonical
     <script>
       // PWA: registra el service worker que precachea todo el sitio.
       // Solo en build de producción: en `astro dev` no debe cachear nada.
+      //
+      // Se registra YA, sin esperar al evento `load`: con 18,9 MB de fotos
+      // la página puede tardar mucho en completar (o no completar) la carga
+      // y el SW no llegaría a registrarse nunca, dejando la app sin modo
+      // offline. Un `<script>` diferido ya corre con el DOM parseado.
       if (import.meta.env.PROD && 'serviceWorker' in navigator) {
-        window.addEventListener('load', () => {
-          navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((err) => {
-            console.warn('Service worker no disponible:', err);
-          });
+        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((err) => {
+          console.warn('Service worker no disponible:', err);
         });
       }
     </script>
