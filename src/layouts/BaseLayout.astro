@@ -239,6 +239,12 @@ const canonical = Astro.props.canonical
         navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((err) => {
           console.warn('Service worker no disponible:', err);
         });
+        // Pide almacenamiento persistente: sin él, el navegador puede vaciar
+        // las 18,9 MB de caché bajo presión de espacio y la app dejaría de
+        // funcionar sin conexión. Si el navegador lo rechaza, no pasa nada.
+        if (navigator.storage && navigator.storage.persist) {
+          navigator.storage.persist().catch(() => {});
+        }
       }
     </script>
   </body>
