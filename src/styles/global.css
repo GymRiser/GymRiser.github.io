@@ -642,12 +642,13 @@ table::-webkit-scrollbar-track { background: transparent; }
    columna; sumado a la segunda, la tabla desborda el contenedor y el texto
    sale cortado por la derecha. Se anula el mínimo para que las columnas
    se estrechen y el texto envuelva dentro de la tarjeta (el !important
-   vence al estilo en línea). */
+   vence al estilo en línea). break-word solo parte la palabra si no cabe
+   ninguna otra opción, para no cortar "mantenimiento" en dos. */
 @media (max-width: 720px) {
   table th,
   table td {
     min-width: 0 !important;
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
   }
 }
 
