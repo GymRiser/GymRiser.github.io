@@ -1,11 +1,20 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { exercises } from "../../data/exercises";
+import { exerciseDetails } from "../../data/exercise-details";
 
 const categories = [...new Set(exercises.map((e) => e.categoryEn))];
+const niveles: Record<string, string> = {
+  Inicial: "Beginner",
+  Intermedio: "Intermediate",
+  Avanzado: "Advanced",
+};
 ---
 
-<BaseLayout>
+<BaseLayout
+  title="Exercises explained"
+  description="Exercise catalog with in-depth technique, common mistakes, what can happen if you do it wrong, coach's keys and variations. Guides by muscle, goal and level."
+>
   <section class="hero">
     <div class="container">
       <div class="eyebrow">Technique</div>
@@ -33,6 +42,11 @@ const categories = [...new Set(exercises.map((e) => e.categoryEn))];
                   <div class="tag">{exercise.muscleEn}</div>
                   <h3>{exercise.nameEn}</h3>
                   <p>{exercise.goalEn}</p>
+                  {exerciseDetails[exercise.id] && (
+                    <div style="font-size:0.78rem;color:var(--muted);">
+                      Level · {niveles[exerciseDetails[exercise.id].levelEs] || exerciseDetails[exercise.id].levelEn}
+                    </div>
+                  )}
                   <p style="color:var(--accent);font-weight:700;margin-top:0.75rem;">View full guide →</p>
                 </div>
               </a>

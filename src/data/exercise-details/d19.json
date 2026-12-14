@@ -1,0 +1,950 @@
+[
+  {
+    "id": "curl-predicador-mancuernas",
+    "equipmentEs": "Banco del predicador y dos mancuernas",
+    "equipmentEn": "Preacher bench and a pair of dumbbells",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Apoya los tríceps y la parte superior del brazo sobre el cojín, con la axila pegada al borde superior del banco.",
+      "Agarra la mancuerna con el brazo extendido pero sin bloquear el codo: la tensión empieza antes de la primera repetición.",
+      "Sube girando la muñeca ligeramente hacia el hombro y detente cuando el antebrazo quede vertical: por encima pierdes carga sobre el bíceps.",
+      "Baja en tres segundos hasta casi extender el brazo, sin dejar caer la mancuerna: el recorrido excéntrico es donde trabaja el bíceps.",
+      "Inhala al bajar y exhala al subir, manteniendo el abdomen tenso para que el torso no se levante del banco.",
+      "Trabaja con un peso que puedas hacer sin despegar el hombro: si el cuerpo compensa, la mancuerna va demasiado pesada."
+    ],
+    "techniqueEn": [
+      "Rest your triceps and upper arm on the pad, with the armpit against the top edge of the bench.",
+      "Hold the dumbbell with the arm extended but without locking the elbow: the tension starts before the first rep.",
+      "Curl up turning the wrist slightly towards the shoulder and stop when the forearm is vertical: higher up you lose load on the biceps.",
+      "Take three seconds down to nearly straighten the arm, without letting the dumbbell drop: the eccentric range is where the biceps works.",
+      "Inhale down and exhale up, keeping the abs tight so the trunk does not lift off the bench.",
+      "Use a weight you can do without lifting the shoulder: if your body compensates, the dumbbell is too heavy."
+    ],
+    "mistakesEs": [
+      "Despegar el hombro o el pecho del banco al subir: el impulso del tronco se lleva el trabajo del bíceps.",
+      "Bloquear el codo por completo al inicio de cada repetición: la articulación recibe el arranque en lugar del músculo.",
+      "Dejar que la mancuerna caiga hacia el suelo al bajar: pierdes tensión y el bíceps deja de frenar el peso.",
+      "Subir con rebote desde el punto más bajo o balancear el cuello para completar la serie."
+    ],
+    "mistakesEn": [
+      "Lifting the shoulder or chest off the bench as you curl: trunk momentum carries away the biceps work.",
+      "Fully locking the elbow at the start of every rep: the joint takes the start instead of the muscle.",
+      "Letting the dumbbell fall towards the floor on the way down: you lose tension and the biceps stops braking the weight.",
+      "Bouncing up from the bottom or swinging the neck to finish the set."
+    ],
+    "risksEs": [
+      "Carga excesiva con el codo bloqueado en el fondo: molestias en la cara interna del codo por sobrecarga de la inserción del bíceps.",
+      "Despegar el hombro repetidamente traslada el esfuerzo a la cápsula y al manguito, que acaban molestos al terminar la serie.",
+      "Recorrido incompleto con peso alto: apenas hay estiramiento y el bíceps recibe menos estímulo del que pagas en cada repetición."
+    ],
+    "risksEn": [
+      "Excessive load with the elbow locked at the bottom: inner elbow discomfort from overloading the biceps insertion.",
+      "Repeatedly lifting the shoulder shifts the effort into the capsule and the cuff, which end up sore after the set.",
+      "A short range with heavy weight: hardly any stretch and the biceps gets less stimulus than each rep costs you."
+    ],
+    "beginnerEs": [
+      "Empezar con mancuernas demasiado pesadas que solo puedes subir arqueando la espalda: el banco del predicador no perdona ese gesto.",
+      "Apoyar solo las manos y dejar los codos sin contacto: sin el brazo pegado al cojín pierdes la guía que aísla.",
+      "Contar repeticiones sin mirar el recorrido: al llegar la fatiga, las últimas repeticiones quedan a medio camino y ya no estiran."
+    ],
+    "beginnerEn": [
+      "Starting with dumbbells so heavy you can only curl them by arching the back: the preacher bench punishes that.",
+      "Resting only the hands with the elbows floating: with the arm off the pad you lose the guide that isolates.",
+      "Counting reps without watching the range: once fatigue hits, the last reps stop halfway and stop stretching anything."
+    ],
+    "tipsEs": [
+      "Mira tu brazo al subir: el antebrazo debe quedar vertical justo antes de perder la tensión sobre el bíceps.",
+      "Siente el estiramiento en la parte baja del bíceps al final de la bajada: ahí empieza la siguiente repetición.",
+      "Deja un segundo arriba sin apoyar la mancuerna: la pausa elimina el rebote y te dice si de verdad controlas.",
+      "Cambia de brazo en cada repetición si trabajas alternos, así descansas uno mientras el otro mantiene la tensión."
+    ],
+    "tipsEn": [
+      "Watch your arm as you curl: the forearm should be vertical just before tension leaves the biceps.",
+      "Feel the stretch in the lower biceps at the end of the descent: the next rep starts there.",
+      "Pause a second at the top without resting the dumbbell: the pause kills the bounce and tells you whether you really control it.",
+      "Switch arms every rep when you work alternating, so one rests while the other keeps the tension."
+    ],
+    "variationsEs": [
+      "Curl predicador con barra Z a dos manos: reparte el peso entre brazos y es más fácil que una mancuerna por lado.",
+      "Curl predicador a una mano con pausa en el punto más bajo: cada brazo carga por completo sin ayuda del otro.",
+      "Curl predicador en polea: la resistencia constante no descansa en el fondo, donde la mancuerna deja de tirar.",
+      "Curl martillo en banco predicador: agarre neutro que desplaza parte del esfuerzo al braquial y al antebrazo."
+    ],
+    "variationsEn": [
+      "Two-handed EZ bar preacher curl: splits the load between arms and is easier than a dumbbell per side.",
+      "One-arm preacher curl with a pause at the bottom: each arm loads fully without help from the other.",
+      "Preacher cable curl: constant resistance does not rest at the bottom, where the dumbbell stops pulling.",
+      "Preacher hammer curl: a neutral grip that shifts part of the effort to the brachialis and forearm."
+    ]
+  },
+  {
+    "id": "curl-predicador-mancuernas-martillo",
+    "equipmentEs": "Banco del predicador y mancuernas",
+    "equipmentEn": "Preacher bench and dumbbells",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Apoya el brazo completo sobre el cojín con el codo en el borde inferior y la palma orientada hacia dentro.",
+      "Mantén el agarre neutro durante todo el recorrido: las dos caras de la mancuerna suben en paralelo, sin girar la muñeca.",
+      "Lleva la mancuerna hacia el hombro siguiendo el ángulo del brazo y detente cuando el antebrazo quede vertical sobre el codo.",
+      "Baja en tres segundos sin soltar la tensión al final: el braquial se estira mientras el codo sigue ligeramente flexionado.",
+      "Inhala al bajar y exhala al subir, con el abdomen tenso y el hombro alejado de la oreja en toda la serie.",
+      "Hazlo alternando brazos o con los dos a la vez: el ritmo debe ser igual en ambos lados."
+    ],
+    "techniqueEn": [
+      "Rest the whole arm on the pad with the elbow at the bottom edge and the palm facing inward.",
+      "Keep a neutral grip through the whole range: both sides of the dumbbell rise in parallel, with no wrist turn.",
+      "Bring the dumbbell towards the shoulder following the arm angle and stop when the forearm is vertical over the elbow.",
+      "Take three seconds down without losing tension at the end: the brachialis stretches while the elbow stays slightly bent.",
+      "Inhale down and exhale up, with the abs tight and the shoulder away from the ear through the whole set.",
+      "Work alternating arms or both at once: the tempo should be the same on both sides."
+    ],
+    "mistakesEs": [
+      "Girar la muñeca hacia supinación al subir: conviertes el agarre martillo en un curl clásico y pierdes el braquial.",
+      "Despegar el codo o el hombro del cojín para arrancar la mancuerna con impulso del tronco.",
+      "Subir con rebote en el punto más bajo, donde el brazo está más estirado y el codo recibe el arranque.",
+      "Encoger el hombro hacia la oreja al final de la serie: el trapecio adelanta el brazo y descarga el bíceps."
+    ],
+    "mistakesEn": [
+      "Turning the wrist into supination as you curl: you turn the hammer grip into a regular curl and lose the brachialis.",
+      "Peeling the elbow or shoulder off the pad to start the dumbbell with trunk momentum.",
+      "Bouncing up from the bottom, where the arm is most stretched and the elbow absorbs the start.",
+      "Shrugging towards the ear at the end of the set: the trap drives the arm forward and offloads the biceps."
+    ],
+    "risksEs": [
+      "Codo despegado y carga alta en el borde del banco: presión repetida en la parte interna del codo que molesta al día siguiente.",
+      "Girar la muñeca bajo tensión con mancuernas pesadas: sobrecarga del antebrazo y molestias en la cara exterior del codo.",
+      "Recorrido corto con peso máximo: el braquial apenas trabaja y el esfuerzo acaba en la muñeca y en el hombro."
+    ],
+    "risksEn": [
+      "Elbow lifted with heavy load on the bench edge: repeated pressure on the inner elbow that complains the next day.",
+      "Turning the wrist under tension with heavy dumbbells: forearm overload and outer elbow discomfort.",
+      "A short range at max weight: the brachialis barely works and the effort ends up in the wrist and shoulder."
+    ],
+    "beginnerEs": [
+      "Empezar con el codo en el mismo borde que la mano: si el codo avanza, el cojín deja de fijar el brazo.",
+      "Cargar mancuernas demasiado pesadas que obligan a girar el cuerpo para completar la repetición.",
+      "Cambiar de agarre a mitad de serie por fatiga: la última parte del ejercicio deja de ser de agarre martillo."
+    ],
+    "beginnerEn": [
+      "Starting with the elbow on the same edge as the hand: once the elbow creeps forward, the pad stops fixing the arm.",
+      "Loading dumbbells so heavy you have to twist the body to finish the rep.",
+      "Changing grip halfway through the set from fatigue: the last part of the exercise stops being a hammer curl."
+    ],
+    "tipsEs": [
+      "Comprueba que la mancuerna suba en línea con el codo: si se desvía hacia dentro, estás girando el hombro.",
+      "Siente el braquial trabajando en la parte alta del recorrido: ahí el agarre neutro se nota más que en un curl clásico.",
+      "Mantén el hombro bajo y el cuello largo: si la oreja se acerca al hombro, el trapecio está mandando.",
+      "Haz la serie con el mismo peso en ambos brazos y alterna el orden en cada serie para no favorecer el fuerte."
+    ],
+    "tipsEn": [
+      "Check that the dumbbell rises in line with the elbow: if it drifts inwards, you are rotating the shoulder.",
+      "Feel the brachialis working in the top half: the neutral grip shows there more than in a classic curl.",
+      "Keep the shoulder down and the neck long: if the ear moves towards the shoulder, the trap is leading.",
+      "Use the same weight on both arms and swap the starting side each set so the stronger one never goes first."
+    ],
+    "variationsEs": [
+      "Curl martillo en banco predicador con barra Z: agarre fijo a dos manos para cargar más con las muñecas neutras.",
+      "Curl martillo de pie con mancuernas: el tronco estabiliza y puedes alternar brazos con más peso que en el banco.",
+      "Curl martillo en polea baja: la resistencia constante no descansa arriba, donde la mancuerna pierde palanca.",
+      "Curl martillo con mancuerna en banco inclinado: el brazo cuelga detrás del cuerpo y el braquial se estira más."
+    ],
+    "variationsEn": [
+      "Two-handed EZ bar preacher hammer curl: a fixed grip to load more with neutral wrists.",
+      "Standing dumbbell hammer curl: the trunk stabilises and you can alternate arms with more weight than on the bench.",
+      "Low pulley hammer curl: constant resistance does not rest at the top, where the dumbbell loses leverage.",
+      "Incline bench dumbbell hammer curl: the arm hangs behind the body and the brachialis stretches more."
+    ]
+  },
+  {
+    "id": "curl-zottman",
+    "equipmentEs": "Dos mancuernas",
+    "equipmentEn": "A pair of dumbbells",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Arranca con las palmas hacia arriba y sube la mancuerna girando solo la muñeca, con el codo pegado al costado.",
+      "Lleva la mancuerna hasta la altura del hombro con el antebrazo vertical y gira la muñeca en el punto más alto.",
+      "Baja con las palmas hacia abajo, en pronación: el bíceps frena el peso mientras el antebrazo y el braquial asumen el descenso.",
+      "Vuelve a girar la muñeca hacia supinación solo cuando la mancuerna ya casi descansa, preparando la siguiente repetición con el bíceps.",
+      "Inhala al bajar en pronación y exhala al subir con la palma arriba, manteniendo los hombros abajo y el tronco quieto.",
+      "Sube en dos segundos, gira en un instante y baja en tres: el giro no debe frenar ni acelerar el recorrido."
+    ],
+    "techniqueEn": [
+      "Start with palms up and curl the dumbbell turning only the wrist, with the elbow pinned to your side.",
+      "Bring the dumbbell to shoulder height with the forearm vertical and turn the wrist at the top.",
+      "Lower with palms down, in pronation: the biceps brakes the weight while forearm and brachialis take over the descent.",
+      "Turn the wrist back to supination only when the dumbbell almost rests, setting up the next rep with the biceps.",
+      "Inhale down in pronation and exhale up with the palm facing up, keeping the shoulders down and the trunk still.",
+      "Curl up in two seconds, turn in a flash and lower in three: the turn must not slow or speed the range."
+    ],
+    "mistakesEs": [
+      "Girar el codo o separarlo del costado para vencer la pronación: el movimiento deja de ser de antebrazo.",
+      "Bajar en pronación con rebote: el antebrazo recibe el peso de golpe justo cuando menos control tienes.",
+      "Girar la muñeca a mitad de la bajada en lugar de hacerlo al final: pierdes el freno del bíceps.",
+      "Usar mancuernas pesadas que te obligan a balancear el torso: el giro se vuelve un gesto brusco y sin control."
+    ],
+    "mistakesEn": [
+      "Swinging the elbow away from the ribs to beat the pronation: the movement stops being about the forearm.",
+      "Dropping in pronation with a bounce: the forearm takes the weight by surprise exactly when you have least control.",
+      "Turning the wrist halfway down instead of at the end: you lose the biceps brake.",
+      "Using dumbbells so heavy you swing the torso: the turn becomes a jerky, uncontrolled gesture."
+    ],
+    "risksEs": [
+      "Giro brusco con carga alta: sobrecarga del antebrazo y molestias en la cara externa del codo por repetir ese gesto.",
+      "Codo adelantado en toda la serie: el hombro compensa el recorrido y acaba cargado al terminar.",
+      "Peso demasiado alto: solo logras girar la muñeca a medias y el trabajo del antebrazo se queda a medias."
+    ],
+    "risksEn": [
+      "A jerky turn with heavy load: forearm overload and outer elbow discomfort from repeating that gesture.",
+      "Elbow drifting forward through the set: the shoulder compensates for the range and ends up loaded.",
+      "Weight that is too high: you only half-turn the wrist and the forearm work stays half done."
+    ],
+    "beginnerEs": [
+      "Empezar con mancuernas ligeras: la pronación obliga a frenar más peso del que el antebrazo puede controlar.",
+      "Subir y bajar tan rápido que el giro se pierde: el ejercicio se convierte en un curl normal con muñeca suelta.",
+      "Separar los codos del cuerpo al llegar arriba: el giro cuesta más y el tronco se lanza a ayudar."
+    ],
+    "beginnerEn": [
+      "Start light: pronation forces you to brake more weight than the forearm can control.",
+      "Curling so fast that the turn disappears: the exercise becomes a regular curl with a loose wrist.",
+      "Flaring the elbows at the top: the turn gets harder and the trunk jumps in to help."
+    ],
+    "tipsEs": [
+      "Pasa la pronación al final del ascenso, justo cuando el antebrazo queda vertical: ahí la muñeca tiene más palanca.",
+      "Siente el antebrazo arder en la bajada: si no notas el freno, estás dejando caer la mancuerna.",
+      "Comprueba de perfil que el codo no se mueva: solo la muñeca gira, el brazo entero permanece fijo.",
+      "Hazlo alternando brazos al principio, así dedicas atención completa al giro de cada muñeca."
+    ],
+    "tipsEn": [
+      "Switch to pronation at the end of the curl, right when the forearm goes vertical: the wrist has most leverage there.",
+      "Feel the forearm burn on the way down: if you cannot feel the brake, you are dropping the dumbbell.",
+      "Check from the side that the elbow stays still: only the wrist turns, the whole arm remains fixed.",
+      "Work alternating arms at first so you can give each wrist turn full attention."
+    ],
+    "variationsEs": [
+      "Curl martillo con mancuernas: mantiene el agarre neutro y elimina el giro de muñeca que fatiga el antebrazo.",
+      "Curl Zottman en polea baja: la resistencia constante acompaña el giro de la muñeca en todo el recorrido.",
+      "Curl de muñecas en pronación: aísla el antebrazo cuando el Zottman se te hace largo por la fatiga.",
+      "Curl concentrado con mancuernas: sube en supinación y baja sin girar, para trabajar solo la fase del bíceps."
+    ],
+    "variationsEn": [
+      "Dumbbell hammer curl: keeps a neutral grip and removes the wrist turn that fatigues the forearm.",
+      "Low pulley Zottman curl: constant resistance follows the wrist turn through the whole range.",
+      "Reverse wrist curl: isolates the forearm when Zottman curls get too long from fatigue.",
+      "Concentration dumbbell curl: curls in supination and lowers without turning, working only the biceps phase."
+    ]
+  },
+  {
+    "id": "curl-concentrado-polea",
+    "equipmentEs": "Polea baja, manilla y discos",
+    "equipmentEn": "Low pulley, handle and plates",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Siéntate con las piernas abiertas y apoya el codo del brazo trabajante en el muslo, justo por encima de la rodilla.",
+      "Agarra la manilla con la palma hacia arriba y mantén el hombro bajo, alejado de la oreja durante toda la serie.",
+      "Flexiona el codo llevando la manilla hacia el hombro y detente cuando el antebrazo quede vertical: la polea nunca descansa.",
+      "Baja en tres segundos hasta casi extender el brazo, manteniendo una ligera flexión para no perder la tensión del cable.",
+      "Inhala al bajar y exhala al subir, con el tronco inclinado hacia delante y el otro brazo apoyado en la pierna.",
+      "Sube en dos segundos con una pausa de un instante arriba y baja en tres, sin cambiar el ángulo del codo."
+    ],
+    "techniqueEn": [
+      "Sit with your legs open and rest the working elbow on the thigh, just above the knee.",
+      "Hold the handle with the palm up and keep the shoulder down, away from the ear, for the whole set.",
+      "Flex the elbow bringing the handle to the shoulder and stop when the forearm is vertical: the pulley never rests.",
+      "Take three seconds down to nearly straighten the arm, keeping a slight bend so cable tension never drops.",
+      "Inhale down and exhale up, with the trunk leaning forward and the other arm resting on your leg.",
+      "Curl up in two seconds with a brief pause at the top and take three down, without changing the elbow angle."
+    ],
+    "mistakesEs": [
+      "Levantar el hombro o el codo del muslo al subir: el torso se convierte en parte del movimiento.",
+      "Balancear el tronco hacia atrás para arrancar la manilla: la inercia se lleva el trabajo del bíceps.",
+      "Estirar por completo el codo en el fondo: la polea tira del brazo y pierdes tensión en el músculo.",
+      "Mirar el espejo girando la cabeza en cada repetición: el cuello se tuerce y la línea del codo cambia."
+    ],
+    "mistakesEn": [
+      "Lifting the shoulder or elbow off the thigh as you curl: the trunk becomes part of the movement.",
+      "Rocking the trunk back to start the handle: inertia carries away the biceps work.",
+      "Straightening the elbow completely at the bottom: the pulley pulls the arm and you lose muscle tension.",
+      "Turning the head to the mirror every rep: the neck twists and the elbow line changes."
+    ],
+    "risksEs": [
+      "Codo que se desliza por el muslo con carga alta: el hombro compensa y acaba cargado tras la serie.",
+      "Tirones bruscos desde el punto más bajo: el esfuerzo repentino se transmite al codo y a la inserción del bíceps.",
+      "Peso demasiado grande para fijar el codo: solo logras mover la manilla a medias y el bíceps trabaja poco."
+    ],
+    "risksEn": [
+      "Elbow sliding along the thigh with heavy load: the shoulder compensates and ends up loaded after the set.",
+      "Jerking from the bottom: the sudden effort travels into the elbow and the biceps insertion.",
+      "Weight too heavy to fix the elbow: you only half-move the handle and the biceps works very little."
+    ],
+    "beginnerEs": [
+      "Empezar sin apoyar el codo en el muslo: sin esa referencia, el brazo se mueve y el aislamiento desaparece.",
+      "Elegir una polea demasiado alta o baja: la línea del cable debe salir en línea con el brazo.",
+      "Hacer series largas con peso justo: el codo abandona el muslo antes de que el bíceps se quede sin fuerza."
+    ],
+    "beginnerEn": [
+      "Starting without resting the elbow on the thigh: without that reference the arm wanders and the isolation disappears.",
+      "Choosing a pulley that is too high or too low: the cable line should leave in line with the arm.",
+      "Doing long sets at a tough weight: the elbow leaves the thigh before the biceps runs out of strength."
+    ],
+    "tipsEs": [
+      "Comprueba con la mano libre que el codo sigue en el muslo: si se despega, la serie ya no es concentrado.",
+      "Tensa el bíceps un segundo en el punto más corto antes de bajar: la pausa elimina cualquier rebote.",
+      "Mantén el hombro del brazo trabajante hacia abajo: si sube hacia la oreja, el trapecio está robando trabajo.",
+      "Siente la tensión constante del cable: a diferencia del mancuerna, aquí no hay punto donde el peso descanse."
+    ],
+    "tipsEn": [
+      "Check with your free hand that the elbow stays on the thigh: once it lifts, the set is no longer a concentration curl.",
+      "Squeeze the biceps for a second at the shortest point before lowering: the pause removes any bounce.",
+      "Keep the working shoulder down: if it creeps towards the ear, the trap is stealing the work.",
+      "Feel the constant cable tension: unlike a dumbbell, there is no point here where the weight rests."
+    ],
+    "variationsEs": [
+      "Curl concentrado con mancuerna en banco: el mismo gesto sin polea, con la tensión alta solo en la parte baja.",
+      "Curl concentrado en polea alta con el codo en el muslo: el cable tira desde arriba y cambia la resistencia.",
+      "Curl en polea de pie a una mano: misma línea de tiro con el tronco erguido y más estabilidad del core.",
+      "Curl concentrado martillo en polea: agarre neutro que traslada parte del esfuerzo al braquial y al antebrazo."
+    ],
+    "variationsEn": [
+      "Seated dumbbell concentration curl: the same gesture without a pulley, with tension only high in the lower half.",
+      "High pulley concentration curl with the elbow on the thigh: the cable pulls from above and changes the resistance.",
+      "One-arm standing cable curl: same line of pull with an upright trunk and more core stability.",
+      "Cable hammer concentration curl: a neutral grip that shifts part of the effort to the brachialis and forearm."
+    ]
+  },
+  {
+    "id": "curl-polea-banco-inclinado",
+    "equipmentEs": "Banco inclinado y polea baja",
+    "equipmentEn": "Incline bench and low pulley",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Ajusta el respaldo entre 45° y 60° y apóyate con la espalda completa, sin despegar la cabeza ni la zona lumbar.",
+      "Agarra la manilla con los brazos extendidos hacia la polea y los codos pegados al costado.",
+      "Flexiona el codo sin mover el hombro: solo el antebrazo describe el arco, mientras el brazo superior queda inmóvil.",
+      "Detente con el antebrazo vertical y vuelve con tres segundos de bajada, manteniendo la tensión del cable en todo el arco.",
+      "Inhala al bajar y exhala al subir, con el abdomen tenso para que el inclinado no arquee la espalda.",
+      "Pesa menos que en un curl de pie: la inclinación ya quita impulso y obliga a mover solo el codo."
+    ],
+    "techniqueEn": [
+      "Set the backrest between 45 and 60 degrees and lie back fully, without peeling the head or lower back off.",
+      "Hold the handle with arms reaching towards the pulley and elbows pinned to your sides.",
+      "Flex the elbow without moving the shoulder: only the forearm traces the arc while the upper arm stays still.",
+      "Stop with the forearm vertical and return with a three-second descent, keeping cable tension through the whole arc.",
+      "Inhale down and exhale up, with the abs tight so the incline does not arch your back.",
+      "Use less weight than in a standing curl: the incline already removes momentum and forces the elbow to work alone."
+    ],
+    "mistakesEs": [
+      "Despegar la espalda o la cabeza del respaldo para acortar el recorrido: el torso gana el arco que debería dar el bíceps.",
+      "Mover el hombro hacia delante al subir: el deltoide anterior adelanta el brazo y el bíceps pierde la línea.",
+      "Subir el peso y dejar que el cable se tensa de golpe al inicio de cada repetición.",
+      "Bloquear los codos al final y relajar el bíceps: la polea sigue tirando, así que la tensión no debería caer."
+    ],
+    "mistakesEn": [
+      "Peeling the back or head off the pad to shorten the range: the trunk gains the arc the biceps should give.",
+      "Driving the shoulder forward as you curl: the front deltoid brings the arm forward and the biceps loses its line.",
+      "Loading up and letting the cable snap taut at the start of every rep.",
+      "Locking the elbows at the end and relaxing the biceps: the pulley keeps pulling, so tension should never drop."
+    ],
+    "risksEs": [
+      "Espalda arqueada para mover más peso en el inclinado: la zona lumbar compensa y queda cargada tras la serie.",
+      "Hombro adelantado con el codo inestable: la articulación trabaja en un ángulo cambiante y molesta al día siguiente.",
+      "Peso demasiado alto que obliga a acelerar la bajada: el bíceps deja de frenar y el trabajo se reduce."
+    ],
+    "risksEn": [
+      "An arched back to move more weight on the incline: the lower back compensates and stays loaded after the set.",
+      "Shoulder forward with an unstable elbow: the joint works at a changing angle and complains the next day.",
+      "Weight so heavy you rush the descent: the biceps stops braking and the work shrinks."
+    ],
+    "beginnerEs": [
+      "Empezar con el respaldo demasiado vertical: te acercas a un curl de pie y pierdes el estiramiento de la cabeza corta.",
+      "Llevar los codos por delante del tronco desde la primera repetición: sin fijar el hombro, el bíceps no manda.",
+      "Buscar la bomba con peso ligero y repeticiones rapidísimas: la velocidad se come el recorrido que busca el inclinado."
+    ],
+    "beginnerEn": [
+      "Starting with the backrest too upright: you drift towards a standing curl and lose the short-head stretch.",
+      "Driving the elbows in front of the trunk from the first rep: without fixing the shoulder, the biceps does not lead.",
+      "Chasing the pump with light weight and very fast reps: speed eats the range the incline is after."
+    ],
+    "tipsEs": [
+      "Aprieta la espalda contra el respaldo y comprueba con la mano libre que la cabeza no se despega.",
+      "Siente el bíceps estirado justo antes de empezar cada repetición: esa tensión inicial es la ventaja del banco inclinado.",
+      "Mira tu brazo de perfil: el codo superior debe quedarse quieto mientras solo gira el antebrazo.",
+      "Termina la serie cuando el arco se acorte: dos repeticiones limpias valen más que cinco incompletas con el torso."
+    ],
+    "tipsEn": [
+      "Press your back into the pad and check with your free hand that the head never lifts.",
+      "Feel the biceps stretched just before each rep starts: that initial tension is the advantage of the incline bench.",
+      "Watch your arm from the side: the upper elbow should stay quiet while only the forearm turns.",
+      "End the set when the arc shortens: two clean reps beat five half ones done with the torso."
+    ],
+    "variationsEs": [
+      "Curl en polea de pie: misma línea de tiro con el tronco erguido y más carga disponible.",
+      "Curl predicador en polea: el cojín fija el brazo y elimina el trabajo del hombro por completo.",
+      "Curl en banco inclinado con mancuernas: añade el equilibrio de cada brazo y permite un rango más libre.",
+      "Curl martillo en banco inclinado: agarre neutro que cambia el énfasis al braquial manteniendo el brazo por detrás del cuerpo."
+    ],
+    "variationsEn": [
+      "Standing cable curl: same line of pull with an upright trunk and more load available.",
+      "Preacher cable curl: the pad fixes the arm and removes shoulder work entirely.",
+      "Incline bench dumbbell curl: adds the balance of each arm and allows a freer range.",
+      "Incline bench hammer curl: a neutral grip that shifts emphasis to the brachialis with the arm behind the body."
+    ]
+  },
+  {
+    "id": "curl-polea-alta-tumbado",
+    "equipmentEs": "Banco plano y polea alta",
+    "equipmentEn": "Flat bench and high pulley",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca el banco debajo de la polea alta y túmbate boca arriba, con la cabeza alineada bajo el eje del cable.",
+      "Agarra las manillas con los brazos extendidos hacia arriba y los codos apuntando al techo, fijos en el aire.",
+      "Flexiona el codo llevando la manilla hacia la frente, sin dejar que el codo se mueva hacia los pies.",
+      "Detente cuando la manilla quede cerca de la frente y aprieta el bíceps un segundo antes de volver.",
+      "Vuelve con tres segundos hasta casi extender los brazos: la polea mantiene la tensión también en el punto más largo.",
+      "Inhala al bajar y exhala al acercar la manilla, manteniendo las costillas abajo y la espalda pegada al banco."
+    ],
+    "techniqueEn": [
+      "Place the bench under the high pulley and lie face up, with your head aligned under the cable axis.",
+      "Hold the handles with arms extended upwards and elbows pointing at the ceiling, fixed in the air.",
+      "Flex the elbow bringing the handle towards your face, without letting the elbow drift towards your feet.",
+      "Stop when the handle is close to your forehead and squeeze the biceps for a second before returning.",
+      "Take three seconds back to nearly straighten the arms: the pulley keeps tension even at the longest point.",
+      "Inhale down and exhale as the handle comes in, keeping the ribs down and your back flat on the bench."
+    ],
+    "mistakesEs": [
+      "Mover los codos hacia los pies para acercar la manilla: el recorrido se hace corto y el bíceps se relaja.",
+      "Levantar la cabeza o los hombros del banco al final de la serie: el cuello asiste el último tramo.",
+      "Dejar que las muñecas se doblen hacia dentro con el peso: la manilla se apoya en la articulación en vez del bíceps.",
+      "Hacer el ejercicio rápido y sin pausa arriba: el bombeo manda y la fase de contracción desaparece."
+    ],
+    "mistakesEn": [
+      "Moving the elbows towards your feet to bring the handle in: the range shortens and the biceps relaxes.",
+      "Lifting the head or shoulders off the bench at the end of the set: the neck assists the last stretch.",
+      "Letting the wrists buckle inwards under the load: the handle rests on the joint instead of the biceps.",
+      "Rushing the exercise with no pause at the top: the pump leads and the contraction phase vanishes."
+    ],
+    "risksEs": [
+      "Codos que se desplazan con carga pesada: la articulación del codo recibe tirones repetidos en cada repetición.",
+      "Cuello adelantado para mirar la manilla: la columna cervical trabaja en tensión mientras el brazo está en carga.",
+      "Peso alto con recorrido corto: el bíceps apenas se contrae y el esfuerzo acaba repartido entre espalda y cuello."
+    ],
+    "risksEn": [
+      "Elbows wandering under heavy load: the elbow joint takes a repeated yank on every rep.",
+      "Neck craned forward to watch the handle: the cervical spine works under tension while the arm is loaded.",
+      "Heavy weight with a short range: the biceps barely contracts and the effort spreads across back and neck."
+    ],
+    "beginnerEs": [
+      "Empezar demasiado cerca de la polea: los codos quedan por detrás de la cabeza y el recorrido se corta.",
+      "Subir peso antes de fijar los codos: en cuanto se mueven, el ejercicio pasa a ser un press de bíceps.",
+      "Olvidar el banco y hacerlo de pie: cambias un aislamiento tumbado por un curl de pie con impulso del tronco."
+    ],
+    "beginnerEn": [
+      "Starting too close to the pulley: the elbows end up behind the head and the range cuts short.",
+      "Adding weight before fixing the elbows: once they drift, the exercise becomes a biceps press.",
+      "Skipping the bench and doing it standing: you swap a lying isolation for a standing curl with trunk momentum."
+    ],
+    "tipsEs": [
+      "Imagina que los codos están pegados al techo: solo el antebrazo gira alrededor de esa referencia.",
+      "Sostén la posición final uno o dos segundos: la pausa es la mitad del ejercicio y elimina el rebote.",
+      "Comprueba que las costillas no se levanten al subir: si suben, estás arqueando la espalda para acortar el recorrido.",
+      "Usa un peso que te deje dos repeticiones en reserva: al final de la rutina la técnica se cae primero."
+    ],
+    "tipsEn": [
+      "Imagine your elbows are glued to the ceiling: only the forearm rotates around that reference.",
+      "Hold the final position for one or two seconds: the pause is half the exercise and it kills the bounce.",
+      "Check that your ribs do not flare up: if they do, you are arching the back to shorten the range.",
+      "Pick a weight that leaves you two reps in reserve: at the end of a session technique fails first."
+    ],
+    "variationsEs": [
+      "Curl en polea de pie: el mismo patrón erguido, con más carga y sin banco debajo.",
+      "Curl en polea tumbado con barra EZ: agarre fijo a dos manos y muñecas más cómodas.",
+      "Curl martillo en polea alta: agarre neutro que desplaza el trabajo al braquial manteniendo la misma posición tumbada.",
+      "Curl predicador en polea: el cojín fija el brazo y sustituye la guía del techo por el respaldo."
+    ],
+    "variationsEn": [
+      "Standing cable curl: the same pattern upright, with more load and no bench underneath.",
+      "Lying cable curl with an EZ bar: a fixed two-hand grip and more comfortable wrists.",
+      "High pulley hammer curl: a neutral grip that moves the work to the brachialis in the same lying position.",
+      "Preacher cable curl: the pad fixes the arm and replaces the ceiling guide with a backrest."
+    ]
+  },
+  {
+    "id": "curl-maquina",
+    "equipmentEs": "Máquina de curl de bíceps",
+    "equipmentEn": "Biceps curl machine",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Ajusta el asiento para que los codos queden alineados con el eje de la máquina y los antebrazos sobre los apoyos.",
+      "Agarra las manillas con las palmas hacia arriba y apoya la parte alta de los brazos en el cojín.",
+      "Flexiona el codo hasta que el antebrazo quede vertical y aprieta el bíceps un instante antes de volver.",
+      "Baja en tres segundos sin que la pesa llegue a descansar: la placa solo debe rozar el fondo del recorrido.",
+      "Inhala al bajar y exhala al subir, con los hombros abajo y la espalda apoyada en todo momento.",
+      "Sube en dos segundos y baja en tres, sin acelerar el final: la máquina ya elimina el impulso."
+    ],
+    "techniqueEn": [
+      "Set the seat so your elbows line up with the machine axis and your forearms sit on the pads.",
+      "Grab the handles with palms up and rest the upper part of your arms on the pad.",
+      "Flex the elbow until the forearm is vertical and squeeze the biceps for a moment before returning.",
+      "Take three seconds down without letting the weight stack rest: the plates should only brush the bottom of the range.",
+      "Inhale down and exhale up, with the shoulders down and your back supported the whole time.",
+      "Curl up in two seconds and take three down without speeding up the end: the machine already removes momentum."
+    ],
+    "mistakesEs": [
+      "Subir el peso y despegar los brazos del cojín: sin el apoyo, el ejercicio pierde el aislamiento.",
+      "Dejar la pesa caer en el fondo y rebotar para la siguiente repetición: el impulso hace la mitad del trabajo.",
+      "Empujar con las piernas o arquear la espalda para terminar la serie: la máquina no corrige el tronco.",
+      "Mirar el móvil entre repeticiones con el cuello flexionado: pierdes la alineación de la columna durante la serie."
+    ],
+    "mistakesEn": [
+      "Loading up and peeling your arms off the pad: without the support the exercise loses its isolation.",
+      "Letting the stack drop and bouncing into the next rep: momentum does half the work.",
+      "Pushing with the legs or arching the back to finish the set: the machine does not correct your trunk.",
+      "Checking your phone between reps with a bent neck: you lose spinal alignment for the rest of the set."
+    ],
+    "risksEs": [
+      "Carga pesada con los brazos despegados del cojín: el hombro y el codo asumen parte de la carga.",
+      "Rebotes repetidos con la pesa en el fondo: el esfuerzo brusco pasa al codo y a los tendones del bíceps.",
+      "Recorrido a medias por peso alto: el bíceps trabaja poco y el esfuerzo se nota más en las muñecas."
+    ],
+    "risksEn": [
+      "Heavy load with the arms off the pad: the shoulder and elbow take a share of the load.",
+      "Repeated bouncing of the stack at the bottom: the jarring effort passes to the elbow and the biceps tendons.",
+      "Half range from too much weight: the biceps works little and the effort shows more in the wrists."
+    ],
+    "beginnerEs": [
+      "Ajustar el asiento a cualquier altura: con los codos fuera del eje, el recorrido nunca es limpio.",
+      "Empezar con un peso que solo puedes mover acelerando: la máquina premia la velocidad, no el control.",
+      "Olvidar que la espalda debe tocar el respaldo: apenas se separa, el tronco compensa y el bíceps descarga."
+    ],
+    "beginnerEn": [
+      "Setting the seat to any height: with the elbows off the axis the range is never clean.",
+      "Starting with a weight you can only move by speeding up: the machine rewards speed, not control.",
+      "Forgetting that your back must touch the pad: the moment it peels off, the trunk compensates and the biceps offloads."
+    ],
+    "tipsEs": [
+      "Busca la línea entre el codo y el eje de la máquina: si no coinciden, el recorrido se siente raro.",
+      "Siente el bíceps cortarse en el punto más alto: ahí la máquina ofrece menos ayuda y debes apretar.",
+      "Deja un segundo de pausa arriba sin soltar la manilla: elimina el rebote y comprueba que controlas el peso.",
+      "Graba una serie lateral: los antebrazos deben subir y bajar con el mismo arco en cada repetición."
+    ],
+    "tipsEn": [
+      "Line up the elbow with the machine axis: if they do not match, the range feels wrong.",
+      "Feel the biceps cut at the highest point: the machine offers least help there and you have to squeeze.",
+      "Pause a second at the top without letting go: it kills the bounce and confirms you control the weight.",
+      "Film one set from the side: the forearms should rise and fall along the same arc every rep."
+    ],
+    "variationsEs": [
+      "Curl en polea baja: el mismo movimiento con tensión constante y cambio de carga más fino.",
+      "Curl con mancuernas en banco: añade el equilibrio de cada brazo y deja elegir el recorrido.",
+      "Curl martillo en máquina: agarre neutro que trabaja el braquial en el mismo gesto guiado.",
+      "Curl predicador con mancuernas: apoyo fijo del brazo cuando buscas más aislamiento que carga."
+    ],
+    "variationsEn": [
+      "Low pulley curl: the same movement with constant tension and finer load adjustments.",
+      "Seated dumbbell curl: adds the balance of each arm and lets you choose the range.",
+      "Machine hammer curl: a neutral grip working the brachialis in the same guided gesture.",
+      "Preacher dumbbell curl: a fixed arm support when you want more isolation than load."
+    ]
+  },
+  {
+    "id": "curl-polea-pie",
+    "equipmentEs": "Polea baja, manilla y discos",
+    "equipmentEn": "Low pulley, handle and plates",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Pisa la polea o da un paso hacia delante para que el cable quede tenso antes de la primera repetición.",
+      "De pie con los pies al ancho de los hombros, rodillas ligeramente flexionadas y abdomen tenso.",
+      "Agarra la manilla con las palmas hacia arriba y deja los codos pegados al costado durante toda la serie.",
+      "Flexiona el codo hasta llevar la manilla a la altura del hombro y detente con el antebrazo vertical.",
+      "Baja en tres segundos hasta casi estirar el brazo, sin dejar que el cable afloje ni que el codo se mueva.",
+      "Inhala al bajar y exhala al subir, con el tronco quieto y la mirada al frente en cada repetición."
+    ],
+    "techniqueEn": [
+      "Stand on the pulley or step forward so the cable is already taut before the first rep.",
+      "Stand with feet shoulder width, knees slightly bent and abs braced.",
+      "Hold the handle with palms up and keep the elbows pinned to your sides for the whole set.",
+      "Flex the elbow until the handle reaches shoulder height and stop with the forearm vertical.",
+      "Take three seconds down to nearly straighten the arm, without letting the cable go slack or the elbow move.",
+      "Inhale down and exhale up, with the trunk still and your gaze forward on every rep."
+    ],
+    "mistakesEs": [
+      "Balancear el torso hacia atrás para arrancar la manilla: el impulso del cuerpo hace el trabajo del bíceps.",
+      "Despegar los codos del costado y llevarlos hacia delante al subir: el hombro adelanta el brazo.",
+      "Dejar que el peso de la polea descanse en el fondo: pierdes tensión justo antes de la siguiente repetición.",
+      "Hacer la serie mirando el espejo girando el cuello: la columna cervical se desalinea mientras el brazo carga."
+    ],
+    "mistakesEn": [
+      "Rocking the torso back to start the handle: body momentum does the biceps work.",
+      "Letting the elbows leave your sides and drift forward as you curl: the shoulder brings the arm along.",
+      "Letting the pulley weight rest at the bottom: you lose tension right before the next rep.",
+      "Doing the set while twisting your neck to the mirror: the cervical spine goes out of alignment under load."
+    ],
+    "risksEs": [
+      "Tirones bruscos desde el fondo con carga alta: el esfuerzo repentino pasa al codo y al tendón del bíceps.",
+      "Espalda arqueada y caderas adelantadas para mover más peso: la zona lumbar queda sobrecargada al final de la serie.",
+      "Recorrido corto con peso máximo: el bíceps apenas se estira y el esfuerzo acaba en la muñeca."
+    ],
+    "risksEn": [
+      "Jerking from the bottom with heavy load: the sudden effort passes to the elbow and the biceps tendon.",
+      "Arched back and hips pushed forward to move more weight: the lower back ends up overloaded at the end of the set.",
+      "Short range at max weight: the biceps barely stretches and the effort ends up in the wrist."
+    ],
+    "beginnerEs": [
+      "Empezar sin tensar el cable: las primeras repeticiones salen con tirones porque el peso aún cuelga.",
+      "Llevar los codos por delante del cuerpo en cada repetición: el recorrido se acorta y el hombro trabaja.",
+      "Subir peso hasta que la espalda se arquee: el gesto ya no es un curl, es un remo corto."
+    ],
+    "beginnerEn": [
+      "Starting with a slack cable: the first reps come out in jerks because the weight is still hanging.",
+      "Driving the elbows in front of the body every rep: the range shortens and the shoulder takes over.",
+      "Adding weight until your back arches: the gesture is no longer a curl, it becomes a short row."
+    ],
+    "tipsEs": [
+      "Apoya la espalda en una pared o columna si notas el balanceo: la referencia obliga al tronco a quedarse quieto.",
+      "Siente el bíceps cargado desde el primer centímetro: si el cable se afloja abajo, acerca el pie a la polea.",
+      "Mantén los hombros hacia abajo y el cuello largo: cuando suben, el trapecio se adelanta antes que el bíceps.",
+      "Comprueba de perfil que los codos no se muevan: solo debe girar el antebrazo alrededor del codo."
+    ],
+    "tipsEn": [
+      "Rest your back against a wall if you feel the swing: the reference forces the trunk to stay still.",
+      "Feel the biceps loaded from the first centimetre: if the cable slackens at the bottom, step closer to the pulley.",
+      "Keep the shoulders down and the neck long: when they rise, the trap jumps in before the biceps.",
+      "Check from the side that the elbows do not move: only the forearm should turn around the elbow."
+    ],
+    "variationsEs": [
+      "Curl en polea a una mano: cada brazo trabaja por separado y el tronco debe evitar girar.",
+      "Curl martillo en polea baja: agarre neutro que trabaja el braquial con la misma tensión constante.",
+      "Curl con barra Z de pie: dos manos sobre el mismo recorrido y carga más alta.",
+      "Curl predicador con mancuernas: el cojín elimina el impulso del tronco que la polea de pie permite."
+    ],
+    "variationsEn": [
+      "One-arm cable curl: each arm works alone and the trunk must resist rotating.",
+      "Low pulley hammer curl: a neutral grip working the brachialis with the same constant tension.",
+      "Standing EZ bar curl: two hands on the same range with heavier load.",
+      "Preacher dumbbell curl: the pad removes the trunk momentum a standing cable curl allows."
+    ]
+  },
+  {
+    "id": "curl-banco-declinado-mancuernas",
+    "equipmentEs": "Banco declinado y dos mancuernas",
+    "equipmentEn": "Decline bench and a pair of dumbbells",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Acuéstate en el banco declinado con la cabeza apoyada y los pies fijos en los rodillos o en el suelo.",
+      "Deja los brazos colgando perpendicular al suelo con las palmas hacia delante y los codos pegados al costado.",
+      "Flexiona el codo llevando la mancuerna hacia el hombro sin que el codo avance ni el hombro se levante.",
+      "Detente cuando el antebrazo quede vertical y aprieta el bíceps un instante, sin chocar la mancuerna con el hombro.",
+      "Baja en tres segundos hasta casi extender el brazo: la cabeza declinada impide usar el impulso del tronco.",
+      "Inhala al bajar y exhala al subir, manteniendo la cabeza y los omóplatos pegados al banco en toda la serie."
+    ],
+    "techniqueEn": [
+      "Lie on the decline bench with your head supported and feet locked into the rollers or on the floor.",
+      "Leave the arms hanging perpendicular to the floor, palms forward and elbows pinned to your sides.",
+      "Flex the elbow bringing the dumbbell to the shoulder without the elbow drifting or the shoulder lifting.",
+      "Stop when the forearm is vertical and squeeze the biceps for a moment without clashing the dumbbell with the shoulder.",
+      "Take three seconds down to nearly straighten the arm: the declined head position blocks trunk momentum.",
+      "Inhale down and exhale up, keeping the head and shoulder blades on the bench for the whole set."
+    ],
+    "mistakesEs": [
+      "Despegar la cabeza del banco para completar la repetición: el cuello adelanta el torso y el impulso regresa.",
+      "Mover el codo hacia delante al subir: el deltoide anterior lleva la mancuerna y el bíceps pierde la carga.",
+      "Bajar sin frenar desde el punto más alto: el bíceps se estira deprisa y el peso tira del brazo sin control.",
+      "Alternar brazos con balanceo lateral: el torso gira hacia el lado que trabaja y pierdes el aislamiento."
+    ],
+    "mistakesEn": [
+      "Peeling your head off the bench to finish the rep: the neck drives the torso forward and momentum returns.",
+      "Moving the elbow forward as you curl: the front deltoid carries the dumbbell and the biceps loses the load.",
+      "Dropping unbraked from the top: the biceps stretches fast and the weight pulls the arm without control.",
+      "Alternating arms with a side sway: the torso turns towards the working side and you lose the isolation."
+    ],
+    "risksEs": [
+      "Cuello despegado y cabeza forzada en cada repetición: molestias cervicales por mantener esa posición bajo carga.",
+      "Codo adelantado con carga alta: la articulación trabaja en un ángulo cambiante y acaba molesta al día siguiente.",
+      "Mancuernas demasiado pesadas que obligan a acortar el recorrido: el bíceps apenas trabaja y la muñeca sufre."
+    ],
+    "risksEn": [
+      "Neck lifted and head forced on every rep: neck discomfort from holding that position under load.",
+      "Elbow drifting forward with heavy weight: the joint works at a changing angle and ends up sore the next day.",
+      "Dumbbells so heavy you shorten the range: the biceps barely works and the wrist suffers."
+    ],
+    "beginnerEs": [
+      "Empezar con la cabeza ya despegada del banco: sin esa referencia, el tronco compensa desde la primera repetición.",
+      "Elegir mancuernas que no puedes colocar con el banco declinado: el despegue incompleto ya arranca con el tronco torcido.",
+      "Hacerlos justo después de curls con impulso y notar que el peso baja solo: el descenso siempre pide más control."
+    ],
+    "beginnerEn": [
+      "Starting with the head already off the bench: without that reference the trunk compensates from the first rep.",
+      "Picking dumbbells you cannot get into position on a decline bench: a clumsy pickup already starts with the trunk twisted.",
+      "Doing them straight after momentum curls and feeling the weight drop by itself: the descent always demands more control."
+    ],
+    "tipsEs": [
+      "Apoya la cabeza y no la mires a ningún lado: la posición del cuello marca todo el recorrido.",
+      "Siente el bíceps estirado al bajar: en el declinado el estiramiento llega antes que en un banco plano.",
+      "Mira tus codos de perfil: si avanzan con la mancuerna, baja el peso hasta que se queden quietos.",
+      "Trabaja ambos brazos a la vez al principio: así notas antes si un lado llega antes que el otro."
+    ],
+    "tipsEn": [
+      "Keep your head down and do not look around: neck position sets the whole range.",
+      "Feel the biceps stretch on the way down: on a decline the stretch arrives earlier than on a flat bench.",
+      "Watch your elbows from the side: if they chase the dumbbell, lower the weight until they stay still.",
+      "Work both arms together at first: you will notice sooner if one side arrives before the other."
+    ],
+    "variationsEs": [
+      "Curl en banco inclinado a 45°: el brazo queda por detrás del cuerpo con menos exigencia para la cabeza.",
+      "Curl predicador con mancuernas: el cojín fija el codo y elimina cualquier impulso del tronco.",
+      "Curl de pie con mancuernas: el mismo gesto sin banco, con más carga pero permitiendo algo de balanceo.",
+      "Curl en polea con el banco declinado: la resistencia constante acompaña el recorrido que la mancuerna pierde arriba."
+    ],
+    "variationsEn": [
+      "45° incline bench curl: the arm sits behind the body with less demand on the head and neck.",
+      "Preacher dumbbell curl: the pad fixes the elbow and removes any trunk momentum.",
+      "Standing dumbbell curl: the same gesture without a bench, heavier but allowing some swing.",
+      "Decline bench cable curl: constant resistance follows the range the dumbbell loses at the top."
+    ]
+  },
+  {
+    "id": "banda-curl-biceps",
+    "equipmentEs": "Banda de resistencia",
+    "equipmentEn": "Resistance band",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Pisa la banda con los pies al ancho de los hombros y deja un poco de holgura para que no se estire de más.",
+      "Agarra las asas con las palmas hacia arriba y los codos pegados al costado, hombros abajo y pecho abierto.",
+      "Flexiona el codo hasta la altura del hombro y aprieta el bíceps un instante arriba, sin dejar que el codo suba.",
+      "Baja en tres segundos hasta casi extender el brazo: la banda debe seguir tensa, nunca floja, en el punto más bajo.",
+      "Inhala al bajar y exhala al subir, con el abdomen tenso para que el tronco no se balancee.",
+      "Sube en dos segundos y baja en tres, sin acelerar el final: la banda resiste más cuanto más estiras."
+    ],
+    "techniqueEn": [
+      "Stand on the band with feet shoulder width and leave a little slack so it is not overstretched.",
+      "Hold the handles with palms up, elbows at your sides, shoulders down and chest open.",
+      "Flex the elbow to shoulder height and squeeze the biceps for a moment at the top without letting the elbow rise.",
+      "Take three seconds down to nearly straighten the arm: the band must stay taut, never slack, at the lowest point.",
+      "Inhale down and exhale up, with the abs tight so the trunk does not swing.",
+      "Curl up in two seconds and take three down without speeding up the end: the band resists more as it stretches."
+    ],
+    "mistakesEs": [
+      "Dejar que la banda se afloje abajo: pierdes tensión justo donde el bíceps debería frenar el regreso.",
+      "Separar los codos del costado y llevarlos hacia delante al subir: el hombro adelanta el brazo.",
+      "Elegir una banda demasiado elástica que solo puedes estirar con impulso del torso.",
+      "Arquear la espalda y adelantar las caderas al final de la serie para completar el recorrido."
+    ],
+    "mistakesEn": [
+      "Letting the band go slack at the bottom: you lose tension exactly where the biceps should brake the return.",
+      "Letting the elbows leave your sides and drive forward as you curl: the shoulder brings the arm along.",
+      "Picking a band so elastic you can only stretch it with trunk momentum.",
+      "Arching the back and thrusting the hips at the end of the set to finish the range."
+    ],
+    "risksEs": [
+      "Banda elástica que se resbala de los pies o se rompe en el punto más estirado: el golpe sorprende el brazo.",
+      "Tirones con banda demasiado dura: el codo recibe el arranque brusco en cada repetición.",
+      "Recorrido incompleto por banda blanda: el bíceps apenas se contrae y el ejercicio se queda en mover los brazos."
+    ],
+    "risksEn": [
+      "A band that slips off your feet or snaps at full stretch: the jolt catches the arm by surprise.",
+      "Jerks with a band that is too tough: the elbow absorbs a sudden start on every rep.",
+      "A short range because the band is too soft: the biceps barely contracts and the exercise reduces to moving the arms."
+    ],
+    "beginnerEs": [
+      "Poner los pies muy juntos: la banda se tensa de más y el recorrido se vuelve corto e incómodo.",
+      "Subir a una banda más dura antes de controlar la bajada con la actual: la progresión va por repeticiones primero.",
+      "Hacerlos de pie con las piernas rígidas: sin rodillas flexionadas, el balanceo del cuerpo entra en la serie."
+    ],
+    "beginnerEn": [
+      "Standing with feet too close: the band gets over-tight and the range turns short and awkward.",
+      "Jumping to a tougher band before you control the descent on the current one: progress comes through reps first.",
+      "Doing them with locked legs: without bent knees, body swing enters the set."
+    ],
+    "tipsEs": [
+      "Comprueba que la banda siga tensa al bajar: si floja, acerca los pies o cambia a una banda más corta.",
+      "Aprieta el bíceps un segundo en el punto más corto: con la banda, ahí es donde más resiste.",
+      "Mira tus codos de perfil al subir: deben quedarse quietos y pegados al costado en toda la serie.",
+      "Cambia la distancia de los pies para regular la dificultad sin cambiar de banda."
+    ],
+    "tipsEn": [
+      "Check that the band stays taut as you lower: if it slackens, step closer or switch to a shorter band.",
+      "Squeeze the biceps for a second at the shortest point: with a band that is where it resists most.",
+      "Watch your elbows from the side as you curl: they should stay still and pinned throughout the set.",
+      "Adjust your foot spacing to change difficulty without changing bands."
+    ],
+    "variationsEs": [
+      "Curl martillo con banda: agarre neutro que trabaja el braquial con la misma tensión creciente.",
+      "Curl con banda de pie apoyado en una pared: elimina el balanceo y obliga al bíceps a arrancar solo.",
+      "Curl con mancuernas: la carga no cambia durante el recorrido y permite subir peso de forma más predecible.",
+      "Curl en polea baja: tensión constante y ajuste fino de carga para quien pasa de banda a máquina."
+    ],
+    "variationsEn": [
+      "Band hammer curl: a neutral grip working the brachialis with the same rising tension.",
+      "Band curl standing against a wall: removes the swing and forces the biceps to start on its own.",
+      "Dumbbell curl: the load does not change through the range and lets you add weight more predictably.",
+      "Low pulley curl: constant tension and fine load control for anyone moving from bands to machines."
+    ]
+  },
+  {
+    "id": "banda-curl-martillo",
+    "equipmentEs": "Banda de resistencia con asas",
+    "equipmentEn": "Resistance band with handles",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Pisa la banda con los pies al ancho de los hombros y sujeta las asas con las palmas enfrentadas.",
+      "Mantén el agarre neutro durante todo el recorrido: las palmas siguen enfrentadas desde el inicio hasta el final.",
+      "Flexiona el codo llevando la asa hacia el hombro, con el codo pegado al costado y el hombro bajo.",
+      "Detente con el antebrazo vertical y aprieta el brazo un instante antes de bajar en tres segundos.",
+      "Inhala al bajar y exhala al subir, manteniendo el tronco quieto y la mirada al frente.",
+      "Hazlo alternando brazos o con los dos a la vez: el neutro reparte el trabajo entre bíceps y braquial."
+    ],
+    "techniqueEn": [
+      "Stand on the band with feet shoulder width and hold the handles with palms facing each other.",
+      "Keep a neutral grip through the whole range: the palms stay facing each other from start to finish.",
+      "Flex the elbow bringing the handle to the shoulder, with the elbow at your side and the shoulder down.",
+      "Stop with the forearm vertical and squeeze the arm for a moment before lowering in three seconds.",
+      "Inhale down and exhale up, keeping the trunk still and your gaze forward.",
+      "Work alternating arms or both together: the neutral grip shares the work between biceps and brachialis."
+    ],
+    "mistakesEs": [
+      "Girar la muñeca hacia supinación al subir: el ejercicio deja de ser martillo y vuelve a ser un curl.",
+      "Despegar los codos del costado y adelantarlos en el último tramo: el hombro termina la repetición.",
+      "Estirar del todo el brazo abajo: la banda pierde tensión y la siguiente repetición arranca con un tirón.",
+      "Balancear el torso para vencer la resistencia creciente: el impulso hace el trabajo del braquial."
+    ],
+    "mistakesEn": [
+      "Turning the wrist into supination as you curl: the exercise stops being a hammer and becomes a regular curl.",
+      "Letting the elbows leave your sides and drift forward at the top: the shoulder finishes the rep.",
+      "Straightening the arm completely at the bottom: the band loses tension and the next rep starts with a yank.",
+      "Swinging the torso to beat the rising resistance: momentum does the brachialis work."
+    ],
+    "risksEs": [
+      "Tirón brusco cuando la banda se sale del pie: el golpe repentino lo recibe el codo y el antebrazo.",
+      "Muñeca doblada hacia dentro con banda dura: la articulación trabaja torcida en cada repetición.",
+      "Poca resistencia y muchas repeticiones: el braquial apenas se fatiga y el ejercicio se queda en gesto."
+    ],
+    "risksEn": [
+      "A sudden yank when the band slips off your foot: the elbow and forearm take the surprise blow.",
+      "Wrist bent inwards with a tough band: the joint works twisted on every rep.",
+      "Too little resistance and too many reps: the brachialis barely fatigues and the exercise stays a gesture."
+    ],
+    "beginnerEs": [
+      "Empezar con una banda que solo puedes mover inclinando el tronco: la resistencia creciente engaña al principio.",
+      "Llevar las asas a los hombros con las muñecas flexionadas: el agarre neutro se pierde y el antebrazo manda.",
+      "Hacerlo con los pies muy separados: la banda queda demasiado tensa y el recorrido se corta arriba."
+    ],
+    "beginnerEn": [
+      "Starting with a band you can only move by leaning the trunk: rising resistance fools you at first.",
+      "Bringing the handles to the shoulders with bent wrists: the neutral grip is lost and the forearm leads.",
+      "Standing with feet too far apart: the band is too tight and the range cuts short at the top."
+    ],
+    "tipsEs": [
+      "Busca la tensión en la cara externa del brazo: ahí trabaja el braquial, no el bíceps.",
+      "Comprueba que las palmas sigan enfrentadas subiendo: si giran hacia arriba, el ejercicio ha dejado de ser martillo.",
+      "Mantén el pecho abierto y los hombros abajo: si encoges, el trapecio adelanta el brazo antes que el bíceps.",
+      "Termina la serie cuando el recorrido se acorte: una banda floja abajo ya no aporta resistencia útil."
+    ],
+    "tipsEn": [
+      "Look for tension on the outer side of the arm: that is the brachialis working, not the biceps.",
+      "Check that the palms keep facing each other as you curl: if they turn up, it is no longer a hammer curl.",
+      "Keep the chest open and shoulders down: if you shrug, the trap drives the arm before the biceps.",
+      "End the set when the range shortens: a slack band at the bottom no longer gives useful resistance."
+    ],
+    "variationsEs": [
+      "Curl martillo con mancuernas: carga fija y predecible que permite subir peso de forma más fácil de medir.",
+      "Curl martillo en polea baja: tensión constante que no pierde resistencia en el punto más bajo.",
+      "Curl martillo en banco predicador: el cojín fija el brazo y quita el impulso del tronco.",
+      "Curl Zottman con mancuernas: sube en neutro y baja en pronación para sumar el antebrazo al recorrido."
+    ],
+    "variationsEn": [
+      "Dumbbell hammer curl: a fixed, predictable load that is easier to progress in small steps.",
+      "Low pulley hammer curl: constant tension that never loses resistance at the lowest point.",
+      "Preacher hammer curl: the pad fixes the arm and removes trunk momentum.",
+      "Dumbbell Zottman curl: curl in neutral and lower in pronation to bring the forearm into the range."
+    ]
+  },
+  {
+    "id": "banda-curl-biceps-alta",
+    "equipmentEs": "Banda de resistencia anclada en alto",
+    "equipmentEn": "Resistance band anchored high",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Ancla la banda a la altura de la cabeza o algo por encima y da un paso hacia delante.",
+      "Agarra las asas con las palmas hacia arriba y los brazos delante del pecho, con la banda ya tensa.",
+      "Flexiona el codo llevando las asas hacia la frente sin dejar que los codos se desplacen hacia atrás.",
+      "Detente con las manos cerca de la frente y aprieta el bíceps un segundo, manteniendo los codos altos.",
+      "Vuelve en tres segundos hasta casi extender los brazos, manteniendo la banda tensa en todo el recorrido.",
+      "Inhala al bajar y exhala al acercar las asas, con el abdomen tenso para evitar arquear la espalda."
+    ],
+    "techniqueEn": [
+      "Anchor the band at head height or slightly above and take one step forward.",
+      "Hold the handles with palms up and arms in front of your chest, with the band already taut.",
+      "Flex the elbow bringing the handles towards your face without letting the elbows drift back.",
+      "Stop with your hands near the forehead and squeeze the biceps for a second, keeping the elbows high.",
+      "Take three seconds back to nearly straighten the arms, keeping the band taut through the whole range.",
+      "Inhale down and exhale as the handles come in, with the abs tight to stop your back arching."
+    ],
+    "mistakesEs": [
+      "Dejar que los codos retrocedan hacia atrás al bajar: el hombro asiste y el bíceps pierde la línea.",
+      "Acercar las manos a la cara flexionando las muñecas: la articulación trabaja torcida y el recorrido se acorta.",
+      "Balancear el torso hacia atrás para vencer la resistencia: el tronco termina la repetición en lugar del bíceps.",
+      "Hacer el ejercicio rápido y sin pausa arriba: la fase de contracción desaparece y solo queda movimiento."
+    ],
+    "mistakesEn": [
+      "Letting the elbows drift back as you lower: the shoulder assists and the biceps loses its line.",
+      "Bringing the hands to the face by bending the wrists: the joint works twisted and the range shortens.",
+      "Rocking the torso back to beat the resistance: the trunk finishes the rep instead of the biceps.",
+      "Rushing the exercise with no pause at the top: the contraction phase disappears and only motion remains."
+    ],
+    "risksEs": [
+      "Codos que retroceden con resistencia alta: la cápsula del hombro recibe el trabajo que debería llevar el bíceps.",
+      "Espalda arqueada para acercar las asas: la zona lumbar compensa y queda cargada tras la serie.",
+      "Banda demasiado blanda: el bíceps apenas se contrae y el ejercicio se queda en mover los brazos."
+    ],
+    "risksEn": [
+      "Elbows drifting back under high resistance: the shoulder capsule takes the work the biceps should carry.",
+      "Arching the back to bring the handles in: the lower back compensates and stays loaded after the set.",
+      "A band that is too soft: the biceps barely contracts and the exercise reduces to moving the arms."
+    ],
+    "beginnerEs": [
+      "Anclar la banda demasiado alta: los codos tienen que subir y el ejercicio se convierte en press de hombros.",
+      "Empezar demasiado lejos del anclaje: la banda queda demasiado tensa y solo recorres la mitad del movimiento.",
+      "Mirar el anclaje con el cuello flexionado en cada repetición: la columna cervical trabaja mientras el brazo carga."
+    ],
+    "beginnerEn": [
+      "Anchoring the band too high: the elbows have to rise and the exercise turns into a shoulder press.",
+      "Standing too far from the anchor: the band is over-taut and you only cover half the movement.",
+      "Watching the anchor with a bent neck every rep: the cervical spine works while the arm is loaded."
+    ],
+    "tipsEs": [
+      "Mantén los codos altos y quietos: son la referencia fija alrededor de la cual gira solo el antebrazo.",
+      "Siente el bíceps cargar desde el primer centímetro: la banda ya tira antes de que empieces a flexionar.",
+      "Comprueba que las manos no lleguen a la cara: si las muñecas doblan, has acortado el recorrido demasiado.",
+      "Deja la banda tensa en el punto más largo: si floja abajo, da un paso más hacia delante."
+    ],
+    "tipsEn": [
+      "Keep the elbows high and still: they are the fixed reference the forearm rotates around.",
+      "Feel the biceps load from the first centimetre: the band already pulls before you start flexing.",
+      "Check that your hands never reach your face: if the wrists bend, you have shortened the range too much.",
+      "Keep the band taut at the longest point: if it slackens at the bottom, take another step forward."
+    ],
+    "variationsEs": [
+      "Curl en polea alta a una mano: cada brazo trabaja por separado y el tronco debe evitar girar.",
+      "Curl en polea de pie: posición erguida más estable, con la resistencia saliendo desde abajo.",
+      "Curl martillo anclado en alto: agarre neutro que traslada el trabajo al braquial manteniendo los codos arriba.",
+      "Curl predicador con mancuernas: el cojín fija el brazo y sustituye la referencia del anclaje por un respaldo."
+    ],
+    "variationsEn": [
+      "One-arm high pulley curl: each arm works alone and the trunk must resist rotating.",
+      "Standing cable curl: a more stable upright position with the resistance coming from below.",
+      "High anchor hammer curl: a neutral grip that shifts the work to the brachialis with the elbows kept high.",
+      "Preacher dumbbell curl: the pad fixes the arm and replaces the anchor reference with a backrest."
+    ]
+  }
+]

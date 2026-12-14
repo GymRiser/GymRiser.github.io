@@ -1,0 +1,784 @@
+[
+  {
+    "id": "encogimientos-maquina",
+    "equipmentEs": "Máquina de crunch abdominal con almohadillas y selector de peso",
+    "equipmentEn": "Ab crunch machine with pads and weight stack",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Ajusta el asiento para que las almohadillas queden sobre el pecho y los pies apoyados en el suelo.",
+      "Agarra los apoyos con los codos separados y los hombros abajo, sin encoger el trapecio hacia las orejas.",
+      "Flexiona el tronco llevando las costillas hacia la cadera: el movimiento nace del abdomen, no del tirón de brazos.",
+      "Mantén la cadera quieta contra el asiento y el pubis apuntando hacia arriba para que el flexor de cadera no mande.",
+      "Inhala al volver y exhala al contraer, comprimiendo el abdomen en el punto más corto de la serie.",
+      "Tarda dos segundos al flexionar, pausa breve arriba y tres al volver, sin dejar que el peso choque abajo."
+    ],
+    "techniqueEn": [
+      "Set the seat so the pads sit on your chest and your feet rest flat on the floor.",
+      "Hold the grips with elbows apart and shoulders down, never shrugging the traps towards your ears.",
+      "Flex the trunk by bringing the ribs towards the hips: the abdomen leads, not a pull from the arms.",
+      "Keep your hips still against the seat and your pubis pointing up so the hip flexors do not take over.",
+      "Inhale as you return and exhale as you contract, squeezing the abs at the shortest point of the set.",
+      "Take two seconds to flex, brief pause at the top and three to return, never letting the weight crash down."
+    ],
+    "mistakesEs": [
+      "Tirar de los apoyos con los brazos para bajar más peso del que mueve el abdomen.",
+      "Flexionar solo el cuello y los hombros, dejando la espalda recta: el recto abdominal apenas se acorta.",
+      "Despegar los glúteos del asiento al contraer: la cadera se adelanta y el trabajo se va al flexor de cadera.",
+      "Dejar caer el peso en el punto más bajo y rebotar para arrancar la siguiente repetición."
+    ],
+    "mistakesEn": [
+      "Pulling on the grips with your arms to move more weight than the abs can handle.",
+      "Flexing only the neck and shoulders with a flat back: the rectus barely shortens.",
+      "Peeling the glutes off the seat as you contract: the hips drive forward and the hip flexors take the work.",
+      "Letting the weight drop at the bottom and bouncing to start the next rep."
+    ],
+    "risksEs": [
+      "Cargas altas con tirón de brazos: la espalda baja compensa y acaba con molestia lumbar al terminar la serie.",
+      "Empujar la cabeza contra la almohadilla al flexionar: tensión cervical repetida que deja la nuca cargada.",
+      "Agarrar los apoyos con fuerza durante toda la serie: antebrazos y hombros se fatigan y la presión en las manos corta el trabajo abdominal."
+    ],
+    "risksEn": [
+      "Heavy loads pulled with the arms: the lower back compensates and ends the set with lumbar discomfort.",
+      "Pushing the head into the pad as you flex: repeated cervical tension that leaves the neck tight.",
+      "Gripping the handles hard through the whole set: forearms and shoulders tire out and the hand pressure cuts the ab work short."
+    ],
+    "beginnerEs": [
+      "Elegir un peso que solo puedas mover encogiendo el cuello: el abdomen debe mandar antes que la carga.",
+      "Olvidar ajustar el asiento y llegar con las rodillas muy altas: la postura ya rompe la línea del crunch.",
+      "Contar solo repeticiones y no la contracción: sin pausa arriba, el recto abdominal trabaja mucho menos de lo que parece."
+    ],
+    "beginnerEn": [
+      "Choosing a weight you can only move by tucking your neck: the abs must lead before the load.",
+      "Forgetting to set the seat and ending up with the knees too high: the posture already breaks the crunch line.",
+      "Counting reps instead of the contraction: with no pause at the top, the rectus works far less than it seems."
+    ],
+    "tipsEs": [
+      "Piensa en acercar las costillas a la pelvis, no en bajar la cabeza: la barbilla queda a un puño del pecho.",
+      "Siente el abdomen apretarse en el punto más corto: si el esfuerzo va en los brazos, baja el peso.",
+      "Mira hacia adelante y abajo, sin seguir la almohadilla con la mirada: el cuello debe acompañar, no liderar.",
+      "Al terminar, el abdomen debe arder más que los antebrazos: si no, estás tirando en lugar de flexionar."
+    ],
+    "tipsEn": [
+      "Think of bringing the ribs towards the pelvis, not of lowering your head: keep a fist between chin and chest.",
+      "Feel the abs squeeze at the shortest point: if the effort sits in your arms, lower the weight.",
+      "Look forward and slightly down, never following the pad with your eyes: the neck should follow, not lead.",
+      "By the end the abs should burn more than your forearms: if they do not, you are pulling instead of flexing."
+    ],
+    "variationsEs": [
+      "Crunch en el suelo con las rodillas flexionadas: el mismo patrón sin peso y con la zona lumbar apoyada.",
+      "Crunch en polea alta arrodillado: resistencia constante que obliga a comprimir el abdomen en todo el recorrido.",
+      "Crunch en banco inclinado con los pies fijos: más exigencia sobre el recto abdominal superior al subir.",
+      "Crunch con disco sobre el pecho: carga extra sobre el mismo movimiento cuando la máquina se queda corta."
+    ],
+    "variationsEn": [
+      "Floor crunch with bent knees: the same pattern with no load and the lower back supported.",
+      "Kneeling high pulley crunch: constant resistance that forces the abs to compress through the whole range.",
+      "Incline bench crunch with the feet fixed: more demand on the upper abs as you rise.",
+      "Crunch with a plate on your chest: extra load over the same movement once the machine feels too light."
+    ]
+  },
+  {
+    "id": "encogimientos-polea-pie",
+    "equipmentEs": "Polea alta, cuerda o barra corta y discos",
+    "equipmentEn": "High pulley, rope or short bar and plates",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "De pie frente a la polea alta, separa los pies al ancho de hombros y ligeramente flexionados para tener base.",
+      "Agarra la cuerda detrás de la cabeza con los codos apuntando al suelo y los hombros bajos.",
+      "Flexiona el tronco comprimiendo el abdomen: la columna se redondea hacia abajo mientras la cadera permanece fija.",
+      "No avances ni te arrodilles: el movimiento es de columna, no un paso hacia delante con el peso.",
+      "Exhala al flexionar y comprime los abdominales en el fondo; inhala al volver sin soltar el aire de golpe.",
+      "Tarda dos segundos comprimiendo, un instante abajo y tres al volver, manteniendo tensión en el cable."
+    ],
+    "techniqueEn": [
+      "Stand facing the high pulley, feet shoulder wide and slightly bent for a solid base.",
+      "Hold the rope behind your head with the elbows pointing down and the shoulders low.",
+      "Flex the trunk by compressing the abs: the spine rounds downwards while the hips stay still.",
+      "Do not step forward or kneel: the movement comes from the spine, not from walking the weight down.",
+      "Exhale as you flex and squeeze at the bottom; inhale on the way back without releasing the air all at once.",
+      "Take two seconds to squeeze, a moment at the bottom and three to return, keeping tension on the cable."
+    ],
+    "mistakesEs": [
+      "Tirar con los brazos y bajar los codos hacia el suelo: el ejercicio se vuelve un tirón de brazos y el abdomen deja de mandar.",
+      "Flexionar las rodillas y sentarte hacia atrás: la carga se descarga en las piernas y el abdomen pierde recorrido.",
+      "Avanzar con el tronco en cada repetición: el cable tira de la columna en lugar de comprimirla.",
+      "Volver a subir con impulso y sin control: el peso tira de los hombros en la fase excéntrica."
+    ],
+    "mistakesEn": [
+      "Pulling with the arms and driving the elbows down: the movement becomes an arm pull and the abs stop leading.",
+      "Bending the knees and sitting back: the legs take the load and the abs lose their range.",
+      "Stepping the trunk forward on every rep: the cable yanks the spine instead of compressing it.",
+      "Coming back up with momentum and no control: the weight drags the shoulders on the eccentric."
+    ],
+    "risksEs": [
+      "Tirones con carga alta desde la polea: la zona lumbar asume la flexión y acaba con molestia al final.",
+      "Tirón de los brazos tras la cabeza: tensión repetida en la nuca y en los hombros por mantener esa posición.",
+      "Pérdida del control en la vuelta: el cable se tensa de golpe y los antebrazos y los hombros se fatigan antes que el abdomen."
+    ],
+    "risksEn": [
+      "Jerking heavy loads from the pulley: the lower back takes over the flexion and ends the set with discomfort.",
+      "Pulling with the arms behind the head: repeated neck and shoulder tension from holding that position.",
+      "Losing control on the way back: the cable snaps taut and the forearms and shoulders tire before the abs do."
+    ],
+    "beginnerEs": [
+      "Empezar con demasiado peso y solo mover el tronco unos centímetros: la amplitud manda más que la carga.",
+      "Dar pasos hacia delante hasta quedar casi tumbado: la polea te hace el trabajo de sostener el peso.",
+      "Contener la respiración en cada repetición: la presión cae y la serie se corta antes de que trabaje el abdomen."
+    ],
+    "beginnerEn": [
+      "Starting with too much weight and moving the trunk only a few centimetres: range matters more than load.",
+      "Stepping forward until you almost lean into it: the pulley ends up holding your weight for you.",
+      "Holding your breath on each rep: the pressure drops and the set ends before the abs have worked."
+    ],
+    "tipsEs": [
+      "Imagina que acercas las costillas a la pelvis con el abdomen: si notas que el tronco avanza, estás caminando.",
+      "Deja la cadera quieta como si estuviera anclada: solo la columna debe redondearse en cada repetición.",
+      "Exhala con fuerza en el fondo y aprieta: el aire salido marca el momento de máxima compresión abdominal.",
+      "Graba una serie de perfil: el cuerpo debe quedar vertical, sin que ni la cabeza ni la cadera viajen."
+    ],
+    "tipsEn": [
+      "Imagine pulling the ribs towards the pelvis with your abs: if your trunk travels forward, you are walking the weight.",
+      "Keep the hips anchored as if bolted down: only the spine should round on each rep.",
+      "Force the air out at the bottom and squeeze: the exhale marks the moment of maximum ab compression.",
+      "Film one set from the side: you should stay vertical, with neither head nor hips travelling anywhere."
+    ],
+    "variationsEs": [
+      "Encogimientos en polea arrodillado: la base más baja elimina el paso hacia delante y centra el trabajo abdominal.",
+      "Encogimientos en máquina: el respaldo guía la flexión y sirve para aprender el patrón sin equilibrar el peso.",
+      "Crunch en el suelo con disco en el pecho: misma flexión de columna con carga libre y lumbar apoyada.",
+      "Crunch en el suelo con la pierna elevada a 90°: acorta el rango y facilita mantener la espalda baja en el suelo."
+    ],
+    "variationsEn": [
+      "Kneeling cable crunch: the lower base removes the forward step and centres the work on the abs.",
+      "Machine crunch: the pad guides the flexion and teaches the pattern without balancing the load.",
+      "Floor crunch with a plate on the chest: the same spinal flexion with free load and the lower back supported.",
+      "Floor crunch with the legs raised at 90°: shortens the range and makes it easier to keep the lower back down."
+    ]
+  },
+  {
+    "id": "rodamiento-abdominal",
+    "equipmentEs": "Barra abdominal con rueda o disco; esterilla opcional",
+    "equipmentEn": "Ab wheel bar or plate; optional mat",
+    "levelEs": "Avanzado",
+    "levelEn": "Advanced",
+    "techniqueEs": [
+      "Arrodíllate sobre una esterilla con la rueda justo delante de las rodillas y las manos al ancho de hombros.",
+      "Mantén el abdomen comprimido y la pelvis ligeramente posterior antes de moverte: la columna baja debe quedar neutra.",
+      "Rueda hacia delante llevando las caderas y el tronco a la vez, sin que la espalda se arquee en el fondo.",
+      "Detén el recorrido justo antes de que la zona lumbar se despegue del suelo: ahí termina el rango útil.",
+      "Regresa tirando del abdomen y llevando las caderas hacia atrás, sin empujar con los brazos ni flexionar los codos.",
+      "Inhala al rodar y exhala al volver; tres segundos hacia delante y dos hacia atrás, sin pausas bruscas."
+    ],
+    "techniqueEn": [
+      "Kneel on a mat with the wheel just in front of your knees and hands shoulder wide.",
+      "Keep the abs compressed and the pelvis slightly tucked before you move: the lower spine must stay neutral.",
+      "Roll forward taking hips and trunk together, without letting the back arch at the end of the range.",
+      "Stop just before the lower back peels off the floor: that is where the useful range ends.",
+      "Come back by pulling with the abs and driving the hips backwards, without pushing with the arms or bending the elbows.",
+      "Inhale as you roll out and exhale as you return; three seconds out and two back, with no jerky pauses."
+    ],
+    "mistakesEs": [
+      "Dejar que la lumbar se arquee y las caderas se queden atrás: el abdomen se relaja y la espalda asume el recorrido.",
+      "Flexionar los codos al volver: el ejercicio se convierte en un tirón de brazos y el core pierde el trabajo.",
+      "Rodar demasiado lejos desde el primer día, más allá de lo que aguanta el abdomen en tensión.",
+      "Empujar con las rodillas o rebotar para volver: el impulso esconde que el recto abdominal no llega."
+    ],
+    "mistakesEn": [
+      "Letting the lower back arch with the hips hanging back: the abs relax and the spine takes over the range.",
+      "Bending the elbows to come back: the exercise turns into an arm pull and the core loses the work.",
+      "Rolling out too far from day one, past what the abs can hold under tension.",
+      "Pushing off the knees or bouncing to return: the momentum hides the fact that the rectus cannot make it."
+    ],
+    "risksEs": [
+      "Lumbar despegada y peso corporal por delante: la zona baja absorbe cada repetición y acaba con molestia lumbar.",
+      "Recorrido completo sin fuerza abdominal suficiente: la columna lumbar sufre compresión repetida al extenderse bajo carga.",
+      "Series largas con los brazos muy rígidos: sobrecarga de hombros y codos por sostener el peso fuera del core."
+    ],
+    "risksEn": [
+      "Lower back peeling off with your body weight out front: the lumbar region absorbs every rep and ends sore.",
+      "A full range without enough ab strength: the lumbar spine takes repeated compression as it extends under load.",
+      "Long sets with locked arms: shoulder and elbow overload from holding the weight outside the core."
+    ],
+    "beginnerEs": [
+      "Empezar de pie en lugar de arrodillado: el rango se dobla y el abdomen no llega a frenar la extensión.",
+      "Rodar hasta el final sin control porque la rueda es pesada: mejor cortar el rango y mantener la tensión.",
+      "Mover las caderas antes que el tronco: el ejercicio se convierte en una plancha dinámica sin flexión abdominal."
+    ],
+    "beginnerEn": [
+      "Starting standing instead of kneeling: the range doubles and the abs cannot brake the extension.",
+      "Rolling all the way out uncontrolled because the wheel is heavy: better to shorten the range and keep tension.",
+      "Moving the hips before the trunk: the exercise becomes a dynamic plank with no ab flexion."
+    ],
+    "tipsEs": [
+      "Empuja la esterilla con las rodillas al volver: el gesto nace del abdomen, no de los hombros.",
+      "Siente el abdomen apretarse en todo el recorrido: si se relaja, retrocede antes de que la espalda se arquee.",
+      "Mantén los codos apenas flexionados y fijos: solo la cadera y la columna se mueven durante la serie.",
+      "Graba la serie de perfil: la línea de hombros, caderas y rodillas debe moverse como una sola pieza."
+    ],
+    "tipsEn": [
+      "Drive the mat back with your knees as you return: the gesture starts in the abs, not the shoulders.",
+      "Feel the abs tight through the whole range: if they switch off, come back before the back arches.",
+      "Keep the elbows barely bent and fixed: only the hips and spine move during the set.",
+      "Film the set from the side: the line of shoulders, hips and knees should move as one piece."
+    ],
+    "variationsEs": [
+      "Rodamiento con banda elástica en las manos: asistencia en la vuelta para aprender el patrón sin lumbar.",
+      "Rodamiento desde la rodilla con recorrido corto: misma extensión controlada con menos palanca sobre la columna.",
+      "Rodamiento con mancuerna de un brazo: añade rotación controlada y exige que cada lado estabilice por separado.",
+      "Plancha con lastre o plancha dinámica con deslizamiento: estabilización del core sin extensión de la columna."
+    ],
+    "variationsEn": [
+      "Band-assisted rollout: assistance on the way back to learn the pattern without the lower back taking over.",
+      "Short-range kneeling rollout: the same controlled extension with less leverage on the spine.",
+      "Single-arm dumbbell rollout: adds controlled rotation and forces each side to stabilise on its own.",
+      "Weighted plank or sliding plank: core stabilisation without extending the spine."
+    ]
+  },
+  {
+    "id": "encogimientos-piernas-90",
+    "equipmentEs": "Suelo firme y esterilla; peso opcional en el pecho",
+    "equipmentEn": "Firm floor and mat; optional weight on the chest",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Tumbado boca arriba, eleva las piernas con las rodillas a 90° y los muslos verticales sobre la cadera.",
+      "Aprieta la zona lumbar contra el suelo antes de empezar: ese contacto debe mantenerse durante toda la serie.",
+      "Eleva el tronco unos 45° llevando las costillas hacia la pelvis, sin tirar de la cabeza con las manos.",
+      "Exhala al subir y comprime el abdomen arriba; inhala al bajar sin dejar que la espalda se despegue.",
+      "Dos segundos subiendo, un instante de pausa y dos bajando: las piernas quedan quietas en todo el recorrido."
+    ],
+    "techniqueEn": [
+      "Lie face up with the legs raised, knees at 90° and thighs vertical over the hips.",
+      "Press the lower back into the floor before you start: that contact must hold through the whole set.",
+      "Lift the trunk about 45° by bringing the ribs towards the pelvis, without pulling the head with the hands.",
+      "Exhale as you rise and squeeze at the top; inhale as you lower without the back peeling off.",
+      "Two seconds up, a brief pause and two down: the legs stay still through the whole range."
+    ],
+    "mistakesEs": [
+      "Tirar de la cabeza con las manos: el cuello se flexiona y el abdomen deja de ser el motor.",
+      "Separar la lumbar del suelo al subir: la pelvis gira y el trabajo se desplaza al flexor de cadera.",
+      "Mover las rodillas hacia el pecho en lugar del tronco: el rango aparente crece y el recto abdominal no acorta.",
+      "Bajar las piernas o perder el ángulo de 90° mientras subes: el core pierde la referencia y compensa."
+    ],
+    "mistakesEn": [
+      "Pulling the head with the hands: the neck flexes and the abs stop being the engine.",
+      "Letting the lower back come off the floor as you rise: the pelvis rotates and the work shifts to the hip flexor.",
+      "Bringing the knees to the chest instead of the trunk: the apparent range grows and the rectus does not shorten.",
+      "Lowering the legs or losing the 90° angle as you rise: the core loses its reference point and compensates."
+    ],
+    "risksEs": [
+      "Tirón continuo de la cabeza: molestia cervical y contractura en la nuca tras series largas.",
+      "Lumbar despegada en cada repetición: la zona baja trabaja en extensión y puede acabar con dolor lumbar.",
+      "Piernas que se caen y tronco que se lanza: el impulso recarga rodillas y cadera en vez del abdomen."
+    ],
+    "risksEn": [
+      "Constant head pulling: cervical discomfort and neck stiffness after long sets.",
+      "Lower back peeling off on every rep: the lumbar area works in extension and can end up painful.",
+      "Legs dropping while the trunk is thrown upwards: the momentum loads knees and hips instead of the abs."
+    ],
+    "beginnerEs": [
+      "Subir el tronco mucho más de 45° por pensar que así trabaja más: el rango útil es corto.",
+      "Dejar que las rodillas se acerquen al pecho para simular el movimiento sin que el abdomen se contraiga.",
+      "Contener la respiración al subir: el mareo llega antes de que el recto abdominal se fatigue de verdad."
+    ],
+    "beginnerEn": [
+      "Rising much higher than 45° thinking it works harder: the useful range is short.",
+      "Letting the knees drift towards the chest to mimic the motion while the abs never contract.",
+      "Holding your breath on the way up: dizziness arrives before the rectus is genuinely fatigued."
+    ],
+    "tipsEs": [
+      "Mete la mano por debajo de la zona lumbar al empezar: si se despega, has perdido la posición.",
+      "Piensa en acercar el esternón a la pelvis, no en levantar los hombros del suelo.",
+      "Mantén las rodillas quietas sobre las caderas: cualquier movimiento de las piernas es abdomen que se escapa.",
+      "Siente el abdomen arder en la pausa arriba: si solo notas los muslos, eleva menos el tronco."
+    ],
+    "tipsEn": [
+      "Slide a hand under your lower back to start: if it lifts off, you have lost the position.",
+      "Think of bringing the sternum towards the pelvis, not of lifting the shoulders off the floor.",
+      "Keep the knees still over the hips: any leg movement is abs work leaking away.",
+      "Feel the abs burn in the top pause: if only your thighs complain, you are lifting the trunk too high."
+    ],
+    "variationsEs": [
+      "Crunch clásico con los pies en el suelo: el mismo patrón con menos carga sobre el recto abdominal.",
+      "Crunch con mancuerna o disco en el pecho: añade resistencia cuando el peso corporal se queda corto.",
+      "Elevación de rodillas en banco inclinado: mantiene la lumbar apoyada y aumenta la exigencia sobre el abdomen.",
+      "Elevación de piernas tumbado: el tronco queda fijo y el trabajo baja al abdomen inferior."
+    ],
+    "variationsEn": [
+      "Classic crunch with the feet on the floor: the same pattern with less load on the rectus.",
+      "Crunch with a dumbbell or plate on the chest: adds resistance once body weight feels too easy.",
+      "Knee raise on an incline bench: keeps the lower back supported while demanding more from the abs.",
+      "Lying leg raise: the trunk stays fixed and the work drops to the lower abs."
+    ]
+  },
+  {
+    "id": "bicicleta-oblicuos",
+    "equipmentEs": "Suelo firme y esterilla, sin material adicional",
+    "equipmentEn": "Firm floor and mat, no extra equipment",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Tumbado boca arriba, lleva las manos detrás de la cabeza con los codos abiertos, sin entrelazar los dedos en la nuca.",
+      "Eleva ligeramente el tronco y separa las piernas del suelo con las rodillas a 90° antes de empezar.",
+      "Lleva un codo hacia la rodilla contraria mientras extiendes la otra pierna a unos 45° del suelo.",
+      "Gira el tronco desde las costillas, no solo el codo: el hombro debe viajar hacia la rodilla.",
+      "Exhala al girar y comprime el oblicuo en el cruce; inhala al cambiar de lado sin perder tensión.",
+      "Tarda dos segundos por lado, sin prisa: el ritmo controlado vale más que las repeticiones rápidas."
+    ],
+    "techniqueEn": [
+      "Lie face up with the hands behind the head, elbows open, fingers not laced behind the neck.",
+      "Lift the trunk slightly and hold the legs off the floor with the knees at 90° before starting.",
+      "Bring one elbow towards the opposite knee while extending the other leg about 45° from the floor.",
+      "Rotate the trunk from the ribs, not just the elbow: the shoulder should travel towards the knee.",
+      "Exhale as you twist and squeeze the oblique at the cross; inhale as you switch sides without losing tension.",
+      "Take two seconds per side, unhurried: controlled tempo beats fast reps every time."
+    ],
+    "mistakesEs": [
+      "Tirar de la cabeza con las manos para acercar el codo: el cuello trabaja y el abdomen deja de girar.",
+      "Hacer el movimiento solo con los brazos, sin que el tronco gire: los oblicuos apenas participan.",
+      "Pedalear tan rápido que las piernas mandan y el tronco queda quieto: la velocidad anula la rotación.",
+      "Dejar caer las piernas o apoyarlas en el suelo entre repeticiones: el core pierde la tensión constante."
+    ],
+    "mistakesEn": [
+      "Pulling the head with the hands to bring the elbow closer: the neck works and the abs stop rotating.",
+      "Moving only the arms with no trunk rotation: the obliques barely take part.",
+      "Pedalling so fast that the legs lead and the trunk stays still: the speed kills the rotation.",
+      "Letting the legs drop or touch down between reps: the core loses its constant tension."
+    ],
+    "risksEs": [
+      "Tirón repetido de la cabeza: molestia cervical que aparece a mitad de serie y empeora al seguir.",
+      "Giro brusco con impulso y carga alta: tensión en la zona lumbar por rotar más allá del control.",
+      "Series largas con la espalda baja arqueada: presión en la columna lumbar en lugar de trabajo abdominal."
+    ],
+    "risksEn": [
+      "Repeated head pulling: cervical discomfort that shows up mid-set and worsens if you carry on.",
+      "Jerking the twist with momentum and heavy loading: lower back tension from rotating beyond your control.",
+      "Long sets with the lower back arched: pressure on the lumbar spine instead of ab work."
+    ],
+    "beginnerEs": [
+      "Empezar pedaleando muy rápido: la velocidad da la sensación de rendimiento y esconde la falta de giro.",
+      "Mover solo los codos hacia las rodillas sin girar el tronco: el ejercicio se queda en mover las piernas.",
+      "Meter las manos detrás del cuello y tirar: mejor apoyar las yemas en las sienes con los codos abiertos."
+    ],
+    "beginnerEn": [
+      "Starting by pedalling fast: the speed feels productive and hides the lack of rotation.",
+      "Moving only the elbows towards the knees without rotating the trunk: the exercise reduces to moving the legs.",
+      "Locking the hands behind the neck and pulling: rest the fingertips at the temples with the elbows open instead."
+    ],
+    "tipsEs": [
+      "Piensa en llevar el hombro hacia la rodilla, no el codo: el giro nace en las costillas.",
+      "Mantén la barbilla separada del pecho: un puño de espacio evita que el cuello lidere el movimiento.",
+      "Siente el oblicuo comprimirse en cada cruce: si solo notas los muslos, baja el ritmo y gira más.",
+      "Extiende la pierna delante y mantén los hombros elevados: la tensión constante es la que sostiene la serie."
+    ],
+    "tipsEn": [
+      "Think of taking the shoulder to the knee, not the elbow: the twist starts at the ribs.",
+      "Keep a fist of space between chin and chest: that gap stops the neck leading the movement.",
+      "Feel the oblique compress at each cross: if only your thighs complain, slow down and rotate more.",
+      "Extend the leg out front and keep the shoulders lifted: the constant tension is what holds the set together."
+    ],
+    "variationsEs": [
+      "Crunch bicicleta con los pies en el suelo: recorrido corto para aprender la rotación sin perder la lumbar.",
+      "Crunch bicicleta en el suelo con las manos en el pecho: elimina el tirón del cuello y centra el giro.",
+      "Crunch con rotación en polea alta arrodillado: resistencia constante sobre el mismo giro del tronco.",
+      "Plancha con toque de hombro: estabiliza el core en rotación controlada sin movimiento de columna."
+    ],
+    "variationsEn": [
+      "Floor bicycle crunch with the feet down: a short range to learn the rotation without losing the lower back.",
+      "Floor bicycle crunch with the hands on the chest: removes the neck pull and centres the twist.",
+      "Kneeling high pulley rotating crunch: constant resistance over the same trunk rotation.",
+      "Plank with shoulder taps: core stabilisation under controlled rotation without spinal movement."
+    ]
+  },
+  {
+    "id": "cortar-troncos-polea",
+    "equipmentEs": "Polea alta con cuerda o manilla y discos",
+    "equipmentEn": "High pulley with rope or handle and plates",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca la polea por encima de la cabeza y separa los pies algo más que el ancho de hombros en zancada corta.",
+      "Agarra la cuerda con ambas manos y bloquea los codos semiflexionados: los brazos solo transmiten, no tiran.",
+      "Gira el tronco desde los oblicuos llevando la cuerda de arriba hacia abajo, pasando por delante del pecho.",
+      "Deja que la cadera y los hombros giren juntos, manteniendo los pies firmes y la mirada acompañando el movimiento.",
+      "Exhala al cortar y comprime el oblicuo al final; inhala al volver con control sin que el peso tire de los hombros.",
+      "Tarda dos segundos al cortar y tres al volver: el ascenso excéntrico es donde se controla la rotación."
+    ],
+    "techniqueEn": [
+      "Set the pulley overhead and place the feet slightly wider than shoulder width in a short split stance.",
+      "Grab the rope with both hands and keep the elbows softly locked: the arms only transmit, they do not pull.",
+      "Rotate the trunk from the obliques, bringing the rope from high to low across the front of the chest.",
+      "Let hips and shoulders turn together, keeping the feet planted and the gaze following the movement.",
+      "Exhale as you chop and squeeze the oblique at the end; inhale on the way back without the weight yanking the shoulders.",
+      "Take two seconds to chop and three to return: the eccentric ascent is where the rotation gets controlled."
+    ],
+    "mistakesEs": [
+      "Tirar con los brazos y doblar los codos para mover más peso: el abdomen deja de liderar el giro.",
+      "Girar solo la cabeza o solo los hombros sin acompañar con la cadera: la rotación queda incompleta y forzada.",
+      "Levantar los talones o girar los pies en cada repetición: pierdes la base y la columna gira sin control.",
+      "Dejar que el peso tire de vuelta y suba bruscamente: la polea arrastra los hombros en la fase de retorno."
+    ],
+    "mistakesEn": [
+      "Pulling with the arms and bending the elbows to move more weight: the abs stop leading the twist.",
+      "Turning only the head or only the shoulders without the hips: the rotation stays incomplete and forced.",
+      "Lifting the heels or spinning the feet on every rep: you lose the base and the spine rotates uncontrolled.",
+      "Letting the weight pull you back up sharply: the pulley drags the shoulders on the return phase."
+    ],
+    "risksEs": [
+      "Corte con carga alta y pies desprendidos: la columna gira sin base y la zona lumbar recibe el exceso.",
+      "Rotación brusca con los brazos rígidos: tensión repetida en los hombros por frenar el peso fuera del core.",
+      "Series largas girando solo la parte alta del tronco: molestia en la espalda media por compensar la cadera."
+    ],
+    "risksEn": [
+      "A heavy chop with the feet lifting: the spine twists without a base and the lower back takes the excess.",
+      "Jerking rotation with locked arms: repeated shoulder tension from braking the weight outside the core.",
+      "Long sets twisting only the upper trunk: mid-back discomfort from compensating with the hips."
+    ],
+    "beginnerEs": [
+      "Empezar con demasiado peso y cortar solo unos grados: la amplitud completa llega antes que la carga.",
+      "Mover solo los brazos hacia abajo sin girar el tronco: el ejercicio se convierte en un tirón inclinado.",
+      "Olvidar la zancada y juntar los pies: sin base, el balanceo del peso manda sobre el abdomen."
+    ],
+    "beginnerEn": [
+      "Starting with too much weight and only chopping a few degrees: full range comes before load.",
+      "Moving only the arms down without rotating the trunk: the exercise turns into a leaning pulldown.",
+      "Forgetting the split stance and keeping the feet together: with no base, the weight's swing rules over the abs."
+    ],
+    "tipsEs": [
+      "Fija la mirada en un punto del suelo: la cabeza acompaña al tronco y no se queda atrás girando sola.",
+      "Siente el oblicuo del lado contrario comprimirse al final del corte: ahí termina la repetición útil.",
+      "Mantén los pies pegados al suelo: si el talón se despega, has dejado de cortar con el abdomen.",
+      "Graba la serie desde el frente: la cuerda debe bajar en línea recta y el tronco girar a la vez."
+    ],
+    "tipsEn": [
+      "Fix your gaze on a spot on the floor: the head follows the trunk instead of twisting on its own.",
+      "Feel the opposite oblique compress at the end of the chop: that is where the useful rep finishes.",
+      "Keep the feet glued to the floor: if a heel lifts, you have stopped chopping with your abs.",
+      "Film from the front: the rope should travel in a straight line while the trunk rotates with it."
+    ],
+    "variationsEs": [
+      "Cortar troncos desde polea baja: el tiro de abajo hacia arriba invierte el ángulo y descarga el hombro.",
+      "Cortar troncos con mancuerna o disco a dos manos: carga libre que obliga a estabilizar el giro.",
+      "Cortar troncos con banda elástica anclada alta: resistencia elástica que aumenta al final del recorrido.",
+      "Giro de tronco en polea baja de pie con los brazos extendidos: rotación más horizontal y base más estable."
+    ],
+    "variationsEn": [
+      "Low pulley woodchop: the bottom-up pull inverts the angle and gives the shoulder a break.",
+      "Two-handed dumbbell or plate chop: free load that forces you to stabilise the twist.",
+      "High-anchored resistance band chop: elastic resistance that increases at the end of the range.",
+      "Standing low pulley trunk rotation with straight arms: a more horizontal rotation with a steadier base."
+    ]
+  },
+  {
+    "id": "elevacion-lateral-piernas-colgado",
+    "equipmentEs": "Barra de dominadas o soportes de antebrazos",
+    "equipmentEn": "Pull-up bar or forearm supports",
+    "levelEs": "Avanzado",
+    "levelEn": "Advanced",
+    "techniqueEs": [
+      "Cuelga de la barra con las manos al ancho de hombros y los hombros activos, sin quedarte colgando pasivamente.",
+      "Mantén el cuerpo quieto al inicio: si ya te balanceas, corrige la base antes de subir las piernas.",
+      "Sube las piernas hacia un lado llevando las rodillas al pecho y girando ligeramente la pelvis.",
+      "Comprime el oblicuo del lado al que subes y detén el movimiento un instante en el punto más alto.",
+      "Baja controlado hasta la vertical sin balancear: el descenso excéntrico es la mitad del trabajo.",
+      "Exhala al subir y comprime; inhala al bajar. Alterna lados manteniendo el abdomen tenso en cada repetición."
+    ],
+    "techniqueEn": [
+      "Hang from the bar with hands shoulder wide and the shoulders active, never hanging passively.",
+      "Keep the body still before you start: if you are already swinging, fix your base before raising the legs.",
+      "Take the legs up to one side, bringing the knees towards the chest while the pelvis turns slightly.",
+      "Squeeze the oblique on the side you are raising towards and pause a moment at the top.",
+      "Lower under control back to vertical without swinging: the eccentric descent is half the work.",
+      "Exhale as you rise and squeeze; inhale as you lower. Alternate sides keeping the abs tense on every rep."
+    ],
+    "mistakesEs": [
+      "Balancear el cuerpo para ganar altura: la inercia se lleva el trabajo del oblicuo y la serie pierde control.",
+      "Subir solo con los flexores de cadera sin girar la pelvis: el abdomen inferior trabaja, los oblicuos apenas.",
+      "Dejar caer los hombros y encoger el cuello al colgarse: la carga se va a la columna cervical.",
+      "Bajar las piernas de golpe y rebotar para subirlas al otro lado: el retorno deja de ser trabajo."
+    ],
+    "mistakesEn": [
+      "Swinging the body to gain height: the momentum carries the oblique work away and the set loses control.",
+      "Raising with the hip flexors only without turning the pelvis: the lower abs work, the obliques barely do.",
+      "Dropping the shoulders and shrugging the neck while hanging: the load shifts to the cervical spine.",
+      "Dropping the legs and bouncing them up to the other side: the return stops being work."
+    ],
+    "risksEs": [
+      "Colgarse con los hombros relajados: molestia en la articulación del hombro por soportar el peso sin sujeción.",
+      "Balanceo repetido con carga en la muñeca: tensión en la muñeca y en el codo por frenar el balanceo.",
+      "Series largas colgando sin descanso: fatiga del agarre que corta la serie antes de que trabaje el oblicuo."
+    ],
+    "risksEn": [
+      "Hanging with relaxed shoulders: shoulder joint discomfort from bearing the weight without support.",
+      "Repeated swinging with load on the wrist: wrist and elbow tension from braking the swing.",
+      "Long hanging sets with no rest: grip fatigue cuts the set short before the oblique has worked."
+    ],
+    "beginnerEs": [
+      "Empezar con las piernas rectas y muy altas: la pelvis gira de más y la lumbar asume el gesto.",
+      "Subir los dos lados a la vez sin alternar: pierdes la compresión lateral que busca el ejercicio.",
+      "Colgarse sin preparar el hombro: los brazos estirados y relajados convierten la serie en una prueba de agarre."
+    ],
+    "beginnerEn": [
+      "Starting with straight legs raised very high: the pelvis over-rotates and the lower back takes the gesture.",
+      "Raising both sides together without alternating: you lose the lateral compression the exercise is after.",
+      "Hanging without setting the shoulder: straight relaxed arms turn the set into a grip test."
+    ],
+    "tipsEs": [
+      "Empuja la barra hacia abajo con los hombros antes de subir: el torso queda estable y el oblicuo manda.",
+      "Sube las rodillas antes que los pies: la carga sobre el hombro baja y el giro de pelvis es más fácil.",
+      "Siente el oblicuo apretarse en el lado subido: si solo notas el muslo, gira más la pelvis.",
+      "Cuenta las pausas, no solo las repeticiones: un segundo arriba evita que el balanceo haga el trabajo."
+    ],
+    "tipsEn": [
+      "Push the bar down with your shoulders before raising: the torso stabilises and the oblique leads.",
+      "Bring the knees up before the feet: shoulder load drops and the pelvic turn becomes easier.",
+      "Feel the oblique squeeze on the raised side: if only your thigh complains, turn the pelvis more.",
+      "Count the pauses, not just the reps: a second at the top stops the swing doing the work."
+    ],
+    "variationsEs": [
+      "Elevación lateral colgado con rodillas flexionadas: recorrido más corto y menos palanca sobre el hombro.",
+      "Elevación lateral en soportes de antebrazos: elimina el agarre y te deja centrarte en el giro.",
+      "Elevación lateral tumbado de lado: el mismo patrón sin colgar, con la lumbar apoyada en la esterilla.",
+      "Encogimientos laterales en polea de pie: flexión lateral con carga constante y base en el suelo."
+    ],
+    "variationsEn": [
+      "Hanging side raise with bent knees: shorter range and less leverage on the shoulder.",
+      "Side raise on forearm supports: removes the grip so you can focus on the turn.",
+      "Lying side leg raise: the same pattern without hanging, with the lower back on the mat.",
+      "Standing cable side crunch: lateral flexion with constant load and a grounded base."
+    ]
+  },
+  {
+    "id": "elevaciones-piernas-oblicuos",
+    "equipmentEs": "Suelo firme y esterilla, sin material adicional",
+    "equipmentEn": "Firm floor and mat, no extra equipment",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Tumbado boca arriba con brazos y piernas extendidos, mantén la zona lumbar apoyada antes de arrancar.",
+      "Eleva piernas y tronco al mismo tiempo, llevando las manos hacia los pies en un solo gesto.",
+      "Gira ligeramente el torso hacia un lado al llegar arriba: el oblicuo comprime en el cruce.",
+      "Baja lentamente sin apoyar del todo las extremidades: la tensión se mantiene en todo el descenso.",
+      "Exhala al plegar y comprime el abdomen; inhala al abrir, dos segundos subiendo y tres bajando."
+    ],
+    "techniqueEn": [
+      "Lie face up with arms and legs extended, keeping the lower back down before you start.",
+      "Raise legs and trunk together, taking the hands towards the feet in a single gesture.",
+      "Turn the trunk slightly to one side at the top: the oblique compresses at the cross.",
+      "Lower slowly without fully resting the limbs: tension is maintained through the whole descent.",
+      "Exhale as you fold and squeeze the abs; inhale as you open, two seconds up and three down."
+    ],
+    "mistakesEs": [
+      "Subir solo las piernas sin elevar el tronco: el ejercicio se convierte en una elevación de piernas corriente.",
+      "Lanzar los brazos para impulsar el movimiento: el impulso esconde que el abdomen no llega al plegado.",
+      "Dejar caer las extremidades al suelo y rebotar para la siguiente repetición: pierdes la tensión constante.",
+      "Arquear la lumbar al bajar y despegarla del suelo: la espalda baja asume el freno del movimiento."
+    ],
+    "mistakesEn": [
+      "Raising only the legs without lifting the trunk: the exercise becomes an ordinary leg raise.",
+      "Throwing the arms to propel the movement: the momentum hides the fact that the abs cannot fold you.",
+      "Letting the limbs drop to the floor and bouncing for the next rep: you lose the constant tension.",
+      "Arching the lower back as you lower and peeling it off the floor: the lumbar spine takes over the braking."
+    ],
+    "risksEs": [
+      "Lumbar despegada en el descenso: la zona baja frena el peso de piernas y brazos y acaba molesta.",
+      "Balanceo de brazos y piernas con impulso: tensión repetida en la columna por frenar el gesto fuera de control.",
+      "Series largas sin apoyo lumbar: la fatiga abdominal cede primero y la postura se degrada en las últimas repeticiones."
+    ],
+    "risksEn": [
+      "Lower back peeling off on the descent: the lumbar area brakes the weight of legs and arms and ends sore.",
+      "Swinging arms and legs with momentum: repeated spinal tension from braking an uncontrolled gesture.",
+      "Long sets with no lumbar support: ab fatigue gives out first and the posture degrades in the final reps."
+    ],
+    "beginnerEs": [
+      "Empezar con brazos y piernas demasiado pesados para el recorrido: mejor acortar el plegado que perder la forma.",
+      "Apoyar todo el cuerpo entre repeticiones: la pausa larga elimina la tensión que hace trabajo el ejercicio.",
+      "Girar de más el torso por creer que trabaja más el oblicuo: el giro útil es pequeño y controlado."
+    ],
+    "beginnerEn": [
+      "Starting with arms and legs too heavy for the range: better to shorten the fold than to lose the shape.",
+      "Resting the whole body between reps: the long pause removes the tension that makes the exercise work.",
+      "Over-rotating the trunk thinking it works the oblique more: the useful twist is small and controlled."
+    ],
+    "tipsEs": [
+      "Piensa en plegarte por el centro: manos y pies se acercan en línea recta, no en arco.",
+      "Mantén la barbilla recogida y mira hacia los pies: evitas que el cuello tire del tronco al subir.",
+      "Siente el abdomen apretarse en el cruce y haz una pausa breve antes de abrir.",
+      "Baja en tres segundos sin tocar el suelo: si llegas a reposar, repite con menos recorrido."
+    ],
+    "tipsEn": [
+      "Think of folding at the centre: hands and feet meet in a straight line, not an arc.",
+      "Keep the chin tucked and look at your feet: stops the neck pulling the trunk up.",
+      "Feel the abs squeeze at the cross and pause briefly before opening back out.",
+      "Take three seconds down without touching the floor: if you come to rest, shorten the range and repeat."
+    ],
+    "variationsEs": [
+      "Elevación de piernas tumbado con el tronco fijo: misma parte baja sin exigir el plegado del abdomen.",
+      "Jackknife con mancuerna entre los pies: carga extra cuando el peso corporal ya es poco exigente.",
+      "Crunch bicicleta con piernas extendidas: recorrido similar con el abdomen inferior apoyado en el suelo.",
+      "Elevación de piernas colgado: el tronco queda fijo y el trabajo baja al abdomen inferior y a la cadera."
+    ],
+    "variationsEn": [
+      "Lying leg raise with the trunk fixed: the same lower half without demanding the ab fold.",
+      "Jackknife with a dumbbell between the feet: extra load once body weight feels too easy.",
+      "Extended-leg bicycle crunch: a similar range with the lower abs supported on the floor.",
+      "Hanging leg raise: the trunk stays fixed and the work drops to the lower abs and hips."
+    ]
+  },
+  {
+    "id": "encogimiento-lateral-mancuerna",
+    "equipmentEs": "Una mancuerna y espacio de pie",
+    "equipmentEn": "A dumbbell and standing space",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "De pie con los pies al ancho de hombros, sujeta la mancuerna en una mano con el brazo relajado a un lado.",
+      "Apoya la otra mano en la cintura o detrás de la cabeza para vigilar que el tronco no gire.",
+      "Desliza la mancuerna por el muslo flexionándote lateralmente, manteniendo hombros y caderas en el mismo plano.",
+      "No te inclines ni hacia delante ni hacia atrás: el recorrido es puro costado, con la pelvis quieta.",
+      "Vuelve apretando el oblicuo contrario hasta la vertical; exhala al subir e inhala al bajar sin contener el aire."
+    ],
+    "techniqueEn": [
+      "Standing with feet shoulder wide, hold the dumbbell in one hand with the arm relaxed at your side.",
+      "Rest the other hand on your hip or behind your head to check that the trunk does not rotate.",
+      "Slide the dumbbell down the thigh as you bend sideways, keeping shoulders and hips in the same plane.",
+      "Do not lean forward or back: the range is pure side bend, with the pelvis still.",
+      "Come back up squeezing the opposite oblique to vertical; exhale up and inhale down without holding your breath."
+    ],
+    "mistakesEs": [
+      "Inclinar el torso hacia delante al bajar: el ejercicio se sale del plano lateral y pierde el oblicuo.",
+      "Dejar que la cadera se desplace hacia el lado contrario: el recorrido lo abre la pelvis, no el abdomen.",
+      "Girar el tronco o encoger el hombro al subir: el trapecio se adelanta y la columna gira bajo carga.",
+      "Bajar demasiado con una mancuerna pesada: el rango forzado supera lo que el oblicuo puede frenar."
+    ],
+    "mistakesEn": [
+      "Leaning the trunk forward as you go down: the movement leaves the lateral plane and loses the oblique.",
+      "Letting the hips shift to the opposite side: the pelvis opens the range, not the abs.",
+      "Rotating the trunk or shrugging the shoulder on the way up: the traps jump in and the spine twists under load.",
+      "Going too deep with a heavy dumbbell: the forced range exceeds what the oblique can brake."
+    ],
+    "risksEs": [
+      "Flexión lateral profunda con carga alta: la columna sufre compresión asimétrica que molesta al día siguiente.",
+      "Giro del tronco con la mancuerna pesada: tensión en la zona lumbar por rotar mientras flexionas.",
+      "Series largas alternando lados sin control: el oblicuo más débil deja de frenar y la postura se desvía."
+    ],
+    "risksEn": [
+      "Deep lateral flexion with heavy load: the spine takes asymmetric compression that complains the next day.",
+      "Trunk rotation with a heavy dumbbell: lower back tension from rotating while you bend.",
+      "Long alternating sets without control: the weaker oblique stops braking and the posture drifts."
+    ],
+    "beginnerEs": [
+      "Empezar con una mancuerna muy pesada que te obliga a inclinarte hacia delante para compensar.",
+      "Creer que más recorrido trabaja más: el ángulo útil es corto y forzar la profundidad solo suma riesgo.",
+      "Olvidar el lado contrario: hacer todas las repeticiones con la misma mano crea desequilibrio entre ambos costados."
+    ],
+    "beginnerEn": [
+      "Starting with a dumbbell so heavy that you have to lean forward to compensate.",
+      "Thinking more range works better: the useful angle is short and forcing depth only adds risk.",
+      "Forgetting the other side: doing every rep with the same hand leaves the two sides uneven."
+    ],
+    "tipsEs": [
+      "Desliza la mancuerna por la pierna: si se separa del muslo, estás girando en vez de inclinarte.",
+      "Imagina que subes por un riel lateral, sin mover la cadera ni la cabeza del sitio.",
+      "Siente el oblicuo contrario estirarse al bajar y acortarse al subir: esa línea es el ejercicio.",
+      "Graba una frontal a media serie: hombros y caderas deben quedar a la misma altura en los dos lados."
+    ],
+    "tipsEn": [
+      "Slide the dumbbell along the thigh: if it drifts away, you are rotating instead of bending.",
+      "Imagine rising along a side rail, without moving the hips or the head from their spot.",
+      "Feel the opposite oblique stretch on the way down and shorten on the way up: that line is the exercise.",
+      "Film from the front halfway through: shoulders and hips should sit at the same height on both sides."
+    ],
+    "variationsEs": [
+      "Inclinación lateral en polea baja: la resistencia constante evita que el peso trabaje solo al subir.",
+      "Inclinación lateral con ambas mancuernas: cada mano carga un lado y el gesto queda más simétrico.",
+      "Inclinación lateral sobre banco inclinado: la inclinación aumenta el rango sin cambiar el plano del movimiento.",
+      "Encogimientos laterales tumbado con disco: el mismo costado con la columna apoyada en el suelo."
+    ],
+    "variationsEn": [
+      "Low pulley side bend: constant resistance keeps the weight from working only on the way up.",
+      "Side bend with a dumbbell in each hand: each side loads a hand and the gesture stays symmetrical.",
+      "Side bend on an incline bench: the angle increases the range without changing the plane of movement.",
+      "Lying side bend with a plate: the same side bend with the spine supported on the floor."
+    ]
+  },
+  {
+    "id": "encogimientos-laterales-tobillos",
+    "equipmentEs": "Suelo firme y esterilla, sin material adicional",
+    "equipmentEn": "Firm floor and mat, no extra equipment",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Tumbado boca arriba con las rodillas flexionadas y los pies apoyados a la altura de las caderas.",
+      "Eleva ligeramente el tronco del suelo y mantén los hombros altos durante toda la serie.",
+      "Lleva una mano tras otra hacia el mismo tobillo, deslizando el costado y sin girar el pecho.",
+      "Comprime el oblicuo del lado que toca y vuelve al centro sin apoyar la espalda.",
+      "Exhala al tocar e inhala al centrar; dos segundos por lado, sin prisa ni rebote."
+    ],
+    "techniqueEn": [
+      "Lie face up with the knees bent and the feet planted at hip width.",
+      "Lift the trunk slightly off the floor and keep the shoulders high through the whole set.",
+      "Reach one hand after the other towards the same ankle, sliding along the side without turning the chest.",
+      "Squeeze the oblique on the side that touches and return to the centre without resting the back.",
+      "Exhale on the touch and inhale as you centre; two seconds per side, unhurried and with no bounce."
+    ],
+    "mistakesEs": [
+      "Girar el pecho hacia la rodilla en lugar de deslizar el costado: el ejercicio pierde el plano lateral.",
+      "Bajar el tronco al suelo entre toques: la tensión abdominal desaparece y el oblicuo deja de trabajar.",
+      "Encoger los hombros hacia las orejas y subir la cabeza: el cuello lidera y el abdomen descansa.",
+      "Hacer repeticiones muy rápidas sin tocar realmente el tobillo: cuentas gestos, no contracciones."
+    ],
+    "mistakesEn": [
+      "Turning the chest towards the knee instead of sliding along the side: the exercise loses its lateral plane.",
+      "Lowering the trunk to the floor between touches: the ab tension disappears and the oblique stops working.",
+      "Shrugging the shoulders to the ears and lifting the head: the neck leads and the abs rest.",
+      "Doing very fast reps without actually reaching the ankle: you count gestures, not contractions."
+    ],
+    "risksEs": [
+      "Tirón continuo de la cabeza con el cuello flexionado: molestia cervical que aparece en las últimas repeticiones.",
+      "Lanzar el torso de lado a lado con impulso: tensión en la columna lumbar por frenar el balanceo.",
+      "Series muy largas con la espalda baja despegada: la zona lumbar acumula tensión en lugar del abdomen."
+    ],
+    "risksEn": [
+      "Constant head pulling with the neck flexed: cervical discomfort showing up in the last reps.",
+      "Throwing the trunk side to side with momentum: lumbar tension from braking the swing.",
+      "Very long sets with the lower back off the floor: the lumbar area accumulates tension instead of the abs."
+    ],
+    "beginnerEs": [
+      "Subir demasiado el tronco creyendo que así se llega mejor a los tobillos: el cuello paga el esfuerzo.",
+      "Mover solo los brazos sin deslizar el costado: si la mano viaja y el tronco no, el oblicuo no trabaja.",
+      "Contener la respiración durante toda la serie: la tensión sube y el mareo corta las repeticiones."
+    ],
+    "beginnerEn": [
+      "Lifting the trunk too high thinking it helps reach the ankles: the neck pays for the effort.",
+      "Moving only the arms without sliding the side: if the hand travels and the trunk does not, the oblique does no work.",
+      "Holding your breath through the set: the pressure builds and dizziness cuts the reps short."
+    ],
+    "tipsEs": [
+      "Mira al techo con la barbilla recogida: el cuello acompaña al tronco y no tira hacia delante.",
+      "Siente el costado acortarse en cada toque: si solo notas los brazos, acerca más los pies a la cadera.",
+      "Desliza la mano por la pierna en lugar de lanzarla: el recorrido lo marca el costado, no el hombro.",
+      "Haz una pausa breve en cada toque: el instante de compresión vale más que sumar repeticiones rápidas."
+    ],
+    "tipsEn": [
+      "Look at the ceiling with the chin tucked: the neck follows the trunk instead of reaching forward.",
+      "Feel the side shorten on each touch: if only your arms complain, bring the feet closer to the hips.",
+      "Slide the hand along the leg instead of throwing it: the side sets the range, not the shoulder.",
+      "Pause briefly on each touch: the moment of compression is worth more than piling on fast reps."
+    ],
+    "variationsEs": [
+      "Crunch lateral tumbado de lado: recorrido más largo sobre un solo oblicuo y con la base más estable.",
+      "Encogimientos laterales en polea de pie: carga constante que permite regular la intensidad del costado.",
+      "Plancha lateral: estabiliza el oblicuo en isométrico sin ningún movimiento de columna.",
+      "Elevación de tronco en banco inclinado con giro: combina flexión y rotación para los mismos costados."
+    ],
+    "variationsEn": [
+      "Lying side crunch on your side: a longer range over a single oblique with a steadier base.",
+      "Standing cable side crunch: constant resistance that lets you regulate the load on the side.",
+      "Side plank: it holds the oblique isometrically with no spinal movement at all.",
+      "Incline bench torso raise with a twist: combines flexion and rotation for the same sides."
+    ]
+  }
+]

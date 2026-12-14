@@ -1,0 +1,950 @@
+[
+  {
+    "id": "curls-invertidos-mancuernas",
+    "equipmentEs": "Dos mancuernas ligeras",
+    "equipmentEn": "A pair of light dumbbells",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Apoya la espalda contra una pared o un banco para evitar balanceos: el movimiento nace del codo, no del torso.",
+      "Sujeta las mancuernas con agarre prono o neutro según la versión, manteniendo los hombros abajo y las muñecas rectas.",
+      "Sube hasta que el brazo quede paralelo al suelo, sin llevar el codo por delante del hombro.",
+      "Al elevar, gira levemente la muñeca hacia adentro para acabar con las palmas enfrentadas, como en el martillo.",
+      "Inhala bajando en dos o tres segundos y exhala al subir: el descenso es donde más trabaja el braquiorradial.",
+      "Aguanta una pausa breve arriba sin rebotar abajo; con carga ligera el antebrazo quema antes que el bíceps."
+    ],
+    "techniqueEn": [
+      "Rest your back against a wall or a bench to stop any swinging: the movement starts at the elbow, not the trunk.",
+      "Hold the dumbbells in a prone or neutral grip depending on the version, with shoulders down and wrists straight.",
+      "Raise until the arm is parallel to the floor, without letting the elbow drift in front of the shoulder.",
+      "As you lift, turn the wrist slightly inward to finish with palms facing each other, like a hammer curl.",
+      "Inhale for a two or three second lowering and exhale as you lift: the descent is where the brachioradialis works hardest.",
+      "Hold a brief pause at the top without bouncing below; with light load the forearm burns before the biceps gives out."
+    ],
+    "mistakesEs": [
+      "Cargar mancuernas pesadas y subir con impulso de cadera: el braquiorradial deja de trabajar y el hombro arrastra el peso.",
+      "Dejar que los codos se abran hacia los lados: el recorrido se acorta y el antebrazo pierde tensión.",
+      "Subir con las muñecas dobladas hacia atrás: la carga se va a la articulación en lugar del músculo.",
+      "Descansar en el punto abajo soltando toda la tensión: cada repetición arranca de cero y el antebrazo trabaja menos."
+    ],
+    "mistakesEn": [
+      "Using heavy dumbbells and swinging the hips to lift: the brachioradialis stops working and the shoulder drags the weight up.",
+      "Letting the elbows drift out to the sides: the range shortens and the forearm loses tension.",
+      "Lifting with wrists bent backwards: the load ends up in the joint instead of the muscle.",
+      "Resting at the bottom and releasing all the tension: every rep starts from zero and the forearm works less."
+    ],
+    "risksEs": [
+      "Cargas altas con las muñecas desviadas: molestia en el dorso de la muñeca por estrés repetido de los extensores.",
+      "Codos abiertos y subida brusca: sobrecarga del codo que suele notarse en la cara externa al terminar.",
+      "Series muy largas con técnica pobre: el antebrazo se agota y los ejercicios de agarre posteriores salen peor."
+    ],
+    "risksEn": [
+      "Heavy load with deviated wrists: back-of-wrist discomfort from repeated stress on the extensors.",
+      "Flared elbows and a jerky ascent: elbow overload that usually shows on the outer side once you finish.",
+      "Very long sets with sloppy form: the forearm fatigues and your later grip exercises suffer."
+    ],
+    "beginnerEs": [
+      "Empezar con el peso mínimo real: el antebrazo es un músculo pequeño y se fatiga antes que el bíceps.",
+      "Girar todo el antebrazo en lugar de mantener el codo fijo: pierdes el aislamiento del braquiorradial.",
+      "Hacerlo alterno sin controlar el lado más débil: la mancuerna buena arrastra y el otro brazo se queda corto."
+    ],
+    "beginnerEn": [
+      "Starting with the real minimum weight: the forearm is a small muscle and it fatigues before the biceps.",
+      "Rotating the whole forearm instead of keeping the elbow fixed: you lose the isolation of the brachioradialis.",
+      "Going alternating without controlling the weaker side: the good arm pulls and the other one falls short."
+    ],
+    "tipsEs": [
+      "Apoya el brazo contra una pared para que solo gire el codo: así eliminas cualquier ayuda del torso.",
+      "Siente el centro del antebrazo arder al subir: si manda el bíceps, has subido demasiado el peso.",
+      "Mantén la muñeca recta hasta el último tramo: gírala hacia adentro solo al acercar la mancuerna al hombro.",
+      "Graba una frontal a media serie: ambas mancuernas deben subir a la misma altura y al mismo ritmo."
+    ],
+    "tipsEn": [
+      "Brace an arm against a wall so only the elbow turns: that removes any help from the trunk.",
+      "Feel the middle of your forearm burn as you lift: if the biceps leads, you have gone too heavy.",
+      "Keep the wrist straight until the last stretch: only turn it in as the dumbbell nears the shoulder.",
+      "Film yourself from the front halfway through: both dumbbells should rise to the same height at the same tempo."
+    ],
+    "variationsEs": [
+      "Curl invertido con barra: la misma palanca con dos manos y más carga estable sobre el antebrazo.",
+      "Curl invertido con barra Z: un ángulo de muñeca más natural si la recta te incomoda.",
+      "Curl martillo con mancuernas: agarre neutro desde el inicio y más énfasis en el braquial.",
+      "Curl invertido con banda de resistencia: tensión suave para terminar el brazo sin castigo articular."
+    ],
+    "variationsEn": [
+      "Barbell reverse curl: the same lever with two hands and steadier load on the forearm.",
+      "EZ bar reverse curl: a more natural wrist angle if the straight bar bothers you.",
+      "Hammer curl with dumbbells: a neutral grip from the start and more emphasis on the brachialis.",
+      "Resistance band reverse curl: gentle tension to finish the arm without hammering the joints."
+    ]
+  },
+  {
+    "id": "curl-muneca-mancuerna-prono",
+    "equipmentEs": "Una mancuerna y un banco",
+    "equipmentEn": "A dumbbell and a bench",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Siéntate con los pies firmes y el antebrazo sobre el muslo, con la muñeca sobresaliendo más allá de la rodilla.",
+      "Agarra la mancuerna con palmas abajo y dedos envolviendo el mango: el pulgar por debajo evita que se resbale.",
+      "Flexiona la muñeca hacia arriba solo con los extensores, sin ayudarte del hombro ni de movimientos del brazo.",
+      "Vuelve al punto de partida en dos segundos permitiendo una ligera extensión, sin dejar caer el peso de golpe.",
+      "Exhala al subir la muñeca e inhala al bajar, manteniendo el ritmo corto y constante durante toda la serie.",
+      "Detente cuando la técnica falle: los extensores aguantan pocas repeticiones bien hechas antes de fatigarse."
+    ],
+    "techniqueEn": [
+      "Sit with feet planted and the forearm resting on the thigh, with the wrist hanging past the knee.",
+      "Hold the dumbbell palm down with fingers wrapped around the handle: the thumb underneath stops it from rolling.",
+      "Curl the wrist up using only the extensors, without helping with the shoulder or any arm movement.",
+      "Return to the start over two seconds allowing a slight extension, without dropping the weight in one go.",
+      "Exhale as the wrist rises and inhale as it lowers, keeping a short steady rhythm through the set.",
+      "Stop when form breaks down: the extensors manage only a few clean reps before they fatigue."
+    ],
+    "mistakesEs": [
+      "Subir el antebrazo entero desde el codo: conviertes el aislamiento en un movimiento de brazo completo.",
+      "Dejar que la mancuerna caiga y rebote al bajar: el impacto llega a la muñeca en cada repetición.",
+      "Agarrar solo con las yemas de los dedos: el peso se escapa y la muñeca compensa curvándose hacia atrás.",
+      "Usar demasiada carga y cortar el recorrido: apenas hay extensión útil y el antebrazo trabaja poco."
+    ],
+    "mistakesEn": [
+      "Lifting the whole forearm from the elbow: the isolation turns into a full arm movement.",
+      "Letting the dumbbell drop and bounce at the bottom: the impact reaches the wrist on every rep.",
+      "Gripping only with the fingertips: the weight slips away and the wrist compensates by bending back.",
+      "Using too much load and cutting the range: there is barely any useful extension and the forearm barely works."
+    ],
+    "risksEs": [
+      "Cargas altas con la muñeca colgando: presión en el dorso de la muñeca por extensión forzada repetida.",
+      "Rebotes con el peso en el fondo: esfuerzo brusco que se transmite a los tendones de los extensores.",
+      "Series largas a destajo: hormigueo y fatiga en el antebrazo que restan calidad al resto de la rutina."
+    ],
+    "risksEn": [
+      "Heavy load with the wrist hanging down: pressure on the back of the wrist from forced repeated extension.",
+      "Bouncing the weight at the bottom: a jarring effort that travels into the extensor tendons.",
+      "Long grinding sets: tingling and forearm fatigue that take quality away from the rest of the workout."
+    ],
+    "beginnerEs": [
+      "Elegir una mancuerna que solo puedas cerrar con los dedos: primero agarre completo y después carga.",
+      "Apoyar el antebrazo inestable o en el aire: sin base, la muñeca busca apoyo y pierde el recorrido.",
+      "Descuidar el lado supino porque es el incómodo: desequilibras flexores y extensores si solo haces este."
+    ],
+    "beginnerEn": [
+      "Choosing a dumbbell you can only close with the fingers: full grip first, load second.",
+      "Resting an unstable forearm or holding it in the air: without a base the wrist hunts for support and loses the range.",
+      "Neglecting the supine version because it feels awkward: you unbalance flexors and extensors if this is all you do."
+    ],
+    "tipsEs": [
+      "Fíjate en que el codo y el hombro no se muevan: si suben, la carga ha pasado al brazo.",
+      "Siente el trabajo en la cara superior del antebrazo: ahí están los extensores que estás buscando.",
+      "Hazlo de forma alterna para concentrarte en cada muñeca y corregir antes la que peor controla.",
+      "Empieza con diez repeticiones limpias: solo suma mancuerna cuando las últimas tres salgan con el recorrido completo."
+    ],
+    "tipsEn": [
+      "Watch that the elbow and shoulder stay still: if they rise, the load has moved into the arm.",
+      "Feel the work on the upper side of the forearm: that is where the extensors you are after live.",
+      "Do it one hand at a time to focus on each wrist and catch sooner the side with worse control.",
+      "Start with ten clean reps: only add a dumbbell when the last three come out through the full range."
+    ],
+    "variationsEs": [
+      "Curl de muñeca con barra palmas abajo: más carga estable y ambas muñecas moviéndose a la vez.",
+      "Curl de muñeca en polea baja prono: la tensión constante obliga a los extensores a trabajar también al bajar.",
+      "Rodillo de muñeca con agarre prono: progresión exigente que mantiene el antebrazo contraído durante toda la serie.",
+      "Curl de muñeca sin peso sobre el muslo: recorta la carga para dominar primero el recorrido limpio."
+    ],
+    "variationsEn": [
+      "Palms-down barbell wrist curl: steadier load with both wrists moving together.",
+      "Prone low pulley wrist curl: constant tension that makes the extensors work on the way down too.",
+      "Prone wrist roller: a tougher option that keeps the forearm contracted through the whole set.",
+      "No-weight wrist curls over the thigh: trim the load to master a clean range first."
+    ]
+  },
+  {
+    "id": "curl-muneca-mancuerna-supino",
+    "equipmentEs": "Una mancuerna y un banco plano",
+    "equipmentEn": "A dumbbell and a flat bench",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Siéntate con los pies apoyados y el antebrazo sobre el muslo, con la muñeca libre más allá de la rodilla.",
+      "Sujeta la mancuerna con palmas arriba y agarre completo, con el pulgar por delante para evitar que gire.",
+      "Flexiona la muñeca llevando el peso hacia el antebrazo: el movimiento termina arriba, no en el hombro.",
+      "Deja que la mancuerna baje hasta los dedos en el regreso para estirar los flexores antes de volver a cerrar.",
+      "Inhala al dejar bajar el peso y exhala al flexionar, con dos segundos por fase y sin rebotes.",
+      "Detente cuando los flexores ardan y la técnica se rompa: suelen fallar antes que el agarre."
+    ],
+    "techniqueEn": [
+      "Sit with feet planted and the forearm on the thigh, the wrist hanging free past the knee.",
+      "Hold the dumbbell palm up with a full grip, thumb in front so it cannot rotate.",
+      "Curl the wrist bringing the weight towards the forearm: the movement ends at the top, not at the shoulder.",
+      "Let the dumbbell roll down to the fingers on the way back to stretch the flexors before closing again.",
+      "Inhale as the weight descends and exhale as you curl, two seconds per phase with no bouncing.",
+      "Stop when the flexors burn and the technique breaks: they usually fail before the grip does."
+    ],
+    "mistakesEs": [
+      "Mover el antebrazo entero o girar el hombro: la carga deja la muñeca y el flexor pierde el trabajo.",
+      "Dejar caer la mancuerna y rebotarla al subir: el impulso se lleva la contracción y golpea la muñeca.",
+      "Hacer el recorrido corto, a medias: sin estirar abajo ni cerrar arriba, el flexor apenas se contrae.",
+      "Subir el peso con los dedos desbordados: la mancuerna se escapa a mitad de serie y cortas el ejercicio."
+    ],
+    "mistakesEn": [
+      "Moving the whole forearm or rotating the shoulder: the load leaves the wrist and the flexor loses the work.",
+      "Dropping the dumbbell and bouncing it back up: momentum carries the contraction away and jars the wrist.",
+      "Doing a half range: with no stretch at the bottom and no close at the top, the flexor barely contracts.",
+      "Lifting with the dumbbell rolling off the fingers: it slips mid-set and you cut the exercise short."
+    ],
+    "risksEs": [
+      "Cargas altas flexionando la muñeca: molestia en la cara interna de la muñeca por sobrecarga de los flexores.",
+      "Impacto repetido al dejar caer el peso: estrés en los tendones que cruzan la palma en cada repetición.",
+      "Series exhaustivas con agarre fallido: el antebrazo se atasca y los ejercicios de tracción pierden rendimiento."
+    ],
+    "risksEn": [
+      "Heavy load while curling the wrist: inner-wrist discomfort from overloading the flexors.",
+      "Repeated impact as the weight drops: stress on the tendons crossing the palm on every rep.",
+      "Exhaustive sets with a failing grip: the forearm locks up and pulling exercises lose performance."
+    ],
+    "beginnerEs": [
+      "Elegir una mancuerna que solo puedas cerrar con los dedos: primero agarre completo y después carga.",
+      "Hacerlo solo en la fase cómoda y saltarse el estiramiento inferior: ese tramo es la mitad del ejercicio.",
+      "Alternar con el prono solo cuando apetece: los flexores se adelantan y la muñeca queda poco equilibrada."
+    ],
+    "beginnerEn": [
+      "Choosing a dumbbell you can only close with the fingers: full grip first, load second.",
+      "Sticking to the easy part and skipping the bottom stretch: that stretch is half the exercise.",
+      "Pairing it with the prone version only when you feel like it: the flexors run ahead and the wrist ends up unbalanced."
+    ],
+    "tipsEs": [
+      "Aprieta el antebrazo contra el muslo durante toda la serie: si se despega, el movimiento ya no es de muñeca.",
+      "Mira tu muñeca desde el lado: solo debe girar, nunca subir ni bajar el codo.",
+      "Deja un segundo de pausa arriba y aprieta: ahí el flexor está más corto y hay que exigirlo.",
+      "Termina cuando la mancuerna ya no baje a los dedos con control: la fatiga del agarre marca el final."
+    ],
+    "tipsEn": [
+      "Press the forearm against the thigh through the set: if it lifts off, the movement is no longer a wrist curl.",
+      "Watch your wrist from the side: it should only rotate, never raise or lower the elbow.",
+      "Pause a second at the top and squeeze: the flexor is shortest there and that is where you demand it.",
+      "Finish when the dumbbell can no longer roll down to the fingers under control: grip fatigue marks the end."
+    ],
+    "variationsEs": [
+      "Curl de muñeca con barra palmas arriba: más carga estable y las dos muñecas subiendo juntas.",
+      "Curl de muñeca en polea baja supino: la tensión no cae ni en el punto más alto.",
+      "Curl de muñeca detrás de la espalda con barra o mancuerna: cambia el ángulo y quita el apoyo del muslo.",
+      "Curl de muñeca a una mano sin peso: recorta la carga y atiende a cada muñeca por separado."
+    ],
+    "variationsEn": [
+      "Palms-up barbell wrist curl: steadier load with both wrists rising together.",
+      "Supine low pulley wrist curl: the tension never drops, not even at the highest point.",
+      "Behind-the-back wrist curl with barbell or dumbbell: changes the angle and removes the thigh support.",
+      "One-hand wrist curl with no weight: trim the load and attend to each wrist separately."
+    ]
+  },
+  {
+    "id": "curl-invertido-barra",
+    "equipmentEs": "Barra recta o barra Z",
+    "equipmentEn": "Straight bar or EZ bar",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Agarra la barra algo más ancho que los hombros con los pulgares en el extremo: la palanca castiga más el braquiorradial.",
+      "Mantén los codos pegados al costado y el hombro abajo: solo el antebrazo y la articulación del codo se mueven.",
+      "Sube la barra sin girar la muñeca y detén el recorrido cuando el brazo quede paralelo al suelo.",
+      "Baja en tres segundos manteniendo la tensión: la fase excéntrica es donde más castiga el antebrazo.",
+      "Inhala al bajar y exhala al subir, sin balancear el torso ni encoger los hombros hacia las orejas.",
+      "Sube en un segundo y baja en dos: el ritmo lento impide que el impulso se lleve el trabajo."
+    ],
+    "techniqueEn": [
+      "Take a grip slightly wider than the shoulders with the thumbs at the bar end: that lever punishes the brachioradialis more.",
+      "Keep elbows pinned to the sides and shoulders down: only the forearm and the elbow joint move.",
+      "Raise the bar without turning the wrist and stop when the arm is parallel to the floor.",
+      "Lower over three seconds keeping the tension: the eccentric is where the forearm takes the most punishment.",
+      "Inhale as you lower and exhale as you lift, without swinging the torso or shrugging to the ears.",
+      "One second up and two seconds down: a slow tempo stops momentum from carrying the work away."
+    ],
+    "mistakesEs": [
+      "Levantar los codos o echar el torso hacia atrás: el impulso se lleva el trabajo al hombro y a la espalda.",
+      "Agarre estrecho y muñecas dobladas: la barra tira hacia atrás y la carga recae en la articulación.",
+      "Subir solo a medio recorrido: el braquiorradial no llega a contraerse del todo y el ejercicio se queda corto.",
+      "Girar las muñecas al final para ayudar: el antebrazo deja de mandar y el bíceps hace el trabajo."
+    ],
+    "mistakesEn": [
+      "Raising the elbows or leaning the torso back: momentum takes the work into the shoulder and the back.",
+      "Narrow grip with bent wrists: the bar pulls back and the load lands on the joint.",
+      "Stopping halfway up: the brachioradialis never fully contracts and the exercise falls short.",
+      "Twisting the wrists at the end to help: the forearm stops leading and the biceps does the work."
+    ],
+    "risksEs": [
+      "Carga alta con las muñecas extendidas hacia atrás: presión en la cara posterior de la muñeca en cada repetición.",
+      "Agarre muy amplio y codos abiertos: molestias en el codo por estrés del tendón que trabaja el antebrazo.",
+      "Series al fallo con rebote abajo: el antebrazo se agota y el agarre de los ejercicios de tirón se resiente."
+    ],
+    "risksEn": [
+      "High load with wrists extended backwards: pressure on the back of the wrist on every rep.",
+      "Very wide grip with flared elbows: elbow discomfort from stress on the tendon doing the forearm work.",
+      "Sets to failure with bouncing: the forearm fries and your grip on later pulling exercises suffers."
+    ],
+    "beginnerEs": [
+      "Empezar con la barra vacía: el braquiorradial es pequeño y el error aquí se paga en la muñeca.",
+      "Subir el peso moviendo el torso: si la barra sube con impulso, el antebrazo apenas ha trabajado.",
+      "Descartar la barra Z por costumbre: si la recta molesta las muñecas, su ángulo es la corrección."
+    ],
+    "beginnerEn": [
+      "Starting with the empty bar: the brachioradialis is small and any error here is paid at the wrist.",
+      "Adding weight while moving the torso: if the bar rises with momentum, the forearm barely worked.",
+      "Dropping the EZ bar out of habit: if the straight bar bothers your wrists, its angle is the fix."
+    ],
+    "tipsEs": [
+      "Fíjate en que los antebrazos suban en línea con la barra: si los codos se desvían, has subido demasiado.",
+      "Siente el brazo arder por debajo del codo hacia la mitad: ahí está el braquiorradial trabajando.",
+      "Aguanta un segundo arriba sin rebotar abajo: la pausa elimina el impulso y aumenta el tiempo bajo tensión.",
+      "Comprueba la muñeca al terminar cada repetición: debe seguir recta, ni hundida hacia atrás ni hacia delante."
+    ],
+    "tipsEn": [
+      "Watch that the forearms rise in line with the bar: if the elbows drift, you have gone too heavy.",
+      "Feel the arm burn below the elbow towards the middle: that is the brachioradialis doing its job.",
+      "Hold a second at the top without bouncing below: the pause kills momentum and adds time under tension.",
+      "Check your wrist at the end of every rep: it must stay straight, neither collapsed back nor forward."
+    ],
+    "variationsEs": [
+      "Curl invertido con barra Z: muñecas en un ángulo más natural si la recta te incomoda.",
+      "Curl invertido con mancuernas: agarre prono por separado, con más recorrido y control en cada lado.",
+      "Curl invertido en polea con barra Z: tensión constante y opción de series descendentes al final.",
+      "Curl martillo con barra o mancuernas: agarre neutro para descargar las muñecas y seguir trabajando el braquial."
+    ],
+    "variationsEn": [
+      "EZ bar reverse curl: a more natural wrist angle if the straight bar feels wrong.",
+      "Reverse dumbbell curls: prone grip one hand at a time, with more range and control per side.",
+      "Reverse cable curl with an EZ bar: constant tension and the option of drop sets at the end.",
+      "Hammer curl with bar or dumbbells: a neutral grip to spare the wrists and keep loading the brachialis."
+    ]
+  },
+  {
+    "id": "curl-muneca-barra-supino",
+    "equipmentEs": "Barra y discos ligeros",
+    "equipmentEn": "Barbell and light plates",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Siéntate en un banco con los antebrazos apoyados en los muslos y las muñecas sobresaliendo por delante de las rodillas.",
+      "Agarra la barra con palmas arriba al ancho de los hombros y mantén los codos fijos durante toda la serie.",
+      "Flexiona las muñecas subiendo la barra en un rango corto, hasta donde la muñeca gira sin mover el antebrazo.",
+      "Abre los dedos al final para dejar rodar la barra hacia las puntas y estira los flexores antes de volver.",
+      "Inhala al dejar bajar la barra y exhala al flexionar, con uno o dos segundos de contracción arriba.",
+      "Termina la serie cuando el agarre falle, no cuando la espalda o los hombros empiecen a ayudar."
+    ],
+    "techniqueEn": [
+      "Sit on a bench with forearms on the thighs and wrists hanging past the knees.",
+      "Hold the bar shoulder width palms up and keep the elbows fixed through the whole set.",
+      "Curl the wrists in a short range, only as far as the wrist turns without the forearm moving.",
+      "Open the fingers at the top to let the bar roll towards the tips and stretch the flexors before closing.",
+      "Inhale as the bar descends and exhale as you curl, with one or two seconds of contraction at the top.",
+      "End the set when the grip fails, not when the back or shoulders start helping."
+    ],
+    "mistakesEs": [
+      "Subir los antebrazos desde el codo: la barra sube, pero la muñeca deja de flexionar.",
+      "Rebotar la barra abajo y subirla con impulso: los flexores pierden el trabajo y la muñeca recibe el golpe.",
+      "Mantener los dedos cerrados sin dejar rodar la barra: pierdes la parte de estiramiento que completa el ejercicio.",
+      "Cargar demasiado y terminar con la barra solo a media altura: el recorrido se acorta hasta desaparecer."
+    ],
+    "mistakesEn": [
+      "Raising the forearms from the elbow: the bar goes up but the wrist stops curling.",
+      "Bouncing the bar at the bottom and lifting it with momentum: the flexors lose the work and the wrist takes the hit.",
+      "Keeping the fingers closed and never rolling the bar: you lose the stretch that makes the exercise complete.",
+      "Loading too much and finishing with the bar only halfway: the range shrinks until it disappears."
+    ],
+    "risksEs": [
+      "Cargas altas con la muñeca hundida hacia atrás: presión en la cara anterior de la muñeca por flexión forzada.",
+      "Caída libre de la barra al final de cada repetición: esfuerzo brusco sobre los tendones de la palma.",
+      "Series largas con agarre al fallo: los dedos se agotan y el resto de la rutina sufre por el agarre."
+    ],
+    "risksEn": [
+      "Heavy load with the wrist collapsed backwards: pressure on the front of the wrist from forced flexion.",
+      "Letting the bar drop free at the end of each rep: a jarring effort on the tendons of the palm.",
+      "Long sets to grip failure: the fingers tire and the rest of the workout pays for it."
+    ],
+    "beginnerEs": [
+      "Empezar con la barra sola: el rango de la muñeca es corto y el peso pequeño engaña fácilmente.",
+      "Apoyar los antebrazos solo con las puntas de los pies o en el aire: la base inestable obliga a compensar.",
+      "Saltarse la apertura de los dedos por miedo a perder la barra: con carga ligera es la parte más útil."
+    ],
+    "beginnerEn": [
+      "Starting with the empty bar: the wrist range is short and small weights deceive easily.",
+      "Supporting the forearms only on tiptoe or in the air: an unstable base forces you to compensate.",
+      "Skipping the finger opening because dropping the bar feels risky: with light load it is the most useful part."
+    ],
+    "tipsEs": [
+      "Aprieta el antebrazo contra el muslo para que solo gire la muñeca: es la comprobación más rápida.",
+      "Mira de lado la barra: debe describir un arco corto y limpio, no subir y bajar con el brazo.",
+      "Deja un segundo abajo en el estiramiento antes de cerrar la mano: ahí se elongan los flexores.",
+      "Empieza con diez repeticiones en las que la barra suba completa: suma carga solo si el recorrido no se acorta."
+    ],
+    "tipsEn": [
+      "Squeeze the forearm against the thigh so only the wrist rotates: it is the quickest check there is.",
+      "Look from the side: the bar should trace a short clean arc, not rise and fall with the arm.",
+      "Leave a second at the bottom in the stretch before closing the hand: that is where the flexors lengthen.",
+      "Start with ten reps where the bar comes all the way up: add load only if the range holds."
+    ],
+    "variationsEs": [
+      "Curl de muñeca con mancuernas palmas arriba: cada mano trabaja por separado y el recorrido es más libre.",
+      "Curl de muñeca detrás de la espalda con barra: cambia el ángulo y elimina el apoyo de los muslos.",
+      "Curl de muñeca en polea baja supino: la tensión es constante y no descansa arriba.",
+      "Curl de muñeca con barra vacía o disco ligero: recorta la carga para completar el recorrido."
+    ],
+    "variationsEn": [
+      "Dumbbell wrist curls palms up: each hand works separately and the range is freer.",
+      "Behind-the-back wrist curl with a barbell: changes the angle and removes the thigh support.",
+      "Supine low pulley wrist curl: constant tension that does not rest at the top.",
+      "Wrist curls with the empty bar or a light plate: trim the load to complete the range."
+    ]
+  },
+  {
+    "id": "curl-muneca-barra-prono",
+    "equipmentEs": "Barra ligera o barra Z",
+    "equipmentEn": "Light barbell or EZ bar",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Apoya los antebrazos sobre los muslos con la muñeca fuera del borde y agarra la barra con palmas abajo.",
+      "Mantén los codos quietos y los antebrazos paralelos: la barra sube girando solo la muñeca hacia arriba.",
+      "Sube hasta sentir la contracción de la cara superior del antebrazo y aguanta uno o dos segundos arriba.",
+      "Baja en dos segundos sin dejar caer el peso: los extensores se fatigan rápido con carga ligera.",
+      "Inhala al bajar y exhala al subir, manteniendo el ritmo corto y constante sin pausas largas.",
+      "Detente cuando pierdas el control del recorrido: los extensores trabajan mejor con poco peso y buena forma."
+    ],
+    "techniqueEn": [
+      "Rest the forearms on the thighs with the wrist past the edge and hold the bar palms down.",
+      "Keep the elbows still and the forearms parallel: the bar rises by turning only the wrist upward.",
+      "Raise until you feel the top of the forearm contract and hold one or two seconds at the top.",
+      "Lower over two seconds without dropping the weight: the extensors fatigue fast under light load.",
+      "Inhale as you lower and exhale as you raise, keeping a short steady rhythm with no long pauses.",
+      "Stop when you lose control of the range: the extensors respond better to light weight and good form."
+    ],
+    "mistakesEs": [
+      "Usar mucha carga y acortar el recorrido: apenas hay flexión útil y el antebrazo se queda sin trabajo.",
+      "Mover los codos o subir el antebrazo entero: el ejercicio deja de aislar los extensores de la muñeca.",
+      "Dejar que la barra baje de golpe: el impacto llega a la muñeca en cada repetición.",
+      "Girar el tronco o encoger los hombros para terminar la serie: el trapecio se adelanta y la técnica se rompe."
+    ],
+    "mistakesEn": [
+      "Using heavy load and shortening the range: there is barely any useful flexion and the forearm gets no work.",
+      "Moving the elbows or lifting the whole forearm: the exercise stops isolating the wrist extensors.",
+      "Letting the bar fall in one go: the impact reaches the wrist on every rep.",
+      "Twisting the trunk or shrugging to finish the set: the traps jump in and the form breaks."
+    ],
+    "risksEs": [
+      "Cargas altas sobre extensores débiles: molestia en el dorso de la muñeca por sobrecarga repetida.",
+      "Impacto al dejar caer la barra: estrés en los tendones que extienden los dedos y la muñeca.",
+      "Series interminables con carga mínima: la fatiga acumulada deja la muñeca sensible al día siguiente."
+    ],
+    "risksEn": [
+      "High load over weak extensors: back-of-wrist discomfort from repeated overload.",
+      "Impact from dropping the bar: stress on the tendons that extend the fingers and the wrist.",
+      "Endless sets with minimal weight: accumulated fatigue leaves the wrist sensitive the next day."
+    ],
+    "beginnerEs": [
+      "Empezar con una barra pesada: los extensores son pequeños y se aguantan pocas repeticiones bien hechas.",
+      "Hacerlo igual que el supino, sin pausa arriba: sin esa contracción mantenida, el extensor apenas trabaja.",
+      "Olvidarlo por ser el incómodo: saltárselo deja los flexores sin contrapartida y la muñeca poco equilibrada."
+    ],
+    "beginnerEn": [
+      "Starting with a heavy bar: the extensors are small and only a few well-executed reps are on offer.",
+      "Doing it like the supine version with no pause at the top: without that hold the extensor barely works.",
+      "Skipping it because it feels awkward: leaving it out gives the flexors no counterpart and the wrist ends up unbalanced."
+    ],
+    "tipsEs": [
+      "Busca la quemazón en la parte de arriba del antebrazo: si notas la palma, estás flexionando en vez de extender.",
+      "Coloca la barra a media mano para que los dedos también sujeten: el agarre entero trabaja en la serie.",
+      "Graba una frontal a media serie: la barra debe subir recta, sin que un lado llegue antes.",
+      "Aguanta el segundo arriba en vez de sumar repeticiones: la contracción mantenida vale más que el número."
+    ],
+    "tipsEn": [
+      "Look for the burn on the top of the forearm: if you feel the palm, you are flexing instead of extending.",
+      "Hold the bar mid-hand so the fingers grip too: the whole hand works along with the set.",
+      "Film from the front halfway through: the bar should rise straight, with neither side arriving first.",
+      "Hold the second at the top rather than adding reps: a sustained contraction beats the count."
+    ],
+    "variationsEs": [
+      "Curl de muñeca prono con mancuernas: cada mano corrige su propio recorrido y el rango es más libre.",
+      "Curl de muñeca en polea baja prono: la tensión constante no descansa ni en el punto más alto.",
+      "Curl invertido con barra: progresión que sube la carga al antebrazo completo y al braquial.",
+      "Curl de muñeca prono con barra vacía o disco ligero: recorta carga para dominar la pausa arriba."
+    ],
+    "variationsEn": [
+      "Prone dumbbell wrist curls: each hand corrects its own path and the range is freer.",
+      "Prone low pulley wrist curl: constant tension that does not rest at the highest point.",
+      "Reverse barbell curl: a progression that moves the load onto the whole forearm and the brachialis.",
+      "Prone wrist curls with the empty bar or a light plate: trim the load to master the top hold."
+    ]
+  },
+  {
+    "id": "curl-muneca-barra-espalda",
+    "equipmentEs": "Barra recta y discos",
+    "equipmentEn": "Straight barbell and plates",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "De pie con la barra por detrás de las caderas, agarre prono y pies al ancho de los hombros.",
+      "Mantén los codos extendidos pero sin bloquear y los hombros atrás: solo la muñeca mueve la barra.",
+      "Flexiona las muñecas para elevar la barra por detrás de los glúteos, acabando con las palmas mirando hacia arriba.",
+      "Aguanta un segundo la contracción arriba antes de bajar: el antebrazo trabaja en el punto más corto.",
+      "Inhala al bajar y exhala al subir, sin balancear las caderas ni inclinar el tronco para ayudar.",
+      "Cierra la serie con una isométrica arriba, aguantando lo máximo posible sin rebotar ni perder la posición."
+    ],
+    "techniqueEn": [
+      "Standing with the bar behind your hips, prone grip and feet shoulder width apart.",
+      "Keep the elbows extended but not locked and the shoulders back: only the wrist moves the bar.",
+      "Curl the wrists to lift the bar behind the glutes, finishing with the palms facing upward.",
+      "Hold the contraction a second at the top before lowering: the forearm works at its shortest point.",
+      "Inhale as you lower and exhale as you lift, without swinging the hips or leaning the trunk to help.",
+      "Close the set with an isometric hold at the top, lasting as long as your form survives without bouncing."
+    ],
+    "mistakesEs": [
+      "Inclinarse hacia delante o balancear el torso para levantar la barra: el impulso se lleva el trabajo.",
+      "Doblar los codos durante la flexión: conviertes el aislamiento en un curl de brazo incompleto.",
+      "Dejar que la barra se aleje del cuerpo: la muñeca sufre y el recorrido deja de ser vertical.",
+      "Terminar la isométrica con la barra hundida hacia abajo: la muñeca pierde la posición y la tensión se va."
+    ],
+    "mistakesEn": [
+      "Leaning forward or swinging the trunk to lift the bar: momentum takes the work away.",
+      "Bending the elbows during the curl: the isolation becomes an incomplete arm curl.",
+      "Letting the bar drift away from the body: the wrist suffers and the range stops being vertical.",
+      "Finishing the hold with the bar sunk downwards: the wrist loses its position and the tension goes."
+    ],
+    "risksEs": [
+      "Cargas altas con la muñeca en extensión trasera: molestia en la cara anterior de la muñeca por tensión sostenida.",
+      "Bloquear los codos y tirar con el hombro: estrés en la articulación del codo al forzar el ángulo.",
+      "Isométricas largas al fallo: el antebrazo se agota y el agarre del resto de la sesión se resiente."
+    ],
+    "risksEn": [
+      "High load with the wrist in back extension: front-of-wrist discomfort from sustained tension.",
+      "Locking the elbows and pulling with the shoulder: stress on the elbow joint from forcing the angle.",
+      "Long holds to failure: the forearm tires and your grip for the rest of the session suffers."
+    ],
+    "beginnerEs": [
+      "Empezar con carga alta: detrás de la espalda la muñeca tiene menos margen y el error es difícil de corregir.",
+      "Girar el tronco para mirar la barra: pierdes la verticalidad y añades torsión inútil a la columna.",
+      "Saltarse la pausa arriba por incomodidad: sin esa contracción, el ejercicio se reduce a subir y bajar."
+    ],
+    "beginnerEn": [
+      "Starting with heavy load: behind the back the wrist has less room and mistakes are hard to fix.",
+      "Twisting the trunk to look at the bar: you lose the vertical line and add useless torsion to the spine.",
+      "Skipping the pause at the top because it feels awkward: without that contraction the exercise is just up and down."
+    ],
+    "tipsEs": [
+      "Aprieta los omóplatos y lleva los hombros atrás: la barra debe subir pegada a los glúteos.",
+      "Pide que te miren de perfil: el antebrazo debe girar mientras el brazo entero se mantiene quieto.",
+      "Empieza la isométrica con margen: si pierdes la posición en cinco segundos, la carga es demasiado alta.",
+      "Siente la cara interna del antebrazo arder al elevar: ahí están los flexores que buscas en esta versión."
+    ],
+    "tipsEn": [
+      "Squeeze the shoulder blades and pull the shoulders back: the bar should rise hugging the glutes.",
+      "Have someone watch you from the side: the forearm should rotate while the whole arm stays still.",
+      "Start the hold with margin: if you lose position in five seconds, the load is too high.",
+      "Feel the inner side of the forearm burn as you lift: that is where the flexors of this version live."
+    ],
+    "variationsEs": [
+      "Curl de muñeca con barra delante del cuerpo palmas arriba: mismo trabajo con apoyo en los muslos.",
+      "Curl de muñeca con mancuernas detrás de la espalda: cada lado se mueve por separado y con más libertad.",
+      "Curl de muñeca en polea baja con la espalda a la máquina: misma palanca con tensión constante.",
+      "Hacerlo con barra vacía para la isométrica: recorta la carga y alarga el tiempo de aguante."
+    ],
+    "variationsEn": [
+      "Palms-up barbell wrist curl in front of the body: the same work with thigh support.",
+      "Behind-the-back dumbbell wrist curls: each side moves separately and with more freedom.",
+      "Low pulley wrist curl with your back to the machine: the same lever with constant tension.",
+      "Do it with the empty bar for the hold: cut the load and stretch the time you can sustain."
+    ]
+  },
+  {
+    "id": "curl-muneca-polea-baja",
+    "equipmentEs": "Polea baja, banco y mango o barra",
+    "equipmentEn": "Low pulley, bench and handle or bar",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Siéntate en un banco frente a la polea baja con los pies firmes y el mango a la altura del regazo.",
+      "Apoya los antebrazos sobre los muslos con las muñecas fuera del borde y agarra con palmas arriba.",
+      "Flexiona solo la muñeca contra la resistencia constante: el cable no descansa en ningún punto del recorrido.",
+      "Baja controlando el regreso hasta donde la muñeca siga recta: la polea tira hacia abajo en todo momento.",
+      "Exhala al flexionar e inhala al extender, con dos segundos por fase y sin arrancar con un tirón.",
+      "Puedes hacerlo a una mano para concentrarte en cada muñeca y corregir antes el lado más flojo."
+    ],
+    "techniqueEn": [
+      "Sit on a bench facing the low pulley with feet planted and the handle at lap height.",
+      "Rest the forearms on the thighs with the wrists past the edge and grip palms up.",
+      "Curl only the wrist against constant resistance: the cable never rests at any point of the range.",
+      "Lower under control until the wrist stays straight: the cable keeps pulling downwards the whole way.",
+      "Exhale as you flex and inhale as you extend, two seconds per phase with no jerking start.",
+      "You can do it one hand at a time to focus on each wrist and catch the weaker side sooner."
+    ],
+    "mistakesEs": [
+      "Sentarse demasiado lejos o demasiado cerca: la línea del cable tira del brazo y pierde la vertical.",
+      "Mover el antebrazo entero o levantarlo del muslo: la tensión se va al hombro y no a la muñeca.",
+      "Dejar que la polea tire de la muñeca al final: el rango se desborda y la técnica se rompe.",
+      "Subir con impulso del tronco para completar la serie: el cable deja de trabajar y el movimiento es falso."
+    ],
+    "mistakesEn": [
+      "Sitting too far or too close: the cable line pulls the arm off vertical.",
+      "Moving the whole forearm or lifting it off the thigh: the tension leaves for the shoulder, not the wrist.",
+      "Letting the cable drag the wrist at the end: the range overflows and the technique breaks.",
+      "Lifting with a trunk swing to finish the set: the cable stops working and the movement becomes fake."
+    ],
+    "risksEs": [
+      "Cargas altas con la muñeca desbordada: presión en la cara anterior de la muñeca por extensión forzada.",
+      "Tirones bruscos con la polea: el esfuerzo brusco se transmite a los tendones que cruzan la muñeca.",
+      "Series largas con técnica fallida: la fatiga del antebrazo resta control a los ejercicios de tracción siguientes."
+    ],
+    "risksEn": [
+      "High load with the wrist pushed past its limit: front-of-wrist pressure from forced extension.",
+      "Jerking pulls on the pulley: the sudden effort travels into the tendons crossing the wrist.",
+      "Long sets with failing form: forearm fatigue reduces control in your following pulling exercises."
+    ],
+    "beginnerEs": [
+      "Regular el asiento a última hora: con la altura mal ajustada, cada repetición arranca fuera de línea.",
+      "Cargar el peso completo del stack: la polea no perdona y el antebrazo se llena de tensión enseguida.",
+      "Hacerlo mirando el disco de la polea: si no miras tu muñeca, no detectas cuándo se acorta el recorrido."
+    ],
+    "beginnerEn": [
+      "Setting the seat at the last minute: with the height wrong, every rep starts out of line.",
+      "Loading the whole stack: the pulley shows no mercy and the forearm fills with tension straight away.",
+      "Doing it while staring at the weight stack: if you are not watching your wrist, you will not notice the range shrinking."
+    ],
+    "tipsEs": [
+      "Comprueba que el cable baje vertical hasta tus manos: cualquier ángulo añade trabajo al hombro.",
+      "Fíjate en que los antebrazos no se despeguen del muslo: ahí está la diferencia entre aislar y compensar.",
+      "Aprieta un segundo arriba antes de soltar: la tensión constante hace que esa pausa cueste el doble.",
+      "Graba una serie desde el lateral: la muñeca debe girar mientras el antebrazo permanece pegado al muslo."
+    ],
+    "tipsEn": [
+      "Check that the cable drops vertically to your hands: any angle adds work to the shoulder.",
+      "Watch that the forearms stay glued to the thighs: that is the difference between isolating and compensating.",
+      "Squeeze a second at the top before releasing: constant tension makes that pause cost twice as much.",
+      "Film one set from the side: the wrist should rotate while the forearm stays on the thigh."
+    ],
+    "variationsEs": [
+      "Curl de muñeca en polea baja prono: misma máquina con palmas abajo para trabajar los extensores.",
+      "Curl de muñeca con mancuernas sentado: alternativa con pesos libres y recorrido más libre.",
+      "Curl de muñeca en polea con barra Z: agarre ancho que descarga la muñeca y suma carga.",
+      "Curl de muñeca en polea a una mano de pie: cambia el ángulo y exige más estabilización."
+    ],
+    "variationsEn": [
+      "Prone low pulley wrist curl: the same machine palms down to work the extensors.",
+      "Seated dumbbell wrist curls: a free-weight alternative with a freer range.",
+      "Low pulley wrist curl with an EZ bar: a wider grip that spares the wrists and adds load.",
+      "Standing one-hand low pulley wrist curl: changes the angle and demands more stability."
+    ]
+  },
+  {
+    "id": "curl-invertido-polea",
+    "equipmentEs": "Polea baja y barra Z",
+    "equipmentEn": "Low pulley and EZ bar",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Frente a la polea baja con los pies en zancada, agarra la barra Z con palmas hacia abajo.",
+      "Mantén los codos pegados al costado y el hombro abajo: solo el antebrazo y el codo participan.",
+      "Sube la barra sin girar la muñeca hasta el paralelo y detén el recorrido ahí, sin llevar el codo adelante.",
+      "Baja en tres segundos notando cómo el cable resiste: la tensión no cae ni en el punto más bajo.",
+      "Exhala al subir e inhala al bajar, manteniendo el ritmo sin tirones ni pausas que alivien el trabajo.",
+      "Termina con series descendentes tras el fallo: baja el peso dos o tres veces y sigue con técnica limpia."
+    ],
+    "techniqueEn": [
+      "Face the low pulley in a split stance and take the EZ bar with palms down.",
+      "Keep elbows pinned to the sides and shoulders down: only the forearm and the elbow take part.",
+      "Raise the bar without turning the wrist to parallel and stop there, without driving the elbow forward.",
+      "Lower over three seconds feeling the cable resist: tension never drops, not even at the lowest point.",
+      "Exhale up and inhale down, keeping a rhythm without yanks or pauses that let the work off.",
+      "Finish with drop sets after failure: lower the weight two or three times and keep the form clean."
+    ],
+    "mistakesEs": [
+      "Balancear el torso o echar los codos hacia delante: el impulso se lo lleva al hombro y al bíceps.",
+      "Dejar que la barra suba con las muñecas hacia atrás: la carga recae en la articulación, no en el antebrazo.",
+      "Cortar el descenso y dejar que el cable se recupere solo: pierdes la fase donde más trabaja el braquiorradial.",
+      "Cargar demasiado para las series descendentes: si la técnica ya está rota, bajar el peso no arregla nada."
+    ],
+    "mistakesEn": [
+      "Swinging the trunk or driving the elbows forward: momentum moves into the shoulder and the biceps.",
+      "Letting the bar rise with wrists bent back: the load lands on the joint instead of the forearm.",
+      "Cutting the descent and letting the cable recover on its own: you lose the phase where the brachioradialis works hardest.",
+      "Loading too much for drop sets: if the form is already broken, lowering the weight changes nothing."
+    ],
+    "risksEs": [
+      "Muñecas hundidas con carga alta: molestia en el dorso de la muñeca por extensión repetida bajo tensión.",
+      "Tirones bruscos en la subida: el esfuerzo brusco llega al codo y a la inserción del bíceps.",
+      "Series descendentes hechas con prisa: el antebrazo se sobrecarga y el agarre del resto de la sesión cae."
+    ],
+    "risksEn": [
+      "Wrists collapsed under high load: back-of-wrist discomfort from repeated extension under tension.",
+      "Jerking on the way up: the sudden effort reaches the elbow and the biceps insertion.",
+      "Rushed drop sets: the forearm overloads and your grip for the rest of the session drops."
+    ],
+    "beginnerEs": [
+      "Empezar directamente con las series descendentes: primero domina el recorrido limpio, después sube la intensidad.",
+      "Elegir una polea demasiado alta o baja: la línea de tiro debe quedar vertical delante del cuerpo.",
+      "Descuidar la zancada: con los pies juntos el cuerpo balancea y el cable arrastra el tronco."
+    ],
+    "beginnerEn": [
+      "Going straight into drop sets: master a clean range first, raise the intensity afterwards.",
+      "Choosing a pulley height too high or too low: the line of pull should sit vertical in front of you.",
+      "Neglecting the split stance: with feet together the body swings and the cable drags the trunk."
+    ],
+    "tipsEs": [
+      "Aprieta el pie de atrás con firmeza: la zancada evita que el torso ceda en cada repetición.",
+      "Siente el antebrazo por fuera arder antes que el bíceps: si manda el bíceps, has curvado demasiado el codo.",
+      "Mantén la barra cerca del cuerpo al subir: cuanto más lejos viaja, más el hombro hace de motor.",
+      "Empieza las series descendentes con un margen: entra en ellas con dos repeticiones buenas en reserva."
+    ],
+    "tipsEn": [
+      "Brace your back foot firmly: the stance stops the trunk yielding on every rep.",
+      "Feel the outer forearm burn before the biceps: if the biceps leads, you have bent the elbow too much.",
+      "Keep the bar close to the body as you lift: the further it travels, the more the shoulder acts as the motor.",
+      "Enter your drop sets with margin: start them with two good reps left in reserve."
+    ],
+    "variationsEs": [
+      "Curl invertido con barra recta: más carga estable si las muñecas toleran el ángulo recto.",
+      "Curl invertido con mancuernas: agarre prono por separado, con recorrido más libre y atención a cada lado.",
+      "Curl invertido con banda de resistencia: versión más ligera para terminar el brazo sin castigo articular.",
+      "Curl martillo en polea baja: agarre neutro que descarga las muñecas sobre la misma máquina."
+    ],
+    "variationsEn": [
+      "Straight bar reverse curl: steadier load if your wrists tolerate the straight angle.",
+      "Reverse dumbbell curls: prone grip one at a time, with a freer range and attention per side.",
+      "Resistance band reverse curl: gentler tension to finish the arm without hammering the joints.",
+      "Low pulley hammer curl: a neutral grip that spares the wrists on the same machine."
+    ]
+  },
+  {
+    "id": "rodillos-muneca",
+    "equipmentEs": "Rodillo de muñeca con cuerda y disco",
+    "equipmentEn": "Wrist roller with cord and plate",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Sujeta el rodillo con los brazos extendidos a la altura de los hombros y el disco colgando de la cuerda.",
+      "Mantén los codos firmes y el hombro abajo: solo las muñecas giran, el brazo entero se queda quieto.",
+      "Enrolla girando la muñeca hacia arriba hasta que el disco toque el rodillo, empezando con las palmas al suelo.",
+      "Desenrolla en el regreso controlando la cuerda: bajar rápido quita el trabajo que acabas de ganar.",
+      "Inhala mientras enrollas y exhala sin contener el aire: la tensión sostenida no debe dispararte el pulso.",
+      "Hazlo con carga moderada y repeticiones cortas: es un ejercicio exigente que se paga en fatiga acumulada."
+    ],
+    "techniqueEn": [
+      "Hold the roller with arms extended at shoulder height and the plate hanging from the cord.",
+      "Keep the elbows firm and the shoulders down: only the wrists turn, the arms stay still.",
+      "Roll up by turning the wrist over until the plate touches the roller, palms facing the floor at the start.",
+      "Unroll on the way back, controlling the cord: dropping fast throws away the work you just earned.",
+      "Inhale as you roll and exhale without holding your breath: the sustained arm tension must not spike your pulse.",
+      "Do it with moderate load and short sets: this is a demanding exercise you pay for in accumulated fatigue."
+    ],
+    "mistakesEs": [
+      "Subir el rodillo con los codos flexionados: el brazo se acerca al cuerpo y el antebrazo deja de mandar.",
+      "Dejar caer el disco en el descenso: la gravedad hace el trabajo y pierdes la fase excéntrica.",
+      "Balancear el cuerpo para completar el giro: el impulso se lo lleva a la espalda y a las piernas.",
+      "Empezar con demasiada cuerda o peso: la primera mitad sale bien y el resto se vuelve incontrolable."
+    ],
+    "mistakesEn": [
+      "Raising the roller with bent elbows: the arm moves in close and the forearm stops leading.",
+      "Letting the plate drop on the descent: gravity does the work and you lose the eccentric.",
+      "Swinging the body to finish the rotation: momentum takes it into the back and the legs.",
+      "Starting with too much cord or weight: the first half looks fine and the rest becomes uncontrolled."
+    ],
+    "risksEs": [
+      "Muñecas hundidas bajo tensión sostenida: presión en la cara anterior de la muñeca en cada giro.",
+      "Codos flexionados y carga alta: sobrecarga del codo por mantener el brazo en tensión durante tiempo.",
+      "Series muy largas seguidas: el antebrazo queda agotado y el agarre de la sesión siguiente se resiente."
+    ],
+    "risksEn": [
+      "Wrists collapsed under sustained tension: front-of-wrist pressure on every turn.",
+      "Bent elbows with heavy load: elbow overload from holding the arm tense for so long.",
+      "Very long consecutive sets: the forearm is wrecked and next session's grip suffers."
+    ],
+    "beginnerEs": [
+      "Empezar con el disco más pesado disponible: el rodillo castiga antes que cualquier otro ejercicio de antebrazo.",
+      "Ayudarse de los hombros o del tronco: si sube el cuerpo, el antebrazo apenas está trabajando.",
+      "Hacerlo con los brazos apoyados o muy flexionados: sin extensión, el ejercicio pierde su exigencia y su control."
+    ],
+    "beginnerEn": [
+      "Starting with the heaviest plate available: the roller punishes earlier than any other forearm exercise.",
+      "Helping with the shoulders or the trunk: if the body rises, the forearm is barely working.",
+      "Doing it with the arms supported or heavily bent: without extension the exercise loses both its demand and its control."
+    ],
+    "tipsEs": [
+      "Cuenta los giros completos en vez de los segundos: la métrica limpia te dice si estás avanzando.",
+      "Mantén los brazos paralelos al suelo durante toda la serie: si bajan, ya no es trabajo de muñeca.",
+      "Filma una serie de perfil: el rodillo debe girar mientras brazos y codos permanecen inmóviles.",
+      "Termina cuando el giro se vuelva desigual, con un brazo ayudando al otro: esa es la señal de parar."
+    ],
+    "tipsEn": [
+      "Count full turns rather than seconds: the clean metric tells you whether you are progressing.",
+      "Keep the arms parallel to the floor through the set: if they drop, it has stopped being wrist work.",
+      "Film one set from the side: the roller should spin while the arms and elbows stay motionless.",
+      "Stop when the turn goes uneven, with one arm helping the other: that is the signal to end."
+    ],
+    "variationsEs": [
+      "Rodillo de muñeca con agarre supino: gira con las palmas arriba y traslada el trabajo a los flexores.",
+      "Rodillo de muñeca a una mano: reduce la carga y obliga a cada antebrazo a completar el giro.",
+      "Toalla enrollada sobre un palo con disco: alternativa casera con el mismo patrón de giro.",
+      "Rodillo de muñeca con lastre añadido: sube el disco cuando completes el recorrido completo sin ayuda."
+    ],
+    "variationsEn": [
+      "Supinated wrist roller: turn palms up and shift the work to the flexors.",
+      "One-hand wrist roller: cuts the load and forces each forearm to complete the turn.",
+      "Towel rolled around a stick with a plate: a home alternative with the same rolling pattern.",
+      "Weighted wrist roller: add a plate once you complete the full range unassisted."
+    ]
+  },
+  {
+    "id": "curl-muneca-mancuerna",
+    "equipmentEs": "Dos mancuernas ligeras",
+    "equipmentEn": "A pair of light dumbbells",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Siéntate con los antebrazos apoyados en los muslos y las muñecas sobresaliendo por delante de las rodillas.",
+      "Sujeta una mancuerna en cada mano con palmas arriba y agarre completo, manteniendo los codos quietos.",
+      "Flexiona ambas muñecas a la vez llevando el peso hacia el antebrazo, sin mover el hombro ni el codo.",
+      "Baja hasta estirar los flexores y vuelve a cerrar sin rebotar: el recorrido completo manda sobre la carga.",
+      "Exhala al flexionar e inhala al extender, con dos segundos por fase y una pausa breve arriba.",
+      "Termina cuando la técnica caiga, no cuando el antebrazo arda: con poco peso ya hay bastantes repeticiones."
+    ],
+    "techniqueEn": [
+      "Sit with the forearms on the thighs and the wrists hanging past the knees.",
+      "Hold a dumbbell in each hand palms up with a full grip, keeping the elbows still.",
+      "Curl both wrists together bringing the weight towards the forearm, without moving the shoulder or the elbow.",
+      "Lower until the flexors stretch and close again without bouncing: the full range rules over the load.",
+      "Exhale as you curl and inhale as you extend, two seconds per phase with a brief pause at the top.",
+      "Stop when form drops, not when the forearm burns: with light weight you already get plenty of reps."
+    ],
+    "mistakesEs": [
+      "Cargar mancuernas pesadas y subir con impulso del tronco: la muñeca pierde el aislamiento buscado.",
+      "Dejar los codos en el aire o levantarlos al subir: el movimiento se convierte en un curl incompleto.",
+      "Recorrer solo la mitad, sin estirar abajo ni cerrar arriba: el flexor trabaja poco en ese rango.",
+      "Apoyar las muñecas sobre el muslo en lugar de dejarlas colgar: el contacto corta el recorrido."
+    ],
+    "mistakesEn": [
+      "Using heavy dumbbells and swinging the trunk to lift: the wrist loses the isolation you were after.",
+      "Keeping the elbows in the air or raising them as you lift: the movement becomes an incomplete curl.",
+      "Doing only half the range, with no stretch below and no close above: the flexor works little there.",
+      "Resting the wrists on the thighs instead of letting them hang: the contact cuts the range short."
+    ],
+    "risksEs": [
+      "Cargas altas flexionando la muñeca: molestia en la cara interna de la muñeca por sobrecarga de los flexores.",
+      "Rebotes con la mancuerna al final: esfuerzo brusco sobre los tendones que cruzan la palma.",
+      "Abusar del ejercicio sumándolo a toda la rutina: el antebrazo no recupera y el agarre se resiente."
+    ],
+    "risksEn": [
+      "Heavy load while curling the wrist: inner-wrist discomfort from overloading the flexors.",
+      "Bouncing the dumbbell at the end: a jarring effort on the tendons crossing the palm.",
+      "Overdoing it by adding it to every workout: the forearm never recovers and the grip suffers."
+    ],
+    "beginnerEs": [
+      "Tratar el antebrazo como músculo grande y ponerle carga de brazo: se fatiga mucho antes.",
+      "Hacerlo solo cuando toca bíceps y saltárselo las semanas siguientes: la constancia importa más que el peso.",
+      "Apretar la mancuerna hasta que los dedos se agoten: el agarre falla antes que el flexor y cortas la serie."
+    ],
+    "beginnerEn": [
+      "Treating the forearm like a big muscle and giving it arm-sized load: it fatigues far earlier.",
+      "Only doing it on biceps day and skipping it in following weeks: consistency matters more than weight.",
+      "Squeezing the dumbbell until the fingers give out: the grip fails before the flexor and cuts the set short."
+    ],
+    "tipsEs": [
+      "Aprieta el antebrazo contra el muslo durante toda la serie: si se despega, el ejercicio ya no es de muñeca.",
+      "Siente el flexor de la palma arder al cerrar: ahí está el objetivo, no en el hombro.",
+      "Mira tus muñecas desde un lado: deben girar sobre el eje, sin subir ni bajar el antebrazo.",
+      "Deja dos repeticiones en reserva: con este ejercicio la técnica se rompe antes que el músculo."
+    ],
+    "tipsEn": [
+      "Press the forearm against the thigh through the set: if it lifts off, the exercise is no longer a wrist curl.",
+      "Feel the flexor on the palm side burn as you close: that is the target, not the shoulder.",
+      "Watch your wrists from the side: they should turn on their axis, without lifting or dropping the forearm.",
+      "Leave two reps in reserve: here the technique breaks before the muscle does."
+    ],
+    "variationsEs": [
+      "Curl de muñeca con barra palmas arriba: más carga y ambas muñecas subiendo a la vez.",
+      "Curl de muñeca prono con mancuernas: cambia a extensores para equilibrar las dos caras del antebrazo.",
+      "Curl de muñeca en polea baja supino: la tensión constante mantiene el flexor trabajando también al bajar.",
+      "Curl de muñeca a una mano con mancuernas muy ligeras: recorta carga y atiende a cada muñeca."
+    ],
+    "variationsEn": [
+      "Palms-up barbell wrist curl: more load with both wrists rising together.",
+      "Prone dumbbell wrist curls: switch to the extensors to balance both sides of the forearm.",
+      "Supine low pulley wrist curl: constant tension keeps the flexor working on the way down too.",
+      "One-hand wrist curl with very light dumbbells: trim the load and attend to each wrist."
+    ]
+  },
+  {
+    "id": "banda-curl-invertido",
+    "equipmentEs": "Banda de resistencia con asas",
+    "equipmentEn": "Resistance band with handles",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Pisa el centro de la banda con los pies al ancho de los hombros y agarra las asas con palmas abajo.",
+      "Flexiona los codos llevando las asas hacia los hombros sin cambiar el ángulo del antebrazo: el agarre sigue prono.",
+      "Mantén los codos pegados al costado y los hombros abajo durante todo el recorrido.",
+      "Detén la subida cuando los antebrazos queden paralelos al suelo y aguanta un instante la tensión.",
+      "Baja en tres segundos dejando que la banda tire: la resistencia crece al estirarse y castiga el descenso.",
+      "Exhala al subir e inhala al bajar, repitiendo sin rebotes hasta que el agarre ceda."
+    ],
+    "techniqueEn": [
+      "Stand on the middle of the band with feet shoulder width and hold the handles palms down.",
+      "Curl the elbows towards the shoulders without changing the forearm angle to the arm: the grip stays prone.",
+      "Keep the elbows pinned to the sides and the shoulders down through the whole range.",
+      "Stop the lift when the forearms are parallel to the floor and hold the tension for a moment.",
+      "Lower over three seconds letting the band pull: resistance grows as it stretches and punishes the descent.",
+      "Exhale as you lift and inhale as you lower, repeating without bounces until the grip gives out."
+    ],
+    "mistakesEs": [
+      "Subir con impulso de hombros o espalda: la banda deja de trabajar y el movimiento se vuelve un balanceo.",
+      "Dejar que las muñecas se hundan hacia atrás al subir: la tensión de la banda se va a la articulación.",
+      "Soltar la banda en el punto alto y dejarla golpear abajo: pierdes la fase excéntrica que más trabaja.",
+      "Bloquear los codos arriba con el antebrazo relajado: la musculatura descansa y la banda pierde tensión."
+    ],
+    "mistakesEn": [
+      "Lifting with a shoulder or back swing: the band stops working and the movement becomes a rocking motion.",
+      "Letting the wrists collapse backwards as you rise: the band's tension moves into the joint.",
+      "Releasing at the top and letting it snap back: you lose the eccentric phase that does most of the work.",
+      "Locking the elbows at the top with a relaxed forearm: the muscle rests and the band loses tension."
+    ],
+    "risksEs": [
+      "Banda demasiado tensa con las muñecas dobladas: molestia en el dorso de la muñeca por extensión forzada.",
+      "Tirones rápidos con una banda dura: el esfuerzo brusco llega al codo y a los tendones del antebrazo.",
+      "Series infinitas con banda ligera: la fatiga acumulada deja el antebrazo sensible y el agarre flojo."
+    ],
+    "risksEn": [
+      "A too-tight band with bent wrists: back-of-wrist discomfort from forced extension.",
+      "Fast yanks with a strong band: the sudden effort reaches the elbow and the forearm tendons.",
+      "Endless sets with a light band: accumulated fatigue leaves the forearm sensitive and the grip weak."
+    ],
+    "beginnerEs": [
+      "Elegir una banda demasiado tensa desde el principio: el recorrido queda corto y la técnica se rompe.",
+      "Pisar solo un extremo de la banda: el otro lado se desplaza y la tensión cambia a mitad de serie.",
+      "Hacerlo con el tronco inclinado hacia delante: la inclinación ayuda a subir y disfraza la falta de fuerza."
+    ],
+    "beginnerEn": [
+      "Choosing a band that is too tense from the start: the range shortens immediately and the form breaks.",
+      "Standing on only one end of the band: the other side shifts and the tension changes mid-set.",
+      "Doing it with the trunk leaning forward: the lean helps lift and disguises a lack of strength."
+    ],
+    "tipsEs": [
+      "Comprueba que la banda suba vertical desde tus pies: si se desvía, has elegido mal la separación.",
+      "Siente el antebrazo por fuera trabajar antes que el bíceps: si manda el bíceps, la banda es demasiado dura.",
+      "Deja un segundo de pausa en el punto más estrecho: ahí la banda tira más y no hay rebote que ayude.",
+      "Graba una frontal a media serie: ambos antebrazos deben subir a la misma altura y al mismo ritmo."
+    ],
+    "tipsEn": [
+      "Check that the band rises vertically from your feet: if it drifts, you set the width wrong.",
+      "Feel the outer forearm work before the biceps: if the biceps leads, the band is too hard.",
+      "Leave a second pause at the narrowest point: the band pulls hardest there and there is no bounce to help.",
+      "Film from the front halfway through: both forearms should rise to the same height at the same tempo."
+    ],
+    "variationsEs": [
+      "Curl invertido con barra o mancuernas: más carga estable cuando la banda se queda corta.",
+      "Curl invertido en polea con barra Z: tensión constante y opción de series descendentes.",
+      "Curl martillo con banda: agarre neutro que descarga las muñecas y sigue trabajando el braquial.",
+      "Curl invertido con banda a una mano: reduce la resistencia y te concentras en un lado."
+    ],
+    "variationsEn": [
+      "Reverse curl with barbell or dumbbells: steadier load once the band is not enough.",
+      "Reverse cable curl with an EZ bar: constant tension and the option of drop sets.",
+      "Band hammer curl: a neutral grip that spares the wrists and keeps loading the brachialis.",
+      "One-hand band reverse curl: reduces the resistance and focuses you on one side."
+    ]
+  }
+]

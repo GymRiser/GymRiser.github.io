@@ -1,0 +1,713 @@
+[
+  {
+    "id": "encogimientos-oblicuos",
+    "equipmentEs": "Esterilla o suelo firme",
+    "equipmentEn": "Mat or firm floor",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Túmbate de lado con las piernas apiladas y algo flexionadas: la pelvis quieta evita que la cadera ayude al oblicuo.",
+      "Coloca las manos detrás de la cabeza sin entrelazar los dedos: los codos quedan abiertos y la nuca sin tensión.",
+      "Sube llevando las costillas hacia la cadera y acortando el lado superior: el tronco viaja en el plano del suelo.",
+      "Exhala al subir, comprime un instante en el punto más alto y vuelve sin apoyar el hombro en el suelo.",
+      "Tarda dos segundos en subir y tres en bajar: la fase lenta es la que más recluta el oblicuo.",
+      "Mantén la mirada al frente y la cabeza en línea con el tronco: mirar al techo arrastra el cuello al movimiento."
+    ],
+    "techniqueEn": [
+      "Lie on your side with the legs stacked and slightly bent: a still pelvis keeps the hip out of the rep.",
+      "Place the hands behind the head without interlacing the fingers: elbows stay open and the neck stays relaxed.",
+      "Bring the ribs towards the hip and close the gap on the top side: the trunk travels in the plane of the floor.",
+      "Exhale as you rise, squeeze for a moment at the top and return without resting the shoulder on the floor.",
+      "Take two seconds up and three down: the slow phase is where the oblique is recruited most.",
+      "Keep your gaze forward and your head in line with the trunk: looking at the ceiling drags the neck into the movement."
+    ],
+    "mistakesEs": [
+      "Tirar de la cabeza con las manos: el cuello se flexiona y el trabajo se va del oblicuo al trapecio.",
+      "Subir y bajar rebotando contra el suelo: la inercia elimina la tensión justo donde el oblicuo debe apretar.",
+      "Abrir o cerrar las piernas para generar impulso: los flexores de cadera se adelantan al oblicuo.",
+      "Girar el pecho hacia el techo en lugar de subir de lado: el ejercicio se convierte en un crunch frontal."
+    ],
+    "mistakesEn": [
+      "Pulling on the head with the hands: the neck flexes and the work shifts from the oblique to the traps.",
+      "Bouncing up and down off the floor: inertia removes the tension right where the oblique should be squeezing.",
+      "Opening or closing the legs for momentum: the hip flexors jump ahead of the oblique.",
+      "Rotating the chest towards the ceiling instead of lifting sideways: it turns into a regular crunch."
+    ],
+    "risksEs": [
+      "Manos fuertes detrás de la cabeza: molestia en la cervical por arrastrar el peso del cuello en cada repetición.",
+      "Flexión lateral forzada con rebote: sobrecarga de las vértebras torácicas y del lado que trabaja sin control.",
+      "Recorrido corto y sin contracción: el oblicuo apenas se estimula y el ejercicio se queda en mover el tronco."
+    ],
+    "risksEn": [
+      "Hands gripping the head hard: neck discomfort from dragging the weight of your head on every rep.",
+      "Forced side bending with a bounce: repeated strain on the thoracic vertebrae and on the working side.",
+      "A short range with no contraction: the oblique barely gets stimulated and the exercise reduces to shifting your trunk."
+    ],
+    "beginnerEs": [
+      "Apoyar el hombro en cada bajada: ese descanso repetido quita tensión al oblicuo y corta la serie.",
+      "Entrenar el lado flojo sin igualar repeticiones en el otro: la diferencia entre ambos lados sigue creciendo.",
+      "Contener el aire para sacar más repeticiones: el mareo interrumpe la serie antes de que el músculo se fatigue."
+    ],
+    "beginnerEn": [
+      "Resting the shoulder every time you lower: that repeated break removes tension from the oblique and cuts the set short.",
+      "Training the weaker side without matching reps on the other: the gap between the two sides keeps growing.",
+      "Holding your breath to squeeze out more reps: the dizziness stops the set before the muscle is tired."
+    ],
+    "tipsEs": [
+      "Pon la mano libre sobre el oblicuo que trabaja: al subir debe ponerse duro como una tabla.",
+      "Aprieta las piernas entre sí: esa tensión impide que la cadera se adelante y aísla el lateral.",
+      "Haz el mismo número de repeticiones en ambos lados: un lado más fuerte no justifica más volumen.",
+      "Graba la serie de frente: el cuerpo debe subir en línea recta, sin girar el pecho hacia el techo."
+    ],
+    "tipsEn": [
+      "Put your free hand on the working oblique: it should go hard as a board as you rise.",
+      "Squeeze your legs against each other: that tension stops the hip from sliding forward and isolates the side.",
+      "Do the same reps on both sides: a stronger side is no reason to do more volume there.",
+      "Film yourself from the front: the body should rise in a straight line without the chest rotating."
+    ],
+    "variationsEs": [
+      "Encogimientos para oblicuos en polea: carga regulable y tensión constante en todo el recorrido.",
+      "Inclinación lateral en polea de pie: rango mayor y postura más parecida a la de la vida diaria.",
+      "Giros rusos en el suelo con disco: añaden rotación y trabajan los dos oblicuos en una sola serie.",
+      "Plancha lateral: mantiene el oblicuo en isometría sin mover la columna."
+    ],
+    "variationsEn": [
+      "Cable oblique crunch: adjustable load and constant tension through the whole range.",
+      "Standing cable side bend: a larger range and a posture closer to everyday life.",
+      "Russian twists on the floor with a plate: adds rotation and works both obliques in one set.",
+      "Side plank: holds the oblique isometrically without moving the spine."
+    ]
+  },
+  {
+    "id": "encogimientos-oblicuos-polea",
+    "equipmentEs": "Polea alta, cuerda y discos",
+    "equipmentEn": "High pulley, rope and plates",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Arrodíllate de lado a la polea alta con la cuerda anclada por encima de la cabeza: el cable tira en la línea del giro.",
+      "Aprieta glúteos y abdomen para fijar la pelvis: solo se mueve el tronco y las caderas se quedan donde están.",
+      "Gira y flexiona llevando el codo hacia la cadera contraria, sintiendo cómo se acortan las costillas del lado trabajado.",
+      "Vuelve controlado sin dejar que el cable estire el brazo: el retorno es parte del ejercicio, no un descanso.",
+      "Exhala al comprimir y sigue respirando al abrir, sin perder tensión en ningún punto del arco.",
+      "Tres segundos comprimiendo, un instante de pausa y dos al abrir: la polea castiga cualquier tirón brusco."
+    ],
+    "techniqueEn": [
+      "Kneel sideways to the high pulley with the rope anchored above your head: the cable pulls along the line of the twist.",
+      "Squeeze glutes and abs to fix the pelvis: only the trunk moves and the hips stay where they are.",
+      "Rotate and flex towards the opposite hip, feeling the ribs close on the working side.",
+      "Come back under control without letting the cable stretch your arm out: the return is part of the exercise, not a rest.",
+      "Exhale as you compress and keep breathing as you open, never losing tension anywhere in the arc.",
+      "Three seconds squeezing, a brief pause and two to open: the pulley punishes any jerking."
+    ],
+    "mistakesEs": [
+      "Tirar con los brazos flexionando los codos: el ejercicio se vuelve un jalón y el oblicuo deja de mandar.",
+      "Girar el tronco hacia la polea en vez de flexionarlo de lado: cambia el plano y reparte el esfuerzo.",
+      "Balancear el cuerpo con las piernas para mover más peso: la inercia se lleva la contracción del oblicuo.",
+      "Volver de golpe al punto de partida: el cable recoge el peso y la fase excéntrica desaparece."
+    ],
+    "mistakesEn": [
+      "Pulling with the arms by bending the elbows: it becomes a pulldown and the oblique stops leading.",
+      "Turning the trunk towards the pulley instead of bending sideways: it changes the plane and spreads the work.",
+      "Swinging with the legs to move more weight: momentum carries away the contraction.",
+      "Snapping back to the start: the cable collects the weight and the eccentric disappears."
+    ],
+    "risksEs": [
+      "Flexión lateral con exceso de carga y columna girada: presión repetida en las vértebras del lado cargado.",
+      "Tirón brusco con el tronco desalineado: molestia lumbar por corregir el giro en cada repetición.",
+      "Carga elegida para muchas repeticiones con impulso: el oblicuo apenas trabaja y el hombro recibe el estrés del mango."
+    ],
+    "risksEn": [
+      "Side bending with too much load and a twisted spine: repeated pressure on the vertebrae of the loaded side.",
+      "A jerking pull with the trunk misaligned: lower back discomfort from correcting the rotation on every rep.",
+      "A load chosen for many momentum reps: the oblique barely works and the shoulder takes the stress of the handle."
+    ],
+    "beginnerEs": [
+      "Empezar con demasiado peso y acortar el recorrido: la polea premia el peso, no la compresión del músculo.",
+      "Olvidar la base: sin rodillas firmes y abdomen tenso, el cuerpo entero gira en lugar del tronco.",
+      "Mirar hacia la polea en cada repetición: la cabeza gira y arrastra el cuello a la serie."
+    ],
+    "beginnerEn": [
+      "Starting with too much weight and shortening the range: the pulley rewards load, not muscle compression.",
+      "Forgetting the base: without firm knees and a tight core, the whole body turns instead of the trunk.",
+      "Always looking towards the pulley: the head rotates and drags the neck into the set."
+    ],
+    "tipsEs": [
+      "Coloca la mano libre sobre el oblicuo: al comprimir debe endurecerse y no solo estirarse.",
+      "Imagina acortar la distancia entre las costillas y la cadera del lado cargado: ese es el movimiento real.",
+      "Alinea la polea con el hombro antes de empezar: si el cable tira de la nuca, baja el anclaje.",
+      "Graba la serie desde el frente: la cadera no debe girar ni avanzar en ninguna repetición."
+    ],
+    "tipsEn": [
+      "Place your free hand on the oblique: it should harden as you compress, not just stretch.",
+      "Imagine closing the distance between your ribs and the hip on the loaded side: that is the real movement.",
+      "Align the pulley with your shoulder before starting: if the cable pulls at your neck, lower the anchor.",
+      "Film from the front: the hips must not rotate or drift forward on any rep."
+    ],
+    "variationsEs": [
+      "Encogimientos para oblicuos en el suelo: la misma flexión lateral sin material y con la gravedad como carga.",
+      "Inclinación lateral en polea baja de pie: rango mayor y postura más parecida a la de la vida diaria.",
+      "Giros rusos con disco en el suelo: añaden rotación y trabajan los dos lados en la misma serie.",
+      "Plancha lateral con peso: el oblicuo aguanta en isometría sin mover la columna."
+    ],
+    "variationsEn": [
+      "Oblique crunch on the floor: the same side bend with no equipment and gravity as the load.",
+      "Standing low cable side bend: a larger range and a more everyday posture.",
+      "Russian twists with a plate on the floor: adds rotation and trains both sides in one set.",
+      "Weighted side plank: the oblique holds isometrically without moving the spine."
+    ]
+  },
+  {
+    "id": "inclinacion-lateral-polea",
+    "equipmentEs": "Polea baja, mango y discos",
+    "equipmentEn": "Low pulley, handle and plates",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "De pie de lado a la polea baja con los pies al ancho de hombros y las rodillas blandas: la base firme evita que el peso te tire.",
+      "Sujeta el mango con la mano alejada de la polea y la otra mano en la cadera: el lado que trabaja es el lejano.",
+      "Flexiona lateralmente el tronco hacia la polea solo en el plano frontal: ni gires el pecho ni te eches hacia atrás.",
+      "Detén el movimiento donde el oblicuo lejano se estira: ir más lejos añade vértebras, no músculo.",
+      "Vuelve a la vertical apretando ese oblicuo, sin impulsarte con la pierna ni desplazar las caderas.",
+      "Exhala al subir apretando, inhala al bajar y tarda dos o tres segundos por fase: la polea no marca el ritmo."
+    ],
+    "techniqueEn": [
+      "Stand sideways to the low pulley with feet shoulder-width and soft knees: a solid base stops the weight pulling you off balance.",
+      "Hold the handle with the hand furthest from the pulley and the other hand on your hip: the far side is the one working.",
+      "Bend the trunk towards the pulley only in the frontal plane: no chest rotation and no leaning back.",
+      "Stop where the far oblique is stretched: going further adds vertebrae, not muscle.",
+      "Return to vertical squeezing that oblique, without pushing off the leg or shifting the hips.",
+      "Exhale as you rise squeezing, inhale as you lower and take two to three seconds per phase: the pulley does not set the tempo."
+    ],
+    "mistakesEs": [
+      "Inclinarte hacia delante o girar el pecho al bajar: cambias el plano de trabajo y repartes el esfuerzo en la espalda.",
+      "Subir de golpe aprovechando el tirón de la polea: la inercia se lleva la contracción del oblicuo.",
+      "Tirar de la nuca con la mano que va en la cabeza: el cuello queda tenso y el tronco se acorta.",
+      "Mover las caderas o dar un paso al bajar: la base se desplaza y deja de ser una flexión lateral."
+    ],
+    "mistakesEn": [
+      "Leaning forward or rotating the chest as you go down: it changes the plane and spreads the work into the back.",
+      "Coming up fast on the cable's pull: momentum carries away the oblique contraction.",
+      "Yanking the neck with the hand placed on the head: the neck stays tight and the trunk shortens.",
+      "Moving the hips or stepping as you lower: the base shifts and it stops being a side bend."
+    ],
+    "risksEs": [
+      "Flexión lateral con exceso de carga y columna girada: presión repetida en las vértebras torácicas y lumbares.",
+      "Tirón brusco de la polea con la espalda redondeada: molestia en la zona baja que aparece al terminar la serie.",
+      "Recorrido corto y sin apretar: el oblicuo apenas recibe estímulo y el ejercicio se queda en inclinarse de lado."
+    ],
+    "risksEn": [
+      "Side bending with excess load and a rotated spine: repeated pressure on the thoracic and lumbar vertebrae.",
+      "A jerking cable pull with a rounded back: lower back discomfort that shows up at the end of the set.",
+      "A short range with no squeeze: the oblique barely gets any stimulus and the exercise reduces to leaning sideways."
+    ],
+    "beginnerEs": [
+      "Elegir un peso que no te deja volver controlado a la vertical: la polea gana y el oblicuo no trabaja.",
+      "Creer que hay que inclinarse lo máximo posible: el rango útil termina donde empieza a girar la cadera.",
+      "Mirar los pies al bajar: la cabeza se adelanta y el ejercicio se mezcla con una flexión hacia delante."
+    ],
+    "beginnerEn": [
+      "Choosing a weight you cannot return to vertical with: the pulley wins and the oblique does no work.",
+      "Believing you must bend as far as possible: the useful range ends where the hips start to rotate.",
+      "Looking at your feet as you bend: the head drifts forward and the movement turns into a forward flexion."
+    ],
+    "tipsEs": [
+      "Apoya la mano libre en el oblicuo que vuelve a la vertical: debe endurecerse al subir.",
+      "Imagina que subes por un riel: solo desplazamiento lateral, sin avanzar la cadera ni el pecho.",
+      "Haz el mismo número de repeticiones por lado con el mismo peso: si un lado pide menos carga, hay desequilibrio.",
+      "Graba la serie de frente: el cuerpo debe subir y bajar en una sola línea recta."
+    ],
+    "tipsEn": [
+      "Rest your free hand on the oblique that returns to vertical: it should harden as you come up.",
+      "Imagine travelling along a rail: pure sideways travel, with no hips or chest moving forward.",
+      "Do the same reps per side at the same weight: if one side asks for less load, there is an imbalance.",
+      "Film from the front: the body should rise and fall along a single straight line."
+    ],
+    "variationsEs": [
+      "Inclinación lateral con mancuerna en el suelo: mismo movimiento sin polea y con parada en cada repetición.",
+      "Inclinación lateral en polea alta: la línea de tiro cambia y exige más control al volver.",
+      "Encogimientos para oblicuos en el suelo: flexión lateral tumbado, más segura para quien empieza.",
+      "Plancha lateral con rotación: añade rotación controlada al trabajo isométrico del oblicuo."
+    ],
+    "variationsEn": [
+      "Dumbbell side bend on the floor: the same movement without a pulley and with a stop on each rep.",
+      "High pulley side bend: a different line of pull and more control needed on the way back.",
+      "Oblique crunch on the floor: a lying side bend, safer for anyone starting out.",
+      "Side plank with rotation: adds controlled rotation to the isometric work of the oblique."
+    ]
+  },
+  {
+    "id": "plancha-con-peso",
+    "equipmentEs": "Esterilla y disco de carga",
+    "equipmentEn": "Mat and weight plate",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Apóyate en los antebrazos con los codos justo debajo de los hombros y los pies al ancho de caderas: la base decide la alineación.",
+      "Coloca el disco sobre la zona alta de la espalda o entre los omóplatos y sujétalo con una mano hasta que quede estable.",
+      "Aprieta glúteos y abdomen para que hombros, caderas y pies formen una línea recta: la cadera no se hunde ni se sube de más.",
+      "Mantén la mirada un poco por delante de las manos: la cabeza en línea evita que el cuello se quede colgando.",
+      "Respira por la nariz sin soltar el abdomen: el aire entra y sale mientras la faja sigue tensa.",
+      "Aguanta el tiempo que mantengas la línea recta: cuando la cadera ceda, la serie termina y no se compensa."
+    ],
+    "techniqueEn": [
+      "Rest on your forearms with the elbows directly under the shoulders and feet hip-width: the base sets the alignment.",
+      "Place the plate on the upper back or between the shoulder blades and steady it with one hand until it settles.",
+      "Squeeze glutes and abs so shoulders, hips and feet form one straight line: the hips neither sag nor overshoot.",
+      "Keep your gaze just ahead of your hands: a lined-up head stops the neck from hanging.",
+      "Breathe through the nose without letting the abs go: air moves in and out while the brace stays tight.",
+      "Hold as long as the line holds: when the hips give way the set is over, it is not compensated."
+    ],
+    "mistakesEs": [
+      "Hundir la cadera cuando llega la fatiga: la columna lumbar asume el apoyo y el core deja de trabajar.",
+      "Subir los glúteos al cielo para alargar la serie: la plancha se convierte en una postura de descanso.",
+      "Apoyar el disco en el cuello o en la zona lumbar baja: el peso presiona donde la columna no debe recibirlo.",
+      "Contener la respiración para aguantar más: el mareo corta la serie antes de que el abdomen falle."
+    ],
+    "mistakesEn": [
+      "Letting the hips sink when fatigue arrives: the lumbar spine takes over the support and the core stops working.",
+      "Pushing the glutes to the sky to stretch the set: the plank turns into a resting posture.",
+      "Balancing the plate on the neck or the low back: the weight presses where the spine should not receive it.",
+      "Holding your breath to last longer: the dizziness cuts the set short before the abdomen fails."
+    ],
+    "risksEs": [
+      "Cadera hundida con carga encima: presión en las vértebras lumbares que puede derivar en molestia en la zona baja.",
+      "Hombros por delante de los antebrazos y escápulas aladas: sobrecarga del cuello y del manguito en cada segundo.",
+      "Tiempo alargado con técnica perdida: el core apenas trabaja y el esfuerzo se va al cuello y a los hombros."
+    ],
+    "risksEn": [
+      "Sunk hips with load on top: pressure on the lumbar vertebrae that can turn into lower back discomfort.",
+      "Shoulders ahead of the forearms with winged shoulder blades: neck and rotator cuff loaded for every second of the hold.",
+      "A long set with lost form: the core barely works and the effort shifts to the neck and shoulders."
+    ],
+    "beginnerEs": [
+      "Cargar un disco antes de aguantar una plancha limpia con el peso corporal: la carga solo acelera el colapso de la postura.",
+      "Medir el éxito por los segundos y no por la línea recta: una plancha larga y hundida no entrena el abdomen.",
+      "Olvidar los glúteos al colocar el disco: sin esa tensión la pelvis cae y la lumbar recibe el peso."
+    ],
+    "beginnerEn": [
+      "Loading a plate before you can hold a clean body-weight plank: load only speeds up the collapse of the posture.",
+      "Measuring success in seconds instead of the straight line: a long, sagging plank trains nothing.",
+      "Forgetting the glutes when you place the plate: without that tension the pelvis drops and the lumbar takes the weight."
+    ],
+    "tipsEs": [
+      "Pide a alguien que mire tu perfil: hombros, caderas y talones deben compartir una sola línea.",
+      "Aprieta primero los glúteos y después el abdomen: esa secuencia sube la cadera al sitio correcto.",
+      "Marca un tiempo que puedas cumplir con forma limpia y sube de cinco en cinco segundos, no de minuto en minuto.",
+      "Nota dónde arde al terminar: si es el cuello o los hombros, la alineación va antes que el peso."
+    ],
+    "tipsEn": [
+      "Ask someone to check your profile: shoulders, hips and heels should share a single line.",
+      "Squeeze the glutes first and then the abs: that sequence lifts the hips into the right place.",
+      "Pick a time you can hold with clean form and add five seconds at a time, not a minute at a time.",
+      "Notice where it burns when you finish: neck or shoulders means alignment comes before weight."
+    ],
+    "variationsEs": [
+      "Plancha con lastre en cinturón: la carga se ajusta fácil y no se apoya sobre la columna.",
+      "Plancha con las rodillas en el suelo: recorrido más corto para dominar la línea antes de sumar peso.",
+      "Plancha con los pies en un banco: más carga sobre el tronco cuando la versión con disco ya es fácil.",
+      "Plancha con toques de mano alternos: cambia el apoyo y obliga a mantener la cadera quieta."
+    ],
+    "variationsEn": [
+      "Plank with a weight belt: the load sits on the hips and is far easier to adjust than a plate.",
+      "Plank with the knees on the floor: a shorter range to master the line before adding weight.",
+      "Plank with the feet on a bench: more load on the trunk once the plate version feels easy.",
+      "Plank with alternating hand taps: changes the support and forces the hips to stay still."
+    ]
+  },
+  {
+    "id": "plancha-lateral",
+    "equipmentEs": "Esterilla o suelo firme; disco opcional",
+    "equipmentEn": "Mat or firm floor; optional plate",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Apóyate en el antebrazo con el codo justo debajo del hombro: si se adelanta, el hombro trabaja en lugar del oblicuo.",
+      "Apila los pies o apoya el de abajo con el de arriba por delante: la base pequeña exige más estabilidad lateral.",
+      "Eleva la cadera hasta que hombros, caderas y tobillos formen una recta: no se hunde ni se sube de más.",
+      "Lleva la cadera hacia delante para abrir la ingle: sin ese empuje el cuerpo se retrasa y manda el glúteo.",
+      "Respira de forma continua sin soltar el abdomen: aguantar el aire no mejora la postura, solo trae la fatiga antes.",
+      "Mantén el tiempo que aguantes la recta completa y repite al otro lado con la misma duración."
+    ],
+    "techniqueEn": [
+      "Support on one forearm with the elbow directly under the shoulder: if it drifts forward the shoulder works instead of the oblique.",
+      "Stack the feet or rest the bottom one with the top one in front: a small base demands more lateral stability.",
+      "Lift the hips until shoulders, hips and ankles form a straight line: neither sagging nor overshooting.",
+      "Push the hips forward to open the groin: without that drive the body sits back and the glutes take over.",
+      "Keep breathing without releasing the core: holding your breath does not improve the posture, it only brings fatigue sooner.",
+      "Hold as long as the full line holds and repeat on the other side for the same duration."
+    ],
+    "mistakesEs": [
+      "Dejar caer la cadera: el trabajo se corta y el lado de arriba deja de estabilizar la pelvis.",
+      "Subir la cadera demasiado para alargar el tiempo: el cuerpo hace un quiebre y el oblicuo descansa.",
+      "Apoyar el codo por delante del hombro: el hombro pierde la columna de fuerza y el manguito asume la serie.",
+      "Girar el pecho hacia el suelo en lugar de mantenerlo abierto: el ejercicio se convierte en una plancha frontal."
+    ],
+    "mistakesEn": [
+      "Letting the hips drop: the work stops and the top side stops stabilising the pelvis.",
+      "Piking the hips up to stretch the time: the body breaks in the middle and the oblique rests.",
+      "Supporting with the elbow ahead of the shoulder: the shoulder loses its column of force and the cuff takes the set.",
+      "Turning the chest towards the floor instead of keeping it open: it becomes a front plank."
+    ],
+    "risksEs": [
+      "Codo desalineado con el hombro y peso encima: molestia en el hombro que aparece a los pocos segundos.",
+      "Cadera hundida con la columna girada: presión lateral en la zona lumbar que se nota al terminar.",
+      "Tiempo demasiado largo con postura perdida: el oblicuo apenas trabaja y el cuello se tensa para compensar."
+    ],
+    "risksEn": [
+      "Elbow out of line with the shoulder and body weight on it: shoulder discomfort that appears within seconds.",
+      "Sunk hips with a rotated spine: side loading in the lower back that you feel once the set is over.",
+      "Too long a set with lost posture: the oblique barely works and the neck tenses to compensate."
+    ],
+    "beginnerEs": [
+      "Empezar con la rodilla de abajo en el suelo: es la regresión que permite aprender la recta sin hundir la cadera.",
+      "Contar los segundos sin mirar la postura: una plancha lateral larga y caída no estabiliza nada.",
+      "Dejar la cabeza mirando al suelo o al techo: el cuello pesa y tira de la línea que intentas mantener."
+    ],
+    "beginnerEn": [
+      "Starting with the bottom knee on the floor: the regression that lets you learn the straight line without the hips sagging.",
+      "Counting seconds without checking the posture: a long, collapsed side plank stabilises nothing.",
+      "Letting the head stare at the floor or the ceiling: the neck weighs and pulls the line you are holding."
+    ],
+    "tipsEs": [
+      "Pon la mano libre en la cadera de arriba: si se hunde, pierdes la recta antes de que falle el oblicuo.",
+      "Siente el hueco entre las costillas y la cadera del lado de abajo: ahí trabaja el oblicuo.",
+      "Empuja el suelo con el antebrazo: esa activación estabiliza el hombro y aparta el cuello del esfuerzo.",
+      "Graba la serie de frente: el cuerpo debe ser una línea recta sin rotación del pecho."
+    ],
+    "tipsEn": [
+      "Put your free hand on the top hip: if it drops you lose the line before the oblique fails.",
+      "Feel the gap between ribs and hip on the bottom side: that is where the oblique works.",
+      "Push the floor away with your forearm: that activation keeps the shoulder stable and the neck out of it.",
+      "Film from the front: the body should be a straight line with no chest rotation."
+    ],
+    "variationsEs": [
+      "Plancha lateral con la rodilla de abajo apoyada: rango más corto para quien no llega a la posición completa.",
+      "Plancha lateral con los pies en un banco o cajón: más carga sobre el hombro y el oblicuo.",
+      "Plancha lateral con rotación: añade giro controlado y trabaja el oblicuo en todo el arco.",
+      "Inclinación lateral en polea: el mismo patrón lateral con carga regulable y sin apoyo del hombro."
+    ],
+    "variationsEn": [
+      "Side plank with the bottom knee down: a shorter range for anyone who cannot reach the full position.",
+      "Side plank with the feet on a bench: more load on the shoulder and the oblique.",
+      "Side plank with rotation: adds a controlled twist and works the oblique through the whole arc.",
+      "Cable side bend: the same lateral pattern with an adjustable load and no shoulder support."
+    ]
+  },
+  {
+    "id": "press-pallof",
+    "equipmentEs": "Polea media, cuerda y discos",
+    "equipmentEn": "Mid pulley, rope and plates",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "De pie de lado a la polea con los pies al ancho de hombros y las rodillas blandas: la base evita que el cable te gire.",
+      "Lleva la cuerda al pecho con los codos pegados y los hombros abajo: el cable tira de tu centro, no de tus brazos.",
+      "Empuja hacia delante hasta extender los brazos sin dejar que el tronco gire ni que la cadera se desplace.",
+      "Resiste la rotación apretando abdomen y glúteos: el trabajo consiste en no moverte, no en empujar fuerte.",
+      "Aguanta un segundo a máxima extensión y vuelve al pecho con control, sin dejar que el cable tire de ti.",
+      "Exhala al extender y sigue respirando sin bloquear el aire en el punto más exigente."
+    ],
+    "techniqueEn": [
+      "Stand sideways to the pulley with feet shoulder-width and soft knees: the base stops the cable turning you.",
+      "Bring the rope to your chest with elbows close and shoulders down: the cable pulls on your centre, not on your arms.",
+      "Press forward until the arms extend without letting the trunk rotate or the hips shift.",
+      "Resist the rotation by bracing abs and glutes: the job is to not move, not to push hard.",
+      "Hold a second at full extension and return to your chest under control, without letting the cable yank you.",
+      "Exhale as you extend and keep breathing without blocking the air at the hardest point."
+    ],
+    "mistakesEs": [
+      "Girar el pecho o la cadera al empujar: si el cable te gira, el ejercicio deja de ser antirotación.",
+      "Empujar con los brazos adelantando los codos: el trabajo se va al pecho y a los hombros en vez del core.",
+      "Poner los pies muy juntos o en línea: el cable te desestabiliza y la técnica depende del equilibrio.",
+      "Volver al pecho dejando que el peso tire: pierdes la fase excéntrica y la serie se vuelve un juego de brazos."
+    ],
+    "mistakesEn": [
+      "Rotating the chest or hips as you press: if the cable turns you, the exercise stops being anti-rotation.",
+      "Pushing with the arms and driving the elbows forward: the work moves to the chest and shoulders instead of the core.",
+      "Feet too close or in a single line: the cable destabilises you and the technique becomes a balancing act.",
+      "Letting the weight yank you back to your chest: you lose the eccentric and the set turns into an arm drill."
+    ],
+    "risksEs": [
+      "Rotación repetida con carga alta: estrés en la zona lumbar al corregir el giro en cada repetición.",
+      "Hombros encogidos y cuello tenso durante toda la serie: molestia en los trapecios por sostener el cable con el cuello.",
+      "Pies mal anclados y base estrecha: pierdes el equilibrio y el ejercicio se queda en mover la cuerda."
+    ],
+    "risksEn": [
+      "Repeated rotation under a high load: stress in the lower back from correcting the twist on every rep.",
+      "Shrugged shoulders and a tight neck through the set: trap discomfort from holding the cable with your neck.",
+      "Poorly planted feet and a narrow base: you lose balance and the exercise reduces to moving the rope."
+    ],
+    "beginnerEs": [
+      "Empezar con una polea demasiado pesada: no podrás extender los brazos sin girar y aprenderás el patrón equivocado.",
+      "Mirar la polea en vez de al frente: la cabeza gira y arrastra el torso, justo lo que debes evitar.",
+      "Olvidar la cadera: sin glúteos tensos la pelvis gira con el cable y el abdomen pierde la línea."
+    ],
+    "beginnerEn": [
+      "Starting with a pulley that is too heavy: you cannot extend the arms without rotating and you learn the wrong pattern.",
+      "Looking at the pulley instead of straight ahead: the head turns and drags the trunk along, exactly what you must prevent.",
+      "Forgetting the hips: without tight glutes the pelvis turns with the cable and the abdomen loses the line."
+    ],
+    "tipsEs": [
+      "Empieza con las manos a la altura del esternón: si la cuerda queda alta o baja, el anclaje no es el correcto.",
+      "Siente el empuje de la polea en el abdomen: si gira la cadera, baja el peso antes de seguir.",
+      "Aguanta un segundo completo con los brazos rectos: ahí el core recibe toda la demanda.",
+      "Graba la serie por detrás: el torso y la cadera deben quedar quietos mientras los brazos se extienden."
+    ],
+    "tipsEn": [
+      "Start with your hands at sternum height: if the rope sits too high or low, the anchor point is wrong.",
+      "Feel the pull of the cable in your abdomen: if the hips turn, drop the weight before continuing.",
+      "Hold a full second with straight arms: that is where the core takes all the demand.",
+      "Film from behind: trunk and hips should stay still while the arms extend."
+    ],
+    "variationsEs": [
+      "Press Pallof arrodillado: menos base y más exigencia sobre el abdomen y los glúteos.",
+      "Press Pallof en zancada: añade inestabilidad y mete en juego la cadera.",
+      "Rotación en polea con los brazos extendidos: misma línea de tiro pero con movimiento, más difícil de controlar.",
+      "Press antirotación con banda elástica: el mismo patrón en casa sin polea."
+    ],
+    "variationsEn": [
+      "Tall kneeling Pallof press: less base and more demand on the abdomen and glutes.",
+      "Split stance Pallof press: adds instability and brings the hips into play.",
+      "Cable rotation with straight arms: same line of pull but with movement, harder to control.",
+      "Anti-rotation press with a resistance band: the same pattern at home without a pulley."
+    ]
+  },
+  {
+    "id": "encogimientos-polea",
+    "equipmentEs": "Polea alta, cuerda y discos",
+    "equipmentEn": "High pulley, rope and plates",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Arrodíllate frente a la polea alta tomando la cuerda con las manos junto a la nuca: la carga tira de arriba hacia abajo.",
+      "Mantén las caderas por encima de las rodillas y los hombros abajo: el movimiento lo hace el abdomen, no los brazos.",
+      "Flexiona la columna llevando las costillas a la cadera, redondeando solo el tronco y sin mover la pelvis.",
+      "Vuelve a la posición inicial controlado y sin soltar la carga: el abdomen recoge el peso en el ascenso.",
+      "Exhala al comprimir y sigue respirando al volver, sin bloquear la presión en ningún momento.",
+      "Tres segundos comprimiendo, un instante abajo y dos al volver: el peso alto pide un ritmo limpio, no tirones."
+    ],
+    "techniqueEn": [
+      "Kneel in front of the high pulley holding the rope beside your head: the load pulls from above.",
+      "Keep the hips above the knees and the shoulders down: the abs move you, not the arms.",
+      "Flex the spine by bringing the ribs to the hips, rounding only the trunk and keeping the pelvis still.",
+      "Return to the start under control without releasing the load: the abdomen collects the weight on the way up.",
+      "Exhale as you compress and keep breathing on the way back, never blocking the pressure at any point.",
+      "Three seconds down, a brief pause and two back: a heavy load demands a clean tempo, not yanks."
+    ],
+    "mistakesEs": [
+      "Tirar con los brazos flexionando los codos: el ejercicio se vuelve un jalón y el abdomen apenas trabaja.",
+      "Flexionar las caderas en lugar de la columna: el movimiento sale de los flexores y el recto se queda quieto.",
+      "Mover el peso con rebotes y tirones: la inercia se lleva la contracción y castiga la columna.",
+      "Dejar que la polea levante el torso en el ascenso: el peso sube solo y el abdomen no lo frena."
+    ],
+    "mistakesEn": [
+      "Pulling with the arms by bending the elbows: it becomes a pulldown and the abdomen barely works.",
+      "Hinging at the hips instead of flexing the spine: the movement comes from the hip flexors and the rectus stays quiet.",
+      "Moving the weight with bounces and yanks: inertia takes away the contraction and punishes the spine.",
+      "Letting the cable lift your torso on the way up: the weight rises by itself with nothing braking the abdomen."
+    ],
+    "risksEs": [
+      "Tirones bruscos con carga alta: esfuerzo repetido en la columna torácica y lumbar durante la serie.",
+      "Flexión desde la cadera con el tronco rígido: los flexores de cadera se sobrecargan y el abdomen no recibe el trabajo.",
+      "Peso elegido para tres repeticiones sucias: el rango se acorta y el ejercicio se queda en bajar la cuerda."
+    ],
+    "risksEn": [
+      "Jerking with a heavy load: repeated strain on the thoracic and lumbar spine through the set.",
+      "Flexing from the hips with a rigid trunk: the hip flexors get overloaded and the abdomen never receives the work.",
+      "A load chosen for three sloppy reps: the range shortens and the exercise reduces to pulling the rope down."
+    ],
+    "beginnerEs": [
+      "Cargar demasiado peso al empezar: sin rango completo la serie es un ejercicio de brazos con una cuerda.",
+      "Arrodillarse demasiado lejos o demasiado cerca de la polea: la línea de tiro no acompaña la flexión del tronco.",
+      "Dejar la cadera atrás entre repeticiones: cada una arranca de una postura distinta y pierde tensión."
+    ],
+    "beginnerEn": [
+      "Loading too much weight at the start: without the full range the set is an arm exercise with a rope.",
+      "Kneeling too far or too close to the pulley: the line of pull does not follow the flexion of the trunk.",
+      "Letting the hips drift back between reps: each one starts from a different posture and loses tension."
+    ],
+    "tipsEs": [
+      "Coloca la cuerda a los lados de la cabeza y no por detrás: así el cuello no tira para compensar.",
+      "Siente el abdomen acortarse desde el esternón al ombligo: si solo notas los brazos, reduce el peso.",
+      "Mantén las caderas quietas mirándote en el espejo lateral: el movimiento debe ser corto y abdominal.",
+      "Termina la serie con el abdomen corto, no con el fallo total: el rango limpio es lo que trabaja."
+    ],
+    "tipsEn": [
+      "Set the rope beside your head rather than behind it: that way the neck does not pull to compensate.",
+      "Feel the abs shorten from sternum to navel: if you only feel your arms, lower the weight.",
+      "Keep the hips still by watching yourself in the side mirror: the movement should be short and abdominal.",
+      "Finish the set with the abs still short rather than at total failure: the clean range is what does the work."
+    ],
+    "variationsEs": [
+      "Encogimientos en polea alta de pie: la postura vertical pide más control de la cadera y del equilibrio.",
+      "Crunch en el suelo con los pies fijos: la misma flexión de columna sin cargar la espalda.",
+      "Crunch en máquina abdominal: recorrido guiado y carga ajustable sobre el mismo patrón de flexión.",
+      "Crunch en polea baja de pie o arrodillado: el tiro viene de abajo y cambia la resistencia en todo el recorrido."
+    ],
+    "variationsEn": [
+      "Standing high cable crunch: the upright posture demands more hip control and balance.",
+      "Floor crunch with the feet fixed: the same spinal flexion without loading the back.",
+      "Ab machine crunch: a guided range and adjustable load on the same flexion pattern.",
+      "Low pulley crunch, standing or kneeling: the pull comes from below and changes the resistance through the range."
+    ]
+  },
+  {
+    "id": "elevaciones-piernas-colgado",
+    "equipmentEs": "Barra de dominadas o estación de trabajo",
+    "equipmentEn": "Pull-up bar or station",
+    "levelEs": "Avanzado",
+    "levelEn": "Advanced",
+    "techniqueEs": [
+      "Cuelga de la barra con agarre prono algo más ancho que hombros y los hombros activos antes de la primera repetición.",
+      "Eleva las piernas rectas hasta la horizontal o más llevando el pubis hacia las costillas: quien se mueve es la pelvis.",
+      "Baja las piernas sin balancear: si el cuerpo oscila, la siguiente repetición ya arranca con inercia.",
+      "Inhala al bajar y exhala al subir, sin bloquear el aire en el punto más exigente.",
+      "Sube en dos o tres segundos, mantiene un instante arriba y baja en tres: el retorno lento es el que marca el abdomen.",
+      "Mantén el tronco estable y la mirada al frente: la cabeza no avanza ni el cuello tira de la barra."
+    ],
+    "techniqueEn": [
+      "Hang from the bar with a pronated grip slightly wider than shoulders and the shoulders active before the first rep.",
+      "Raise straight legs to horizontal or higher by bringing the pubis towards the ribs: the pelvis is what moves.",
+      "Lower the legs without swinging: if the body oscillates, the next rep already starts with momentum.",
+      "Inhale on the way down and exhale on the way up, without holding air at the hardest point.",
+      "Take two to three seconds up, hold briefly at the top and three down: the slow return is what marks the abs.",
+      "Keep the trunk steady and your gaze forward: the head does not drift and the neck does not pull on the bar."
+    ],
+    "mistakesEs": [
+      "Balancear el cuerpo para subir las piernas: la inercia hace el trabajo y el abdomen solo asiste.",
+      "Flexionar las rodillas y subir a medias por la fatiga: el rango corto deja el abdomen sin contraer del todo.",
+      "Hundir los hombros al final de la serie: el peso recae en los ligamentos y el agarre falla antes que el abdomen.",
+      "Bajar las piernas de golpe: pierdes la fase excéntrica, que es donde más trabaja el recto abdominal."
+    ],
+    "mistakesEn": [
+      "Swinging the body to lift the legs: momentum does the work and the abs only assist.",
+      "Bending the knees and cutting the range short as fatigue sets in: a short range leaves the abs only partly contracted.",
+      "Letting the shoulders drop at the end of the set: the load lands on the ligaments and the grip fails before the abs do.",
+      "Dropping the legs fast: you lose the eccentric, which is where the rectus abdominis works hardest."
+    ],
+    "risksEs": [
+      "Balanceo con impulso y columna lumbar arqueada: molestia en la zona baja por absorber el vaivén en cada repetición.",
+      "Cuello y hombros tensos al final: sobrecarga del manguito por colgarse sin escápulas activas.",
+      "Series largas con el agarre fallando: el abdomen deja de trabajar cuando se rinde el antebrazo, no el músculo."
+    ],
+    "risksEn": [
+      "Swinging with momentum and an arched lumbar: lower back discomfort from absorbing the sway on every rep.",
+      "Tense neck and shoulders at the end: rotator cuff overload from hanging without active scapulae.",
+      "Very long sets with the grip failing: the abs stop working when the forearm gives up, not when the muscle is tired."
+    ],
+    "beginnerEs": [
+      "Intentar la versión de piernas rectas antes de controlar la elevación con rodillas flexionadas: menos carga y el mismo patrón.",
+      "Contar las repeticiones aunque el cuerpo balancee: diez con impulso no valen más que seis limpias.",
+      "Empezar con los hombros pasivos: te cuelgas sin activar la escápula y el ejercicio arranca en desventaja."
+    ],
+    "beginnerEn": [
+      "Going for straight legs before controlling the bent-knee version: less load and the same pattern is learned anyway.",
+      "Counting reps even though the body swings: ten momentum reps are not worth more than six clean ones.",
+      "Starting the first rep with the shoulders inactive: you hang passive and the exercise starts at a disadvantage."
+    ],
+    "tipsEs": [
+      "Arranca cada repetición desde cero y sin vaivén: para un instante las piernas y vuelve a empezar.",
+      "Lleva el pubis hacia las costillas en lugar de subir los pies: esa inversión de pelvis es lo que contrae el abdomen.",
+      "Termina la serie cuando se pierda el rango, no cuando falle el agarre: son dos fatigas distintas.",
+      "Graba la serie de perfil: las piernas deben subir sin que el cuerpo se balancee ni la espalda se arquee."
+    ],
+    "tipsEn": [
+      "Start every rep from zero with no swing: pause with the legs and begin again from a dead stop.",
+      "Bring the pubis towards the ribs instead of lifting the feet: that pelvic tilt is what contracts the abs.",
+      "Stop the set when the range goes, not when the grip goes: those are two different kinds of fatigue.",
+      "Film yourself from the side: the legs should rise without the body swinging or the back arching."
+    ],
+    "variationsEs": [
+      "Elevaciones de rodillas colgado: menos carga y el mismo patrón de inversión pélvica para empezar.",
+      "Elevaciones de piernas en el suelo tumbado: rango menor pero el abdomen trabaja sin depender del agarre.",
+      "Elevaciones colgado con lastre de cintura o mancuerna entre los pies: progresión cuando la versión corporal ya es fácil.",
+      "Elevaciones en banco de paralelas con la espalda apoyada: misma subida con agarre neutro y apoyo de la columna."
+    ],
+    "variationsEn": [
+      "Bent-knee hanging raises: less load and the same pelvic pattern to start with.",
+      "Lying leg raises on the floor: a shorter range but the abs work without depending on your grip.",
+      "Hanging raises with a weight belt or a dumbbell between the feet: the progression once the bodyweight version feels easy.",
+      "Leg raises on the parallel bar station with your back supported: the same lift with a neutral grip and spine support."
+    ]
+  },
+  {
+    "id": "basico-paseo-granjero",
+    "equipmentEs": "Dos mancuernas, pesas rusas o barra trap",
+    "equipmentEn": "Two dumbbells, kettlebells or a trap bar",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coge una carga en cada mano desde el suelo doblando las rodillas: la espalda se mantiene neutra al levantarla.",
+      "Baja los hombros y lleva el pecho alto: si la carga tira de los hombros, el tronco se redondea.",
+      "Camina con pasos cortos y rápidos sin que la cadera oscile: los pies avanzan en dos líneas paralelas.",
+      "Mantén el abdomen tenso como si fueras a recibir un golpe: esa faja evita que la columna se mueva con cada paso.",
+      "Respira de forma continua sin aguantar el aire: caminar con carga pide oxígeno, no apnea.",
+      "Termina la distancia marcada o cuando se rompa la postura: la técnica corta la serie, no el reloj."
+    ],
+    "techniqueEn": [
+      "Pick up one load in each hand from the floor by bending your knees: the back stays neutral as you lift.",
+      "Set the shoulders down and bring the chest high: if the load drags the shoulders forward the trunk rounds.",
+      "Walk with short, quick steps and no hip sway: the feet travel along two parallel lines.",
+      "Keep the abs braced as if you were about to take a punch: that girdle stops the spine moving with each step.",
+      "Breathe continuously without holding your breath: carrying weight while walking needs oxygen, not breath-holding.",
+      "Finish at the set distance or when the posture breaks: technique ends the set, not the clock."
+    ],
+    "mistakesEs": [
+      "Redondear hombros y espalda al caminar: la carga se cuelga de la columna en vez de quedar en el tronco.",
+      "Dar pasos largos y saltar: el vaivén obliga a la lumbar a corregir el balanceo en cada zancada.",
+      "Mirar los pies o el móvil durante el recorrido: la cabeza se adelanta y arrastra toda la postura.",
+      "Levantar la carga con la espalda redondeada en vez de doblar las rodillas: el esfuerzo llega a la columna antes que al agarre."
+    ],
+    "mistakesEn": [
+      "Rounding shoulders and back as you walk: the load hangs from the spine instead of staying on the trunk.",
+      "Taking long, bounding steps: the bounce forces the lower back to correct the sway on every stride.",
+      "Looking at your feet or your phone during the carry: the head drifts forward and drags the whole posture with it.",
+      "Lifting the load with a rounded back instead of bending the knees: the effort reaches the spine before the grip."
+    ],
+    "risksEs": [
+      "Carga pesada con hombros hacia delante: molestia en la zona baja por soportar el peso con la columna redondeada.",
+      "Soltar de golpe la carga cuando falla el agarre: tirón en los dedos y golpe en los pies.",
+      "Series largas con técnica perdida: el core apenas trabaja y el ejercicio se convierte en caminar cansado."
+    ],
+    "risksEn": [
+      "Heavy load with the shoulders rolled forward: lower back discomfort from supporting the weight with a rounded spine.",
+      "Dropping the load suddenly when the grip fails: a yank on the fingers and the weight landing on your feet.",
+      "Long sets with lost form: the core barely works and the exercise becomes walking while tired."
+    ],
+    "beginnerEs": [
+      "Empezar con una carga que no te deja mantener el pecho alto: el objetivo es la postura, no el récord de peso.",
+      "Mirar el suelo o soltar y recoger la carga en marcha: cada parada rompe la tensión del core y el ritmo.",
+      "Cargar solo lo que aguantan las manos: cuando manda el agarre, el ejercicio acaba antes de que trabaje el tronco."
+    ],
+    "beginnerEn": [
+      "Choosing a load that stops you from keeping the chest high: the goal is posture, not a load record.",
+      "Looking at the floor or putting the load down mid-walk: every stop breaks the core tension and the rhythm.",
+      "Loading only as much as the hands can hold: when the grip leads, the exercise ends before the trunk works."
+    ],
+    "tipsEs": [
+      "Comprueba la postura parado antes de caminar: hombros abajo, pecho alto y abdomen tenso.",
+      "Pide que te miren de perfil: la espalda debe quedar recta mientras avanzas, sin hundirse entre pasos.",
+      "Marca una distancia fija, como veinte metros, y repítela: así comparas cargas sin perder la técnica.",
+      "Nota el trabajo en antebrazos y trapecios además del core: si solo duele el agarre, baja la carga."
+    ],
+    "tipsEn": [
+      "Check your posture standing still before you walk: shoulders down, chest high, abs tight.",
+      "Ask someone to watch your profile: the back should stay flat as you move, never sagging between steps.",
+      "Mark a fixed distance, say twenty metres, and repeat it: then you can compare loads without losing technique.",
+      "Notice the work in forearms and traps as well as the core: if only the grip hurts, lower the load."
+    ],
+    "variationsEs": [
+      "Paseo del granjero a una mano: el tronco evita la inclinación lateral y el oblicuo trabaja en isometría.",
+      "Paseo con pesas rusas: agarre distinto y carga más sencilla de coger desde el suelo.",
+      "Paseo con barra trap: recorrido con agarre neutro y menos exigencia para las muñecas.",
+      "Marcha con lastre en cinturón: añade carga al tronco sin depender del agarre."
+    ],
+    "variationsEn": [
+      "One-arm farmer's walk: the trunk has to resist leaning sideways and the oblique works isometrically.",
+      "Kettlebell carry: a different grip and a load that is easier to pick up from the floor.",
+      "Trap bar carry: the same walk with a neutral grip and less demand on the wrists.",
+      "Belt-loaded carry: adds load to the trunk without depending on the grip."
+    ]
+  }
+]

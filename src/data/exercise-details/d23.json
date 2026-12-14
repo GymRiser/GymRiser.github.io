@@ -1,0 +1,555 @@
+[
+  {
+    "id": "encogimientos-barra",
+    "equipmentEs": "Barra, discos y soportes",
+    "equipmentEn": "Barbell, plates and rack",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca la barra frente a los muslos con los pies alineados, el pecho alto y los brazos rectos como ganchos que solo sujetan el peso.",
+      "Eleva los hombros en línea recta hacia las orejas: sube el trapecio, no el brazo, y evita cualquier giro de los hombros.",
+      "Mantén la cabeza neutra con la mirada al frente; meter la barbilla acorta el recorrido y tensa el cuello.",
+      "Exhala al llegar arriba, donde haces una pausa de un segundo, e inhala mientras bajas de forma lenta.",
+      "Baja hasta el punto de partida buscando el estiramiento completo del trapecio, sin dejar caer la barra ni apoyarla sobre los muslos.",
+      "Ritmo de un segundo arriba, uno de pausa y dos o tres bajando; el trabajo real está en la fase negativa."
+    ],
+    "techniqueEn": [
+      "Set the barbell in front of your thighs with feet aligned, chest high, and arms straight as hooks that only hold the load.",
+      "Raise your shoulders straight up toward your ears: lift with the traps, not the arms, and avoid any shoulder roll.",
+      "Keep your head neutral with eyes forward; tucking your chin shortens the range and tenses the neck.",
+      "Exhale at the top, where you pause for a second, and inhale as you lower slowly.",
+      "Lower to the starting point seeking a full stretch of the traps, without dropping the bar or resting it on your thighs.",
+      "A one-second up, one-second hold, two or three down: the real work happens in the lowering phase."
+    ],
+    "mistakesEs": [
+      "Girar los hombros en círculos al subir o bajar: añade torsión al hombro sin mejorar la contracción del trapecio.",
+      "Flexionar los codos para ayudarse: el ejercicio se convierte en un remo parcial y el trapecio pierde protagonismo.",
+      "Empujar con las rodillas para ganar impulso: la inercia mueve la carga por ti y descarga el músculo objetivo.",
+      "Encorvar el cuello hacia delante mientras subes: la cabeza acompaña el peso en lugar de quedarse quieta."
+    ],
+    "mistakesEn": [
+      "Rolling your shoulders in circles up or down: it adds twist to the shoulder without improving the trap contraction.",
+      "Bending the elbows to help out: the lift turns into a partial row and the traps lose the lead.",
+      "Pushing with the knees to gain momentum: inertia moves the load for you and takes work off the muscle.",
+      "Rounding your neck forward as you rise: the head chases the weight instead of staying still."
+    ],
+    "risksEs": [
+      "Girar los hombros con carga alta repite torsión en la parte delantera del hombro y en la articulación clavicular.",
+      "La barbilla hacia delante durante series largas carga la nuca y la zona alta del trapecio cervical.",
+      "Sujetar la barra con el agarre al límite provoca calambres y molestias en antebrazos y dedos, un problema menor que evitan las correas."
+    ],
+    "risksEn": [
+      "Rolling the shoulders under heavy load repeats a twist at the front of the shoulder and in the clavicular joint.",
+      "Chin forward through long sets loads the nape and the upper cervical trap area.",
+      "Holding the bar with a maxed-out grip brings cramps and discomfort in forearms and fingers, a minor issue straps prevent."
+    ],
+    "beginnerEs": [
+      "Cargar demasiado pronto: si la barra no completa el recorrido, el trapecio trabaja a medias y el cuello compensa.",
+      "Encoger solo unos centímetros: sin llevar la contracción al final, el ejercicio queda en un movimiento corto e inútil.",
+      "Mirar al suelo o al pecho durante la serie: la cabeza hacia delante cambia la postura del cuello y resta rango."
+    ],
+    "beginnerEn": [
+      "Loading up too early: if the bar does not complete the range, the traps work halfway and the neck compensates.",
+      "Shrugging only a few centimeters: without taking the contraction to the end, the movement stays short and useless.",
+      "Looking at the floor or your chest during the set: a forward head changes neck posture and steals range."
+    ],
+    "tipsEs": [
+      "Piensa en «subir los hombros hacia las orejas», nunca en «tirar con los brazos»: los brazos son ganchos pasivos.",
+      "Comprueba que los codos siguen rectos toda la serie; si se doblan, estás haciendo un remo disfrazado.",
+      "Deja un segundo de pausa arriba y baja contando tres: el impulso no cabe en ese tempo.",
+      "Si al terminar duele más el cuello que los trapecios, la carga es alta o la cabeza está hacia delante."
+    ],
+    "tipsEn": [
+      "Think of «pulling your shoulders up to your ears», never of «pulling with your arms»: the arms are passive hooks.",
+      "Check that your elbows stay straight through the set; if they bend, you are doing a disguised row.",
+      "Hold a second at the top and count three on the way down: momentum does not fit that tempo.",
+      "If your neck hurts more than your traps at the end, the load is too heavy or your head drifted forward."
+    ],
+    "variationsEs": [
+      "Encogimientos en multipower: recorrido guiado para cargar más sin ocuparte del equilibrio.",
+      "Encogimientos con mancuernas: brazos a los lados y recorrido más natural para el hombro.",
+      "Encogimientos en polea: tensión constante y menos desgaste del agarre en series largas.",
+      "Encogimientos tras nuca con barra: progresión que obliga a mantener los hombros retraídos durante toda la serie."
+    ],
+    "variationsEn": [
+      "Smith machine shrugs: a guided path so you can load more without worrying about balance.",
+      "Dumbbell shrugs: arms at your sides and a more natural path for the shoulder.",
+      "Cable shrugs: constant tension and less grip wear on long sets.",
+      "Behind-the-neck barbell shrugs: a progression that forces you to keep your shoulders pulled back throughout."
+    ]
+  },
+  {
+    "id": "encogimientos-mancuernas",
+    "equipmentEs": "Dos mancuernas",
+    "equipmentEn": "A pair of dumbbells",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "De pie con las mancuernas a los lados de los muslos, pecho alto y omóplatos algo retraídos desde el principio.",
+      "Eleva los hombros en línea recta hacia las orejas sin girarlos: el movimiento es de subida pura, no circular.",
+      "Las mancuernas deben acompañar al hombro y mantenerse pegadas al costado, no balancearse hacia delante.",
+      "Exhala al subir, aguanta un segundo arriba apretando el trapecio e inhala mientras bajas con control.",
+      "Baja hasta el estiramiento completo sin soltar el peso: la tensión no debe desaparecer en el punto más bajo.",
+      "Repite con tempo de un segundo arriba y dos o tres bajando, sin acelerar nunca la fase excéntrica."
+    ],
+    "techniqueEn": [
+      "Standing with dumbbells at your sides, chest high and shoulder blades slightly set back from the start.",
+      "Raise your shoulders straight toward your ears without rolling them: the movement is a pure lift, not a circle.",
+      "The dumbbells should follow the shoulder and stay close to your sides, not swing forward.",
+      "Exhale as you rise, hold a second at the top squeezing the traps, and inhale on the controlled way down.",
+      "Lower to a full stretch without letting go: tension must not disappear at the bottom.",
+      "Repeat with a one-second up and two or three down tempo, never speeding up the eccentric."
+    ],
+    "mistakesEs": [
+      "Girar o hacer círculos con los hombros: el gesto no añade trabajo al trapecio y suma torsión en el hombro.",
+      "Doblar los codos para subir el peso: convierte el encogimiento en un curl y descarga el trapecio.",
+      "Rebotar con las rodillas para arrancar la carga: el impulso llega de las piernas, no del músculo objetivo.",
+      "Dejar que las mancuernas se despeguen del cuerpo: los brazos se van hacia delante y la espalda se encorva."
+    ],
+    "mistakesEn": [
+      "Rolling or circling the shoulders: the gesture adds no trap work and puts extra twist in the shoulder.",
+      "Bending the elbows to lift the weight: it turns the shrug into a curl and takes the traps out.",
+      "Bouncing with the knees to start the load: the push comes from the legs, not the target muscle.",
+      "Letting the dumbbells drift away from the body: the arms swing forward and the back rounds."
+    ],
+    "risksEs": [
+      "Girar las mancuernas en círculos con carga alta irrita la parte delantera del hombro al repetir esa torsión.",
+      "La cabeza hacia delante mientras subes deja la nuca en tensión y acaba en molestias al girar el cuello.",
+      "Menor: con mancuernas pesadas las muñecas ceden hacia fuera y aparecen molestias en la parte exterior de la muñeca."
+    ],
+    "risksEn": [
+      "Circling dumbbells under heavy load irritates the front of the shoulder by repeating that twist.",
+      "Head forward while you lift keeps the nape under tension and ends up aching when you turn your neck.",
+      "Minor: with heavy dumbbells the wrists bend outward and the outside of the wrist starts to ache."
+    ],
+    "beginnerEs": [
+      "Empezar con mancuernas demasiado pesadas: el rango se acorta y el cuello termina haciendo el trabajo.",
+      "Subir solo a medias porque falla el agarre: el trapecio necesita el recorrido completo para trabajar.",
+      "Bloquear las rodillas y arquear la espalda para compensar el peso: la postura deja de ser estable."
+    ],
+    "beginnerEn": [
+      "Starting with dumbbells that are too heavy: the range shortens and the neck ends up doing the work.",
+      "Only rising halfway because the grip gives out: the traps need the full range to work.",
+      "Locking the knees and arching the back to compensate the weight: the stance stops being stable."
+    ],
+    "tipsEs": [
+      "Siente el peso en los dedos y en el borde de la palma: si aprietas con toda la mano, los antebrazos se agotan antes.",
+      "Piensa en subir los hombros sin mover ni un centímetro las manos: solo cambia la altura de los hombros.",
+      "Pide que te miren desde atrás: ambos hombros deben subir a la misma altura y al mismo tiempo.",
+      "Deja un segundo arriba y baja lento: si las mancuernas caen, la carga está por encima de tu control."
+    ],
+    "tipsEn": [
+      "Feel the load in your fingers and the edge of your palm: grip with the whole hand and the forearms fail first.",
+      "Think of raising your shoulders without moving your hands even a centimetre: only the shoulder height changes.",
+      "Have someone watch you from behind: both shoulders must rise to the same height at the same time.",
+      "Hold a second up top and come down slow: if the dumbbells drop, the load is beyond your control."
+    ],
+    "variationsEs": [
+      "Encogimientos con barra: admite más peso que las mancuernas y fija el recorrido por delante del cuerpo.",
+      "Encogimientos en polea baja: tensión constante durante toda la serie y menos esfuerzo de agarre.",
+      "Encogimientos en multipower: sin necesidad de estabilizar, te concentras en la contracción del trapecio.",
+      "Encogimientos a una mano con polea: trabaja cada lado por separado y corrige desequilibrios."
+    ],
+    "variationsEn": [
+      "Barbell shrugs: they take more weight than dumbbells and fix the path in front of the body.",
+      "Low cable shrugs: constant tension through the whole set and less grip effort.",
+      "Smith machine shrugs: no stabilising needed, you focus on the trap contraction.",
+      "One-arm cable shrugs: work each side separately and even out imbalances."
+    ]
+  },
+  {
+    "id": "encogimientos-multipower",
+    "equipmentEs": "Multipower (máquina Smith)",
+    "equipmentEn": "Smith machine",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca la barra de la guía a la altura de los muslos y alégalte con los pies algo por delante, para que el recorrido quede pegado al cuerpo.",
+      "Agarra la barra algo más ancha que los hombros, con los codos rectos y el pecho alto desde el principio.",
+      "Sube los hombros en línea recta contra la guía, aprieta el trapecio un segundo arriba y baja sin dejar que la barra repose.",
+      "Mantén la cabeza neutra y la mirada al frente: la trayectoria fija hace que cualquier compensación del cuello se note más.",
+      "Exhala al elevar, inhala al bajar y mantén el ritmo de un segundo arriba y dos o tres bajando.",
+      "Trabaja sin apoyar la carga en los muslos abajo: la tensión debe mantenerse durante toda la serie."
+    ],
+    "techniqueEn": [
+      "Set the guided bar at thigh height and stand with your feet slightly forward so the path stays close to your body.",
+      "Hold the bar slightly wider than your shoulders, elbows straight and chest high from the start.",
+      "Drive your shoulders straight up along the guide, squeeze the traps for a second at the top and lower without letting the bar rest.",
+      "Keep your head neutral and eyes forward: the fixed path makes any neck compensation obvious.",
+      "Exhale on the way up, inhale on the way down, and keep a one-second up, two or three down tempo.",
+      "Work without parking the load on your thighs at the bottom: tension must last through the whole set."
+    ],
+    "mistakesEs": [
+      "Apoyar la barra sobre los muslos abajo: descansas la carga y el trapecio pierde tensión en el punto de estiramiento.",
+      "Rebotar con las rodillas para mover la guía: la inercia recorre el raíl y el músculo deja de trabajar.",
+      "Flexionar los codos o encoger con impulso de la espalda: la guía compensa y el gesto se vuelve más fácil.",
+      "Girar los hombros al llegar arriba: el raíl no impide la torsión, solo la hace más repetitiva."
+    ],
+    "mistakesEn": [
+      "Resting the bar on your thighs at the bottom: you park the load and the traps lose tension at the stretch point.",
+      "Bouncing with the knees to move the guide: inertia travels along the rail and the muscle stops working.",
+      "Bending the elbows or shrugging with a back jerk: the machine compensates and the gesture gets easier.",
+      "Rolling the shoulders at the top: the rail does not stop the twist, it just makes it repetitive."
+    ],
+    "risksEs": [
+      "El impulso de rodillas transmite la inercia a la columna lumbar cada vez que la barra cambia de dirección.",
+      "Subir la cabeza y adelantar el cuello para ayudar: tensión sostenida en la nuca durante series largas.",
+      "Menor: un agarre demasiado cerrado o torcido carga las muñecas y produce molestias al final de la serie."
+    ],
+    "risksEn": [
+      "Knee drive sends inertia into the lumbar spine every time the bar changes direction.",
+      "Lifting the head and pushing the neck forward to help out: sustained tension in the nape on long sets.",
+      "Minor: a grip that is too narrow or twisted loads the wrists and aches by the end of the set."
+    ],
+    "beginnerEs": [
+      "Ajustar la barra demasiado alta: tendrás que saltar o encoger para arrancarla y el rango sale corto.",
+      "Subir el peso porque la guía se siente estable: la estabilidad de la máquina engaña sobre el trabajo real.",
+      "Dejar que la barra repose arriba o abajo: sin tensión constante, las repeticiones no valen lo mismo."
+    ],
+    "beginnerEn": [
+      "Setting the bar too high: you end up jumping or hitching to start it and the range comes up short.",
+      "Adding weight because the guide feels stable: the machine's stability fools you about the real work.",
+      "Letting the bar rest at the top or bottom: without constant tension, the reps count for less."
+    ],
+    "tipsEs": [
+      "Coloca los pies un poco por delante de la barra para que suba pegada a tus muslos y no te tire hacia delante.",
+      "Cuenta «uno arriba, uno de pausa, tres bajando»: si no puedes respetar el tempo, la carga es alta.",
+      "Al final de la serie deberías notar el trapecio ardiendo, no las muñecas ni los antebrazos.",
+      "Graba una serie desde el lateral: las manos deben subir en línea recta sin adelantar codos ni cabeza."
+    ],
+    "tipsEn": [
+      "Stand your feet slightly in front of the bar so it rises close to your thighs instead of pulling you forward.",
+      "Count «one up, one pause, three down»: if you cannot keep the tempo, the load is too heavy.",
+      "By the end of the set your traps should be burning, not your wrists or forearms.",
+      "Film a set from the side: your hands must rise in a straight line without elbows or head drifting forward."
+    ],
+    "variationsEs": [
+      "Encogimientos con barra libre: añade equilibrio y control, más exigente que la guía.",
+      "Encogimientos con mancuernas: recorrido más natural y menor estrés en la muñeca.",
+      "Encogimientos en polea: tensión constante que facilita series largas y técnicas de fatiga.",
+      "Encogimientos tras nuca en multipower: obliga a mantener los hombros atrás y cambia el punto de trabajo."
+    ],
+    "variationsEn": [
+      "Free-weight barbell shrugs: adds balance and control, harder than the guided version.",
+      "Dumbbell shrugs: a more natural path and less stress on the wrists.",
+      "Cable shrugs: constant tension that makes long sets and fatigue techniques easier.",
+      "Behind-the-neck Smith shrugs: forces the shoulders back and shifts the point of work."
+    ]
+  },
+  {
+    "id": "encogimientos-polea-trapecios",
+    "equipmentEs": "Polea baja con manijas",
+    "equipmentEn": "Low cable pulley with handles",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Sujeta las dos manijas de las poleas bajas con los brazos rectos y el cuerpo erguido, sin inclinarte hacia la máquina.",
+      "Eleva los hombros en línea recta hacia las orejas manteniendo el pecho alto y los omóplatos algo juntos.",
+      "La polea tira ligeramente hacia delante: contrarresta esa fuerza y mantén las manijas pegadas al costado.",
+      "Exhala al subir, aguanta un segundo de pausa en la contracción máxima e inhala mientras bajas.",
+      "Baja hasta el estiramiento completo sin dejarte tirar: al final de la serie el torso debe seguir recto.",
+      "Ritmo de un segundo arriba y dos o tres bajando; la tensión constante de la polea no descansa en ningún punto."
+    ],
+    "techniqueEn": [
+      "Hold the two low-pulley handles with straight arms and an upright body, never leaning toward the machine.",
+      "Raise your shoulders straight toward your ears keeping the chest high and the shoulder blades slightly together.",
+      "The cable pulls slightly forward: resist that force and keep the handles close to your sides.",
+      "Exhale up, hold a second at peak contraction, and inhale on the way down.",
+      "Lower to a full stretch without being pulled forward: your torso must still be upright at the end of the set.",
+      "A one-second up, two or three down tempo: the cable's constant tension never rests at any point."
+    ],
+    "mistakesEs": [
+      "Dejarse tirar hacia delante por la polea: el torso se inclina y el ejercicio se convierte en un encogimiento inclinado.",
+      "Doblar los codos para acercar las manijas: el bíceps trabaja y el trapecio pierde protagonismo.",
+      "Rebotar con las rodillas para subir la carga: la inercia se la lleva la máquina, no el músculo.",
+      "Subir solo a medias por comodidad: sin el estiramiento final, el recorrido queda corto y el estímulo baja."
+    ],
+    "mistakesEn": [
+      "Letting the cable pull you forward: the torso leans and the move becomes an inclined shrug.",
+      "Bending the elbows to bring the handles up: the biceps work and the traps lose the lead.",
+      "Bouncing with the knees to lift the load: the machine swallows the inertia instead of the muscle.",
+      "Only rising halfway for comfort: without the final stretch the range stays short and the stimulus drops."
+    ],
+    "risksEs": [
+      "Inclinarse hacia delante con la polea tirando: la parte delantera del hombro absorbe una tensión que no le corresponde.",
+      "La cabeza adelantada mientras subes deja la nuca en tensión durante series largas.",
+      "Menor: el roce continuo de las manijas con las palmas puede irritar la piel y forzar el agarre."
+    ],
+    "risksEn": [
+      "Leaning forward while the cable pulls: the front of the shoulder absorbs tension that is not its job.",
+      "A forward head while you lift keeps the nape under tension through long sets.",
+      "Minor: handles rubbing continuously against the palms can irritate the skin and strain the grip."
+    ],
+    "beginnerEs": [
+      "Elegir una carga tan ligera que no se nota: en la polea el peso se siente menor que en una mancuerna.",
+      "Mirar la polea o bajar la cabeza mientras subes: la postura del cuello cambia y el recorrido se acorta.",
+      "Mover el torso con cada repetición: si el pecho va y viene, la carga no la está moviendo el trapecio."
+    ],
+    "beginnerEn": [
+      "Choosing a load so light you cannot feel it: weight feels lighter on a cable than in a dumbbell.",
+      "Staring at the pulley or dropping your head as you rise: neck posture changes and the range shortens.",
+      "Moving the torso on every rep: if your chest bounces, the traps are not moving that load."
+    ],
+    "tipsEs": [
+      "Si la polea te tira hacia delante, has cargado demasiado: reduce el peso y vuelve a colocarte.",
+      "Piensa en «subir los hombros a las orejas» y no en «llevar las manijas arriba»: el brazo solo acompaña.",
+      "Deja un segundo arriba y baja lento: la tensión constante solo se aprovecha con tempo controlado.",
+      "Comprueba de perfil que las manos suben en vertical y que el torso no se mueve entre repeticiones."
+    ],
+    "tipsEn": [
+      "If the cable drags you forward, the load is too heavy: lighten it and set up again.",
+      "Think of «raising your shoulders to your ears», not of «bringing the handles up»: the arm only follows.",
+      "Hold a second at the top and lower slowly: constant tension only pays off with a controlled tempo.",
+      "Check from the side that your hands rise vertically and your torso stays still between reps."
+    ],
+    "variationsEs": [
+      "Encogimientos con barra: admite más carga y el recorrido queda fijo por delante del cuerpo.",
+      "Encogimientos con mancuernas: alternativa libre sin cable, más natural para el hombro.",
+      "Encogimientos en multipower: guía estable sin necesidad de estabilizar la carga.",
+      "Encogimientos a una mano con polea: trabaja cada trapecio por separado y detecta desequilibrios."
+    ],
+    "variationsEn": [
+      "Barbell shrugs: they allow more load with a fixed path in front of the body.",
+      "Dumbbell shrugs: a free-weight alternative with no cable, more natural for the shoulder.",
+      "Smith machine shrugs: a stable guide with no load to stabilise.",
+      "One-arm cable shrugs: train each trap separately and spot imbalances."
+    ]
+  },
+  {
+    "id": "encogimientos-tras-nuca-barra",
+    "equipmentEs": "Barra y discos",
+    "equipmentEn": "Barbell and plates",
+    "levelEs": "Avanzado",
+    "levelEn": "Advanced",
+    "techniqueEs": [
+      "Coloca la barra detrás del cuerpo apoyada sobre los trapecios, con el pecho alto y los omóplatos juntos antes de empezar.",
+      "Mantén los hombros elevados y hacia atrás durante toda la serie: el gesto se anula si los hombros caen hacia delante.",
+      "Eleva los hombros en línea recta hasta donde llegues, con la barra rozando la espalda sin separarse.",
+      "Mantén la cabeza neutra y la barbilla recogida: llevar el cuello hacia delante desplaza el trabajo a la nuca.",
+      "Exhala al subir, aprieta un segundo arriba e inhala al bajar con control hasta el estiramiento.",
+      "Trabaja en ocho o diez repeticiones con tempo lento; con carga alta, apóyate en correas para que el agarre no limite."
+    ],
+    "techniqueEn": [
+      "Place the bar behind you resting on your traps, chest high and shoulder blades together before you start.",
+      "Keep your shoulders up and back through the whole set: the move fails the moment they roll forward.",
+      "Raise your shoulders straight up as far as you go, with the bar grazing your back without drifting away.",
+      "Keep your head neutral and chin tucked: letting the neck travel forward shifts the work to the nape.",
+      "Exhale up, squeeze for a second at the top, and inhale on a controlled way down to the stretch.",
+      "Work eight to ten reps with a slow tempo; if you go heavy, use straps so grip does not limit the set."
+    ],
+    "mistakesEs": [
+      "Dejar que los hombros giren hacia delante al bajar: la barra se desliza y el gesto pierde su punto de trabajo.",
+      "Meter la barbilla y encorvar el cuello para ayudar a subir: el cuello asume parte de la carga.",
+      "Tirar con los brazos y flexionar los codos: el ejercicio se convierte en un remo tras nuca.",
+      "Usar impulso de cadera para arrancar la barra: la inercia la mueve y el trapecio apenas participa."
+    ],
+    "mistakesEn": [
+      "Letting the shoulders roll forward on the way down: the bar slips and the move loses its point of work.",
+      "Tucking the chin and rounding the neck to help the bar rise: the neck takes part of the load.",
+      "Pulling with the arms and bending the elbows: the exercise turns into a behind-the-neck row.",
+      "Using a hip drive to start the bar: inertia moves it and the traps barely take part."
+    ],
+    "risksEs": [
+      "Mantener el hombro en rotación forzada con carga alta repite presión en la parte delantera del hombro y en la zona clavicular.",
+      "El cuello hacia delante durante la serie carga las vértebras cervicales y la nuca, sobre todo al bajar la barra.",
+      "Menor: el roce continuo de la barra con la espalda irrita la piel de la zona de contacto en series largas."
+    ],
+    "risksEn": [
+      "Holding the shoulder in forced rotation under heavy load repeats pressure at the front of the shoulder and the clavicular area.",
+      "A forward neck through the set loads the cervical vertebrae and the nape, especially as the bar comes down.",
+      "Minor: the bar rubbing against your back all set irritates the skin where it contacts."
+    ],
+    "beginnerEs": [
+      "Empezar con demasiada carga: sin dominar la colocación de la barra, los hombros se van hacia delante en cada repetición.",
+      "Colocar la barra demasiado abajo o demasiado arriba: la posición incómoda obliga a compensar con el cuello.",
+      "Dejar de mirar al frente: la cabeza que sigue la barra arrastra el cuello y rompe la postura."
+    ],
+    "beginnerEn": [
+      "Starting too heavy: until you master bar placement, the shoulders roll forward on every rep.",
+      "Placing the bar too low or too high: an awkward position forces you to compensate with the neck.",
+      "Stopping looking straight ahead: the head chasing the bar drags the neck and breaks posture."
+    ],
+    "tipsEs": [
+      "Antes de la primera repetición, junta los omóplatos y abre el pecho: la postura de partida ya es parte del ejercicio.",
+      "Piensa en subir los hombros «hacia el techo»: cualquier giro hacia delante anula la ventaja de este ejercicio.",
+      "Comprueba que la barra te toca la espalda al empezar y al terminar cada repetición: si se separa, el recorrido se va.",
+      "Si duele el hombro al subir, reduce el rango o vuelve a la barra por delante sin insistir con la misma carga."
+    ],
+    "tipsEn": [
+      "Before the first rep, set your shoulder blades together and open your chest: the starting posture is already part of the lift.",
+      "Think of raising your shoulders «toward the ceiling»: any roll forward cancels the advantage of this exercise.",
+      "Check that the bar touches your back at the start and end of every rep: drift away and the range is gone.",
+      "If your shoulder hurts on the way up, shorten the range or go back to front shrugs without repeating the same load."
+    ],
+    "variationsEs": [
+      "Encogimientos con barra por delante: misma carga con el hombro en una posición más cómoda.",
+      "Encogimientos con mancuernas a los lados: recorrido libre y menor exigencia de movilidad de hombro.",
+      "Encogimientos en polea baja: tensión constante y control total del recorrido.",
+      "Encogimientos tras nuca con correas: permiten subir la carga sin que el agarre limite la serie."
+    ],
+    "variationsEn": [
+      "Front barbell shrugs: same load with the shoulder in a more comfortable position.",
+      "Dumbbell shrugs at your sides: free path and less shoulder mobility demand.",
+      "Low cable shrugs: constant tension and full control of the range.",
+      "Behind-the-neck shrugs with straps: let you add load without grip limiting the set."
+    ]
+  },
+  {
+    "id": "remo-menton-agarre-cerrado",
+    "equipmentEs": "Barra y discos",
+    "equipmentEn": "Barbell and plates",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "De pie con la barra pegada a los muslos, agarre cerrado con las manos bastante juntas y el pecho alto.",
+      "Eleva los codos por delante del torso llevando la barra hacia el mentón, sin tirar con los bíceps.",
+      "Al final del recorrido los codos quedan por encima de las muñecas y a la altura de los hombros o algo más.",
+      "Mantén la barra rozando el cuerpo: si se separa, el trapecio pierde protagonismo y la espalda se arquea.",
+      "Exhala al subir, aguanta un momento arriba e inhala bajando la barra controlado hasta los muslos.",
+      "Ritmo de un segundo arriba y dos o tres bajando; no uses impulso de piernas para arrancar."
+    ],
+    "techniqueEn": [
+      "Standing with the bar against your thighs, a narrow grip with hands fairly close and the chest high.",
+      "Drive your elbows up in front of your torso bringing the bar toward your chin, without pulling with the biceps.",
+      "At the top your elbows sit above your wrists, at shoulder height or slightly higher.",
+      "Keep the bar grazing your body: drift away and the traps lose the lead and the back arches.",
+      "Exhale as you pull, hold briefly at the top and inhale lowering the bar under control to your thighs.",
+      "A one-second up, two or three down tempo; never use a leg drive to start the pull."
+    ],
+    "mistakesEs": [
+      "Tirar con los brazos pensando en los bíceps: el codo deja de liderar y el trapecio deja de trabajar.",
+      "Dejar que la barra se aleje del torso: la espalda se arquea y el hombro asume más carga.",
+      "Usar impulso de piernas o balancear el torso para arrancar la barra: la carga sube sola y el trapecio no la mueve.",
+      "Subir la barra por encima del mentón forzando el hombro: el recorrido útil termina donde el hombro lo permite."
+    ],
+    "mistakesEn": [
+      "Pulling with the arms thinking of the biceps: the elbow stops leading and the traps stop working.",
+      "Letting the bar drift from the torso: the back arches and the shoulder takes more of the load.",
+      "Using a leg drive or swinging the torso to start the bar: the load rises by itself and the traps never move it.",
+      "Pulling the bar past the chin by forcing the shoulder: the useful range ends where the shoulder allows."
+    ],
+    "risksEs": [
+      "Subir los codos por encima de los hombros con la barra muy cerrada comprime la parte delantera del hombro en cada repetición.",
+      "Encoger el cuello y meter la barbilla al tirar deja la nuca en tensión y suma molestias tras la serie.",
+      "Menor: forzar la muñeca con el agarre cerrado produce molestias en la parte interna de la muñeca y en los antebrazos."
+    ],
+    "risksEn": [
+      "Driving the elbows above shoulder level with a very narrow grip compresses the front of the shoulder on every rep.",
+      "Shrugging the neck and tucking the chin as you pull keeps the nape under tension and aches after the set.",
+      "Minor: forcing the wrist with a close grip brings discomfort to the inside of the wrist and the forearms."
+    ],
+    "beginnerEs": [
+      "Agarre demasiado estrecho solo porque el nombre lo sugiere: las manos muy juntas molestan el hombro antes de que trabaje el trapecio.",
+      "Subir la barra mucho más alto de lo que permite el hombro: el recorrido forzado no suma trabajo y sí molestias.",
+      "Cargar demasiado peso y compensar con la espalda: el torso se echa hacia atrás y el ejercicio pierde el aislamiento."
+    ],
+    "beginnerEn": [
+      "A grip that is too narrow just because the name says so: hands very close bother the shoulder before the traps work.",
+      "Pulling the bar far above what the shoulder allows: a forced range adds no work, only discomfort.",
+      "Loading too much and compensating with the back: the torso leans back and the lift loses its isolation."
+    ],
+    "tipsEs": [
+      "Piensa en «elevar los codos», no en «subir la barra»: la barra solo acompaña al codo.",
+      "Mantén el pecho alto y la barra en contacto con el cuerpo durante todo el recorrido.",
+      "Deja un segundo arriba, donde los codos quedan altos, y baja contando tres sin balancear.",
+      "Si te duele el hombro al subir, ensancha un poco el agarre: es la señal de que ese recorrido no te encaja."
+    ],
+    "tipsEn": [
+      "Think of «driving the elbows up», not of «lifting the bar»: the bar just follows the elbows.",
+      "Keep your chest high and the bar in contact with your body through the whole range.",
+      "Hold a second up top with the elbows high and count three down without swinging.",
+      "If your shoulder hurts as you pull, widen the grip a little: it is the sign that the range does not suit you."
+    ],
+    "variationsEs": [
+      "Remo al mentón en multipower: recorrido guiado y más control para concentrarte en la tracción.",
+      "Remo al mentón en polea baja con mango: tensión constante y menos presión en la muñeca.",
+      "Remo al mentón con mancuernas: recorrido libre y más estabilización, más exigente que la barra.",
+      "Remo al mentón con agarre abierto: reparte mejor el trabajo del hombro y admite más carga."
+    ],
+    "variationsEn": [
+      "Smith machine upright row: a guided path and more control so you focus on the pull.",
+      "Low cable upright row with a handle: constant tension and less pressure on the wrist.",
+      "Dumbbell upright row: a free path with more stabilisation, harder than the barbell.",
+      "Wide-grip upright row: shares the shoulder work better and allows more load."
+    ]
+  },
+  {
+    "id": "remo-al-menton-multipower",
+    "equipmentEs": "Multipower (máquina Smith)",
+    "equipmentEn": "Smith machine",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca la barra del multipower a la altura de los muslos y alégalte erguido con los pies alineados.",
+      "Agarra la barra algo más estrecha que los hombros, con los codos por delante del torso.",
+      "Sube la barra hacia el mentón elevando los codos contra la guía, manteniéndola pegada al cuerpo.",
+      "Exhala al subir, aguanta un segundo arriba e inhala bajando de forma controlada sin dejar que la barra repose.",
+      "Trabaja sin impulso de piernas: la guía facilita el engaño, así que el movimiento debe ser lento y limpio.",
+      "Ritmo de un segundo arriba y dos o tres bajando, con el rango completo desde los muslos hasta el mentón."
+    ],
+    "techniqueEn": [
+      "Set the Smith bar at thigh height and stand tall with your feet aligned.",
+      "Grip the bar slightly narrower than your shoulders, with your elbows in front of your torso.",
+      "Pull the bar toward your chin driving the elbows up along the guide, keeping it close to your body.",
+      "Exhale up, hold a second at the top and inhale lowering under control without letting the bar rest.",
+      "Work with no leg drive: the guide makes it easy to cheat, so keep the movement slow and clean.",
+      "A one-second up, two or three down tempo, with the full range from thighs to chin."
+    ],
+    "mistakesEs": [
+      "Usar las rodillas para arrancar la barra: la guía convierte el rebote en repeticiones que el trapecio no mueve.",
+      "Dejar que la barra se separe del cuerpo: el torso se arquea y el hombro toma parte del trabajo.",
+      "Flexionar los codos para subir: el ejercicio se convierte en un curl y el trapecio queda de acompañante.",
+      "Subir más alto de lo que permite el hombro solo por llegar al mentón a cualquier precio."
+    ],
+    "mistakesEn": [
+      "Using the knees to start the bar: the guide turns the bounce into reps the traps never move.",
+      "Letting the bar drift from the body: the back arches and the shoulder takes part of the work.",
+      "Bending the elbows to lift: the move becomes a curl and the traps are just along for the ride.",
+      "Pulling higher than the shoulder allows just to reach the chin at any cost."
+    ],
+    "risksEs": [
+      "El impulso de rodillas repetido traslada la carga a la zona lumbar cada vez que la barra cambia de dirección.",
+      "Forzar el hombro para llevar la barra hasta el mentón presiona la parte delantera del hombro serie tras serie.",
+      "Menor: la barra guiada rozando las manos en series largas produce molestias o ampollas en las palmas."
+    ],
+    "risksEn": [
+      "Repeated knee drive shifts load to the lumbar spine every time the bar changes direction.",
+      "Forcing the shoulder to bring the bar to the chin presses the front of the shoulder set after set.",
+      "Minor: the guided bar rubbing your hands through long sets brings blisters or palm discomfort."
+    ],
+    "beginnerEs": [
+      "Cargar demasiado porque la máquina estabiliza: el peso que aguanta la guía no siempre lo mueve el trapecio.",
+      "Comenzar con la barra demasiado alta: tendrás que saltar para arrancarla y perderás el tramo inicial del recorrido.",
+      "Mirar el mentón o bajar la cabeza para guiar la barra: el cuello se adelanta y la espalda se encorva."
+    ],
+    "beginnerEn": [
+      "Loading too much because the machine stabilises: the weight the guide holds is not always weight the traps move.",
+      "Starting with the bar too high: you end up jumping to start it and losing the first part of the range.",
+      "Staring at your chin or dropping your head to steer the bar: the neck drifts forward and the back rounds."
+    ],
+    "tipsEs": [
+      "Coloca los pies ligeramente por delante de la barra para que suba pegada al cuerpo sin tirar de ti.",
+      "Imagina que los codos son las cuerdas que suben la barra: si los codos no lideran, no es un remo al mentón.",
+      "Comprueba que la barra sube en línea recta y sin sacudidas desde los muslos hasta el mentón.",
+      "Cuando el agarre falle antes que el trapecio, es momento de bajar carga o de usar correas."
+    ],
+    "tipsEn": [
+      "Stand your feet slightly in front of the bar so it rises close to your body without dragging you.",
+      "Imagine your elbows are the ropes pulling the bar up: if the elbows do not lead, it is not an upright row.",
+      "Check that the bar travels in a straight line without jerking from thighs to chin.",
+      "When your grip fails before your traps, it is time to lighten the load or add straps."
+    ],
+    "variationsEs": [
+      "Remo al mentón con barra libre: añade equilibrio y control, más exigente que la guía.",
+      "Remo al mentón en polea baja con mango: tensión constante y menos estrés en la muñeca.",
+      "Remo al mentón con mancuernas: recorrido libre y más trabajo de estabilización.",
+      "Remo al mentón con banda elástica: opción para casa con resistencia creciente al subir."
+    ],
+    "variationsEn": [
+      "Free-weight upright row: adds balance and control, harder than the guided version.",
+      "Low cable upright row with a handle: constant tension and less stress on the wrist.",
+      "Dumbbell upright row: a free path with more stabilisation work.",
+      "Resistance band upright row: a home option with resistance that grows as you pull."
+    ]
+  }
+]

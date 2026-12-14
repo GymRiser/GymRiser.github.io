@@ -1,0 +1,1029 @@
+[
+  {
+    "id": "zancadas-laterales",
+    "equipmentEs": "Sin material; mancuernas opcionales",
+    "equipmentEn": "No equipment needed; optional dumbbells",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Empieza de pie con los pies juntos y el peso bien repartido: el regreso al centro sale de esa base.",
+      "Da un paso largo hacia el lado flexionando esa rodilla, con el pie plano y la puntera ligeramente hacia fuera.",
+      "Empuja la cadera hacia atrás manteniendo la pierna contraria recta: el aductor de esa pierna se estira mientras la otra trabaja.",
+      "Mantén el pecho alto y el tronco inclinado solo lo justo para que la rodilla siga la línea del pie.",
+      "Inhala al bajar hacia el lado y exhala al empujar el suelo para volver al centro con las piernas juntas.",
+      "Baja en dos o tres segundos y sube en uno, sin saltar al cambiar de lado: el control manda más que la prisa."
+    ],
+    "techniqueEn": [
+      "Start standing with your feet together and your weight evenly spread: the return to centre comes from that base.",
+      "Take a long step to the side bending that knee, with the foot flat and the toes angled slightly out.",
+      "Push your hips back while the other leg stays straight: the adductor of that leg stretches while the first one works.",
+      "Keep your chest tall and the trunk leaned only as much as needed for the knee to follow the line of the foot.",
+      "Inhale as you step out and exhale as you drive the floor away to return to centre with your legs together.",
+      "Take two or three seconds down and one up, with no hop when you switch sides: control beats speed every time."
+    ],
+    "mistakesEs": [
+      "Dejar que la rodilla del lado doblado se vaya hacia dentro: pierdes el cuádriceps y castigas la articulación en cada paso.",
+      "Redondear la espalda buscando el suelo con la cabeza: el tronco debe quedarse alto, no curvarse hacia delante.",
+      "Despegar el pie de la pierna recta o flexionarla: el aductor deja de estirarse y el paso pierde su función.",
+      "Volver al centro con un rebote desde el pie contrario: el impulso se lleva el trabajo de la pierna que empuja."
+    ],
+    "mistakesEn": [
+      "Letting the bent knee drift inward: you lose the quad and hammer the joint on every step.",
+      "Rounding the back to reach the floor with your head: the trunk must stay tall instead of folding forward.",
+      "Lifting the straight leg off the floor or bending it: the adductor stops stretching and the step loses its purpose.",
+      "Returning to centre with a bounce off the other foot: momentum carries away the work of the driving leg."
+    ],
+    "risksEs": [
+      "Rodilla que colapsa hacia dentro al aterrizar: estrés repetido del ligamento de esa rodilla que molesta al día siguiente.",
+      "Paso corto con la espalda redondeada: tensión en la zona lumbar por cargar el tronco curvado en cada repetición.",
+      "Pierna contraria floja y semicurva: el aductor apenas recibe el estiramiento y el ejercicio se reduce a una zancada común."
+    ],
+    "risksEn": [
+      "A knee collapsing inward on landing: repeated stress on that knee's ligament that complains the next day.",
+      "A short step with a rounded back: lower-back tension from carrying a bent trunk on every rep.",
+      "A floppy semi-bent other leg: the adductor barely stretches and the exercise reduces to an ordinary lunge."
+    ],
+    "beginnerEs": [
+      "Empezar con pasos enormes que no puedes controlar: mejor un paso limpio con la rodilla bien alineada que un rango imposible.",
+      "Mirar al suelo y encoger el cuello: la cabeza neutra ayuda a mantener el pecho alto durante todo el descenso.",
+      "Cambiar de lado a saltitos: cada repetición debe empezar y terminar con los pies juntos y el peso controlado."
+    ],
+    "beginnerEn": [
+      "Taking huge steps you cannot control: one clean step with the knee aligned beats an impossible range every time.",
+      "Staring at the floor and shrugging the neck: a neutral head helps keep the chest tall through the whole descent.",
+      "Switching sides with little hops: every rep should start and finish with your feet together and your weight controlled."
+    ],
+    "tipsEs": [
+      "Siente el aductor de la pierna recta estirarse justo antes de volver: ahí termina el recorrido útil del ejercicio.",
+      "Empuja el suelo con el talón de la pierna doblada para subir: el glúteo entra en la fase de regreso.",
+      "Termina cada repetición con las piernas juntas y el peso centrado: el desequilibrio al llegar arriba señala un paso demasiado largo.",
+      "Graba una serie de frente: ambos lados deben llegar a la misma profundidad con el mismo ritmo de descenso."
+    ],
+    "tipsEn": [
+      "Feel the adductor of the straight leg stretch just before you come back: that is where the useful range ends.",
+      "Drive the floor with the heel of the bent leg to rise: the glute joins in on the return.",
+      "Finish every rep with your legs together and your weight centred: wobbling at the top means the step was too long.",
+      "Film one set from the front: both sides should reach the same depth at the same lowering tempo."
+    ],
+    "variationsEs": [
+      "Zancadas laterales con mancuernas: añaden carga en las manos y exigen más estabilidad del tronco al volver al centro.",
+      "Zancada lateral con pie fijo (cosac squat): deslizas el pie lateral sin pisar hacia delante y acentúas el aductor.",
+      "Sentadilla sumo: patrón de piernas abierto que trabaja aductores y glúteos con carga repartida en ambos lados.",
+      "Zancadas caminando hacia delante: recorrido alternativo para quien domina la lateral y busca volumen en cuádriceps."
+    ],
+    "variationsEn": [
+      "Lateral lunges with dumbbells: they add hand load and demand more trunk stability on the way back.",
+      "Side lunge with a fixed foot (cosac squat): you slide the foot sideways instead of stepping forward and hit the adductor harder.",
+      "Sumo squat: an open-leg pattern that trains adductors and glutes with the load shared by both sides.",
+      "Walking forward lunges: an alternative range for anyone who owns the lateral version and wants quad volume."
+    ]
+  },
+  {
+    "id": "abduccion-cadera-maquina",
+    "equipmentEs": "Máquina de abducción de cadera",
+    "equipmentEn": "Hip abduction machine",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Siéntate con la espalda pegada al respaldo y la cadera bien al fondo, alineada con el eje de la máquina.",
+      "Apoya las piernas con las rodillas contra las almohadillas y los pies en los apoyos, con caderas y rodillas a la misma altura.",
+      "Empuja las piernas hacia fuera sin inclinar el torso ni agarrarte con fuerza: solo la cadera mueve la carga.",
+      "Lleva hasta donde las caderas sigan apoyadas: si el cuerpo se desplaza hacia un lado, el recorrido ya es demasiado.",
+      "Exhala al abrir e inhala al volver, manteniendo tensión en todo el rango: el peso no debe descansar abajo.",
+      "Tarda dos o tres segundos en abrir, aguanta un instante y vuelve en dos: el ritmo lento es el que siente el glúteo medio."
+    ],
+    "techniqueEn": [
+      "Sit with your back against the pad and your hips all the way back, aligned with the machine's axis.",
+      "Rest your legs with the knees against the pads and the feet on the supports, hips and knees at the same height.",
+      "Push your legs outward without leaning the torso or grabbing hard: only the hips should move the load.",
+      "Open only as far as your hips stay seated; if your body shifts sideways, the range is already too long.",
+      "Exhale as you open and inhale as you come back, keeping tension through the whole range: the weight must not rest at the bottom.",
+      "Take two or three seconds to open, hold an instant and return in two: the slow tempo is what hits the gluteus medius."
+    ],
+    "mistakesEs": [
+      "Inclinar el torso hacia delante o usar las manos para empujar: el cuerpo gira y la abducción pierde el glúteo medio.",
+      "Subir el peso y dejar caer las piernas al volver: el rebote abajo descarga la tensión justo donde el músculo debe frenar.",
+      "Abrir demasiado y separar la cadera del asiento: la pelvis sale de sitio y el trabajo se va a la lumbar.",
+      "Encoger los hombros empujando el respaldo con la espalda: el esfuerzo se va al tren superior y las piernas solo acompañan."
+    ],
+    "mistakesEn": [
+      "Leaning forward or pushing with your hands: the body rotates and the abduction loses the gluteus medius.",
+      "Loading up and letting the legs fall back: the bounce at the bottom drops the tension where the muscle should be braking.",
+      "Opening too far and peeling the hips off the seat: the pelvis shifts and the work moves to the lumbar.",
+      "Shrugging while you shove the backrest: the effort moves to the upper body and the legs merely tag along."
+    ],
+    "risksEs": [
+      "Carga alta con rebote y torso inclinado: sobrecarga de la zona lumbar por compensar con el tronco el peso de las piernas.",
+      "Apertura forzada con la cadera desplazada: molestia en la articulación de la cadera por repetir el rango fuera de su eje.",
+      "Repetir sin tensión al cerrar: el glúteo medio apenas trabaja en la fase excéntrica y el ejercicio pierde su aislamiento."
+    ],
+    "risksEn": [
+      "Heavy load with a bounce and a leaning trunk: lower-back overload from compensating with the torso for the leg weight.",
+      "A forced opening with the hip shifted: hip joint discomfort from repeating a range outside its own axis.",
+      "Reps with no tension on the way in: the gluteus medius barely works the eccentric and the exercise loses its isolation."
+    ],
+    "beginnerEs": [
+      "Elegir un peso que solo puedas abrir con impulso: empieza con uno que controles en las dos fases del movimiento.",
+      "Olvidar ajustar el asiento: si las rodillas quedan por encima de las caderas, la máquina no trabaja el ángulo correcto.",
+      "Cerrar del todo y descansar cada repetición: mantén una ligera tensión abajo para que el glúteo no se desconecte."
+    ],
+    "beginnerEn": [
+      "Choosing a weight you can only swing open: start with one you control in both phases of the movement.",
+      "Forgetting to adjust the seat: with the knees above the hips the machine never works at the right angle.",
+      "Closing fully and resting on every rep: keep slight tension at the bottom so the glute never switches off."
+    ],
+    "tipsEs": [
+      "Aprieta el glúteo medio un instante en el punto más abierto: ahí la máquina deja de hacer el trabajo por ti.",
+      "Siente el costado de la cadera tirar al abrir: si notas la lumbar, has subido el peso o abierto de más.",
+      "Deja los pies relajados y manda con las rodillas: empujar desde los dedos del pie roba trabajo al glúteo.",
+      "Mantén el abdomen tenso durante toda la serie: el tronco quieto garantiza que la abducción la hace la cadera."
+    ],
+    "tipsEn": [
+      "Squeeze the gluteus medius for a moment at the widest point: that is where the machine stops doing the work.",
+      "Feel the side of the hip pull as you open: if you feel the lumbar, you loaded up or opened too far.",
+      "Keep your feet relaxed and lead with the knees: pushing from the toes steals work from the glute.",
+      "Hold your abs tight through the set: a still trunk guarantees that the hips are what perform the abduction."
+    ],
+    "variationsEs": [
+      "Abducción de cadera con banda elástica de pie: patrón similar sin máquina y con resistencia creciente al abrir.",
+      "Abducción en polea baja con tobillera: tensión constante y posibilidad de trabajar una pierna por separado.",
+      "Abducción en suelo tumbado de lado (clam): regresión ligera para aprender a mover la cadera sin máquina.",
+      "Sentadilla sumo o zancadas laterales: ejercicios compuestos que trabajan el glúteo medio junto a aductores y cuádriceps."
+    ],
+    "variationsEn": [
+      "Standing hip abduction with a band: a similar pattern without a machine and rising resistance as you open.",
+      "Low pulley abduction with an ankle strap: constant tension and the option to work one leg at a time.",
+      "Side-lying abduction on the floor (clam): a light regression for learning to move the hips without a machine.",
+      "Sumo squat or lateral lunges: compound lifts that work the gluteus medius alongside adductors and quads."
+    ]
+  },
+  {
+    "id": "extension-cadera-gluteos",
+    "equipmentEs": "Banco o máquina de extensión de cadera",
+    "equipmentEn": "Hip extension bench or machine",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Apoya el torso sobre el banco o la máquina con el abdomen hacia abajo y las caderas justo en el borde de apoyo.",
+      "Sujeta los asas o el borde con las manos para estabilizar el tronco sin tirar con los brazos.",
+      "Eleva una pierna extendida hacia atrás contrayendo el glúteo, sin flexionar la rodilla ni perder tensión en el muslo.",
+      "Detén el recorrido antes de que la zona lumbar se arquee: la extensión útil la marca la cadera, no la espalda baja.",
+      "Inhala al bajar la pierna y exhala al elevarla, sin contener el aire durante la serie completa.",
+      "Tarda dos segundos en subir, aguanta un instante apretando y baja en tres sin dejar caer la pierna."
+    ],
+    "techniqueEn": [
+      "Rest your torso on the bench or machine face down, with the hips right at the edge of the support.",
+      "Hold the handles or the edge with your hands to steady the trunk without pulling with the arms.",
+      "Raise one straight leg behind you squeezing the glute, without bending the knee or losing tension in the thigh.",
+      "Stop before your lower back arches: the useful range is set by the hips, not by the lumbar spine.",
+      "Inhale as you lower the leg and exhale as you raise it, without holding your breath through the set.",
+      "Take two seconds up, hold an instant squeezing and three seconds down without letting the leg drop."
+    ],
+    "mistakesEs": [
+      "Arquear la lumbar para subir la pierna más alto: el glúteo deja de trabajar y la espalda asume el recorrido.",
+      "Flexionar la rodilla al elevar: el isquiotibial acorta el brazo de palanca y el glúteo pierde la extensión de cadera.",
+      "Bajar la pierna de golpe entre repeticiones: pierdes la fase excéntrica, que es donde más trabaja el glúteo.",
+      "Girar la cadera para que la pierna suba más: el tronco se descompensa y un lado trabaja más que el otro."
+    ],
+    "mistakesEn": [
+      "Arching the lumbar to lift the leg higher: the glute stops working and the back takes over the range.",
+      "Bending the knee as you raise: the hamstring shortens the lever and the glute loses the hip extension.",
+      "Dropping the leg fast between reps: you give away the eccentric, which is where the glute works most.",
+      "Twisting the hip so the leg travels higher: the trunk compensates and one side works harder than the other."
+    ],
+    "risksEs": [
+      "Elevación forzada con la lumbar arqueada: tensión repetida en la zona baja que acaba irritada tras la serie.",
+      "Cadera girada en cada repetición: sobrecarga desigual de la articulación y desequilibrio entre ambos lados.",
+      "Recorrido corto sin contracción: el glúteo apenas recibe estímulo y el ejercicio se queda en mover la pierna."
+    ],
+    "risksEn": [
+      "Forced raises with an arched lower back: repeated strain in the lower back that leaves it irritated after the set.",
+      "A hip that rotates on every rep: uneven overload of the joint and an imbalance between both sides.",
+      "A short range with no squeeze: the glute gets almost no stimulus and the exercise becomes moving the leg."
+    ],
+    "beginnerEs": [
+      "Buscar subir la pierna lo más alto posible desde el primer día: el rango útil termina donde la espalda empieza a arquearse.",
+      "Usar demasiado peso en la máquina: con carga alta el glúteo se rinde antes que la lumbar, que es quien aguanta.",
+      "Olvidar apretar en la posición superior: sin esa pausa la contracción del glúteo es casi simbólica."
+    ],
+    "beginnerEn": [
+      "Chasing maximum leg height from day one: the useful range ends where the back starts to arch.",
+      "Using too much machine weight: with a heavy load the glute gives out before the lower back, which is what holds on.",
+      "Forgetting to squeeze at the top: without that pause the glute contraction is barely there at all."
+    ],
+    "tipsEs": [
+      "Imagina que empujas el techo con el talón: la fuerza sale del glúteo si la pierna llega extendida.",
+      "Siente el glúteo duro un instante arriba: si solo notas la espalda, reduce el rango y la carga.",
+      "Mantén el abdomen recogido durante la serie: el core evita que la cadera se escape hacia delante.",
+      "Trabaja ambas piernas con el mismo ritmo: cuenta las repeticiones para que ningún lado reciba más volumen."
+    ],
+    "tipsEn": [
+      "Think of pushing the ceiling with your heel: the force comes from the glute if the leg arrives straight.",
+      "Feel the glute go hard for a moment at the top: if you only feel the back, cut the range and the load.",
+      "Keep your abs drawn in through the set: the core stops the hips from sliding forward.",
+      "Work both legs at the same tempo: count your reps so neither side gets more volume."
+    ],
+    "variationsEs": [
+      "Extensión de cadera en polea baja con tobillera: la misma acción con tensión constante y carga ajustable.",
+      "Extensión de cadera con banda elástica anclada: alternativa ligera para entrenar en casa sin máquina.",
+      "Hip thrust en máquina: progresión con carga que exige la extensión completa de la cadera.",
+      "Puente de glúteo en suelo: versión más fácil que trabaja la extensión de cadera con el cuerpo apoyado."
+    ],
+    "variationsEn": [
+      "Low cable hip extension with an ankle strap: the same action with constant tension and adjustable load.",
+      "Hip extension with an anchored resistance band: a light alternative for training at home without a machine.",
+      "Machine hip thrust: a loaded progression that demands full hip extension.",
+      "Glute bridge on the floor: an easier version that trains hip extension while fully supported."
+    ]
+  },
+  {
+    "id": "extensiones-gluteos-polea",
+    "equipmentEs": "Polea baja y tobillera",
+    "equipmentEn": "Low pulley and ankle strap",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Fija la tobillera en el eje bajo de la polea y apóyate con las manos en el soporte, con el tronco casi paralelo al suelo.",
+      "Mantén la pierna de apoyo ligeramente flexionada y el abdomen tenso para que la pelvis no gire durante la patada.",
+      "Lleva la pierna atrás extendiendo la cadera sin arquear la lumbar: el recorrido lo marca el glúteo, no la espalda.",
+      "Flexiona un poco la rodilla de la pierna que trabaja para que el isquiotibial no domine el movimiento.",
+      "Exhala al patear hacia atrás e inhala al volver, controlando la polea en las dos fases sin soltar la carga.",
+      "Tarda dos segundos en extender, aguanta apretando el glúteo y vuelve en tres hasta la posición inicial."
+    ],
+    "techniqueEn": [
+      "Clip the ankle strap to the low pulley and brace both hands on the support with your trunk nearly parallel to the floor.",
+      "Keep the supporting leg slightly bent and your abs tight so the pelvis cannot rotate during the kick.",
+      "Drive the leg back extending the hip without arching the lumbar: the glute sets the range, not the back.",
+      "Keep a slight bend in the working knee so the hamstring does not take over the movement.",
+      "Exhale as you kick back and inhale as you return, controlling the cable in both directions without letting it snap.",
+      "Take two seconds to extend, hold the squeeze and come back in three to the starting position."
+    ],
+    "mistakesEs": [
+      "Arquear la espalda para subir la pierna más alto: el glúteo deja de extender y la lumbar asume el trabajo.",
+      "Girar la pelvis abriendo la cadera hacia el techo: la patada se convierte en rotación y pierde el glúteo.",
+      "Dar rebotes con la carga pesada: el impulso de la polea se lleva la contracción y castiga el hombro de apoyo.",
+      "Volver a la posición inicial soltando la polea: la fase de retorno es donde el glúteo debe frenar el peso."
+    ],
+    "mistakesEn": [
+      "Arching the back to lift the leg higher: the glute stops extending and the lumbar takes the work.",
+      "Opening the hip and rotating the pelvis toward the ceiling: the kick turns into a rotation and loses the glute.",
+      "Kicking with a heavy weight and momentum: the cable's inertia carries away the contraction and strains the supporting shoulder.",
+      "Letting the cable yank you back to the start: the return phase is where the glute should be braking the load."
+    ],
+    "risksEs": [
+      "Patada con la lumbar arqueada en cada repetición: tensión acumulada en la zona baja que molesta al final de la serie.",
+      "Carga alta que arrastra el tronco: sobrecarga del hombro y la muñeca de apoyo por frenar el cuerpo inclinado.",
+      "Retorno rápido sin control: el glúteo apenas trabaja la fase excéntrica y el ejercicio se reduce a patear."
+    ],
+    "risksEn": [
+      "A kick performed with an arched lower back on every rep: strain building in the lumbar area by the end of the set.",
+      "Heavy load that drags the trunk around: overload of the supporting shoulder and wrist having to hold your body still.",
+      "A fast uncontrolled return: the glute barely works the eccentric and the exercise reduces to kicking."
+    ],
+    "beginnerEs": [
+      "Empezar con un peso que solo puedas patear con impulso: mejor uno ligero que controles en ida y vuelta.",
+      "Olvidar estabilizar el abdomen: sin el core tenso la cadera gira y el glúteo pierde la línea de trabajo.",
+      "Buscar la extensión máxima desde el primer día: el recorrido útil termina antes de que la espalda se curve."
+    ],
+    "beginnerEn": [
+      "Starting with a weight you can only kick by swinging: a light load you control both ways beats a heavy one.",
+      "Forgetting to stabilise the abs: without a tight core the hip rotates and the glute loses its line of work.",
+      "Going for maximum extension on day one: the useful range ends before the back starts to curve."
+    ],
+    "tipsEs": [
+      "Siente el glúteo apretarse en el punto más atrás: si notas la lumbar, reduce el rango antes de subir peso.",
+      "Mantén la mirada hacia abajo y el cuello neutro: inclinar la cabeza arrastra el tronco y descompensa la cadera.",
+      "Apoya el pie de la pierna firme en el suelo: esa base evita que el cuerpo gire con la polea.",
+      "Graba la serie desde el lateral: la pierna debe recorrer el mismo arco en todas las repeticiones."
+    ],
+    "tipsEn": [
+      "Feel the glute squeeze at the farthest point: if you feel the lumbar, cut the range before adding weight.",
+      "Keep your gaze down and your neck neutral: lifting the head drags the trunk out of line.",
+      "Plant the supporting foot firmly: that base stops your body rotating with the cable.",
+      "Film one set from the side: the leg should trace the same arc on every single rep."
+    ],
+    "variationsEs": [
+      "Extensión de cadera en máquina con apoyo de torso: guía estable para cargar sin estabilizar con la espalda.",
+      "Patada de glúteo con banda elástica anclada: alternativa para casa con resistencia creciente al patear.",
+      "Extensión de cadera a una pierna en suelo boca abajo: regresión ligera que aprende a apretar sin polea.",
+      "Hip thrust en máquina: progresión con carga alta que exige la extensión completa de la cadera."
+    ],
+    "variationsEn": [
+      "Hip extension machine with a chest pad: a guided version that lets you load without stabilising with your back.",
+      "Glute kickback with an anchored resistance band: a home alternative with growing resistance as you kick.",
+      "Prone hip extension on the floor: a light regression that teaches the squeeze without a cable.",
+      "Machine hip thrust: a heavy progression that demands full hip extension."
+    ]
+  },
+  {
+    "id": "femoral-maquina-pie",
+    "equipmentEs": "Máquina de femoral de pie",
+    "equipmentEn": "Standing leg curl machine",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Apoya el muslo contra la almohadilla de la pierna que trabaja y coloca el eje de la máquina justo por encima de la rodilla.",
+      "Mantén el torso inclinado ligeramente hacia delante con el abdomen tenso, para que la cadera no se mueva al flexionar.",
+      "Flexiona la rodilla llevando el talón hacia el glúteo sin despegar el muslo del apoyo en ningún momento.",
+      "Inhala al bajar y exhala al subir, sin contener el aire: la presión constante mantiene el tronco quieto.",
+      "Tarda un segundo en subir, aguanta un instante con el talón cerca del glúteo y baja en tres segundos.",
+      "La pierna de apoyo se queda ligeramente flexionada y el pie firme para que la pelvis no gire."
+    ],
+    "techniqueEn": [
+      "Rest your thigh on the machine pad and set the pivot right above the knee of the working leg.",
+      "Lean your torso slightly forward with your abs tight so the hips cannot move as you curl.",
+      "Curl the heel towards the glute without ever lifting the thigh off the support.",
+      "Inhale as you lower and exhale as you curl, without holding your breath: steady pressure keeps the trunk still.",
+      "Take one second up, hold an instant with the heel close to the glute and three seconds down.",
+      "Keep the supporting leg slightly bent and its foot planted so the pelvis cannot twist."
+    ],
+    "mistakesEs": [
+      "Balancear el torso o empujar con el pecho contra el respaldo para completar la serie: el impulso se lleva el femoral.",
+      "Despegar el muslo del apoyo al subir: la rodilla pierde su eje y el isquiotibial deja de recibir carga.",
+      "Dejar caer el peso al bajar: la fase excéntrica es la que más trabaja y tú la estás regalando.",
+      "Flexionar la cadera en exceso al subir: el femoral se acorta en origen y su recorrido útil se reduce."
+    ],
+    "mistakesEn": [
+      "Swinging the torso or driving it into the pad to finish the set: momentum takes the work away from the hamstring.",
+      "Letting the thigh leave the pad as you curl: the knee loses its axis and the hamstring stops receiving the load.",
+      "Dropping the weight on the way down: you are giving away the eccentric, where the hamstring works hardest.",
+      "Flexing the hip too much at the top: the hamstring shortens at the origin and its useful range shrinks."
+    ],
+    "risksEs": [
+      "Cargas altas con tirón brusco: sobrecarga de los tendones detrás de la rodilla por el arranque violento del peso.",
+      "Muslo desprendido y rodilla fuera del eje: tensión desigual en la articulación de la rodilla en cada repetición.",
+      "Recorrido corto sin control: el isquiotibial apenas trabaja y el ejercicio se queda en mover el disco."
+    ],
+    "risksEn": [
+      "Heavy loads with a jerking start: overload of the tendons behind the knee from the violent first pull.",
+      "Thigh off the pad and knee off the axis: uneven stress in the knee joint on every rep.",
+      "A short uncontrolled range: the hamstring barely works and the exercise reduces to moving the stack."
+    ],
+    "beginnerEs": [
+      "Empezar con un peso que solo suba a medias: el rango completo importa más que el número en la pila.",
+      "Ajustar mal la almohadilla: si queda sobre el talón en vez del tobillo, la pierna se desliza y pierdes el eje.",
+      "Mirar hacia arriba o girar la cabeza al flexionar: el cuello se tensa y arrastra el tronco fuera de posición."
+    ],
+    "beginnerEn": [
+      "Starting with a weight that only travels halfway: full range matters more than the number on the stack.",
+      "Setting the roller pad in the wrong place: if it sits on the heel instead of the ankle, the leg slips and the axis is lost.",
+      "Looking up or turning the head as you curl: the neck tenses and pulls the trunk out of position."
+    ],
+    "tipsEs": [
+      "Siente el isquiotibial acortarse detrás del muslo: si el esfuerzo se va al gemelo, la almohadilla está mal colocada.",
+      "Imagina que arrastras el talón por el suelo al subir: el femoral manda y la rodilla sigue un arco limpio.",
+      "Termina la serie con el femoral ardiendo y la técnica intacta: dos repeticiones en reserva evitan el rebote.",
+      "Compara ambos lados con el mismo peso: si uno falla antes, trabaja el débil primero en la serie."
+    ],
+    "tipsEn": [
+      "Feel the hamstring shorten behind the thigh: effort in the calf means the pad is in the wrong spot.",
+      "Think of dragging your heel up the floor: the hamstring leads and the knee traces a clean arc.",
+      "Finish the set with the hamstring burning and the technique intact: two reps in reserve keep the bounce away.",
+      "Compare both sides with the same weight: if one fails first, train the weaker leg earlier in the set."
+    ],
+    "variationsEs": [
+      "Femoral en máquina sentado: el estiramiento del isquiotibial es mayor porque la cadera queda flexionada.",
+      "Flexión femoral acostado con mancuerna: alternativa unilateral que corrige desbalances sin máquina.",
+      "Nórdico de femoral: progresión con peso corporal y fase excéntrica muy exigente; avanza con cuidado.",
+      "Flexión femoral en polea baja de pie: misma acción con tensión constante y carga regulable."
+    ],
+    "variationsEn": [
+      "Seated leg curl: a bigger hamstring stretch because the hips stay flexed.",
+      "Dumbbell lying leg curl: a unilateral alternative that evens out imbalances without a machine.",
+      "Nordic leg curl: a bodyweight progression with a very demanding eccentric; build into it gradually.",
+      "Standing low cable leg curl: the same action with constant tension and adjustable load."
+    ]
+  },
+  {
+    "id": "femoral-maquina-sentado",
+    "equipmentEs": "Máquina de femoral sentado",
+    "equipmentEn": "Seated leg curl machine",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Ajusta el respaldo hasta alinear la rodilla con el eje de la máquina: la almohadilla superior presiona por encima de la rodilla.",
+      "Apoya la espalda completa en el respaldo y los pies bajo la almohadilla, con los tobillos enganchados por debajo.",
+      "Flexiona las rodillas llevando los talones hacia los glúteos sin despegar los muslos del asiento en ningún momento.",
+      "Exhala al flexionar e inhala al extender, manteniendo tensión en los femorales también en la vuelta.",
+      "Tarda un segundo en cerrar, aguanta un instante y tres en abrir hasta la extensión completa.",
+      "Mantén el abdomen recogido contra el respaldo: si la cadera se levanta, el femoral pierde el estiramiento inicial."
+    ],
+    "techniqueEn": [
+      "Set the backrest until the knee lines up with the machine's axis: the top pad presses just above the knee.",
+      "Rest your whole back against the pad and your feet under the roller, with the ankles hooked in.",
+      "Curl your knees towards the glutes without lifting your thighs off the seat at any point.",
+      "Exhale as you curl and inhale as you extend, keeping tension in the hamstrings on the way back too.",
+      "Take one second to close, hold an instant and three to open to full extension.",
+      "Keep your abs pressed into the backrest: if the hips rise, the hamstring loses its initial stretch."
+    ],
+    "mistakesEs": [
+      "Despegar los muslos del asiento al flexionar: la cadera sube, el femoral se acorta y pierdes rango.",
+      "Llevar los talones por encima de los glúteos con rebote: el impulso arranca el disco y castiga los tendones.",
+      "Abrir las rodillas hacia fuera al cerrar: la pierna sale del eje y la carga se reparte en el mal sitio.",
+      "Devolver la carga de golpe al final: el isquiotibial debería frenar el peso, no soltarlo."
+    ],
+    "mistakesEn": [
+      "Lifting your thighs off the seat as you curl: the hips come up, the hamstring shortens and you lose range.",
+      "Pulling the heels past the glutes with a bounce: momentum rips the stack off and strains the tendons.",
+      "Letting the knees drift outward as you close: the leg leaves its axis and the load lands in the wrong place.",
+      "Letting the weight slam back at the end: the hamstring should brake the load, not release it."
+    ],
+    "risksEs": [
+      "Tirones bruscos con carga alta: sobrecarga de los tendones tras la rodilla por arrancar el peso desde cero.",
+      "Rodillas abiertas o fuera del eje: tensión desigual en la articulación que aparece como molestia al final de la serie.",
+      "Vuelta sin control: el femoral apenas trabaja la fase excéntrica y el estiramiento que buscas no llega."
+    ],
+    "risksEn": [
+      "Jerking pulls with a heavy load: overload of the tendons behind the knee from starting the weight from a dead stop.",
+      "Knees open or off the axis: uneven joint stress that shows up as discomfort by the end of the set.",
+      "An uncontrolled return: the hamstring barely works the eccentric and the stretch you are after never arrives."
+    ],
+    "beginnerEs": [
+      "Ajustar mal el respaldo: si la rodilla queda delante del eje, el recorrido arranca torcido desde la primera repetición.",
+      "Subir el peso a medias: mejor un rango completo con discos de menos que un cierre corto y rebentado.",
+      "Relajar el abdomen y dejar que la espalda se despegue: pierdes el punto de apoyo que sostiene el femoral."
+    ],
+    "beginnerEn": [
+      "Setting the backrest wrong: with the knee ahead of the axis, the range starts crooked on the very first rep.",
+      "Half-curling with extra weight: a full range with fewer plates beats a short, bounced-out set any day.",
+      "Relaxing the abs and letting the back peel off: you lose the anchor that supports the hamstring."
+    ],
+    "tipsEs": [
+      "Siente el femoral estirarse al abrir del todo: ese tirón detrás del muslo marca que la máquina está bien ajustada.",
+      "Piensa en arrastrar los talones hacia ti en lugar de empujar la almohadilla: el esfuerzo se queda en la pierna.",
+      "Deja un segundo de pausa con las rodillas a 90°: elimina el rebote y obliga a arrancar sin impulso.",
+      "Graba una serie frontal: ambas rodillas deben subir a la misma altura y al mismo ritmo."
+    ],
+    "tipsEn": [
+      "Feel the hamstring pull as you open fully: that tug behind the thigh tells you the machine is set right.",
+      "Think of dragging your heels towards you instead of pushing the pad: the effort stays in the leg.",
+      "Leave a one-second pause with the knees at 90°: it kills the bounce and forces a clean start.",
+      "Film one set from the front: both knees should rise to the same height at the same tempo."
+    ],
+    "variationsEs": [
+      "Femoral de pie a una pierna: trabaja cada lado por separado con la cadera extendida.",
+      "Flexión femoral acostado con mancuerna: alternativa unilateral en banco plano para corregir desbalances.",
+      "Nórdico de femoral: progresión con peso corporal que exige mucha fuerza excéntrica; avanza con cuidado.",
+      "Flexión femoral en polea baja: misma acción con carga constante y ajuste fino de peso."
+    ],
+    "variationsEn": [
+      "Standing single-leg curl: works each side separately with the hip extended.",
+      "Dumbbell lying leg curl: a unilateral alternative on a flat bench for evening out imbalances.",
+      "Nordic leg curl: a bodyweight progression that demands serious eccentric strength; ease into it.",
+      "Low cable leg curl: the same movement with constant tension and adjustable load."
+    ]
+  },
+  {
+    "id": "flexion-femoral-mancuerna",
+    "equipmentEs": "Mancuerna; banco plano o suelo",
+    "equipmentEn": "A dumbbell; flat bench or floor",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Tumbado boca abajo con la mancuerna sujeta entre los pies, apoyados sobre el banco o el suelo.",
+      "Aprieta el talón contra la otra pierna para que el peso no se escape durante la serie.",
+      "Flexiona la rodilla llevando la mancuerna hacia el glúteo sin despegar los muslos ni las caderas del apoyo.",
+      "Exhala al flexionar e inhala al bajar, con el abdomen recogido para que la lumbar no se arquee.",
+      "Tarda un segundo en subir, aguanta un instante y tres en bajar hasta casi tocar el suelo.",
+      "Mantén la pierna de apoyo extendida y quieta: solo se mueve la rodilla que flexiona el peso."
+    ],
+    "techniqueEn": [
+      "Lie face down with the dumbbell clamped between your feet, resting on the bench or the floor.",
+      "Squeeze the heel against the other leg so the weight cannot slip during the set.",
+      "Curl the knee bringing the dumbbell towards the glute without lifting the thighs or hips off the support.",
+      "Exhale as you curl and inhale as you lower, with your abs drawn in so the lumbar stays flat.",
+      "Take one second up, hold an instant and three down until the weight nearly touches the floor.",
+      "Keep the supporting leg straight and still: only the curling knee moves the load."
+    ],
+    "mistakesEs": [
+      "Despegar los muslos del banco al cerrar: la cadera se adelanta y el femoral pierde recorrido.",
+      "Subir la pierna con impulso desde las caderas: el rebote se lleva el trabajo del isquiotibial.",
+      "Soltar el peso o dejarlo caer al bajar de golpe: pierdes la fase excéntrica y el control del material.",
+      "Arquear la zona lumbar buscando subir más: la espalda asume el recorrido que debería hacer el femoral."
+    ],
+    "mistakesEn": [
+      "Lifting your thighs off the bench as you curl: the hips slide forward and the hamstring loses range.",
+      "Swinging the leg up from the hips: the bounce carries away the hamstring's work.",
+      "Dropping the weight fast on the way down: you lose the eccentric and control of the dumbbell.",
+      "Arching the lumbar to curl higher: the back takes over the range the hamstring should own."
+    ],
+    "risksEs": [
+      "Caderas que se despegan con una mancuerna pesada: tensión en la zona lumbar por compensar el curl con la espalda.",
+      "Mancuerna que pierde el agarre y cae: golpe en el pie o el tobillo al soltarla sin control.",
+      "Cierre brusco con rebote tras la rodilla: molestia en los tendones detrás de la rodilla por el tirón inicial."
+    ],
+    "risksEn": [
+      "Hips that peel off with a heavy dumbbell: lower-back tension from compensating for the curl with your back.",
+      "A dumbbell that loses its grip and falls: a knock on the foot or ankle when it slips.",
+      "A jerky bounced curl behind the knee: discomfort in the tendons behind the knee from the violent start."
+    ],
+    "beginnerEs": [
+      "Empezar con una mancuerna que no sujetas bien entre los pies: mejor una ligera que controles en toda la serie.",
+      "Subir a media curva por miedo a soltarla: el recorrido completo es lo que trabaja el femoral.",
+      "Levantar las caderas al flexionar: presiona el abdomen contra el banco para mantenerlas pegadas durante la serie."
+    ],
+    "beginnerEn": [
+      "Starting with a dumbbell you cannot clamp properly: a lighter one you control for the whole set is better.",
+      "Curling halfway for fear of dropping it: the full range is what trains the hamstring.",
+      "Lifting the hips as you curl: press your hips into the bench to keep them down through the set."
+    ],
+    "tipsEs": [
+      "Siente el femoral acortarse detrás del muslo: si el esfuerzo se va a la lumbar, has subido las caderas.",
+      "Imagina que arrastras el talón hacia el glúteo: la rodilla dibuja un arco limpio sin girar.",
+      "Deja un segundo de pausa arriba: elimina el rebote y obliga al femoral a arrancar sin impulso.",
+      "Graba una serie desde el lateral: los muslos deben quedarse pegados al banco en todo el recorrido."
+    ],
+    "tipsEn": [
+      "Feel the hamstring shorten behind the thigh: effort in the lumbar means your hips came up.",
+      "Think of dragging the heel to the glute: the knee traces a clean arc without twisting.",
+      "Leave a one-second pause at the top: it kills the bounce and forces a dead-stop curl.",
+      "Film one set from the side: your thighs should stay glued to the bench through the whole range."
+    ],
+    "variationsEs": [
+      "Flexión femoral en máquina tumbado: misma acción con carga estable y sin preocuparte por sujetar el peso.",
+      "Flexión femoral en polea baja con tobillera: tensión constante en toda la curva y pierna por separado.",
+      "Flexión femoral de pie a una pierna: alternativa sin mancuerna que mantiene la cadera extendida.",
+      "Flexión femoral en polea baja tumbado: alternativa con tensión constante que evita sujetar el peso entre los pies."
+    ],
+    "variationsEn": [
+      "Lying leg curl machine: the same action with a stable load and no gripping to worry about.",
+      "Low pulley leg curl with an ankle strap: constant tension through the whole arc, one leg at a time.",
+      "Standing single-leg curl: a dumbbell-free alternative that keeps the hip extended.",
+      "Low pulley lying leg curl: an alternative with constant tension that avoids clamping a weight between your feet."
+    ]
+  },
+  {
+    "id": "hip-thrust-maquina",
+    "equipmentEs": "Máquina de hip thrust",
+    "equipmentEn": "Hip thrust machine",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Apoya la espalda en el respaldo y coloca el rodillo sobre los ilíacos, no sobre el abdomen ni las costillas.",
+      "Pon los pies en la plataforma a la anchura de hombros, con las espinillas casi verticales cuando llegas arriba.",
+      "Empuja con los talones hasta alinear torso y muslos, sin hiperextender la lumbar por encima de esa línea.",
+      "Exhala al subir apretando los glúteos un instante e inhala al bajar, manteniendo tensión sin descansar abajo.",
+      "Tarda dos segundos en subir, aguanta un momento arriba y baja en tres sin dejar caer el peso.",
+      "Mantén el cuello neutro con la mirada hacia delante: girar la cabeza arrastra el tronco fuera de la línea."
+    ],
+    "techniqueEn": [
+      "Rest your back against the pad and set the roller across your hips, not on your belly or ribs.",
+      "Place your feet on the platform shoulder-width apart, with the shins nearly vertical at the top.",
+      "Drive with your heels until torso and thighs align, without arching the lumbar past that line.",
+      "Exhale as you rise squeezing the glutes an instant and inhale as you lower, keeping tension without resting at the bottom.",
+      "Take two seconds up, hold a moment at the top and three seconds down without letting the load drop.",
+      "Keep your neck neutral with your gaze forward: turning the head drags the trunk out of line."
+    ],
+    "mistakesEs": [
+      "Hiperextender la cadera por encima de la línea torso-muslos: la lumbar cierra el bloqueo en lugar del glúteo.",
+      "Subir de puntillas o despegar los pies de la plataforma: pierdes la base y el empuje se va a las puntas.",
+      "Empujar con las rodillas hacia delante en vez de con los talones: el cuádriceps se lleva el trabajo del glúteo.",
+      "Bajar de golpe entre repeticiones: pierdes la fase excéntrica y el peso regresa sin que el glúteo frene."
+    ],
+    "mistakesEn": [
+      "Hyperextending the hips past the torso-thigh line: the lumbar locks out instead of the glute.",
+      "Rising on your toes or peeling your feet off the platform: you lose the base and the drive moves to the toes.",
+      "Pushing the knees forward instead of driving with the heels: the quad steals the glute's work.",
+      "Dropping fast between reps: you lose the eccentric and the load returns without the glute braking."
+    ],
+    "risksEs": [
+      "Bloqueo arriba con la espalda arqueada: tensión repetida en la zona lumbar por cerrar la cadera con la espalda.",
+      "Rodillo mal colocado sobre el abdomen: presión incómoda que te hace frenar el movimiento a media serie.",
+      "Cargas altas con impulso desde abajo: sobrecarga de los tendones detrás de la rodilla por arrancar con rebote."
+    ],
+    "risksEn": [
+      "Locking out at the top with an arched back: repeated lower-back strain from finishing the hips with your spine.",
+      "A roller sitting on your belly: uncomfortable pressure that makes you stop halfway through the set.",
+      "Heavy loads with a bounce from the bottom: overload of the tendons behind the knee from the kicked start."
+    ],
+    "beginnerEs": [
+      "Empezar con un peso que solo subes a medias: mejor uno que controles con pausa en el punto alto.",
+      "Colocar los pies muy lejos o muy cerca: con las espinillas verticales el glúteo recibe el empuje.",
+      "Olvidar apretar arriba: sin esa pausa la cadera nunca termina de extenderse y pierdes el punto más fuerte."
+    ],
+    "beginnerEn": [
+      "Starting with a load you can only raise halfway: one you control with a pause at the top is better.",
+      "Setting your feet too far or too close: with vertical shins the glute receives the drive.",
+      "Forgetting to squeeze at the top: without that pause the hips never fully extend and you lose the strongest point."
+    ],
+    "tipsEs": [
+      "Siente el glúteo duro un instante antes de bajar: si notas la lumbar, has subido de más o cargado demasiado.",
+      "Empuja la plataforma con los talones y el pie entero: el empuje sale del glúteo, no de las puntas.",
+      "Mantén el abdomen recogido durante toda la serie: el core evita que la cadera se escape hacia la espalda.",
+      "Graba una serie desde el lateral: torso y muslos deben alinearse en el punto más alto de cada repetición."
+    ],
+    "tipsEn": [
+      "Feel the glute go hard an instant before you lower: if you feel the lumbar, you went too high or loaded too much.",
+      "Drive the platform with your heels and the whole foot: the push comes from the glute, not the toes.",
+      "Hold your abs tight through the set: the core keeps your hips from dumping into the back.",
+      "Film one set from the side: torso and thighs should align at the top of every rep."
+    ],
+    "variationsEs": [
+      "Puente de glúteo en suelo: regresión sin carga que aprende a extender la cadera con el mismo patrón.",
+      "Hip thrust con barra y banco: progresión libre que permite cargar más peso que la máquina.",
+      "Hip thrust a una pierna en máquina: variante unilateral que destapa desbalances entre ambos lados.",
+      "Sentadilla sumo: alternativa compuesta que trabaja glúteos con la carga repartida en las dos piernas."
+    ],
+    "variationsEn": [
+      "Glute bridge on the floor: an unloaded regression that teaches hip extension with the same pattern.",
+      "Barbell hip thrust on a bench: a free-weight progression that lets you load more than the machine.",
+      "Machine single-leg hip thrust: a unilateral version that exposes imbalances between sides.",
+      "Sumo squat: a compound alternative that trains the glutes with the load shared by both legs."
+    ]
+  },
+  {
+    "id": "puentes-gluteo-suelo",
+    "equipmentEs": "Sin material",
+    "equipmentEn": "No equipment needed",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Tumbado boca arriba con las rodillas flexionadas y los pies planos en el suelo, a la anchura de las caderas.",
+      "Lleva los talones un poco hacia los glúteos: más cerca significa más glúteo y menos lumbar en el empuje.",
+      "Exhala al elevar la cadera apretando los glúteos hasta alinear torso y muslos, sin pasar de esa línea.",
+      "Inhala al bajar vértebra a vértebra hasta apoyar la pelvis sin perder tensión antes de la siguiente repetición.",
+      "Tarda dos segundos en subir, aguanta un momento arriba y baja en tres sin dejar caer la cadera.",
+      "Mantén la mirada al techo y el cuello relajado: levantar la cabeza tensa el cuello y desalinea el tronco."
+    ],
+    "techniqueEn": [
+      "Lie on your back with your knees bent and your feet flat on the floor, hip-width apart.",
+      "Bring your heels a little towards the glutes: closer means more glute and less lumbar in the drive.",
+      "Exhale as you raise the hips squeezing the glutes until torso and thighs align, without going past that line.",
+      "Inhale as you lower vertebra by vertebra until the pelvis rests, keeping tension before the next rep.",
+      "Take two seconds up, hold a moment at the top and three down without letting the hips drop.",
+      "Keep your eyes on the ceiling and your neck relaxed: lifting the head strains the neck and misaligns the trunk."
+    ],
+    "mistakesEs": [
+      "Empujar con la zona lumbar en lugar del glúteo: la espalda se arquea y el glúteo queda de espectador.",
+      "Despegar los talones del suelo al subir: el empuje se va a las puntas y el glúteo pierde la línea.",
+      "Rebotar la cadera en el suelo entre repeticiones: el impulso se lleva la contracción que buscas arriba.",
+      "Subir demasiado y abrir las costillas: la cadera pasa de la línea útil y el trabajo se va a la espalda."
+    ],
+    "mistakesEn": [
+      "Driving with the lumbar instead of the glute: the back arches and the glute just watches.",
+      "Peeling your heels off the floor as you rise: the drive moves to the toes and the glute loses its line.",
+      "Bouncing the hips off the floor between reps: momentum takes away the squeeze you want at the top.",
+      "Going too high and flaring the ribs: the hips pass the useful line and the work moves to the back."
+    ],
+    "risksEs": [
+      "Subida con la lumbar arqueada en cada repetición: tensión acumulada en la zona baja al cerrar la cadera con la espalda.",
+      "Talones lejos y puntas arriba: sobrecarga de la zona lumbar por empujar con las rodillas hacia delante.",
+      "Ritmo rápido con rebote abajo: el glúteo apenas frena el cuerpo y el ejercicio se queda en subir y bajar."
+    ],
+    "risksEn": [
+      "Rising with an arched lumbar on every rep: strain building in the lower back from closing the hips with the spine.",
+      "Heels far away and toes up: lower-back overload from pushing with the knees forward.",
+      "A fast tempo with a bounce at the bottom: the glute barely brakes the body and the exercise becomes up and down."
+    ],
+    "beginnerEs": [
+      "Buscar subir lo más alto posible: el rango útil termina donde la cadera se alinea, no donde la espalda se arquea.",
+      "Poner los pies demasiado lejos: con esa distancia el femoral domina y el glúteo apenas recibe carga.",
+      "Olvidar apretar arriba: sin esa pausa la contracción del glúteo es casi simbólica en cada repetición."
+    ],
+    "beginnerEn": [
+      "Chasing maximum height: the useful range ends where the hips align, not where the back arches.",
+      "Setting the feet too far away: at that distance the hamstring dominates and the glute barely loads.",
+      "Forgetting to squeeze at the top: without that pause the glute contraction is barely there on any rep."
+    ],
+    "tipsEs": [
+      "Siente el glúteo apretarse antes de que la cadera llegue arriba: la contracción manda, no la altura.",
+      "Empuja el suelo con los talones enteros: el empuje vertical sube la cadera sin desplazarla hacia la espalda.",
+      "Imagina que acercas el ombligo a la pelvis al subir: el abdomen evita que las costillas se abran.",
+      "Haz una serie con los brazos cruzados sobre el pecho: sin manos en el suelo el glúteo pierde todo apoyo."
+    ],
+    "tipsEn": [
+      "Feel the glute squeeze before the hips reach the top: the contraction rules, not the height.",
+      "Drive the floor with your whole heels: a vertical push raises the hips without dumping them into the back.",
+      "Think of drawing your navel to your pelvis as you rise: the abs stop the ribs from flaring.",
+      "Do one set with your arms crossed over your chest: with no hands on the floor the glute loses all help."
+    ],
+    "variationsEs": [
+      "Puente a una pierna: progresión unilateral que destapa qué glúteo trabaja menos y exige más estabilidad.",
+      "Puente con peso sobre las caderas: progresión con carga que mantiene el mismo patrón de extensión.",
+      "Puente con la parte alta de la espalda apoyada en un banco: recorrido mayor que trabaja más el glúteo.",
+      "Hip thrust en máquina: progresión guiada con carga estable y respaldo para subir de peso con control."
+    ],
+    "variationsEn": [
+      "Single-leg glute bridge: a unilateral progression that exposes which glute works less and demands more stability.",
+      "Weighted glute bridge: a loaded progression that keeps the same extension pattern.",
+      "Bridge with the upper back on a bench: a longer range that trains the glute harder.",
+      "Machine hip thrust: a guided progression with stable load and back support for adding weight with control."
+    ]
+  },
+  {
+    "id": "sentadilla-hack-inversa",
+    "equipmentEs": "Máquina hack",
+    "equipmentEn": "Hack squat machine",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca el pecho contra el respaldo y los hombros bajo los apoyos, con la espalda pegada durante toda la serie.",
+      "Pon los pies altos en la plataforma y algo más abiertos que los hombros, con las puntas ligeramente hacia fuera.",
+      "Baja empujando las caderas hacia atrás hasta que los muslos queden paralelos, sin despegar el pecho del respaldo.",
+      "Exhala al subir empujando la plataforma con los talones e inhala al bajar, con el abdomen tenso.",
+      "Tarda dos o tres segundos en bajar sin pausa abajo, y sube en uno apretando los glúteos al final.",
+      "Mantén las rodillas siguiendo la línea de los pies: no deben entrar hacia dentro en ningún punto del recorrido."
+    ],
+    "techniqueEn": [
+      "Set your chest against the backrest and your shoulders under the pads, keeping your back glued there through the set.",
+      "Place your feet high on the platform and slightly wider than shoulder width, toes angled slightly out.",
+      "Lower by pushing your hips back until the thighs are parallel, without peeling your chest off the pad.",
+      "Exhale as you drive the platform with your heels and inhale as you lower, with your abs tight.",
+      "Take two or three seconds down with no pause at the bottom, and one up squeezing the glutes at the end.",
+      "Keep your knees following the line of your feet: they must not cave inward at any point."
+    ],
+    "mistakesEs": [
+      "Redondear la espalda o despegar el pecho del respaldo: la carga se va a la lumbar en vez de las piernas.",
+      "Dejar que las rodillas entren hacia dentro al subir: la articulación trabaja fuera de línea en cada repetición.",
+      "Bloquear las rodillas bruscamente arriba: el empuje pasa del músculo a la articulación justo al terminar.",
+      "Bajar a medias por el peso: mejor un rango completo con menos carga que una sentadilla corta y rebentada."
+    ],
+    "mistakesEn": [
+      "Rounding the back or peeling the chest off the pad: the load moves to the lumbar instead of the legs.",
+      "Letting the knees cave in as you rise: the joint works off-line on every rep.",
+      "Harshly locking the knees at the top: the drive shifts from muscle to joint right at the end.",
+      "Half-depth because of the load: a full range with less weight beats a short, grinded-out squat."
+    ],
+    "risksEs": [
+      "Espalda que se despega con carga alta: sobrecarga de la zona lumbar por recibir el peso con la curva perdida.",
+      "Rodillas que colapsan hacia dentro: estrés repetido de esa articulación que molesta al día siguiente de la serie.",
+      "Descenso rápido sin control: el cuádriceps apenas frena la carga y el impacto llega a las rodillas en cada repetición."
+    ],
+    "risksEn": [
+      "A back that peels off under a heavy load: lower-back overload from taking the weight with a lost curve.",
+      "Knees collapsing inward: repeated stress on that joint that complains the day after the set.",
+      "A fast uncontrolled descent: the quad barely brakes the load and the impact lands on the knees every rep."
+    ],
+    "beginnerEs": [
+      "Copiar la profundidad de otros sin controlar el respaldo: tu rango útil termina donde la espalda se mantiene pegada.",
+      "Poner los pies muy abajo en la plataforma: la rodilla sale delante del pie y el empuje pierde el glúteo.",
+      "Subir con impulso desde abajo: una pausa breve en el fondo obliga a arrancar sin rebote."
+    ],
+    "beginnerEn": [
+      "Copying other people's depth without controlling your back: your useful range ends where your back stays glued.",
+      "Setting the feet too low on the platform: the knee travels past the toes and the drive loses the glute.",
+      "Rising with momentum from the bottom: a short pause at the bottom forces a clean, bounce-free start."
+    ],
+    "tipsEs": [
+      "Empuja la plataforma con los talones: el empuje sale del glúteo y el pecho se queda pegado al respaldo.",
+      "Siente el glúteo apretarse al final de la subida: si las piernas tiemblan antes, has cargado demasiado.",
+      "Mantén la mirada al frente y el cuello neutro: mirar hacia arriba arrastra la espalda fuera del respaldo.",
+      "Graba una serie de tres cuartos: ambas rodillas deben recorrer el mismo arco y a la misma profundidad."
+    ],
+    "tipsEn": [
+      "Drive the platform with your heels: the push comes from the glute and the chest stays glued to the pad.",
+      "Feel the glute squeeze at the end of the rise: if the legs shake first, you loaded too much.",
+      "Keep your gaze forward and your neck neutral: looking up pulls your back off the pad.",
+      "Film one set from a three-quarter angle: both knees should trace the same arc to the same depth."
+    ],
+    "variationsEs": [
+      "Hack squat mirando el respaldo: versión clásica con el pecho atrás que desplaza el énfasis al cuádriceps.",
+      "Sentadilla sumo con barra: patrón abierto similar que trabaja glúteos y aductores sin máquina.",
+      "Prensa de piernas con pies altos: alternativa con carga guiada que enfatiza glúteos y femorales.",
+      "Sentadilla goblet con mancuerna: progresión ligera para dominar la cadera atrás antes de cargar la máquina."
+    ],
+    "variationsEn": [
+      "Facing-the-pad hack squat: the classic chest-back version that shifts the emphasis to the quads.",
+      "Barbell sumo squat: a similar open pattern that trains glutes and adductors without a machine.",
+      "Leg press with high feet: a guided-load alternative that emphasises glutes and hamstrings.",
+      "Goblet squat with a dumbbell: a light progression for owning the hips-back pattern before loading the machine."
+    ]
+  },
+  {
+    "id": "curl-tibiales",
+    "equipmentEs": "Máquina de tibiales o goma para los pies",
+    "equipmentEn": "Tibialis machine or foot band",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Siéntate con las rodillas a 90° y los pies firmes en el apoyo, con el tobillo libre de moverse.",
+      "Fija la almohadilla sobre el empeine, justo por encima de los dedos, para que el pie no se deslice.",
+      "Eleva las puntas hacia las rodillas contra la resistencia, sin despegar los talones del apoyo.",
+      "Exhala al subir e inhala al bajar, manteniendo el movimiento lento en las dos fases del recorrido.",
+      "Tarda un segundo en subir, aguanta un instante arriba y dos en bajar hasta el estiramiento completo.",
+      "Sube hasta el máximo sin que la cadera se levante: el esfuerzo debe quedarse en la espinilla anterior."
+    ],
+    "techniqueEn": [
+      "Sit with your knees at 90° and your feet firm on the support, with the ankle free to move.",
+      "Set the pad over the instep, just above the toes, so the foot cannot slip.",
+      "Pull your toes up towards your knees against the resistance, without lifting the heels off the support.",
+      "Exhale as you raise and inhale as you lower, keeping the movement slow in both phases of the range.",
+      "Take one second up, hold an instant at the top and two down to the full stretch.",
+      "Raise as high as you can without the hips rising: the effort must stay in the shin."
+    ],
+    "mistakesEs": [
+      "Levantar los talones o las caderas al subir: el cuerpo compensa y el tibial deja de mandar en el movimiento.",
+      "Rebotar en el punto más bajo: el impulso se lleva la fase excéntrica donde el tibial frena la carga.",
+      "Hacer el recorrido a medias: sin llegar arriba ni estirar abajo apenas estimulas la parte anterior de la pierna.",
+      "Mover las rodillas mientras subes las puntas: la cadera se adelanta y el ejercicio pierde el aislamiento."
+    ],
+    "mistakesEn": [
+      "Lifting the heels or hips as you raise: the body compensates and the tibialis stops leading the movement.",
+      "Bouncing at the bottom: momentum steals the eccentric where the tibialis brakes the load.",
+      "Half range: without reaching the top or the stretch at the bottom you barely train the front of the leg.",
+      "Moving the knees as you pull the toes up: the hips shift forward and the exercise loses its isolation."
+    ],
+    "risksEs": [
+      "Tirón brusco desde el punto más bajo: sobrecarga de los tendones que cruzan el empeine por arrancar con impulso.",
+      "Almohadilla mal situada que se desliza sobre los dedos: presión incómoda en el empeine que corta la serie.",
+      "Subir las puntas inclinando todo el pie: el tobillo sale de su eje y la carga se reparte fuera del tibial."
+    ],
+    "risksEn": [
+      "A jerky start from the bottom: overload of the tendons crossing the instep from kicking off with momentum.",
+      "A badly placed pad that slides over the toes: uncomfortable pressure on the instep that cuts the set short.",
+      "Raising the toes by tilting the whole foot: the ankle leaves its axis and the load lands away from the tibialis."
+    ],
+    "beginnerEs": [
+      "Empezar con una carga que solo sube a medias: mejor menos peso y recorrido completo hasta el estiramiento.",
+      "Olvidar fijar el tobillo: si el pie gira al subir, el tibial recibe apenas la mitad del trabajo.",
+      "Hacer el ejercicio con prisa: este músculo pequeño responde al control lento, no al rebote entre repeticiones."
+    ],
+    "beginnerEn": [
+      "Starting with a load that only travels halfway: less weight and a full range into the stretch is better.",
+      "Forgetting to lock the ankle: if the foot twists as it rises, the tibialis gets barely half the work.",
+      "Rushing the exercise: this small muscle answers to slow control, not to bouncing between reps."
+    ],
+    "tipsEs": [
+      "Siente la espinilla tirar al subir: si el esfuerzo va a la pantorrilla, la almohadilla está mal colocada.",
+      "Imagina que arrastras las puntas hacia las rodillas: el movimiento nace del tobillo, no de la cadera.",
+      "Deja un segundo de pausa arriba: elimina el rebote y obliga al tibial a sostener la carga sin impulso.",
+      "Hazlos al final de la sesión de piernas: el tibial responde con poco peso y buena técnica."
+    ],
+    "tipsEn": [
+      "Feel the shin pull as you raise: effort in the calf means the pad is in the wrong spot.",
+      "Think of dragging your toes towards your knees: the movement starts at the ankle, not the hip.",
+      "Leave a one-second pause at the top: it kills the bounce and forces the tibialis to hold the load.",
+      "Do them at the end of your leg session: the tibialis answers well to light weight and clean form."
+    ],
+    "variationsEs": [
+      "Tibiales de pie con banda elástica: misma acción sin máquina, con resistencia creciente al subir las puntas.",
+      "Tibiales en polea baja con el pie apoyado: tensión constante y rango largo en toda la curva.",
+      "Caminar sobre los talones con las puntas en alto: calentamiento con peso corporal que activa el tibial antes de cargar.",
+      "Elevación de gemelos con barra: ejercicio opuesto que equilibra el esfuerzo entre la parte trasera y la delantera de la pierna."
+    ],
+    "variationsEn": [
+      "Standing tibialis raises with a resistance band: the same action without a machine and rising resistance as you pull.",
+      "Low pulley tibialis raise with the foot supported: constant tension and a long range through the whole arc.",
+      "Walking on your heels with the toes up: a bodyweight warm-up that wakes up the tibialis before loading.",
+      "Standing barbell calf raise: the opposite lift that balances effort between the back and the front of the leg."
+    ]
+  },
+  {
+    "id": "elevacion-gemelo-una-pierna",
+    "equipmentEs": "Mancuerna y escalón o banco",
+    "equipmentEn": "Dumbbell and a step or bench",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "De pie con la mancuerna en la mano del lado contrario a la pierna que trabaja, para que el peso no incline la cadera.",
+      "Apóyate con la otra mano en una pared o barra: solo equilibra, no empuja el cuerpo.",
+      "Coloca la punta del pie sobre un escalón y deja el talón colgando para estirar abajo.",
+      "Exhala al elevar el talón hasta la máxima contracción e inhala al bajar lento hasta notar el estiramiento.",
+      "Tarda un segundo en subir, aguanta un instante arriba y tres en bajar sin dejar caer el talón.",
+      "Mantén la rodilla de la pierna firme y ligeramente flexionada: bloquearla traslada el esfuerzo a la articulación."
+    ],
+    "techniqueEn": [
+      "Stand with the dumbbell in the hand opposite the working leg, so the weight does not tilt your hips.",
+      "Brace your other hand on a wall or rail: it only balances you, it does not push your body.",
+      "Place the ball of your foot on a step and let the heel hang off to stretch at the bottom.",
+      "Exhale as you raise the heel to the top contraction and inhale as you lower slowly into the stretch.",
+      "Take one second up, hold an instant at the top and three down without letting the heel drop.",
+      "Keep the working knee firm and softly bent: locking it shifts the effort into the joint."
+    ],
+    "mistakesEs": [
+      "Balancear el cuerpo para subir el talón: el impulso de la cadera se lleva el trabajo del gemelo.",
+      "Subir a media altura por prisa: sin la pausa arriba el gemelo no recibe la contracción completa.",
+      "Dejar caer el talón de golpe entre repeticiones: pierdes la fase excéntrica, donde la pantorrilla trabaja más.",
+      "Apoyar la mano en la pared para empujar: la pierna descarga el trabajo y el hombro se lleva la parte difícil."
+    ],
+    "mistakesEn": [
+      "Swinging the body to lift the heel: momentum from the hips carries away the calf's work.",
+      "Rising only halfway in a hurry: without the pause at the top the calf never gets the full contraction.",
+      "Letting the heel drop fast between reps: you lose the eccentric, where the calf works hardest.",
+      "Pushing off the wall with your hand: the leg sheds the work and the shoulder takes the hard part."
+    ],
+    "risksEs": [
+      "Cargas altas con rebote abajo: sobrecarga de los tendones detrás del tobillo por frenar el peso de golpe.",
+      "Mano que empuja la pared en cada repetición: el hombro trabaja de más y el gemelo recibe menos carga.",
+      "Talón que cae fuera del escalón sin control: el pie sale de su rango y la pantorrilla recibe un tirón brusco."
+    ],
+    "risksEn": [
+      "Heavy loads with a bounce at the bottom: overload of the tendons behind the ankle from braking the weight suddenly.",
+      "A hand pushing the wall on every rep: the shoulder works too hard and the calf receives less load.",
+      "A heel falling off the step uncontrolled: the foot leaves its range and the calf gets a sharp pull."
+    ],
+    "beginnerEs": [
+      "Empezar con un peso que solo sube con impulso: mejor una mancuerna ligera que controles en las dos fases.",
+      "Hacerlo en suelo plano sin escalón: pierdes la parte baja del recorrido, que es la mitad del ejercicio.",
+      "Mirar al suelo y encoger el cuello: la cabeza neutra mantiene el tronco alineado y el peso sobre el pie."
+    ],
+    "beginnerEn": [
+      "Starting with a weight you can only raise by swinging: a light dumbbell you control both ways is better.",
+      "Doing it on flat floor with no step: you lose the bottom of the range, which is half the exercise.",
+      "Staring at the floor and shrugging the neck: a neutral head keeps the trunk aligned and the weight over the foot."
+    ],
+    "tipsEs": [
+      "Siente la pantorrilla dura un instante arriba: si el esfuerzo se va al muslo, no has subido todo el talón.",
+      "Empuja la punta del pie contra el escalón: el empuje nace de los dedos y el talón sube en línea recta.",
+      "Trabaja el lado débil primero: el otro gemelo repite el mismo número de repeticiones con el mismo peso.",
+      "Graba una serie desde el lateral: el talón debe recorrer la misma altura en todas las repeticiones."
+    ],
+    "tipsEn": [
+      "Feel the calf go hard an instant at the top: effort in the thigh means the heel did not travel fully.",
+      "Push the ball of your foot into the step: the drive starts at the toes and the heel rises in a straight line.",
+      "Train the weak side first: the other calf repeats the same reps with the same weight.",
+      "Film one set from the side: the heel should travel the same height on every single rep."
+    ],
+    "variationsEs": [
+      "Elevación de gemelos a dos piernas con mancuerna: regresión que reparte el peso entre ambos lados.",
+      "Elevación de gemelos con barra: progresión bilateral que suma peso sin limitarte al de una mancuerna.",
+      "Elevación de gemelos en máquina hack: guía estable para cargar sin perder el equilibrio a una pierna.",
+      "Elevación de gemelos sentado: alternativa con rodillas flexionadas que desplaza el trabajo al sóleo."
+    ],
+    "variationsEn": [
+      "Two-leg dumbbell calf raise: a regression that shares the weight between both sides.",
+      "Standing barbell calf raise: a bilateral progression that adds load beyond a single dumbbell.",
+      "Hack machine calf raise: a guided version for loading without losing single-leg balance.",
+      "Seated calf raise: a bent-knee alternative that shifts the work to the soleus."
+    ]
+  },
+  {
+    "id": "elevacion-gemelos-barra",
+    "equipmentEs": "Barra, discos, rack y escalón",
+    "equipmentEn": "Barbell, plates, rack and step",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca la barra sobre los trapecios detrás del cuello, no sobre las vértebras, con agarre firme y codos hacia abajo.",
+      "Sal del rack con las rodillas extendidas pero sin bloquear y da dos pasos atrás con los pies a la anchura de caderas.",
+      "Eleva los talones contrayendo la pantorrilla hasta apoyarte solo en las puntas, sin flexionar ni extender las rodillas.",
+      "Exhala al subir y aguanta un instante arriba; inhala al bajar lento hasta notar el estiramiento con los talones bajo el escalón.",
+      "Tarda un segundo en subir, dos en la pausa y tres en bajar: el descenso largo es donde más trabaja la pantorrilla.",
+      "Mantén el abdomen tenso y la mirada al frente: el tronco quieto evita que la barra balancee la columna."
+    ],
+    "techniqueEn": [
+      "Set the bar on your traps behind the neck, not on the vertebrae, with a firm grip and elbows down.",
+      "Unrack with your knees extended but not locked and take two steps back with your feet hip-width apart.",
+      "Raise your heels contracting the calf until you balance on the balls of the feet, without bending or extending the knees.",
+      "Exhale as you rise and hold an instant at the top; inhale as you lower slowly into the stretch with the heels below the step.",
+      "Take one second up, two in the pause and three down: the long descent is where the calf works hardest.",
+      "Keep your abs tight and your gaze forward: a still trunk stops the bar swinging along your spine."
+    ],
+    "mistakesEs": [
+      "Flexionar y extender las rodillas al subir: el rebote se lleva el trabajo del gemelo a los cuádriceps.",
+      "Bloquear las rodillas bruscamente en cada repetición: la articulación recibe el impacto justo al terminar la subida.",
+      "Bajar a medias sin estiramiento: el rango corto deja la pantorrilla sin la fase excéntrica que más trabaja.",
+      "Balancear el cuerpo para subir la barra: el impulso del tronco descarga el gemelo y descuadra la carga."
+    ],
+    "mistakesEn": [
+      "Bending and straightening the knees as you rise: the bounce moves the work from the calf to the quads.",
+      "Harshly locking the knees on every rep: the joint takes the impact right at the end of the rise.",
+      "Half-repping with no stretch: a short range leaves the calf without the eccentric it needs most.",
+      "Swinging the body to raise the bar: trunk momentum unloads the calf and throws the load off line."
+    ],
+    "risksEs": [
+      "Barra mal apoyada sobre las vértebras del cuello: presión incómoda que te hace inclinar el tronco y perder la línea.",
+      "Rebotes rápidos con carga alta: sobrecarga de los tendones detrás del tobillo por frenar el peso de golpe.",
+      "Descenso sin control con la barra pesada: el gemelo apenas frena y el tirón llega al talón en cada repetición."
+    ],
+    "risksEn": [
+      "The bar resting on the neck vertebrae: uncomfortable pressure that makes you lean and lose your line.",
+      "Fast bounces with a heavy load: overload of the tendons behind the ankle from braking the weight suddenly.",
+      "An uncontrolled descent with a heavy bar: the calf barely brakes and the pull reaches the heel every rep."
+    ],
+    "beginnerEs": [
+      "Empieza con la barra vacía: el equilibrio y el recorrido importan más que el número de discos.",
+      "Olvidar el estiramiento abajo: sin bajar hasta el final, la mitad del ejercicio no existe.",
+      "Mirar los pies o girar la cabeza al subir: el cuello se tensa y la barra se descompensa sobre los hombros."
+    ],
+    "beginnerEn": [
+      "Start with the empty bar: balance and range matter more than the number of plates.",
+      "Forgetting the stretch at the bottom: without going all the way down, half the exercise does not exist.",
+      "Looking at your feet or turning your head as you rise: the neck tenses and the bar sits unevenly on your shoulders."
+    ],
+    "tipsEs": [
+      "Siente la pantorrilla apretarse un instante antes de bajar: si el esfuerzo va al muslo, estás reboteando con las rodillas.",
+      "Empuja el suelo con las puntas y los dedos: el talón sube en línea recta sin desviar el pie.",
+      "Deja un segundo de pausa arriba: elimina el impulso y obliga al gemelo a sostener la carga sin ayuda.",
+      "Graba una serie desde el lateral: los talones deben subir a la misma altura y al mismo ritmo."
+    ],
+    "tipsEn": [
+      "Feel the calf squeeze an instant before you lower: effort in the thighs means you are bouncing with the knees.",
+      "Drive the floor with the balls of your feet and your toes: the heel rises straight without the foot drifting.",
+      "Leave a one-second pause at the top: it kills the momentum and forces the calf to hold the load unaided.",
+      "Film one set from the side: both heels should rise to the same height at the same tempo."
+    ],
+    "variationsEs": [
+      "Elevación de gemelos con mancuerna a una pierna: progresión unilateral que corrige desbalances y descarga la espalda.",
+      "Elevación de gemelos en máquina hack: guía estable que permite cargar sin preocuparte por el equilibrio.",
+      "Elevación de gemelos sentado: alternativa con rodillas flexionadas que desplaza el trabajo al sóleo.",
+      "Elevación de gemelos en prensa: opción con carga alta y espalda apoyada para la fase de volumen."
+    ],
+    "variationsEn": [
+      "Single-leg dumbbell calf raise: a unilateral progression that evens out imbalances and spares the back.",
+      "Hack machine calf raise: a guided version that lets you load without worrying about balance.",
+      "Seated calf raise: a bent-knee alternative that shifts the work to the soleus.",
+      "Leg press calf raise: a heavy option with your back supported for the volume phase."
+    ]
+  }
+]

@@ -1,0 +1,261 @@
+---
+/**
+ * Ficha completa de un ejercicio: imagen, datos básicos, técnica en
+ * detalle y los bloques de errores, consecuencias, claves y variaciones.
+ *
+ * Recibe `detail` (ficha ampliada) opcional: si el ejercicio todavía no
+ * tiene contenido nuevo, se muestra solo lo básico y la página sigue
+ * funcionando.
+ */
+import type { Exercise } from "../data/exercises";
+import type { ExerciseDetail } from "../data/exercise-detail.types";
+
+interface Props {
+  exercise: Exercise;
+  detail?: ExerciseDetail;
+  lang: "es" | "en";
+}
+const { exercise, detail, lang } = Astro.props;
+const es = lang === "es";
+
+const t = es
+  ? {
+      specs: "Ficha",
+      muscles: "Músculos",
+      goal: "Objetivo",
+      equipment: "Equipamiento",
+      level: "Nivel",
+      category: "Categoría",
+      steps: "Técnica correcta",
+      technique: "La técnica, en detalle",
+      techniqueLead:
+        "Cómo preparar el movimiento, ejecutarlo, respirar y controlar el ritmo.",
+      mistakes: "Errores comunes: qué no hacer",
+      mistakesLead: "Los fallos que anulan el ejercicio o lo vuelven peligroso.",
+      risks: "Qué puede ocurrir si lo haces mal",
+      risksLead: "Consecuencias típicas de la mala ejecución, de menor a mayor.",
+      beginner: "Lo que fallan los principiantes",
+      beginnerLead: "Si estás empezando, revisa esto antes de cargar peso.",
+      tips: "Claves del entrenador",
+      tipsLead: "Lo que marca la diferencia entre hacerlo y sacarle partido.",
+      variations: "Variaciones y progresiones",
+      variationsLead: "Cómo hacerlo más fácil, más difícil o cambiar el estímulo.",
+      back: "← Volver a ejercicios",
+      levels: { Inicial: "Inicial", Intermedio: "Intermedio", Avanzado: "Avanzado" },
+    }
+  : {
+      specs: "Details",
+      muscles: "Muscles",
+      goal: "Goal",
+      equipment: "Equipment",
+      level: "Level",
+      category: "Category",
+      steps: "Correct technique",
+      technique: "The technique in detail",
+      techniqueLead: "How to set up the movement, execute it, breathe and pace it.",
+      mistakes: "Common mistakes: what not to do",
+      mistakesLead: "The errors that kill the lift or make it risky.",
+      risks: "What can happen if you do it wrong",
+      risksLead: "Typical consequences of bad form, from minor to serious.",
+      beginner: "What beginners get wrong",
+      beginnerLead: "If you are starting out, check this before adding weight.",
+      tips: "Coach's keys",
+      tipsLead: "What separates going through the motions from getting results.",
+      variations: "Variations and progressions",
+      variationsLead: "How to make it easier, harder or simply change the stimulus.",
+      back: "← Back to exercises",
+      levels: { Inicial: "Beginner", Intermedio: "Intermediate", Avanzado: "Advanced" },
+    };
+
+const nivel = detail ? (t.levels as Record<string, string>)[detail.levelEs] || detail.levelEn : null;
+
+const bloques = detail
+  ? [
+      { key: "technique", title: t.technique, lead: t.techniqueLead, items: es ? detail.techniqueEs : detail.techniqueEn, cls: "ex-plain" },
+      { key: "mistakes", title: t.mistakes, lead: t.mistakesLead, items: es ? detail.mistakesEs : detail.mistakesEn, cls: "ex-warn" },
+      { key: "risks", title: t.risks, lead: t.risksLead, items: es ? detail.risksEs : detail.risksEn, cls: "ex-danger" },
+      { key: "beginner", title: t.beginner, lead: t.beginnerLead, items: es ? detail.beginnerEs : detail.beginnerEn, cls: "ex-note" },
+      { key: "tips", title: t.tips, lead: t.tipsLead, items: es ? detail.tipsEs : detail.tipsEn, cls: "ex-key" },
+      { key: "variations", title: t.variations, lead: t.variationsLead, items: es ? detail.variationsEs : detail.variationsEn, cls: "ex-plain" },
+    ]
+  : [];
+---
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">{es ? exercise.categoryEs : exercise.categoryEn}</div>
+    <h1>{es ? exercise.nameEs : exercise.nameEn}</h1>
+    <p>{es ? exercise.goalEs : exercise.goalEn}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container ex-wrap">
+    <div class="ex-top">
+      <img
+        class="ex-photo"
+        src={exercise.image}
+        alt={es ? exercise.nameEs : exercise.nameEn}
+      />
+      <div class="content-block ex-specs-block">
+        <h3>{t.specs}</h3>
+        <dl class="ex-specs">
+          <div><dt>{t.muscles}</dt><dd>{es ? exercise.muscleEs : exercise.muscleEn}</dd></div>
+          <div><dt>{t.goal}</dt><dd>{es ? exercise.goalEs : exercise.goalEn}</dd></div>
+          {detail && <div><dt>{t.equipment}</dt><dd>{es ? detail.equipmentEs : detail.equipmentEn}</dd></div>}
+          {nivel && <div><dt>{t.level}</dt><dd><span class="ex-level">{nivel}</span></dd></div>}
+          <div><dt>{t.category}</dt><dd>{es ? exercise.categoryEs : exercise.categoryEn}</dd></div>
+        </dl>
+
+        <h3 class="ex-h3">{t.steps}</h3>
+        <ol class="ex-steps">
+          {(es ? exercise.howToEs : exercise.howToEn).map((paso) => <li>{paso}</li>)}
+        </ol>
+      </div>
+    </div>
+
+    {
+      bloques.map((b) => (
+        <div class={`content-block ex-block ${b.cls}`}>
+          <h3>{b.title}</h3>
+          <p class="ex-lead">{b.lead}</p>
+          <ul class="ex-list">
+            {b.items.map((item) => <li>{item}</li>)}
+          </ul>
+        </div>
+      ))
+    }
+
+    <p class="ex-back"><a href={es ? "/es/exercises" : "/en/exercises"}>{t.back}</a></p>
+  </div>
+</section>
+
+<style>
+  .ex-wrap {
+    display: grid;
+    gap: 1.25rem;
+  }
+  .ex-top {
+    display: grid;
+    gap: 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    align-items: start;
+  }
+  .ex-photo {
+    width: 100%;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    object-fit: cover;
+    max-height: 460px;
+  }
+  .ex-specs-block h3:first-child {
+    margin-top: 0;
+  }
+  .ex-specs {
+    margin: 0 0 0.5rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+  .ex-specs div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.45rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ex-specs dt {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .ex-specs dd {
+    margin: 0;
+    text-align: right;
+    font-size: 0.95rem;
+  }
+  .ex-level {
+    display: inline-block;
+    padding: 0.1rem 0.55rem;
+    border: 1px solid rgba(242, 183, 5, 0.5);
+    border-radius: 999px;
+    color: var(--accent);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+  .ex-h3 {
+    margin-top: 1.4rem;
+  }
+  .ex-steps {
+    margin: 0;
+    padding-left: 1.2rem;
+    display: grid;
+    gap: 0.45rem;
+  }
+  .ex-steps li::marker {
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .ex-block h3 {
+    margin-top: 0;
+  }
+  .ex-lead {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin: -0.35rem 0 0.9rem;
+  }
+  .ex-list {
+    margin: 0;
+    padding-left: 1.15rem;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .ex-list li::marker {
+    color: var(--accent);
+  }
+
+  /* Codificación por bloques: borde izquierdo + tinte de fondo suave */
+  .ex-block {
+    border-left: 4px solid var(--border);
+  }
+  .ex-plain {
+    border-left-color: var(--muted);
+  }
+  .ex-warn {
+    border-left-color: var(--accent);
+    background: linear-gradient(90deg, rgba(242, 183, 5, 0.07), transparent 60%);
+  }
+  .ex-warn .ex-list li::marker {
+    color: var(--accent);
+  }
+  .ex-danger {
+    border-left-color: #e5484d;
+    background: linear-gradient(90deg, rgba(229, 72, 77, 0.09), transparent 60%);
+  }
+  .ex-danger .ex-list li::marker {
+    color: #e5484d;
+  }
+  .ex-danger h3 {
+    color: #ff8f92;
+  }
+  .ex-note {
+    border-left-color: #4f7cff;
+    background: linear-gradient(90deg, rgba(79, 124, 255, 0.08), transparent 60%);
+  }
+  .ex-note .ex-list li::marker {
+    color: #7ea1ff;
+  }
+  .ex-key {
+    border-left-color: var(--accent-2);
+    background: linear-gradient(90deg, rgba(255, 122, 24, 0.08), transparent 60%);
+  }
+  .ex-key .ex-list li::marker {
+    color: var(--accent-2);
+  }
+
+  .ex-back {
+    margin: 0.5rem 0 0;
+  }
+  .ex-back a {
+    color: var(--accent);
+  }
+</style>

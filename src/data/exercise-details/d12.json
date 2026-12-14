@@ -1,0 +1,1108 @@
+[
+  {
+    "id": "elevaciones-frontales-barra",
+    "equipmentEs": "Barra recta y discos",
+    "equipmentEn": "Straight barbell and plates",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "De pie con los pies a la anchura de los hombros, agarra la barra por encima de los muslos con las palmas hacia abajo.",
+      "Mantén los omóplatos bajos y el abdomen apretado: el tronco no se mueve, solo el hombro eleva el brazo.",
+      "Sube con los codos ligeramente flexionados hasta la línea de los hombros; más arriba el trapecio empieza a hacer el trabajo.",
+      "Exhala al subir e inhala al bajar, sin contener el aire en ningún punto de la serie.",
+      "Tarda un segundo en subir y dos o tres en bajar, sin arrancar con un tirón desde los muslos.",
+      "Baja hasta casi apoyar la barra y vuelve a subir: no descanses arriba ni abajo para mantener la tensión."
+    ],
+    "techniqueEn": [
+      "Standing with feet shoulder width, hold the bar over your thighs with palms facing down.",
+      "Keep the shoulder blades low and the abs braced: the torso stays still and only the shoulder lifts the arm.",
+      "Raise with slightly bent elbows up to shoulder height; higher than that the trapezius starts doing the work.",
+      "Exhale as you lift and inhale as you lower, without holding your breath at any point of the set.",
+      "Take one second up and two or three down, without yanking the bar off your thighs.",
+      "Lower until the bar almost touches your thighs and lift again: do not rest at the top or at the bottom to keep tension."
+    ],
+    "mistakesEs": [
+      "Balancear el torso para arrancar la barra: conviertes un aislamiento en un trabajo de espalda baja.",
+      "Subir por encima de la línea de los hombros: el trapecio se apropió del recorrido y el deltoides descansa.",
+      "Bloquear los codos en la parte alta y dejar que la barra repose contra los muslos entre repeticiones.",
+      "Dejar caer la barra en el descenso y aprovechar el rebote para la siguiente repetición."
+    ],
+    "mistakesEn": [
+      "Swinging the torso to yank the bar up: you turn an isolation move into a lower back exercise.",
+      "Raising above shoulder height: the trapezius takes over the range and the deltoid rests.",
+      "Locking the elbows at the top and letting the bar rest on the thighs between reps.",
+      "Dropping the bar on the way down and using the bounce for the next rep."
+    ],
+    "risksEs": [
+      "Balanceo continuado con peso alto: hiperextensión lumbar y molestia en la zona baja por repetir ese tirón.",
+      "Codos bloqueados al subir: presión repetida en la parte delantera del hombro al cerrar el recorrido.",
+      "Barra demasiado pesada que golpea los muslos al bajar: golpes repetidos en la cadera y frenazo en las muñecas."
+    ],
+    "risksEn": [
+      "Constant swinging with heavy weight: lumbar hyperextension and lower back discomfort from repeating that yank.",
+      "Locked elbows at the top: repeated pressure at the front of the shoulder as you close the range.",
+      "A bar too heavy that hits the thighs on the way down: repeated bumps on the hips and a jolt in the wrists."
+    ],
+    "beginnerEs": [
+      "Empezar con la barra vacía o muy ligera: el deltoides anterior es débil y se fatiga antes que el trapecio.",
+      "Subir la barra hasta la cara por costumbre: el rango útil termina a la altura de los hombros.",
+      "Compensar la falta de fuerza arqueando la espalda al final de la serie, justo cuando el hombro ya cede."
+    ],
+    "beginnerEn": [
+      "Starting with an empty or very light bar: the front delt is weak and fatigues before the trapezius.",
+      "Raising the bar to the face out of habit: the useful range ends at shoulder height.",
+      "Compensating for weak shoulders by arching the back at the end of the set, exactly when the shoulder gives up."
+    ],
+    "tipsEs": [
+      "Apóyate la espalda contra una pared: si se separa al subir, estás usando impulso en lugar del hombro.",
+      "Cuenta tres segundos en cada bajada; si terminas antes, el peso es demasiado alto para este ejercicio.",
+      "Mira tus hombros al subir: deben quedar abajo, sin encogerse hacia las orejas ni avanzar hacia delante.",
+      "Si notas el trapecio antes que el deltoides, baja el peso y deja de encoger los hombros en la subida."
+    ],
+    "tipsEn": [
+      "Lean your back against a wall: if it comes away as you lift, you are using momentum instead of the shoulder.",
+      "Count three seconds on every descent; if you finish sooner, the weight is too heavy for this lift.",
+      "Watch your shoulders as you lift: they should stay down, not shrug towards the ears or drift forward.",
+      "If you feel the traps before the deltoid, lower the weight and stop shrugging on the way up."
+    ],
+    "variationsEs": [
+      "Elevación frontal en polea por detrás del cuerpo: la tensión no cae y el deltoides trabaja en todo el recorrido.",
+      "Elevación frontal a una mano en polea baja: exige frenar la rotación del torso sin ayuda del otro brazo.",
+      "Elevaciones frontales alternas con mancuernas: repartes la carga y puedes bajar el peso sin perder intensidad.",
+      "Elevación frontal con disco: agarre neutro con ambas manos que libera la muñeca y simplifica el control."
+    ],
+    "variationsEn": [
+      "Front raise on a cable behind the body: tension never drops and the deltoid works through the whole range.",
+      "One-hand front raise on a low cable: you must fight torso rotation without the other arm helping.",
+      "Alternating dumbbell front raises: you split the load and can drop the weight without losing intensity.",
+      "Plate front raise: a neutral two-hand grip that spares the wrist and makes control easier."
+    ]
+  },
+  {
+    "id": "elevaciones-frontales-barra-banco-inclinado",
+    "equipmentEs": "Barra recta y banco inclinado",
+    "equipmentEn": "Straight barbell and incline bench",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Ajusta el respaldo entre 30° y 45° y apoya la espalda completa, con la cabeza, los omóplatos y los glúteos fijos.",
+      "Agarra la barra algo más estrecho que los hombros, con los brazos extendidos delante del cuerpo y los codos suaves.",
+      "Eleva la barra en un arco hasta la línea de los hombros sin despegar la espalda del respaldo.",
+      "Mantén los pies plantados en el suelo para fijar el tronco; si necesitas empujar con las piernas, el peso es alto.",
+      "Exhala al subir, inhala al volver a la posición inicial y no contengas el aire entre repeticiones.",
+      "Tarda un segundo en subir y dos o tres en bajar, manteniendo la barra alejada del punto de partida."
+    ],
+    "techniqueEn": [
+      "Set the backrest between 30° and 45° and support the whole back, with head, shoulder blades and glutes fixed.",
+      "Grip the bar slightly narrower than shoulder width, arms extended in front of the body and elbows soft.",
+      "Raise the bar in an arc up to shoulder height without peeling your back off the bench.",
+      "Keep your feet planted to fix the torso; if you need to push with your legs, the weight is too heavy.",
+      "Exhale as you lift, inhale back to the start and do not hold your breath between reps.",
+      "Take one second up and two or three down, keeping the bar away from the starting point."
+    ],
+    "mistakesEs": [
+      "Despegar la espalda o la cabeza del respaldo para ganar recorrido: anulas el motivo de usar el banco.",
+      "Subir la barra por encima de la línea de los hombros, donde el trapecio se lleva el trabajo.",
+      "Dejar que la barra descanse en los muslos entre repeticiones: pierdes la tensión justo donde empieza el estiramiento.",
+      "Llevar la barra en diagonal hacia la cara en vez de en un arco limpio hacia arriba."
+    ],
+    "mistakesEn": [
+      "Peeling your back or head off the bench to gain range: that defeats the point of using the bench.",
+      "Raising the bar above shoulder height, where the trapezius takes over the work.",
+      "Letting the bar rest on the thighs between reps: you lose tension right where the stretch begins.",
+      "Driving the bar diagonally towards your face instead of a clean arc upwards."
+    ],
+    "risksEs": [
+      "Espalda despegada y arco lumbar bajo carga: sobrecarga de la zona baja al compensar con la espalda.",
+      "Subida por encima de la línea de hombros con codos rígidos: molestia en la parte delantera del hombro por compresión.",
+      "Carga alta que obliga a flexionar las muñecas para sostener la barra: tensión repetida en muñeca y antebrazo."
+    ],
+    "risksEn": [
+      "Back peeling off and lumbar arch under load: lower back strain from compensating with the spine.",
+      "Raising above shoulder line with stiff elbows: front shoulder discomfort from compression.",
+      "A heavy load that forces the wrists to bend to hold the bar: repeated wrist and forearm tension."
+    ],
+    "beginnerEs": [
+      "Elegir un banco demasiado vertical: a partir de 45° el ejercicio se parece más a un press de hombros.",
+      "Empezar con una carga que solo puedes mover acelerando el tronco en los primeros centímetros.",
+      "Subir y bajar al mismo ritmo rápido: el descenso lento es la parte que más enseña el control."
+    ],
+    "beginnerEn": [
+      "Choosing a bench that is too vertical: past 45° the lift looks more like a shoulder press.",
+      "Starting with a load you can only move by accelerating the torso in the first few centimetres.",
+      "Lifting and lowering at the same fast pace: the slow descent is what teaches control."
+    ],
+    "tipsEs": [
+      "Comprueba el ángulo con un espejo lateral: la barra debe subir en un arco limpio, no hacia la cara.",
+      "Deja un centímetro de separación entre la barra y los muslos abajo para no descansar la carga.",
+      "Notarás el estiramiento del deltoides anterior al bajar: si no lo notas, acerca el ángulo del banco.",
+      "Graba una serie desde el lateral: la espalda debe permanecer pegada al respaldo durante todo el movimiento."
+    ],
+    "tipsEn": [
+      "Check the angle from the side in a mirror: the bar should travel in a clean arc, never towards your face.",
+      "Leave a centimetre between the bar and your thighs at the bottom so the load never rests.",
+      "You should feel the front delt stretch on the way down: if you do not, bring the bench angle closer.",
+      "Film a set from the side: your back must stay glued to the pad through the whole movement."
+    ],
+    "variationsEs": [
+      "Elevación frontal con mancuernas en banco inclinado: rango mayor y detectas desequilibrios entre ambos brazos.",
+      "Elevación frontal en polea con el banco inclinado: tensión constante en todo el recorrido.",
+      "Misma posición con mancuernas y brazo alterno: reduces la carga por brazo y ganas control.",
+      "Elevación frontal de pie con barra: versión básica si el banco inclinado no está disponible."
+    ],
+    "variationsEn": [
+      "Incline dumbbell front raise: greater range and you spot imbalances between both arms.",
+      "Cable front raise on an incline bench: constant tension through the whole range.",
+      "Same position with alternating dumbbells: less load per arm and better control.",
+      "Standing barbell front raise: the basic version when no incline bench is available."
+    ]
+  },
+  {
+    "id": "elevaciones-frontales-disco",
+    "equipmentEs": "Un disco",
+    "equipmentEn": "A single plate",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "De pie con los pies a la anchura de los hombros, sujeta el disco por los bordes frente a los muslos.",
+      "Mantén los brazos casi extendidos y los codos suaves: bloquearlos traslada la carga a la articulación.",
+      "Eleva el disco hasta la línea de los hombros sin encoger ni llevarlo por encima de la cara.",
+      "Exhala al subir, inhala al bajar y mantén el abdomen apretado para que el torso quede inmóvil.",
+      "Tarda un segundo en subir y dos o tres en bajar, sin rebote en el punto de partida.",
+      "Baja hasta casi apoyar el disco en los muslos: no descanses arriba ni abajo para mantener la tensión."
+    ],
+    "techniqueEn": [
+      "Standing with feet shoulder width, hold the plate by its edges in front of your thighs.",
+      "Keep the arms nearly straight and the elbows soft: locking them shifts the load onto the joint.",
+      "Raise the plate to shoulder height without shrugging or taking it above your face.",
+      "Exhale up, inhale down and keep the abs tight so the torso stays still.",
+      "Take one second up and two or three down, with no bounce at the starting point.",
+      "Lower until the plate almost touches your thighs: do not rest at the top or bottom to keep tension."
+    ],
+    "mistakesEs": [
+      "Agarrar el disco solo con los dedos y dejar que se incline: se desvía el recorrido hacia un lado.",
+      "Empujar con el pecho o encoger los hombros al final: el trapecio se lleva el trabajo.",
+      "Balancear el torso para compensar la poca carga que admite este ejercicio.",
+      "Llevar el disco hasta por encima de la cabeza, donde el deltoides deja de trabajar y entra el trapecio."
+    ],
+    "mistakesEn": [
+      "Holding the plate with the fingers only and letting it tilt: the path drifts to one side.",
+      "Pushing with the chest or shrugging at the end: the trapezius takes the work.",
+      "Swinging the torso to compensate for the light load this exercise allows.",
+      "Taking the plate above the head, where the deltoid stops working and the trapezius takes over."
+    ],
+    "risksEs": [
+      "Codos bloqueados con disco pesado: presión repetida en la parte delantera del hombro al llegar arriba.",
+      "Balanceo constante y arco lumbar: molestia en la zona baja por frenar el impulso con la espalda.",
+      "Disco mal agarrado que se escapa en el descenso: caída sobre los pies o frenazo brusco en las muñecas."
+    ],
+    "risksEn": [
+      "Locked elbows with a heavy plate: repeated pressure at the front of the shoulder at the top.",
+      "Constant swinging and lumbar arch: lower back discomfort from braking the momentum with your back.",
+      "A poorly held plate slipping on the way down: a drop on your feet or a sharp jolt in the wrists."
+    ],
+    "beginnerEs": [
+      "Cargar un disco grande antes de dominar el recorrido: el peso se va de las manos justo cuando más se necesita control.",
+      "Mirar hacia arriba y sacar el cuello al subir: la cabeza debe quedar neutra durante toda la serie.",
+      "Acortar el descenso para terminar antes: en un ejercicio con tan poco rango, la bajada es la mitad del trabajo."
+    ],
+    "beginnerEn": [
+      "Loading a big plate before mastering the path: the weight slips out of your hands when you need control most.",
+      "Looking up and jutting the chin as you lift: the head should stay neutral through the set.",
+      "Cutting the descent short to finish sooner: in a lift with so little range, the way down is half the work."
+    ],
+    "tipsEs": [
+      "Comprueba que el disco queda paralelo al suelo arriba: si se inclina, las manos no empujan al mismo tiempo.",
+      "Apóyate la espalda contra una pared si tiemblas al subir: es señal de que el torso está compensando.",
+      "Notarás el deltoides anterior ardiendo con pocas repeticiones: busca calidad antes de añadir más disco.",
+      "Mira tus hombros al final de la subida: si están cerca de las orejas, ha entrado el trapecio."
+    ],
+    "tipsEn": [
+      "Check that the plate is parallel to the floor at the top: if it tilts, both hands are not pushing together.",
+      "Lean against a wall if you shake on the way up: that means the torso is compensating.",
+      "You will feel the front delt burn in few reps: chase quality before adding another plate.",
+      "Watch your shoulders at the top: if they sit near your ears, the trapezius has taken over."
+    ],
+    "variationsEs": [
+      "Elevación frontal a una mano en polea baja: más carga sostenida y control del giro del torso.",
+      "Elevación frontal con disco en banco inclinado: elimina el impulso y aumenta el estiramiento inicial.",
+      "Elevaciones frontales alternas con mancuernas: repartes el peso y ajustas la carga por brazo.",
+      "Elevación frontal con barra recta: misma idea con agarre más estable si el disco resulta incómodo."
+    ],
+    "variationsEn": [
+      "One-hand front raise on a low cable: more sustained load and control of torso rotation.",
+      "Plate front raise on an incline bench: removes momentum and increases the initial stretch.",
+      "Alternating dumbbell front raises: you split the weight and can set the load per arm.",
+      "Straight bar front raise: the same idea with a more stable grip if the plate feels awkward."
+    ]
+  },
+  {
+    "id": "elevaciones-frontales-mancuerna",
+    "equipmentEs": "Un par de mancuernas",
+    "equipmentEn": "A pair of dumbbells",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "De pie con una mancuerna en cada mano frente a los muslos y los codos ligeramente flexionados.",
+      "Eleva un brazo hasta la línea de hombros mientras el otro permanece quieto y tenso a un lado.",
+      "Inclina la mancuerna hacia abajo al subir, como si vaciaras una jarra, para enfocar el deltoides anterior.",
+      "Exhala al subir el brazo y respira de forma continua; no hace falta contener el aire en un ejercicio tan ligero.",
+      "Baja el brazo mientras subes el otro, coordinando ambos movimientos sin frenar en ningún punto.",
+      "El tronco permanece quieto: si el hombro contrario gira, el peso es demasiado alto para ti."
+    ],
+    "techniqueEn": [
+      "Standing with one dumbbell in each hand in front of your thighs and elbows slightly bent.",
+      "Raise one arm to shoulder height while the other stays still and tense at your side.",
+      "Tilt the dumbbell downwards as you lift, as if pouring a jug, to focus the front delt.",
+      "Exhale as the arm rises and breathe continuously; there is no need to hold your breath on such a light lift.",
+      "Lower one arm while the other rises, coordinating both without pausing anywhere.",
+      "The torso stays still: if the opposite shoulder rotates, the weight is too heavy for you."
+    ],
+    "mistakesEs": [
+      "Balancear el torso de lado a lado para ayudar a subir la mancuerna cargada.",
+      "Subir el brazo por encima de la línea de hombros y dejar que el trapecio termine el recorrido.",
+      "Dejar colgar el brazo libre: debe quedar tenso y quieto, no moverse con el impulso del otro.",
+      "Bajar las mancuernas de golpe entre repeticiones y perder el control de la fase excéntrica."
+    ],
+    "mistakesEn": [
+      "Rocking the torso side to side to help the loaded dumbbell up.",
+      "Raising the arm above shoulder height and letting the trapezius finish the range.",
+      "Letting the free arm hang loose: it should stay tense and still, not move with the other one.",
+      "Dropping the dumbbells between reps and losing control of the lowering phase."
+    ],
+    "risksEs": [
+      "Rotación excesiva del tronco en cada repetición: sobrecarga de la zona lumbar por frenar el giro con la espalda.",
+      "Subida por encima de la línea de hombros con el brazo rígido: molestia en la parte delantera del hombro.",
+      "Mancuerna que golpea el muslo o la cadera al bajar sin control: golpes repetidos y tirón en la muñeca."
+    ],
+    "risksEn": [
+      "Excessive torso rotation on every rep: lower back strain from braking the twist with your spine.",
+      "Raising above shoulder line with a stiff arm: discomfort at the front of the shoulder.",
+      "A dumbbell hitting the thigh or hip as it drops uncontrolled: repeated bumps and a wrist jerk."
+    ],
+    "beginnerEs": [
+      "Empezar con mancuernas demasiado pesadas: solo puedes subir una a la vez con impulso de caderas.",
+      "Alternar tan rápido que el brazo baja en caída libre y la subida siguiente se apoya en el rebote.",
+      "Girar el cuerpo completo con cada repetición en lugar de mantener los hombros paralelos al suelo."
+    ],
+    "beginnerEn": [
+      "Starting with dumbbells that are too heavy: you can only lift one at a time with hip drive.",
+      "Alternating so fast that the arm falls free and the next lift leans on the bounce.",
+      "Twisting the whole body on every rep instead of keeping both shoulders parallel to the floor."
+    ],
+    "tipsEs": [
+      "Mantén las mancuernas ligeramente inclinadas hacia abajo arriba, como si vaciaras una jarra, para enfocar el hombro.",
+      "Mira hacia delante y no al techo: si sigues la mancuerna con la vista, sacas el cuello del eje.",
+      "Cuenta dos segundos en la bajada de cada brazo; si baja antes, reduce el peso.",
+      "Comprueba con un espejo que los hombros permanecen a la misma altura mientras uno de los brazos sube."
+    ],
+    "tipsEn": [
+      "Keep the dumbbells tilted slightly down at the top, as if pouring a jug, to focus the shoulder.",
+      "Look forward, not at the ceiling: if you follow the dumbbell with your eyes, you pull your neck out of line.",
+      "Count two seconds on the way down of each arm; if it drops sooner, lighten the load.",
+      "Check in a mirror that both shoulders stay at the same height while one arm rises."
+    ],
+    "variationsEs": [
+      "Elevación frontal simultánea con mancuernas: obliga a los dos hombros a trabajar a la vez, sin ayuda del otro.",
+      "Elevación frontal en polea alterna a una mano: tensión constante y más exigente al frenar la rotación.",
+      "Apóyate de espaldas a una pared: elimina el impulso y permite usar el mismo peso con más control.",
+      "Elevación frontal con barra recta: agarre más estable si buscas subir carga con ambas manos a la vez."
+    ],
+    "variationsEn": [
+      "Simultaneous dumbbell front raises: both shoulders work at once with no help from the other arm.",
+      "Alternating one-hand cable front raise: constant tension and a bigger challenge fighting torso rotation.",
+      "Lean against a wall: it removes momentum so you can use the same weight with more control.",
+      "Straight bar front raise: a more stable grip when you want to load both hands together."
+    ]
+  },
+  {
+    "id": "elevaciones-frontales-mancuernas-banco-inclinado",
+    "equipmentEs": "Banco inclinado y un par de mancuernas",
+    "equipmentEn": "Incline bench and a pair of dumbbells",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Ajusta el respaldo entre 30° y 45° y apoya la espalda completa, con los pies firmes en el suelo.",
+      "Deja las mancuernas colgando por delante del cuerpo, con los brazos largos y las palmas mirando al interior.",
+      "Mantén los codos ligeramente flexionados y sube ambas mancuernas hasta la línea de los hombros sin despegar la espalda.",
+      "Exhala al subir, inhala al bajar y mantén el abdomen apoyado contra el respaldo durante toda la serie.",
+      "Tarda dos o tres segundos en bajar hasta casi estirar los brazos, sin descansar en el punto bajo.",
+      "El recorrido termina con los brazos horizontales: subir más solo aporta trapecio y riesgo de choque."
+    ],
+    "techniqueEn": [
+      "Set the backrest between 30° and 45° and support your whole back, with feet firm on the floor.",
+      "Let the dumbbells hang in front of the body, arms long and palms facing inwards.",
+      "Keep the elbows slightly bent and raise both dumbbells to shoulder height without peeling your back off.",
+      "Exhale up, inhale down and keep the abs pressed against the pad through the whole set.",
+      "Take two or three seconds down until the arms are nearly straight, without resting at the bottom.",
+      "The range ends with the arms horizontal: going higher only brings in the trapezius and the risk of a clash."
+    ],
+    "mistakesEs": [
+      "Despegar la espalda o levantar la cabeza del respaldo para ganar impulso al subir.",
+      "Llevar las mancuernas por encima de la cara y juntarlas arriba: pierdes tensión y arriesgas el hombro.",
+      "Dejar que los brazos descansen al final del descenso, apoyando las mancuernas en los muslos.",
+      "Elegir un respaldo casi vertical para mover más peso, convirtiendo el aislamiento en un press inclinado."
+    ],
+    "mistakesEn": [
+      "Peeling your back or head off the pad to gain momentum on the way up.",
+      "Taking the dumbbells over your face and clashing them at the top: you lose tension and risk the shoulder.",
+      "Letting the arms rest at the bottom, parking the dumbbells on your thighs.",
+      "Choosing an almost vertical backrest to move more weight, turning the isolation into an incline press."
+    ],
+    "risksEs": [
+      "Respaldo a más de 45° y subida por encima de la cara: presión repetida en la parte delantera del hombro.",
+      "Espalda arqueada al final de la serie: sobrecarga lumbar por compensar la fatiga del deltoides anterior.",
+      "Mancuernas que chocan arriba o caen hacia el cuello al bajar: frenazo en las muñecas y golpe en la clavícula."
+    ],
+    "risksEn": [
+      "Backrest above 45° and lifting over the face: repeated pressure at the front of the shoulder.",
+      "Arching the back late in the set: lumbar strain from compensating for front delt fatigue.",
+      "Dumbbells clashing overhead or drifting towards the neck on the way down: wrist jolt and a knock on the collarbone."
+    ],
+    "beginnerEs": [
+      "Empezar con el respaldo a 45° por comodidad: el ejercicio pierde estiramiento y el hombro duele antes.",
+      "Levantarse del banco a mitad de serie para colocar mejor las mancuernas: vuelve a colocarte antes de empezar.",
+      "Subir y bajar al mismo ritmo rápido: la fase excéntrica es la que más trabaja el deltoides en este ángulo."
+    ],
+    "beginnerEn": [
+      "Starting with the backrest at 45° for comfort: you lose the stretch and the shoulder gets sore sooner.",
+      "Standing up mid-set to rearrange the dumbbells: get set again before you start the next rep.",
+      "Lifting and lowering at the same fast pace: the eccentric is what works the delt hardest at this angle."
+    ],
+    "tipsEs": [
+      "Comprueba con un espejo lateral que la espalda no se separa del respaldo en ningún momento de la serie.",
+      "Deja una ligera separación entre las mancuernas arriba: si chocan, has perdido el control del recorrido.",
+      "Notarás el estiramiento en la parte baja del hombro al bajar: ese punto es la mitad del ejercicio.",
+      "Si el trapecio se encoge antes que el deltoides, baja el peso y mantén los hombros alejados de las orejas."
+    ],
+    "tipsEn": [
+      "Check from the side in a mirror that your back never leaves the pad during the set.",
+      "Leave a small gap between the dumbbells at the top: if they clash, you have lost control of the path.",
+      "You should feel the stretch at the bottom of the shoulder on the way down: that point is half the exercise.",
+      "If the traps shrug before the deltoid, lighten the load and keep the shoulders away from the ears."
+    ],
+    "variationsEs": [
+      "Elevación frontal a una mano en polea con el banco inclinado: tensión constante y control unilateral más exigente.",
+      "Subida lenta de cuatro segundos con el mismo peso: progresión sin cargar más disco.",
+      "Mancuerna ligera con brazo alterno: reduce la carga por brazo y te concentras en el recorrido.",
+      "Elevación frontal de pie con barra: alternativa si el banco inclinado o las mancuernas no están disponibles."
+    ],
+    "variationsEn": [
+      "One-hand cable front raise on an incline bench: constant tension and a tougher unilateral challenge.",
+      "A slow four-second lift with the same weight: a progression without adding load.",
+      "Light dumbbell with alternating arms: less load per arm so you can focus on the path.",
+      "Standing barbell front raise: the alternative when no incline bench or dumbbells are available."
+    ]
+  },
+  {
+    "id": "press-arnold",
+    "equipmentEs": "Un par de mancuernas y banco con respaldo",
+    "equipmentEn": "A pair of dumbbells and a bench with back support",
+    "levelEs": "Avanzado",
+    "levelEn": "Advanced",
+    "techniqueEs": [
+      "Siéntate con la espalda apoyada en el respaldo, las mancuernas frente al pecho y las palmas mirándote.",
+      "Mantén los codos delante del cuerpo al empezar: no los dejes caer hacia los lados antes de girar.",
+      "Empuja hacia arriba mientras giras las muñecas, de modo que las palmas queden hacia delante al extender los brazos.",
+      "Invierte el giro exactamente en el camino de vuelta hasta volver a mirarte con las palmas.",
+      "Exhala al empujar por encima de la cabeza e inhala al bajar hasta el pecho sin perder el ritmo.",
+      "Tarda dos segundos en subir y dos en bajar: el giro pierde su sentido si subes de golpe."
+    ],
+    "techniqueEn": [
+      "Sit with your back against the pad, dumbbells in front of your chest and palms facing you.",
+      "Keep the elbows in front of the body at the start: do not let them fall out before you rotate.",
+      "Press up while rotating the wrists so the palms face forwards as the arms extend.",
+      "Reverse the rotation exactly on the way back until the palms face you again.",
+      "Exhale as you press overhead and inhale coming back to the chest without breaking the rhythm.",
+      "Take two seconds up and two down: the rotation loses its point if you rush the lift."
+    ],
+    "mistakesEs": [
+      "Girar las muñecas de golpe al principio y empujar después: reduces el rango y pierdes la fase de rotación.",
+      "Subir las mancuernas muy por encima de la cabeza o chocarlas arriba: pierdes tensión en el hombro.",
+      "Dejar que los codos se abran hacia los lados durante el giro, en lugar de mantenerlos delante.",
+      "Usar un peso que solo puedes mover acelerando el tronco o empujando con las piernas."
+    ],
+    "mistakesEn": [
+      "Flicking the wrists first and then pressing: you shorten the range and lose the rotation phase.",
+      "Taking the dumbbells far overhead or clashing them: you lose shoulder tension.",
+      "Letting the elbows flare out during the rotation instead of keeping them in front.",
+      "Using a weight you can only move by accelerating the torso or pushing with your legs."
+    ],
+    "risksEs": [
+      "Rotación con peso alto: sobrecarga repetida del hombro anterior por girar la articulación bajo carga.",
+      "Arquear la espalda para compensar un peso que no sube: hiperextensión lumbar y molestia en la zona baja.",
+      "Frenazo al final del giro con las muñecas flexionadas: tirón en la muñeca y en el antebrazo."
+    ],
+    "risksEn": [
+      "Rotating under heavy load: repeated strain of the front shoulder from turning the joint while loaded.",
+      "Arching the back to compensate for a weight that will not rise: lumbar hyperextension and lower back discomfort.",
+      "A jolt at the end of the rotation with bent wrists: a pull in the wrist and forearm."
+    ],
+    "beginnerEs": [
+      "Empezar con el peso del press de hombros normal: la rotación añade exigencia y el peso habitual resulta demasiado.",
+      "Girar las muñecas antes de que las mancuernas suban, convirtiendo el recorrido en un press convencional.",
+      "Sentarse sin apoyar la espalda: el respaldo existe para evitar que el tronco compense con un arco lumbar."
+    ],
+    "beginnerEn": [
+      "Starting with your usual shoulder press weight: the rotation adds demand and that load turns out to be too much.",
+      "Rotating the wrists before the dumbbells rise, turning the path into a regular press.",
+      "Sitting without back support: the pad exists so the torso does not compensate with a lumbar arch."
+    ],
+    "tipsEs": [
+      "Imagina que sacas la mancuerna de un bolsillo delantero al subir: el giro sale limpio y sin tirón.",
+      "Cuenta los dos tiempos del giro en voz alta: si no te da tiempo, el peso es demasiado alto.",
+      "Mantén los codos visibles por delante de los hombros en el punto de partida, no ocultos a los lados.",
+      "Graba una serie frontal: las mancuernas deben subir en línea vertical, no en diagonal hacia los lados."
+    ],
+    "tipsEn": [
+      "Think of pulling the dumbbell out of a front pocket as you lift: the rotation stays clean and free of yank.",
+      "Count the two beats of the rotation out loud: if you cannot fit them in, the weight is too heavy.",
+      "Keep the elbows visible in front of the shoulders at the start, not hidden at your sides.",
+      "Film a set from the front: the dumbbells should travel vertically, not diagonally outwards."
+    ],
+    "variationsEs": [
+      "Press de hombros con mancuernas sin giro: versión simple para dominar el recorrido vertical antes de rotar.",
+      "Press Arnold en máquina: guía estable para aislar el hombro sin ocuparse del equilibrio.",
+      "Press Arnold a una mano: exige frenar la rotación del torso y corrige desequilibrios.",
+      "Press cerrado con mancuernas pegadas al cuerpo: alternativa que reduce el giro y la exigencia del hombro."
+    ],
+    "variationsEn": [
+      "Dumbbell shoulder press without rotation: the simple version to master the vertical path before turning.",
+      "Machine Arnold press: a stable guide to isolate the shoulder without worrying about balance.",
+      "One-hand Arnold press: you must fight torso rotation and it evens out imbalances.",
+      "Close dumbbell press kept tight to the body: an alternative that reduces rotation and shoulder demand."
+    ]
+  },
+  {
+    "id": "elevacion-lateral-inclinada",
+    "equipmentEs": "Una mancuerna y un apoyo lateral",
+    "equipmentEn": "One dumbbell and a side support",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Apóyate de lado en un banco o en la pared con la mano libre, inclinando el tronco unos 20-30° respecto a la vertical.",
+      "Suelta el brazo cargado hacia abajo con la palma hacia el cuerpo: ahí empieza el recorrido, con el hombro lejos de la oreja.",
+      "Eleva la mancuerna en lateral hasta la línea de los hombros, con el codo ligeramente flexionado y por delante del tronco.",
+      "Exhala al subir, inhala al bajar y no contengas el aire para no perder la presión del tronco.",
+      "Tarda un segundo en subir y tres en bajar: el descenso lento es la parte más difícil de controlar.",
+      "El codo marca la altura: si la mano sube mucho más que el codo, estás girando el brazo en lugar de elevar el hombro."
+    ],
+    "techniqueEn": [
+      "Lean sideways against a bench or the wall with the free hand, tilting the torso about 20-30° from vertical.",
+      "Let the loaded arm hang down with the palm facing your body: that is where the range starts, shoulder far from the ear.",
+      "Raise the dumbbell sideways to shoulder height, elbow slightly bent and in front of the torso.",
+      "Exhale up, inhale down and do not hold your breath so the torso keeps its pressure.",
+      "Take one second up and three down: the slow descent is the hardest part to control.",
+      "The elbow sets the height: if the hand rises far above the elbow, you are rotating the arm instead of lifting the shoulder."
+    ],
+    "mistakesEs": [
+      "Balancear el tronco para lanzar la mancuerna: el impulso anula el aislamiento del deltoides lateral.",
+      "Encoger el hombro hacia la oreja al subir: el trapecio se adelanta y el hombro trabaja menos.",
+      "Subir por encima de la línea de los hombros con el brazo rígido, girando la palma hacia arriba.",
+      "Bajar la mancuerna en caída libre y frenarla al final con un tirón en el hombro."
+    ],
+    "mistakesEn": [
+      "Swinging the torso to throw the dumbbell up: the momentum cancels the lateral delt isolation.",
+      "Shrugging the shoulder towards the ear on the way up: the trapezius jumps in and the shoulder works less.",
+      "Raising above shoulder height with a rigid arm and turning the palm upwards.",
+      "Letting the dumbbell fall free and catching it at the end with a shoulder yank."
+    ],
+    "risksEs": [
+      "Balanceo continuo y arco lumbar al lanzar la carga: molestia en la zona baja por frenar el giro con la espalda.",
+      "Brazo rígido por encima de la línea de hombros: presión repetida en la parte delantera del hombro al girar.",
+      "Frenazo al final del descenso con peso alto: tirón repentino en el hombro y en el cuello."
+    ],
+    "risksEn": [
+      "Constant swinging and lumbar arch while throwing the load: lower back discomfort from braking the twist with your back.",
+      "A rigid arm above shoulder height: repeated pressure at the front of the shoulder from turning it.",
+      "Catching the weight at the bottom of a heavy descent: a sudden pull in the shoulder and the neck."
+    ],
+    "beginnerEs": [
+      "Empezar de pie sin inclinarse: sin inclinación, la mancuerna solo recorre un tercio del movimiento útil.",
+      "Inclinarse tanto que el tronco queda casi horizontal y la carga se apoya en la espalda baja.",
+      "Subir la mancuerna con el codo flojo: sin dirección con el codo, el trabajo se desvía al trapecio."
+    ],
+    "beginnerEn": [
+      "Standing up straight without leaning: without the tilt the dumbbell only covers a third of the useful range.",
+      "Leaning so far that the torso is nearly horizontal and the load sits on the lower back.",
+      "Lifting with a loose elbow: without the elbow leading, the work drifts to the trapezius."
+    ],
+    "tipsEs": [
+      "Imagina que vuelcas una jarra de agua hacia fuera al subir: el codo se adelanta y el hombro asume el trabajo.",
+      "Aprieta la cadera contra el apoyo: si el cuerpo se mueve, estás usando impulso en lugar del hombro.",
+      "Notarás el deltoides lateral ardiendo entre la mitad y el final del recorrido: ahí debe estar la carga.",
+      "Comprueba en un espejo que la mano y el codo suben a la misma altura, sin separarse."
+    ],
+    "tipsEn": [
+      "Think of pouring a jug of water outwards as you lift: the elbow leads and the shoulder takes the work.",
+      "Press your hip against the support: if the body moves, you are using momentum instead of the shoulder.",
+      "You should feel the lateral delt burn from mid-range to the top: that is where the load belongs.",
+      "Check in a mirror that hand and elbow rise to the same height without drifting apart."
+    ],
+    "variationsEs": [
+      "Elevación lateral inclinada en polea baja: tensión constante y más exigente al frenar el peso en el descenso.",
+      "Subida lenta de cuatro segundos con el mismo peso: progresión de control sin aumentar la carga.",
+      "Elevación lateral de pie con mancuerna ligera y tronco vertical: versión más simple para aprender el recorrido.",
+      "Elevación lateral en máquina: apoyo guiado que elimina el impulso del tronco."
+    ],
+    "variationsEn": [
+      "Incline lateral raise on a low cable: constant tension and a bigger challenge braking the load on the way down.",
+      "A slow four-second lift with the same weight: a control progression without adding load.",
+      "Standing lateral raise with a light dumbbell and vertical torso: the simpler version to learn the path.",
+      "Machine lateral raise: guided support that removes torso momentum."
+    ]
+  },
+  {
+    "id": "elevaciones-laterales-polea-una-mano",
+    "equipmentEs": "Polea baja con mango",
+    "equipmentEn": "Low cable with a handle",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Coloca la polea en el punto más bajo y ponte de lado, con el brazo libre apoyado en la cadera o en un soporte.",
+      "Agarra el mango con el brazo lejano y cruza ligeramente la mano por delante del muslo al inicio.",
+      "Eleva el brazo en lateral hasta la línea de los hombros, llevando el codo por delante del tronco.",
+      "Exhala al subir, inhala al bajar y mantén el tronco quieto: la polea no perdona el balanceo.",
+      "Tarda un segundo en subir y dos o tres en bajar, sin dejar que el peso choque abajo.",
+      "El recorrido termina con el codo a la altura del hombro; más arriba solo metes trapecio y cuello."
+    ],
+    "techniqueEn": [
+      "Set the pulley at its lowest point and stand sideways, with the free hand on your hip or on a support.",
+      "Grip the handle with the far arm and cross the hand slightly in front of the thigh to start.",
+      "Raise the arm sideways to shoulder height, leading with the elbow in front of the torso.",
+      "Exhale up, inhale down and keep the torso still: the cable does not forgive swinging.",
+      "Take one second up and two or three down, without letting the weight clash at the bottom.",
+      "The range ends with the elbow at shoulder height; higher only recruits trapezius and neck."
+    ],
+    "mistakesEs": [
+      "Girar el tronco hacia la polea para arrancar la mano: pierdes el trabajo lateral y metes la cadera.",
+      "Subir con la mano por encima del codo, girando la palma hacia arriba al final del recorrido.",
+      "Dejar que el peso tire de la mano de vuelta al muslo, perdiendo la tensión entre repeticiones.",
+      "Encoger el hombro hacia la oreja en la parte alta, dejando que el trapecio termine la serie."
+    ],
+    "mistakesEn": [
+      "Twisting the torso towards the pulley to start the hand: you lose the lateral work and involve the hip.",
+      "Leading with the hand above the elbow and turning the palm up at the end of the range.",
+      "Letting the weight drag the hand back to the thigh, losing tension between reps.",
+      "Shrugging towards the ear at the top and letting the trapezius finish the set."
+    ],
+    "risksEs": [
+      "Balanceo y rotación del tronco con carga alta: sobrecarga lumbar por frenar el giro con la espalda.",
+      "Brazo rígido muy por encima de la línea de hombros: presión repetida en la parte delantera del hombro.",
+      "Tirón brusco del peso al caer sin control: sacudida en el hombro y en el cuello al final de la serie."
+    ],
+    "risksEn": [
+      "Swinging and rotating the torso under heavy load: lumbar strain from braking the twist with your back.",
+      "A rigid arm well above shoulder height: repeated pressure at the front of the shoulder.",
+      "A sudden yank as the weight drops uncontrolled: a jerk in the shoulder and the neck at the end of the set."
+    ],
+    "beginnerEs": [
+      "Ajustar la polea demasiado alta: con el mango por encima de la cadera, la tensión desaparece en la parte baja.",
+      "Subir demasiado rápido y dejar que el peso golpee abajo: pierdes la tensión justo donde más trabaja el hombro.",
+      "Compensar con el tronco el peso que el hombro no mueve: la señal es que el hombro se acerca a la oreja."
+    ],
+    "beginnerEn": [
+      "Setting the pulley too high: with the handle above the hip, tension disappears at the bottom of the range.",
+      "Lifting too fast and letting the weight crash at the bottom: you lose tension exactly where the shoulder works hardest.",
+      "Compensating with the torso for weight the shoulder cannot move: the sign is the shoulder creeping towards the ear."
+    ],
+    "tipsEs": [
+      "Apóyate la mano libre en la cadera o en un poste: cualquier balanceo del tronco se nota de inmediato.",
+      "Lleva el codo hacia el techo, no la mano: si el codo queda abajo, el trabajo se va al trapecio.",
+      "Mantén una ligera separación entre el peso y el muslo abajo: la tensión no debe caer nunca.",
+      "Mira tu sombra o un espejo lateral: el brazo debe describir un arco limpio sin inclinar el cuerpo."
+    ],
+    "tipsEn": [
+      "Rest the free hand on your hip or a post: any torso swing shows up immediately.",
+      "Drive the elbow towards the ceiling, not the hand: if the elbow stays low, the work goes to the traps.",
+      "Keep a small gap between the weight and your thigh at the bottom: tension should never drop.",
+      "Watch your shadow or a mirror from the side: the arm should trace a clean arc with no body lean."
+    ],
+    "variationsEs": [
+      "Elevación lateral en polea con ambas manos simultáneas: más carga y exige frenar el impulso del tronco.",
+      "Elevación lateral en polea cruzada por delante del cuerpo: más recorrido inicial y tensión al empezar.",
+      "Elevación lateral inclinada con mancuerna ligera: regresión que quita la técnica de la polea y simplifica el gesto.",
+      "Elevación lateral en máquina: mismo patrón con apoyo guiado y sin necesidad de equilibrar la carga."
+    ],
+    "variationsEn": [
+      "Two-hand simultaneous cable lateral raise: more load and a real test against torso momentum.",
+      "Cable lateral raise crossed in front of the body: more range at the start and tension right away.",
+      "Incline lateral raise with a light dumbbell: a regression that drops the cable technique and simplifies the move.",
+      "Machine lateral raise: the same pattern with guided support and no load to balance."
+    ]
+  },
+  {
+    "id": "elevaciones-laterales-maquina",
+    "equipmentEs": "Máquina de elevaciones laterales",
+    "equipmentEn": "Lateral raise machine",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Ajusta el asiento para que los apoyos de los brazos queden a la altura de los hombros, nunca por encima.",
+      "Apoya los antebrazos o las axilas según el modelo, con los codos alineados con el eje de la máquina.",
+      "Eleva los brazos lateralmente hasta la línea de los hombros sin separar la espalda del respaldo.",
+      "Exhala al subir, inhala al bajar y mantén el abdomen apoyado contra el asiento durante toda la serie.",
+      "Haz una pausa breve en el punto más alto y baja en dos o tres segundos, sin dejar caer la carga.",
+      "El recorrido termina con los codos a la altura de los hombros; subir más solo encoge el cuello."
+    ],
+    "techniqueEn": [
+      "Set the seat so the arm pads sit at shoulder height, never above it.",
+      "Rest your forearms or armpits depending on the model, with the elbows aligned to the machine axis.",
+      "Raise the arms sideways to shoulder height without peeling your back off the pad.",
+      "Exhale up, inhale down and keep the abs pressed against the seat through the whole set.",
+      "Pause briefly at the top and take two or three seconds down, never dropping the load.",
+      "The range ends with the elbows at shoulder height; going higher only hunches the neck."
+    ],
+    "mistakesEs": [
+      "Ajustar los apoyos demasiado arriba para subir más peso: el rango se acorta y el hombro trabaja menos.",
+      "Levantar la espalda o la cadera del asiento para arrancar la carga con el impulso del tronco.",
+      "Dejar caer el peso en el descenso y usar el rebote para la siguiente repetición.",
+      "Encoger los hombros hacia las orejas en la parte alta, entregando el trabajo al trapecio."
+    ],
+    "mistakesEn": [
+      "Setting the pads too high to move more weight: the range shortens and the shoulder works less.",
+      "Lifting your back or hips off the seat to start the load with torso momentum.",
+      "Dropping the weight on the way down and using the bounce for the next rep.",
+      "Shrugging to the ears at the top and handing the work to the trapezius."
+    ],
+    "risksEs": [
+      "Apoyos muy por encima de los hombros: presión repetida en la parte alta del hombro al forzar el rango.",
+      "Impulso del tronco y carga alta: sobrecarga lumbar por levantar la espalda del respaldo en cada repetición.",
+      "Caída libre del peso en la base: frenazo en los hombros y en las muñecas al recibir el golpe."
+    ],
+    "risksEn": [
+      "Pads set well above the shoulders: repeated pressure at the top of the shoulder when forcing the range.",
+      "Torso momentum and heavy load: lumbar strain from lifting your back off the pad on every rep.",
+      "Free-falling weight at the bottom: a jolt in the shoulders and wrists as the load lands."
+    ],
+    "beginnerEs": [
+      "Reglar el asiento a un valor fijo sin comprobar la altura: cada máquina tiene un eje distinto.",
+      "Subir el peso solo hasta la mitad del recorrido porque la carga resulta incómoda arriba.",
+      "Empujar con el cuello o adelantar la cabeza al final, en lugar de mantener la nuca apoyada."
+    ],
+    "beginnerEn": [
+      "Setting the seat to a fixed number without checking: every machine has a different axis.",
+      "Only lifting halfway because the load feels awkward at the top.",
+      "Pushing with the neck or jutting the head forward instead of keeping the neck against the pad."
+    ],
+    "tipsEs": [
+      "Comprueba que los codos quedan a la altura de los hombros antes de empezar: esa es la línea que debes repetir.",
+      "Aprieta el respaldo con la espalda: si se separa, estás usando el tronco para mover el peso.",
+      "Notarás el deltoides lateral entre la mitad y el final del recorrido: ahí debes sentir el trabajo.",
+      "Baja contando tres segundos; si el peso llega antes, reduce la carga para recuperar el control."
+    ],
+    "tipsEn": [
+      "Check that the elbows sit at shoulder height before you start: that is the line you must repeat.",
+      "Press your back into the pad: if it comes away, you are using the torso to move the weight.",
+      "You should feel the lateral delt from mid-range to the top: that is where the work belongs.",
+      "Lower counting to three seconds; if the weight arrives sooner, reduce the load to regain control."
+    ],
+    "variationsEs": [
+      "Elevación lateral en polea a una mano: más recorrido y obliga a controlar el impulso sin el apoyo de la máquina.",
+      "Subida lenta de cuatro segundos en la misma máquina: progresión de control sin aumentar el peso.",
+      "Máquina con peso ligero y recorrido parcial: regresión para quien siente molestia en la parte alta.",
+      "Elevaciones laterales de pie con mancuernas: alternativa libre si la máquina está ocupada."
+    ],
+    "variationsEn": [
+      "One-hand cable lateral raise: more range and you must control momentum without the machine's support.",
+      "A slow four-second lift on the same machine: a control progression without adding weight.",
+      "Machine with light weight and a partial range: a regression for anyone who feels discomfort at the top.",
+      "Standing dumbbell lateral raises: the free-weight alternative when the machine is taken."
+    ]
+  },
+  {
+    "id": "remo-menton-agarre-abierto",
+    "equipmentEs": "Barra recta",
+    "equipmentEn": "Straight barbell",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Agarra la barra con las manos claramente más anchas que los hombros: con agarre estrecho el codo sube en exceso.",
+      "De pie con los pies firmes y la barra delante de los muslos, hombros abajo y abdomen apretado.",
+      "Tira de la barra hacia el mentón elevando los codos por encima de las manos y manteniendo la barra pegada al cuerpo.",
+      "Exhala al subir, inhala al bajar y evita arrancar con un tirón de rodillas o de cadera.",
+      "Sube en un segundo hasta que los codos queden a la altura de los hombros y baja en dos o tres.",
+      "El recorrido termina cuando los codos están al nivel de las manos: subir más solo encoge el cuello."
+    ],
+    "techniqueEn": [
+      "Grip the bar clearly wider than the shoulders: with a narrow grip the elbow travels too far up.",
+      "Standing with feet firm and the bar in front of the thighs, shoulders down and abs tight.",
+      "Pull the bar towards your chin by driving the elbows above the hands and keeping the bar close to the body.",
+      "Exhale up, inhale down and never start the lift with a knee or hip jerk.",
+      "Take one second up until the elbows reach shoulder height and two or three seconds down.",
+      "The range ends when the elbows are level with the hands: higher only shortens the neck."
+    ],
+    "mistakesEs": [
+      "Agarrar la barra más estrecho que los hombros: el codo sube por encima del hombro y el rango se bloquea.",
+      "Llevar la barra separada del cuerpo, en diagonal hacia el pecho: pierde trabajo de hombro y suma tensión en la espalda.",
+      "Lanzar la barra con impulso de rodillas y cadera al subir, en lugar de tirar solo con los hombros.",
+      "Encoger los hombros hacia las orejas y dejar que el trapecio termine la subida."
+    ],
+    "mistakesEn": [
+      "Gripping narrower than shoulder width: the elbow rises above the shoulder and the range locks up.",
+      "Letting the bar drift away from the body towards the chest: less shoulder work and more strain on the back.",
+      "Throwing the bar up with a knee and hip drive instead of pulling with the shoulders alone.",
+      "Shrugging to the ears and letting the trapezius finish the lift."
+    ],
+    "risksEs": [
+      "Subida muy alta con el codo por encima del hombro: presión repetida en el hombro y molestia al moverlo después.",
+      "Codo girando hacia dentro con agarre estrecho: sobrecarga del cuello y del trapecio al arrastrar el peso.",
+      "Balanceo lumbar con carga alta: molestia en la zona baja por impulsar la barra con la espalda."
+    ],
+    "risksEn": [
+      "A very high lift with the elbow above the shoulder: repeated shoulder pressure and discomfort moving it afterwards.",
+      "Elbow turning inwards with a narrow grip: neck and trapezius overload from dragging the weight.",
+      "Lumbar swing under heavy load: lower back discomfort from driving the bar with the spine."
+    ],
+    "beginnerEs": [
+      "Empezar con un agarre muy estrecho porque resulta cómodo: es la vía directa a la molestia de hombro.",
+      "Subir la barra hasta los ojos en vez de hasta el mentón, forzando el cuello.",
+      "Mover el peso con las piernas al no tener suficiente fuerza en el hombro: el ejercicio deja de ser estricto."
+    ],
+    "beginnerEn": [
+      "Starting with a very narrow grip because it feels comfortable: that is the fast route to shoulder discomfort.",
+      "Pulling the bar to the eyes instead of the chin and forcing the neck.",
+      "Moving the weight with your legs when the shoulder is not strong enough: the lift stops being strict."
+    ],
+    "tipsEs": [
+      "Mira tus codos en un espejo: deben quedar siempre por encima de las manos durante la subida.",
+      "Mantén la barra rozando el cuerpo: si se aleja un puño, ya estás perdiendo el trabajo del hombro lateral.",
+      "Deja los hombros abajo incluso en la parte alta: si tocan las orejas, baja el peso.",
+      "Baja contando dos o tres segundos; el descenso controlado evita que la barra se te escape hacia las rodillas."
+    ],
+    "tipsEn": [
+      "Watch your elbows in a mirror: they must stay above your hands through the whole lift.",
+      "Keep the bar grazing your body: if it moves a fist away, you have already lost lateral shoulder work.",
+      "Keep the shoulders down even at the top: if they touch your ears, the weight is too heavy.",
+      "Lower counting two or three seconds: a controlled descent stops the bar drifting towards your knees."
+    ],
+    "variationsEs": [
+      "Remo al mentón en polea baja: la tensión constante y la ausencia de inercia hacen el ejercicio más exigente.",
+      "Subida lenta de cuatro segundos con la barra: progresión de control sin añadir peso.",
+      "Remo al mentón con mancuernas: agarre neutro que alivia las muñecas y permite corregir desequilibrios.",
+      "Elevación lateral con mancuernas: trabaja la misma zona con un recorrido más corto y sin tirón de cuello."
+    ],
+    "variationsEn": [
+      "Upright row on a low cable: constant tension and no inertia make the exercise tougher.",
+      "A slow four-second pull with the bar: a control progression with no extra weight.",
+      "Dumbbell upright row: a neutral grip that spares the wrists and evens out imbalances.",
+      "Dumbbell lateral raise: hits the same area with a shorter range and no neck pull."
+    ]
+  },
+  {
+    "id": "aperturas-invertidas-contractora",
+    "equipmentEs": "Máquina contractora",
+    "equipmentEn": "Pec deck machine",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Siéntate mirando al respaldo, con el pecho apoyado y los pies firmes en el suelo o en los apoyos.",
+      "Coloca los brazos en los apoyos con los codos ligeramente flexionados y a la altura de los hombros.",
+      "Empuja los brazos hacia atrás contrayendo el deltoides posterior, sin separar el pecho del respaldo.",
+      "Exhala al abrir, inhala al volver y mantén la cabeza neutra para no encoger el cuello hacia delante.",
+      "Aguanta medio segundo en la apertura total y vuelve en dos o tres segundos sin que el peso repose.",
+      "El recorrido termina con los brazos a la altura del tronco: llevarlos por detrás solo mete el omóplato."
+    ],
+    "techniqueEn": [
+      "Sit facing the pad, chest supported and feet firm on the floor or the footrests.",
+      "Place your arms on the pads with the elbows slightly bent and at shoulder height.",
+      "Push the arms back squeezing the rear delt without letting your chest leave the pad.",
+      "Exhale as you open, inhale on the return and keep the head neutral so the neck does not jut forward.",
+      "Hold half a second at full opening and come back in two or three seconds without letting the weight rest.",
+      "The range ends with the arms level with the torso: taking them further back only works the shoulder blade."
+    ],
+    "mistakesEs": [
+      "Abrir los brazos por detrás del cuerpo con el pecho despegado: pierdes el hombro y cargas la espalda.",
+      "Empujar con el tronco o la cabeza hacia delante para mover más peso.",
+      "Flexionar los codos hasta convertir el movimiento en un press: el deltoides posterior deja de trabajar.",
+      "Dejar que el peso repose en la base y arrancar la siguiente repetición con un tirón."
+    ],
+    "mistakesEn": [
+      "Driving the arms behind the body with the chest off the pad: you lose the shoulder and load the back.",
+      "Pushing the torso or head forward to move more weight.",
+      "Bending the elbows until the move becomes a press: the rear delt stops working.",
+      "Letting the weight rest at the base and starting the next rep with a yank."
+    ],
+    "risksEs": [
+      "Apertura forzada por detrás del cuerpo: presión repetida en la parte delantera del hombro al estirar en exceso.",
+      "Cuello adelantado y cabeza empujando: tensión en la nuca y en la parte alta de la espalda al final de la serie.",
+      "Cargas altas con el pecho despegado: molestia lumbar por mantener la espalda arqueada durante la serie."
+    ],
+    "risksEn": [
+      "Forcing the arms behind the body: repeated pressure at the front of the shoulder from over-stretching.",
+      "Neck jutting forward with the head pushing: tension in the nape and upper back at the end of the set.",
+      "Heavy loads with the chest off the pad: lumbar discomfort from holding an arched back through the set."
+    ],
+    "beginnerEs": [
+      "Reglar los apoyos a una altura que obliga a subir los hombros: los codos deben quedar al nivel del deltoides.",
+      "Apoyar solo las manos y empujar con el cuello hacia delante cuando el peso sube.",
+      "Dejar el ejercicio para el final cuando llegas cansado: apenas sientes el deltoides y acabas empujando con el cuello."
+    ],
+    "beginnerEn": [
+      "Setting the pads at a height that forces the shoulders up: the elbows must sit at deltoid level.",
+      "Resting only the hands and pushing the neck forward when the weight rises.",
+      "Leaving the exercise for the end when you arrive tired: you barely feel the delt and end up pushing with the neck."
+    ],
+    "tipsEs": [
+      "Aprieta el respaldo con el pecho durante toda la serie: si se separa, estás moviendo el peso con la espalda.",
+      "Lleva los apoyos hacia atrás con el codo, no con la mano: el impulso viene del hombro posterior.",
+      "Notarás el deltoides posterior detrás del hombro al final de la apertura: ahí debes sentir el tirón.",
+      "Mira hacia delante y mantén la nuca alineada: si la cabeza avanza, el peso es demasiado alto."
+    ],
+    "tipsEn": [
+      "Press your chest into the pad through the whole set: if it comes away, you are moving the weight with your back.",
+      "Drive the pads back with the elbow, not the hand: the impulse comes from the rear shoulder.",
+      "You should feel the rear delt behind the shoulder at the end of the opening: that is where the pull belongs.",
+      "Look straight ahead and keep the neck aligned: if the head drifts, the weight is too heavy."
+    ],
+    "variationsEs": [
+      "Aperturas invertidas en polea cruzada: tensión constante y más recorrido al final del movimiento.",
+      "Aperturas invertidas con mancuernas en banco inclinado: exige estabilizar y elimina el apoyo del pecho.",
+      "Máquina con peso ligero y recorrido corto: regresión para aprender a sentir el deltoides posterior.",
+      "Pájaros con mancuernas de pie o sentado: alternativa libre con el mismo patrón de apertura."
+    ],
+    "variationsEn": [
+      "Rear delt fly on crossed cables: constant tension and more range at the end of the movement.",
+      "Rear delt fly with dumbbells on an incline bench: it demands stability and removes chest support.",
+      "Machine with light weight and a short range: a regression to learn how to feel the rear delt.",
+      "Dumbbell flyes standing or seated: the free-weight alternative with the same opening pattern."
+    ]
+  },
+  {
+    "id": "elevacion-posterior-polea-una-mano",
+    "equipmentEs": "Polea baja con mango",
+    "equipmentEn": "Low cable with a handle",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Ponte de lado a la polea baja y agarra el mango con el brazo lejano, cruzando la mano por delante del muslo.",
+      "Flexiona ligeramente el tronco hacia delante con la espalda recta y el abdomen apretado.",
+      "Lleva el brazo hacia atrás y ligeramente afuera, terminando con el codo a la altura del hombro.",
+      "Mantén la palma hacia el cuerpo o hacia abajo: girarla hacia arriba mete el trapecio y rota el hombro.",
+      "Exhala al llevar el brazo atrás, inhala al volver sin dejar que el peso tire hacia el suelo.",
+      "Tarda un segundo en abrir y dos o tres en cerrar, manteniendo la tensión en el punto inicial."
+    ],
+    "techniqueEn": [
+      "Stand sideways to the low pulley and grip with the far arm, crossing the hand in front of the thigh.",
+      "Hinge the torso slightly forward with a straight back and tight abs.",
+      "Sweep the arm back and slightly outwards, finishing with the elbow at shoulder height.",
+      "Keep the palm facing your body or the floor: turning it up brings in the trapezius and rotates the shoulder.",
+      "Exhale as the arm goes back, inhale on the return without letting the weight pull you down.",
+      "Take one second to open and two or three to close, keeping tension at the starting point."
+    ],
+    "mistakesEs": [
+      "Girar el tronco para tirar del mango: el impulso del cuerpo se lleva el trabajo del deltoides posterior.",
+      "Subir el brazo muy por encima de la altura del hombro o llevarlo demasiado atrás.",
+      "Extender el codo por completo y bloquearlo, trasladando la tensión a la articulación.",
+      "Dejar que el peso te lleve el brazo al punto de partida sin frenarlo."
+    ],
+    "mistakesEn": [
+      "Twisting the torso to pull the handle: body momentum takes the work out of the rear delt.",
+      "Taking the arm far above shoulder height or too far behind you.",
+      "Straightening and locking the elbow, moving the tension into the joint.",
+      "Letting the weight carry the arm back to the start without braking it."
+    ],
+    "risksEs": [
+      "Rotación del tronco con carga alta: sobrecarga lumbar por frenar el giro con la espalda en cada repetición.",
+      "Brazo muy por encima de la línea del hombro: presión repetida en la parte delantera del hombro al girar.",
+      "Caída sin freno del brazo: sacudida en el hombro y en la cintura escapular al recibir el peso."
+    ],
+    "risksEn": [
+      "Torso rotation under heavy load: lumbar strain from braking the twist with your back on every rep.",
+      "An arm well above the shoulder line: repeated pressure at the front of the shoulder from rotating it.",
+      "An arm dropping without braking: a jerk in the shoulder and the scapular girdle as the load lands."
+    ],
+    "beginnerEs": [
+      "Ponerse demasiado cerca de la polea: el brazo no puede cruzar el cuerpo y pierdes la parte inicial del recorrido.",
+      "Llevar el brazo recto hacia atrás como una bisagra, en lugar de moverlo con el hombro.",
+      "Levantar el tronco a medida que sube el brazo, cambiando la inclinación en cada repetición."
+    ],
+    "beginnerEn": [
+      "Standing too close to the pulley: the arm cannot cross the body and you lose the first part of the range.",
+      "Swinging a straight arm back like a hinge instead of moving it with the shoulder.",
+      "Raising the torso as the arm rises, changing the lean on every rep."
+    ],
+    "tipsEs": [
+      "Ajusta la inclinación del tronco una vez y no la muevas: un espejo lateral es la mejor comprobación.",
+      "Lleva el codo hacia atrás, no la mano: si el brazo sube con el codo bajo, trabaja el trapecio.",
+      "Notarás el deltoides posterior detrás del hombro justo antes de completar la apertura.",
+      "Mantén el peso alejado del muslo al volver: la tensión no debe desaparecer en ningún punto."
+    ],
+    "tipsEn": [
+      "Set your torso lean once and do not change it: a side mirror is the best check.",
+      "Drive the elbow back, not the hand: if the arm rises with a low elbow, the trapezius is working.",
+      "You will feel the rear delt behind the shoulder just before the opening completes.",
+      "Keep the weight away from your thigh on the return: tension must never disappear."
+    ],
+    "variationsEs": [
+      "Elevación posterior tumbado en banco con mancuerna: quita el impulso del tronco y obliga a ser estricto.",
+      "Apertura posterior a dos manos en polea alta cruzada: más carga y control simétrico.",
+      "Polea con mango ligero y recorrido corto: regresión para quien todavía no siente el deltoides posterior.",
+      "Pájaros con mancuernas inclinando el tronco: alternativa libre con el mismo patrón de movimiento."
+    ],
+    "variationsEn": [
+      "Prone rear delt raise on a bench with a dumbbell: it removes torso momentum and forces strict form.",
+      "Two-hand rear delt fly on high crossed cables: more load and symmetric control.",
+      "Light handle with a short range: a regression for anyone who still cannot feel the rear delt.",
+      "Dumbbell flyes with a hinged torso: the free-weight alternative with the same movement pattern."
+    ]
+  },
+  {
+    "id": "elevacion-posterior-tumbado-una-mano",
+    "equipmentEs": "Banco plano y una mancuerna",
+    "equipmentEn": "Flat bench and one dumbbell",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Tumbado boca abajo en un banco plano, con un brazo colgando por el lado libre y el pecho apoyado.",
+      "Mantén la espalda recta y la cabeza neutra, mirando al suelo para no cargar el cuello.",
+      "Eleva el brazo hacia atrás y ligeramente afuera, terminando con el codo a la altura del hombro.",
+      "Exhala al subir, inhala al bajar y no descanses el brazo en el suelo entre repeticiones.",
+      "Tarda un segundo en subir y dos o tres en bajar, con una pausa breve en la parte alta.",
+      "El tronco no se mueve: si giras para levantar más, el ejercicio deja de aislar el deltoides posterior."
+    ],
+    "techniqueEn": [
+      "Lie face down on a flat bench with one arm hanging off the side and your chest supported.",
+      "Keep the back straight and the head neutral, looking at the floor so the neck stays unloaded.",
+      "Raise the arm back and slightly outwards, finishing with the elbow at shoulder height.",
+      "Exhale up, inhale down and do not rest the arm on the floor between reps.",
+      "Take one second up and two or three down, with a short pause at the top.",
+      "The torso must not move: if you twist to lift more, the exercise stops isolating the rear delt."
+    ],
+    "mistakesEs": [
+      "Girar el tronco o levantar el pecho del banco para subir el brazo con impulso.",
+      "Subir el brazo por encima de la línea del hombro o llevarlo demasiado hacia la cadera.",
+      "Levantar la cabeza y mirar hacia delante: la nuca se tensiona y el cuello pierde la alineación.",
+      "Bajar el brazo en caída libre hasta que choque contra el suelo."
+    ],
+    "mistakesEn": [
+      "Twisting the torso or lifting the chest off the bench to throw the arm up.",
+      "Raising the arm above the shoulder line or taking it too far towards the hip.",
+      "Lifting the head and looking forward: the nape tightens and the neck loses alignment.",
+      "Letting the arm fall free until it hits the floor."
+    ],
+    "risksEs": [
+      "Rotación del tronco con el pecho despegado: sobrecarga lumbar por mantener el giro durante la serie.",
+      "Brazo muy por encima de la línea del hombro: presión repetida en la parte delantera del hombro al final.",
+      "Brazo que cae sin control hasta el suelo: frenazo en el hombro y sacudida en la cintura escapular."
+    ],
+    "risksEn": [
+      "Torso rotation with the chest lifted: lumbar strain from holding the twist through the set.",
+      "An arm well above the shoulder line: repeated pressure at the front of the shoulder at the end.",
+      "An arm falling uncontrolled to the floor: a shoulder jolt and a snap in the scapular girdle."
+    ],
+    "beginnerEs": [
+      "Elegir un banco demasiado alto: si el pecho no queda apoyado, el tronco termina girando en cada repetición.",
+      "Llevar el brazo hacia la cadera en lugar de hacia atrás: el trabajo se va al trapecio medio.",
+      "Subir demasiado peso y acortar el recorrido: con poca amplitud apenas se contrae el deltoides posterior."
+    ],
+    "beginnerEn": [
+      "Choosing a bench that is too high: if the chest is not supported, the torso ends up twisting on every rep.",
+      "Sweeping the arm towards the hip instead of backwards: the work drifts to the mid trapezius.",
+      "Using too much weight and shortening the range: with little amplitude the rear delt barely contracts."
+    ],
+    "tipsEs": [
+      "Apoya la frente en el banco o usa un banco inclinado para mantener la nuca relajada.",
+      "Lleva el codo hacia el techo: la mano guía, pero el codo marca la dirección del ejercicio.",
+      "Notarás la contracción detrás del hombro justo cuando el brazo queda paralelo al suelo.",
+      "Cuenta tres segundos en la bajada: si el brazo llega abajo antes, reduce el peso."
+    ],
+    "tipsEn": [
+      "Rest your forehead on the bench or use an incline bench to keep the nape relaxed.",
+      "Drive the elbow towards the ceiling: the hand leads, but the elbow sets the direction of the lift.",
+      "You will feel the contraction behind the shoulder exactly when the arm becomes parallel to the floor.",
+      "Count three seconds on the way down: if the arm arrives first, lighten the load."
+    ],
+    "variationsEs": [
+      "Elevación posterior de pie en polea a una mano: tensión constante y más carga sostenida.",
+      "Ambos brazos a la vez en banco inclinado: exige más estabilidad del tronco y duplica el trabajo por serie.",
+      "Mancuerna ligera con recorrido parcial y pausa arriba: regresión para aprender la contracción.",
+      "Pájaros con mancuernas apoyando el pecho en un banco inclinado: alternativa con las dos manos a la vez."
+    ],
+    "variationsEn": [
+      "Standing one-hand rear delt raise on a cable: constant tension and more sustained load.",
+      "Both arms at once on an incline bench: demands more torso stability and doubles the work per set.",
+      "Light dumbbell with a partial range and a top pause: a regression to learn the contraction.",
+      "Dumbbell flyes with the chest on an incline bench: the two-arm alternative."
+    ]
+  },
+  {
+    "id": "elevaciones-posteriores-mancuerna",
+    "equipmentEs": "Un par de mancuernas",
+    "equipmentEn": "A pair of dumbbells",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Inclina el tronco hacia delante hasta que quede casi horizontal, con las mancuernas colgando y los codos suaves.",
+      "Mantén la espalda recta, el abdomen apretado y la mirada al suelo para alinear la nuca.",
+      "Abre los brazos en lateral llevando los codos hacia los lados hasta que los brazos queden paralelos al suelo.",
+      "Exhala al abrir, inhala al cerrar sin dejar que las mancuernas choquen abajo entre repeticiones.",
+      "Tarda un segundo en abrir y dos o tres en cerrar, con una pausa breve en la apertura total.",
+      "Los codos se mantienen ligeramente flexionados durante toda la serie: cambiar de ángulo convierte el ejercicio en press."
+    ],
+    "techniqueEn": [
+      "Hinge the torso forward until it is nearly horizontal, dumbbells hanging and elbows soft.",
+      "Keep the back straight, the abs tight and your eyes on the floor to align the neck.",
+      "Open the arms sideways driving the elbows out until the arms are parallel to the floor.",
+      "Exhale as you open, inhale as you close without letting the dumbbells clash at the bottom.",
+      "Take one second to open and two or three to close, with a short pause at full opening.",
+      "Keep the elbows slightly bent through the whole set: changing the angle turns the lift into a press."
+    ],
+    "mistakesEs": [
+      "Levantar el torso a medida que abres los brazos: el impulso se lleva el trabajo del deltoides posterior.",
+      "Subir las mancuernas por encima de la línea de los hombros o llevarlas hacia las caderas.",
+      "Enderezar el tronco hasta quedar casi de pie, donde el ejercicio ya no aporta nada.",
+      "Bajar las mancuernas de golpe y usar el rebote para la siguiente repetición."
+    ],
+    "mistakesEn": [
+      "Raising the torso as you open the arms: momentum takes the work out of the rear delt.",
+      "Taking the dumbbells above shoulder height or sweeping them towards the hips.",
+      "Standing almost upright, where the exercise contributes nothing at all.",
+      "Dropping the dumbbells and using the bounce for the next rep."
+    ],
+    "risksEs": [
+      "Torso que sube y baja con cada repetición: sobrecarga lumbar por mantener el impulso con la espalda baja.",
+      "Mancuernas muy por encima de la línea del hombro: presión repetida en la parte delantera del hombro al girar.",
+      "Cargas altas con el cuello estirado hacia delante: tensión en la nuca y en la parte alta de la espalda."
+    ],
+    "risksEn": [
+      "A torso rising and falling on every rep: lumbar strain from holding the momentum with the lower back.",
+      "Dumbbells well above the shoulder line: repeated pressure at the front of the shoulder from rotating it.",
+      "Heavy loads with the neck stretched forward: tension in the nape and the upper back."
+    ],
+    "beginnerEs": [
+      "Empezar de pie con el tronco demasiado vertical: el rango útil se reduce a unos pocos centímetros.",
+      "Usar mancuernas pesadas que solo suben con un tirón de espalda, justo lo contrario de lo buscado.",
+      "Mover la cabeza y mirar hacia delante: la nuca se tensiona y pierdes la alineación de la columna."
+    ],
+    "beginnerEn": [
+      "Starting standing with the torso too upright: the useful range shrinks to a few centimetres.",
+      "Using heavy dumbbells that only rise with a back yank, the exact opposite of the goal.",
+      "Moving the head and looking forward: the nape tightens and you lose spinal alignment."
+    ],
+    "tipsEs": [
+      "Imagina que vuelcas un poco de agua hacia fuera al abrir: los codos se adelantan y el hombro posterior asume el trabajo.",
+      "Apóyate la frente en un banco inclinado si el tronco no se mantiene quieto.",
+      "Notarás la contracción detrás de los hombros cuando los brazos quedan paralelos al suelo; no hace falta subir más.",
+      "Cuenta tres segundos en el cierre: si las mancuernas chocan abajo antes de tiempo, el peso es alto."
+    ],
+    "tipsEn": [
+      "Think of tipping a little water outwards as you open: the elbows lead and the rear shoulder takes the work.",
+      "Rest your forehead on an incline bench if the torso will not stay still.",
+      "You will feel the contraction behind the shoulders when the arms reach parallel; there is no need to go higher.",
+      "Count three seconds on the close: if the dumbbells clash early, the weight is too heavy."
+    ],
+    "variationsEs": [
+      "Pájaros en polea cruzada a dos manos: tensión constante y resistencia en todo el recorrido.",
+      "Pájaros con el pecho apoyado en un banco inclinado: elimina el impulso del tronco y hace el ejercicio más estricto.",
+      "Mancuernas ligeras con brazo alterno o recorrido corto: regresión para aprender a sentir el deltoides posterior.",
+      "Aperturas invertidas en máquina contractora: mismo patrón con apoyo del pecho y carga guiada."
+    ],
+    "variationsEn": [
+      "Two-hand rear delt fly on crossed cables: constant resistance through the whole range.",
+      "Flyes with the chest on an incline bench: removes torso momentum and makes the lift stricter.",
+      "Light dumbbells with alternating arms or a short range: a regression to learn rear delt feeling.",
+      "Pec deck rear delt fly: the same pattern with chest support and a guided load."
+    ]
+  }
+]

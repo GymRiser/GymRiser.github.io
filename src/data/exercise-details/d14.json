@@ -1,0 +1,160 @@
+[
+  {
+    "id": "curl-biceps-mancuerna",
+    "equipmentEs": "Un par de mancuernas; banco opcional",
+    "equipmentEn": "A pair of dumbbells; optional bench",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Apoya los pies al ancho de caderas, con el pecho abierto y el abdomen tenso: el torso quieto evita el balanceo.",
+      "Coge la mancuerna con agarre neutro y la muñeca alineada con el antebrazo: si la muñeca se dobla, el bíceps pierde palanca.",
+      "Flexiona llevando la mancuerna al hombro con el codo anclado al costado: el brazo superior no debe moverse en toda la serie.",
+      "Gira la muñeca de neutra a supino a medida que subes: esa rotación es parte de la función del bíceps.",
+      "Inhala al bajar, exhala al flexionar y usa dos segundos subiendo y tres bajando: el tiempo bajo tensión es lo que estimula.",
+      "No descanses al final: mantén una ligera flexión del codo abajo para que el bíceps no recupere aire entre repeticiones."
+    ],
+    "techniqueEn": [
+      "Set your feet hip-width apart with an open chest and a braced core: a quiet torso keeps momentum out of the set.",
+      "Take the dumbbell with a neutral grip and the wrist in line with the forearm: a bent wrist robs the biceps of leverage.",
+      "Curl the dumbbell to your shoulder with the elbow anchored at your side: the upper arm must not move during the set.",
+      "Rotate the wrist from neutral to supinated as you come up: that rotation is part of the biceps function.",
+      "Inhale on the way down, exhale as you curl and use two seconds up and three down: time under tension is what stimulates.",
+      "Do not rest at the bottom: keep a slight elbow bend so the biceps never recovers between reps."
+    ],
+    "mistakesEs": [
+      "Balancear el torso o echarse hacia atrás para arrancar la mancuerna: el trabajo se va a la cadera y al trapecio.",
+      "Adelantar el codo y el hombro al subir: conviertes el curl en un press de deltoides anterior.",
+      "Rebotar desde el muslo para levantar más peso: la pierna arranca el movimiento y el bíceps apenas trabaja.",
+      "Doblar la muñeca hacia dentro al flexionar: el antebrazo se fatiga antes que el bíceps y el recorrido se acorta."
+    ],
+    "mistakesEn": [
+      "Swinging the torso or leaning back to start the dumbbell: the work moves to the hips and the traps.",
+      "Driving the elbow and shoulder forward as you lift: the curl turns into a front deltoid press.",
+      "Bouncing off the thigh to move more weight: the leg starts the movement and the biceps barely works.",
+      "Bending the wrist inward as you curl: the forearm fatigues before the biceps and the range shortens."
+    ],
+    "risksEs": [
+      "Codo que viaja hacia delante con carga alta: la articulación del hombro acumula estrés del deltoides anterior en cada repetición.",
+      "Muñeca doblada y tracción repetida del tendón: molestias en el codo que aparecen al día siguiente de la serie.",
+      "Recorrido corto y peso demasiado grande: el bíceps no se estira ni se contrae del todo y el ejercicio pierde efectividad."
+    ],
+    "risksEn": [
+      "Elbow travelling forward under a heavy load: repeated front deltoid stress builds up in the shoulder joint.",
+      "Bent wrist with repeated tendon traction: elbow discomfort that shows up the day after the set.",
+      "A short range with too much weight: the biceps never fully stretches or contracts and the exercise loses effectiveness."
+    ],
+    "beginnerEs": [
+      "Empezar con mancuernas pesadas: el primer aviso es que el torso se mueve antes que el codo.",
+      "Hacer la serie muy rápido, sin pausa arriba ni control abajo: cada repetición acaba siendo un rebote.",
+      "Encoger los hombros o mirar la mancuerna al subir: el trapecio se adelanta y pierdes la línea del bíceps."
+    ],
+    "beginnerEn": [
+      "Starting with heavy dumbbells: the first warning sign is the torso moving before the elbow.",
+      "Doing the set very fast, with no pause at the top or control at the bottom: every rep turns into a bounce.",
+      "Shrugging or staring at the dumbbell as you lift: the traps jump in and you lose the biceps line."
+    ],
+    "tipsEs": [
+      "Aprieta un segundo el bíceps en el punto más alto: si ahí no arde, subes demasiado rápido o vas con impulso.",
+      "Trabaja los dos brazos por separado la primera vez: si uno llega al hombro antes, ese lado compensa en el par simultáneo.",
+      "Graba una serie de lateral: la mancuerna debe girar en arco alrededor del codo, no subir pegada al pecho.",
+      "Nota dónde carga al terminar: si arden el antebrazo o el hombro, has subido el peso antes de tiempo."
+    ],
+    "tipsEn": [
+      "Squeeze the biceps for a second at the top: if it does not burn there, you are rushing or using momentum.",
+      "Work the arms separately the first time: if one reaches the shoulder first, that side compensates when you curl both together.",
+      "Film one set from the side: the dumbbell should arc around the elbow, not ride up against your chest.",
+      "Notice where the effort lands at the end: if the forearms or shoulders burn, you went up in weight too early."
+    ],
+    "variationsEs": [
+      "Curl con barra: ambos brazos comparten la carga y puedes manejar más peso que con una mancuerna.",
+      "Curl predicador con mancuernas: el brazo apoyado elimina el impulso y te deja bajar el peso con total control.",
+      "Curl en polea baja: la tensión es constante en todo el recorrido, también en la fase de bajada.",
+      "Curl con mancuernas agarre martillo: suma el braquial y el braquiorradial al trabajo del bíceps."
+    ],
+    "variationsEn": [
+      "Barbell curl: both arms share the load and you can handle more weight than with a dumbbell.",
+      "Predicator dumbbell curl: the supported arm kills momentum and lets you lower the weight with total control.",
+      "Low cable curl: tension is constant through the whole range, including the lowering phase.",
+      "Dumbbell hammer curl: it adds the brachialis and brachioradialis to the biceps work."
+    ]
+  },
+  {
+    "id": "curl-triceps-polea",
+    "equipmentEs": "Polea alta con barra recta, barra en V o cuerda",
+    "equipmentEn": "High pulley with straight bar, V-bar or rope",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Ajusta la polea por encima del pecho y da un paso hacia delante: el ligero inclinamiento del tronco estabiliza la carga.",
+      "Coge la barra con agarre supino a la anchura de hombros y baja los hombros: el trapecio no debe empujar.",
+      "El codo es el eje: solo gira el antebrazo hasta extender, mientras el brazo superior permanece pegado al costado.",
+      "Empuja la barra en línea recta hasta la altura de los muslos, sin que el brazo superior suba o se aleje.",
+      "Inhala dejando subir la carga y exhala al empujar en cada repetición: respirar bien evita que el torso ayude.",
+      "Empuja en un segundo, pausa breve al extender y sube en dos o tres: la fase excéntrica es la que más trabaja."
+    ],
+    "techniqueEn": [
+      "Set the pulley above chest height and take a step forward: the slight forward lean stabilises the load.",
+      "Grab the bar with a shoulder-width underhand grip and pull the shoulders down: the traps should not push.",
+      "The elbow is the hinge: only the forearm rotates to full extension while the upper arm stays pinned to your side.",
+      "Push the bar in a straight line down to thigh height, without the upper arm rising or drifting away.",
+      "Inhale as the weight comes up and exhale as you push on every rep: steady breathing keeps the torso out of it.",
+      "Drive for one second, pause briefly at lockout and take two or three on the way up: the eccentric is what works the triceps most."
+    ],
+    "mistakesEs": [
+      "Mover los codos hacia delante o hacia los lados: el ejercicio se convierte en un press de hombros.",
+      "Encoger los hombros hasta las orejas: el trapecio y el dorsal toman la carga antes que el tríceps.",
+      "Rebotar la barra abajo y soltarla al subir: la inercia se lleva el trabajo y el disco choca en cada repetición.",
+      "Inclinarse tanto sobre la polea que el torso ayuda a empujar: dejas de aislar el tríceps."
+    ],
+    "mistakesEn": [
+      "Moving the elbows forward or out to the sides: the exercise turns into a shoulder press.",
+      "Shrugging the shoulders up to the ears: the traps and lats take the load before the triceps.",
+      "Bouncing the bar at the bottom and letting it fly back up: inertia carries the work away and the stack clashes every rep.",
+      "Leaning over the pulley so far that the torso helps push: you stop isolating the triceps."
+    ],
+    "risksEs": [
+      "Codos que se desplazan con carga alta: sobrecarga del codo por tracción repetida del tendón del tríceps.",
+      "Hombros encogidos y trapecio en primer plano: molestias en la nuca y el cuello al terminar la sesión.",
+      "Recorrido corto y sin extensión completa: el tríceps apenas recibe estímulo y el empuje de los presses no mejora."
+    ],
+    "risksEn": [
+      "Elbows drifting under a heavy load: elbow overload from repeated traction on the triceps tendon.",
+      "Shrugged shoulders with the traps in charge: neck discomfort by the end of the session.",
+      "A short range without full extension: the triceps gets almost no stimulus and your pressing power does not improve."
+    ],
+    "beginnerEs": [
+      "Cargar demasiado peso desde el principio: el torso se inclina y el movimiento deja de ser un aislamiento.",
+      "Elegir la barra recta sin probar la cuerda: muchas muñecas se quejan cuando el agarre no encaja con la articulación.",
+      "Colocarse demasiado cerca o demasiado lejos de la polea: la línea del cable deja de pasar por el codo."
+    ],
+    "beginnerEn": [
+      "Loading too much weight from the start: the torso leans over and the movement stops being an isolation.",
+      "Picking the straight bar without trying the rope: many wrists complain when the grip does not suit the joint.",
+      "Standing too close to or too far from the pulley: the cable line no longer passes through the elbow."
+    ],
+    "tipsEs": [
+      "Pega el codo al costado y sujétalo con la otra mano en la primera serie: comprobarás si se mueve.",
+      "Siente el tríceps arder en el último tercio de la extensión: si manda el hombro, has subido el peso.",
+      "Graba una serie de frente: los dos codos deben quedar a la misma altura y quietos durante toda la serie.",
+      "Deja que la barra suba solo hasta donde el tríceps la frena: si sube hasta el pecho, el hombro manda."
+    ],
+    "tipsEn": [
+      "Pin the elbow to your side and hold it with your other hand on the first set: you will know at once if it moves.",
+      "Feel the triceps burn in the last third of the extension: if the shoulder leads, you went up in weight.",
+      "Film from the front: both elbows should stay at the same height and motionless through the whole set.",
+      "Let the bar rise only as far as the triceps stops it: if it reaches your chest, the shoulder is doing the work."
+    ],
+    "variationsEs": [
+      "Extensión de tríceps a una mano: carga ligera para aprender el recorrido sin que el lado fuerte mande.",
+      "Extensión en polea con cuerda: las manos giran al final y puedes separar los extremos para apretar más.",
+      "Extensiones de tríceps con mancuerna por encima de la cabeza: cambia el ángulo y trabaja la porción larga.",
+      "Press de banca agarre cerrado: empuje compuesto con más carga para sumar volumen al brazo."
+    ],
+    "variationsEn": [
+      "Single-arm cable pushdown: a light load to learn the path without the strong side taking over.",
+      "Cable pushdown with a rope: the hands can rotate at the end and you can spread the ends for a harder squeeze.",
+      "Overhead dumbbell triceps extension: it changes the angle and works the long head of the triceps.",
+      "Close-grip bench press: a compound movement with more load to add size to the arms."
+    ]
+  }
+]

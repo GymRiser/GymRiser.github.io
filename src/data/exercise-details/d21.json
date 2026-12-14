@@ -1,0 +1,713 @@
+[
+  {
+    "id": "flexiones-triceps-suelo",
+    "equipmentEs": "Suelo firme y espacio libre",
+    "equipmentEn": "Firm floor and free space",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Coloca las manos al ancho de los hombros y justo por debajo de la línea del pecho, con los dedos ligeramente hacia fuera.",
+      "Pega los codos al costado durante toda la serie: solo la articulación del codo se mueve y el hombro queda fijo.",
+      "Aprieta glúteos y abdomen para que hombros, caderas y pies formen una sola línea rígida de principio a fin.",
+      "Baja hasta dejar el pecho a un puño del suelo, sin que la cadera se adelante ni se hunda antes que el pecho.",
+      "Inhala al bajar y exhala al extender los brazos, sin bloquear bruscamente los codos en la posición superior.",
+      "Tarda tres segundos en bajar y uno en subir: la fase excéntrica es la que más fatiga el tríceps."
+    ],
+    "techniqueEn": [
+      "Place your hands shoulder width and just below chest level, with the fingers pointing slightly out.",
+      "Keep your elbows pinned to your sides through the set: only the elbow joint moves and the shoulder stays fixed.",
+      "Squeeze glutes and abs so shoulders, hips and feet form one rigid line from start to finish.",
+      "Lower until your chest is a fist from the floor, without the hips dropping or racing ahead of the chest.",
+      "Inhale down and exhale as you extend the arms, without harshly locking the elbows at the top.",
+      "Take three seconds down and one up: the eccentric phase is what fatigues the triceps most."
+    ],
+    "mistakesEs": [
+      "Abrir los codos en cruz para facilitar el empuje: el pecho y el hombro se llevan el trabajo del tríceps.",
+      "Adelantar la cadera antes que el pecho: el tronco se pliega y el movimiento pierde el empuje puro del brazo.",
+      "Subir sin extender del todo los brazos: el recorrido corto deja el tríceps sin contraer en ningún momento.",
+      "Balancear el cuerpo para llegar abajo: el impulso del tronco sustituye al trabajo que deberían hacer los brazos."
+    ],
+    "mistakesEn": [
+      "Flaring the elbows out to get an easier push: the chest and shoulder take the work away from the triceps.",
+      "Driving the hips before the chest: the trunk folds and the movement loses its pure arm drive.",
+      "Rising without fully extending the arms: the short range leaves the triceps uncontracted at any point.",
+      "Swinging the body to reach the bottom: trunk momentum replaces the work your arms should be doing."
+    ],
+    "risksEs": [
+      "Codos abiertos y hombros encogidos en cada repetición: molestia en la parte delantera del hombro al repetir la postura.",
+      "Series largas con la cadera caída: la zona lumbar se arquea y acaba tensa al terminar la sesión.",
+      "Recorrido corto por falta de fuerza: el tríceps apenas se estimula y el ejercicio se queda en mover el cuerpo."
+    ],
+    "risksEn": [
+      "Flared elbows and shrugged shoulders on every rep: front shoulder discomfort from repeating that posture.",
+      "Long sets with sagging hips: the lower back arches and ends up tight after the session.",
+      "A short range from lack of strength: the triceps get almost no stimulus and the move reduces to shifting your body."
+    ],
+    "beginnerEs": [
+      "Empezar con las rodillas apoyadas: recorta la carga y te deja concentrarte en mantener los codos pegados al costado.",
+      "Colocar las manos demasiado adelantadas: el pectoral manda y el tríceps se queda de espectador en la serie.",
+      "Contar repeticiones sin vigilar la postura: si la cadera se hunde a partir de la quinta, termina la serie."
+    ],
+    "beginnerEn": [
+      "Start with your knees down: it cuts the load and lets you focus on keeping the elbows pinned.",
+      "Setting the hands too far forward: the chest leads and the triceps watch the set from the sidelines.",
+      "Counting reps without watching your posture: if the hips sink from the fifth rep, end the set."
+    ],
+    "tipsEs": [
+      "Mira el suelo un palmo por delante de las manos: mantienes el cuello neutro y el tronco alineado.",
+      "Nota el ardor en la parte posterior del brazo al extender: si no aparece, los codos se están abriendo.",
+      "Pide que te graben de frente a media serie: ambos codos deben subir pegados al costado al mismo ritmo.",
+      "Termina la serie con dos repeticiones en reserva: perder la técnica anula el trabajo específico del tríceps."
+    ],
+    "tipsEn": [
+      "Look at the floor a hand in front of your hands: it keeps the neck neutral and the trunk aligned.",
+      "Feel the burn at the back of the arm as you extend: if it is missing, the elbows are opening.",
+      "Ask someone to film you from the front halfway through: both elbows should rise pinned to your sides at the same tempo.",
+      "Finish the set with two reps in reserve: losing technique cancels the specific triceps work."
+    ],
+    "variationsEs": [
+      "Flexiones con las manos sobre un banco: elevan el tronco y reducen la carga sobre los brazos.",
+      "Flexiones con los pies elevados: aumentan el peso sobre el tríceps sin cambiar el patrón de extensión.",
+      "Flexiones con las manos en dos mancuernas o en paralelas: los codos siguen pegados y la profundidad crece.",
+      "Press de banca agarre cerrado con barra: mismo patrón de extensión con carga mayor en el gimnasio."
+    ],
+    "variationsEn": [
+      "Push-ups with hands on a bench: they raise the trunk and reduce the load on the arms.",
+      "Feet-elevated push-ups: they increase the weight on the triceps without changing the extension pattern.",
+      "Push-ups on two dumbbells or parallel bars: the elbows stay pinned and the depth increases.",
+      "Close-grip barbell bench press: the same extension pattern with heavier load in the gym."
+    ]
+  },
+  {
+    "id": "press-banca-agarre-cerrado",
+    "equipmentEs": "Barra, banco plano, discos y soportes",
+    "equipmentEn": "Barbell, flat bench, plates and rack",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Agarra la barra un poco más estrecho que los hombros: las manos nunca deben igualar la anchura del press normal.",
+      "Baja la barra hasta la parte inferior del pecho, manteniendo los codos pegados al costado durante todo el recorrido.",
+      "Al llegar abajo, los antebrazos deben quedar verticales y las muñecas rectas: la barra descansa sobre el antebrazo.",
+      "Inhala antes de bajar y aguanta el aire hasta el pecho; exhala al empujar sin soltar la respiración de golpe.",
+      "Sube en línea recta sin despegar los glúteos ni arcar tanto la espalda que cambies el ángulo del empuje.",
+      "Termina la extensión sin bloquear bruscamente los codos: el tríceps mantiene la tensión en la posición superior."
+    ],
+    "techniqueEn": [
+      "Grab the bar a little narrower than shoulder width: your hands should never match a normal bench press width.",
+      "Lower the bar to the lower part of the chest, keeping the elbows pinned to your sides through the whole range.",
+      "At the bottom your forearms should be vertical and your wrists straight: the bar rests on the forearm.",
+      "Inhale before lowering and hold until the bar touches your chest; exhale as you drive without letting the air rush out.",
+      "Drive in a straight line without lifting your glutes or arching so much that you change the angle of the push.",
+      "Finish the extension without harshly locking the elbows: the triceps stay tense in the top position."
+    ],
+    "mistakesEs": [
+      "Juntar las manos por debajo de la anchura de hombros: las muñecas se doblan y la barra sale de la línea.",
+      "Dejar que los codos se abran al subir: el ejercicio se convierte en press de banca y el tríceps cede el trabajo.",
+      "Bajar la barra al cuello o al pecho alto: pierdes la línea de empuje y las muñecas sufren en el fondo.",
+      "Rebotar la barra sobre el esternón para arrancar más fácil: el impulso se lleva la fase que trabaja el tríceps."
+    ],
+    "mistakesEn": [
+      "Bringing the hands narrower than shoulder width: the wrists bend and the bar leaves the line.",
+      "Letting the elbows flare on the way up: the lift turns into a regular bench press and the triceps hand over the work.",
+      "Lowering the bar to the neck or upper chest: you lose the drive line and the wrists suffer at the bottom.",
+      "Bouncing the bar off the sternum to start more easily: momentum carries away the phase the triceps should do."
+    ],
+    "risksEs": [
+      "Muñecas dobladas bajo carga: molestia en la articulación de la muñeca que aparece durante la serie y al día siguiente.",
+      "Codos abiertos con pesos altos: sobrecarga de la parte delantera del hombro por repetir esa alineación en cada repetición.",
+      "Bloquear los codos con carga alta: presión repetida en la articulación del codo que se nota al estirar el brazo."
+    ],
+    "risksEn": [
+      "Bent wrists under load: wrist joint discomfort that shows up during the set and the next day.",
+      "Flared elbows with heavy weights: front shoulder overload from repeating that alignment on every rep.",
+      "Locking the elbows with heavy load: repeated pressure in the elbow joint that shows when you straighten the arm."
+    ],
+    "beginnerEs": [
+      "Empezar con la barra sola: el agarre cerrado exige más tríceps de lo que sugiere el peso que mueves.",
+      "Poner las manos demasiado juntas: los codos no pueden quedarse pegados y el recorrido se vuelve forzado.",
+      "Copiar la carga del press normal: con agarre cerrado levantarás menos y subir el peso pronto rompe la técnica."
+    ],
+    "beginnerEn": [
+      "Start with the empty bar: the close grip demands more triceps than the weight you are moving suggests.",
+      "Setting the hands too narrow: the elbows cannot stay pinned and the range becomes forced.",
+      "Copying your normal bench load: you will lift less with a close grip and adding weight soon breaks the technique."
+    ],
+    "tipsEs": [
+      "Sujeta la barra a la anchura de los anillos justo por fuera del meñique: suele dejar los antebrazos verticales.",
+      "Vigila los codos al subir: deben seguir apuntando hacia los pies en vez de abrirse hacia los lados.",
+      "Deja un segundo de pausa en el pecho: elimina el rebote y obliga a arrancar desde el tríceps.",
+      "Graba una serie de perfil: la barra debe subir en línea recta sobre los antebrazos, nunca en diagonal."
+    ],
+    "tipsEn": [
+      "Hold the bar at the rings just outside your pinkies: that usually keeps the forearms vertical.",
+      "Watch the elbows as you press: they should keep pointing towards your feet instead of opening out.",
+      "Pause a second on the chest: it kills the bounce and forces a start from the triceps.",
+      "Film one set from the side: the bar should rise in a straight line over the forearms, never at a diagonal."
+    ],
+    "variationsEs": [
+      "Press cerrado con mancuernas: cada mano empuja por separado y las muñecas encuentran un ángulo más cómodo.",
+      "Press cerrado en multipower: la guía sostiene la trayectoria cuando buscas carga sin compañero.",
+      "Extensiones de tríceps en polea alta: mismo bloqueo del codo sin exigir pecho ni hombro.",
+      "Press de suelo con agarre cerrado: limita el recorrido abajo y descansa muñecas y hombros."
+    ],
+    "variationsEn": [
+      "Close-grip dumbbell press: each hand pushes separately and the wrists find a more comfortable angle.",
+      "Close-grip Smith machine press: the guide supports the path when you want load without a partner.",
+      "High pulley triceps extensions: the same elbow lockout without demanding chest or shoulders.",
+      "Close-grip floor press: it caps the range at the bottom and gives the wrists and shoulders a break."
+    ]
+  },
+  {
+    "id": "extension-triceps-polea-baja",
+    "equipmentEs": "Polea, barra recta o cuerda",
+    "equipmentEn": "Cable pulley, straight bar or rope",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Colócate junto a la polea con los pies separados y el mango o la barra agarrados a la altura del pecho.",
+      "Pega los codos al costado y úsalos como eje: solo el antebrazo gira mientras el hombro permanece quieto.",
+      "Extiende los brazos por completo apretando el tríceps un instante, sin bloquear bruscamente los codos en la posición final.",
+      "Vuelve controlado hasta que los antebrazos queden paralelos al suelo: la polea no debe tirar de tus manos hacia arriba.",
+      "Exhala al extender e inhala al volver, manteniendo el abdomen tenso para que el tronco no se incline hacia delante.",
+      "Tarda un segundo en extender y dos o tres en volver: la tensión del cable no cae en ningún punto."
+    ],
+    "techniqueEn": [
+      "Stand at the pulley with your feet apart and the handle or bar gripped at chest height.",
+      "Pin your elbows to your sides and use them as a hinge: only the forearm rotates while the shoulder stays still.",
+      "Extend the arms fully, squeezing the triceps for a moment, without harshly locking the elbows at the end.",
+      "Return under control until your forearms are parallel to the floor: the pulley must not pull your hands back up.",
+      "Exhale as you extend and inhale on the way back, keeping the abdomen tight so the trunk does not lean forward.",
+      "Take one second to extend and two or three to return: cable tension never drops at any point."
+    ],
+    "mistakesEs": [
+      "Adelantar o abrir los codos para mover más peso: el hombro y el pecho se llevan el trabajo del tríceps.",
+      "Dejar que la carga suba de golpe al volver: la pila pierde tensión y el tríceps descansa a mitad de recorrido.",
+      "Inclinarte hacia delante y empujar con el peso del cuerpo: el ejercicio deja de ser un aislamiento de tríceps.",
+      "Terminar la extensión a medias sin apretar arriba: el tríceps nunca llega a contraerse por completo."
+    ],
+    "mistakesEn": [
+      "Driving or flaring the elbows to move more weight: the shoulder and chest take the triceps work.",
+      "Letting the weight slam back up: the stack loses tension and the triceps rest halfway through the range.",
+      "Leaning forward and pushing with your body weight: the exercise stops being a triceps isolation.",
+      "Finishing the extension halfway with no squeeze at the top: the triceps never fully contracts."
+    ],
+    "risksEs": [
+      "Codos abiertos y tronco inclinado con carga alta: molestia en la parte delantera del hombro por repetir esa posición.",
+      "Tirones bruscos al devolver la barra: sobrecarga del codo y del tendón del tríceps que molesta al estirar el brazo.",
+      "Encoger los hombros hacia las orejas en series largas: tensión en cuello y trapecios que aparece al terminar."
+    ],
+    "risksEn": [
+      "Flared elbows and a leaning trunk with heavy load: front shoulder discomfort from repeating that position.",
+      "Jerking the bar back: elbow and triceps tendon overload that hurts when you straighten the arm.",
+      "Shrugging the shoulders through long sets: neck and trap tightness that shows up when you finish."
+    ],
+    "beginnerEs": [
+      "Subir el peso hasta que los codos se despeguen del costado: en el aislamiento, la técnica va antes que la carga.",
+      "Olvidar fijar el tronco y acabar balanceándote con cada repetición: el cuerpo empuja y el tríceps asiste.",
+      "Devolver la carga muy rápido: la fase de vuelta también trabaja el músculo y la estás regalando."
+    ],
+    "beginnerEn": [
+      "Loading up until the elbows leave your sides: in isolation work, technique comes before load.",
+      "Forgetting to fix the trunk and ending up swinging on every rep: the body pushes and the triceps assist.",
+      "Returning the weight far too fast: the way back also works the muscle and you are giving it away."
+    ],
+    "tipsEs": [
+      "Deja un segundo con los brazos extendidos y aprieta el tríceps: ahí el músculo está más corto y hay que apretar.",
+      "Notas el trabajo en la parte posterior del brazo: si aparece en el hombro, abre menos los codos o baja el peso.",
+      "Graba una serie de perfil: el codo debe quedarse en el mismo sitio de principio a fin.",
+      "Termina la serie con el tríceps ardiendo y el cuello relajado: si el trapecio manda, has subido el peso pronto."
+    ],
+    "tipsEn": [
+      "Pause a second with the arms extended and squeeze the triceps: the muscle is shortest there and that is where you press.",
+      "Feel the work at the back of the arm: if it shows up in the shoulder, open the elbows less or drop the weight.",
+      "Film one set from the side: the elbow should stay in the same spot from start to finish.",
+      "End the set with the triceps burning and the neck relaxed: if the traps lead, you went up in weight too early."
+    ],
+    "variationsEs": [
+      "Extensiones en polea con cuerda: permite girar las muñecas al final y reparte mejor la tensión en el tríceps.",
+      "Extensiones de tríceps en máquina: recorrido guiado para concentrarte en la contracción sin estabilizar el cable.",
+      "Extensiones por encima de la cabeza con mancuerna: carga constante y estiramiento de la cabeza larga del tríceps.",
+      "Patadas de tríceps en polea: mismo bloqueo del codo con el brazo extendido hacia atrás."
+    ],
+    "variationsEn": [
+      "Rope pushdowns: lets you turn the wrists at the end and spreads the tension better across the triceps.",
+      "Triceps machine extensions: a guided range so you can focus on the contraction without stabilising the cable.",
+      "Overhead dumbbell extensions: constant load and a stretch of the triceps long head.",
+      "Cable kickbacks: the same elbow lockout with the arm extended behind the body."
+    ]
+  },
+  {
+    "id": "extensiones-triceps-maquina",
+    "equipmentEs": "Máquina de extensiones de tríceps",
+    "equipmentEn": "Triceps extension machine",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Ajusta el asiento para que tus codos queden alineados con el eje de la máquina y la espalda apoyada.",
+      "Agarra los mangos con las muñecas rectas y los codos fijos sobre el apoyo: solo el antebrazo se mueve.",
+      "Empuja hasta extender los brazos por completo y aprieta el tríceps un instante sin golpear el tope de la máquina.",
+      "Regresa controlado hasta casi el ángulo recto de codo, sin que la carga repose ni arriba ni abajo.",
+      "Exhala al extender e inhala al volver, con el abdomen tenso para que el torso no se balancee.",
+      "Tarda dos segundos extendiendo y tres volviendo: la guía permite el ritmo lento que una barra libre no perdona."
+    ],
+    "techniqueEn": [
+      "Set the seat so your elbows line up with the machine axis and your back stays supported.",
+      "Grab the handles with straight wrists and elbows fixed on the pad: only the forearm moves.",
+      "Push until the arms fully extend and squeeze the triceps for a moment without slamming the machine stop.",
+      "Return under control to near a right angle at the elbow, without letting the weight rest at either end.",
+      "Exhale as you extend and inhale back, keeping the abdomen tight so the torso does not swing.",
+      "Take two seconds to extend and three to return: the guide allows the slow tempo a free barbell will not forgive."
+    ],
+    "mistakesEs": [
+      "Subir el peso hasta encoger los hombros: el trapecio y el hombro se adelantan y el tríceps deja de mandar.",
+      "Despegar los codos del apoyo para terminar la extensión: el recorrido se alarga a costa de la articulación.",
+      "Dejar que la carga repose en los topes entre repeticiones: pierdes la tensión justo donde el músculo trabaja.",
+      "Acabar la extensión a medias, sin llevar el codo hasta la extensión completa: el tríceps no llega a contraer."
+    ],
+    "mistakesEn": [
+      "Loading up until you shrug: the traps and shoulders jump ahead and the triceps stop leading.",
+      "Lifting the elbows off the pad to finish the extension: you lengthen the range at the expense of the joint.",
+      "Letting the weight rest on the stops between reps: you lose tension exactly where the muscle works.",
+      "Stopping the extension halfway, without taking the elbow to full extension: the triceps never gets to contract."
+    ],
+    "risksEs": [
+      "Hombros encogidos y cuello adelantado con carga alta: tensión en cuello y trapecios que molesta tras la serie.",
+      "Codos despegados del apoyo al forzar el recorrido: presión repetida en el codo por alinear mal la articulación.",
+      "Máquina mal ajustada: si el eje no coincide con tu codo, el brazo lucha contra la guía en cada repetición."
+    ],
+    "risksEn": [
+      "Shrugged shoulders and a forward neck with heavy load: neck and trap tightness that shows after the set.",
+      "Elbows coming off the pad as you force the range: repeated elbow pressure from lining the joint up wrong.",
+      "A badly set machine: if the axis does not match your elbow, the arm fights the guide on every rep."
+    ],
+    "beginnerEs": [
+      "Olvidar ajustar el asiento: con los codos por debajo del eje, el recorrido empieza torcido y pierde el tríceps.",
+      "Priorizar el peso marcado en la máquina sobre la técnica: aquí el control vale más que la cifra.",
+      "Acabar la serie con el trapecio ardiendo: señal de que los hombros hacen el trabajo del brazo."
+    ],
+    "beginnerEn": [
+      "Forgetting to set the seat: with the elbows below the axis the range starts crooked and loses the triceps.",
+      "Prioritising the number on the machine over technique: here control is worth more than the figure.",
+      "Finishing the set with the traps burning: a sign that the shoulders are doing the arm's job."
+    ],
+    "tipsEs": [
+      "Péate un segundo con los brazos extendidos y aprieta el tríceps: ahí la máquina no te hace el trabajo.",
+      "Comprueba que la espalda no se despega del respaldo al empujar: si se separa, estás usando el torso.",
+      "Si arde la muñeca o la mano más que el brazo, ajusta el agarre: las muñecas solo deben transmitir.",
+      "Baja el peso y graba una serie: los codos deben quedarse clavados en el apoyo en todas las repeticiones."
+    ],
+    "tipsEn": [
+      "Pause a second with the arms extended and squeeze the triceps: that is where the machine stops doing the work.",
+      "Check that your back does not leave the pad as you push: if it peels off, you are using the torso.",
+      "If the wrist or hand burns more than the arm, fix your grip: the wrists should only pass the force.",
+      "Drop the weight and film a set: the elbows should stay stuck to the pad on every single rep."
+    ],
+    "variationsEs": [
+      "Extensiones en polea con barra recta: mismo patrón sin respaldo, con más exigencia de estabilidad.",
+      "Extensiones de tríceps con mancuerna a una mano: carga ligera y recorrido libre para progresar sin máquina.",
+      "Press cerrado con barra: movimiento compuesto que suma carga sobre la totalidad del tríceps.",
+      "Patadas de tríceps con mancuerna: aísla el brazo extendido hacia atrás con peso ligero y control total."
+    ],
+    "variationsEn": [
+      "Straight-bar cable extensions: the same pattern with no backrest and more stability demanded.",
+      "Single-arm dumbbell triceps extensions: light load and a free range to progress without a machine.",
+      "Close-grip bench press: a compound move that adds load across the whole triceps.",
+      "Dumbbell kickbacks: isolate the arm extended behind you with light weight and total control."
+    ]
+  },
+  {
+    "id": "patadas-triceps-polea",
+    "equipmentEs": "Polea baja y mango",
+    "equipmentEn": "Low pulley and handle",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca la polea en posición baja, sujétate con la mano libre e inclina el torso hasta dejarlo paralelo al suelo.",
+      "Pega el codo de trabajo al costado y levanta el brazo hasta alinearlo con el torso, con la palma hacia dentro.",
+      "Extiende el antebrazo hacia atrás sin levantar el codo ni girar el tronco: solo el tríceps mueve la mano.",
+      "Aguanta un segundo con el brazo estirado y el tríceps apretado, sin bloquear bruscamente el codo.",
+      "Vuelve controlado hasta el ángulo recto y no dejes que la polea tire de tu brazo hacia delante.",
+      "Exhala al extender e inhala al volver, manteniendo los pies separados y las rodillas ligeramente flexionadas para estabilizar."
+    ],
+    "techniqueEn": [
+      "Set the pulley low, hold on with your free hand and hinge your trunk until it is parallel to the floor.",
+      "Pin the working elbow to your side and raise the arm until it lines up with the trunk, palm facing in.",
+      "Extend the forearm back without lifting the elbow or twisting the trunk: only the triceps moves the hand.",
+      "Hold a second with the arm straight and the triceps squeezed, without harshly locking the elbow.",
+      "Return under control to a right angle and do not let the pulley drag your arm forward.",
+      "Exhale as you extend and inhale back, keeping the feet apart and the knees slightly bent for stability."
+    ],
+    "mistakesEs": [
+      "Lanzar el brazo para completar la extensión: el impulso del hombro se lleva el trabajo del tríceps.",
+      "Levantar el codo por encima del torso al extender: el deltoides toma el relevo y pierdes el aislamiento.",
+      "Girar el tronco para terminar el recorrido: el cuerpo compensa un peso que el brazo no controla.",
+      "Subir el brazo por encima de la línea del torso: el hombro carga y el tríceps pierde tensión."
+    ],
+    "mistakesEn": [
+      "Swinging the arm to finish the extension: shoulder momentum takes the work away from the triceps.",
+      "Lifting the elbow above the trunk as you extend: the rear deltoid takes over and you lose isolation.",
+      "Twisting the trunk to finish the range: the body compensates for a weight the arm cannot control.",
+      "Raising the arm above the line of the trunk: the shoulder loads up and the triceps loses tension."
+    ],
+    "risksEs": [
+      "Brazo lanzado con carga alta: tirón brusco en el hombro al final del recorrido de cada repetición.",
+      "Tronco girado con series largas: la espalda media y la zona lumbar corrigen el giro y acaban tensas.",
+      "Recorrido corto sin apretar arriba: el tríceps apenas trabaja y el esfuerzo se nota en el hombro y el cuello."
+    ],
+    "risksEn": [
+      "Swinging the arm with heavy load: a jerking pull in the shoulder at the end of every rep.",
+      "A twisted trunk in long sets: the mid back and lower back correct the rotation and end up tight.",
+      "A short range with no squeeze at the top: the triceps barely works and the effort shows in the shoulder and neck."
+    ],
+    "beginnerEs": [
+      "Empezar con un peso que solo puedas mover lanzando el brazo: en las patadas, menos carga y más contracción.",
+      "Dejar el torso casi vertical: sin inclinación, el brazo solo recorre una fracción del recorrido útil.",
+      "Girar la cabeza para mirar el brazo: pierdes la línea del tronco y el cuello queda tenso."
+    ],
+    "beginnerEn": [
+      "Starting with a weight you can only move by swinging the arm: in kickbacks, less load and more contraction.",
+      "Leaving the trunk almost upright: without the lean the arm covers only a fraction of the useful range.",
+      "Turning your head to watch the arm: you lose the trunk line and the neck stays tight."
+    ],
+    "tipsEs": [
+      "Imagina que empujas la mano hacia la pared de detrás: la fuerza viaja en línea recta, no hacia abajo.",
+      "Siente el tríceps duro en el segundo de pausa: si no aparece, el codo se está moviendo.",
+      "Graba una serie desde el lateral: el brazo debe quedar paralelo al torso en la extensión.",
+      "Termina con dos repeticiones limpias en reserva: el fallo total solo invita a balancear el cuerpo."
+    ],
+    "tipsEn": [
+      "Imagine pushing your hand towards the wall behind you: the force travels in a straight line, not downwards.",
+      "Feel the triceps hard during the one-second pause: if it is not there, the elbow is moving.",
+      "Film one set from the side: the arm should end up parallel to the trunk at full extension.",
+      "Finish with two clean reps in reserve: total failure only invites swinging the body."
+    ],
+    "variationsEs": [
+      "Patadas de tríceps con mancuerna: mismo movimiento sin cable, para hacerlo en casa o sin polea.",
+      "Extensiones en polea con el codo pegado al costado: mismo bloqueo del codo con el torso más erguido.",
+      "Extensiones por encima de la cabeza con mancuerna: carga mayor y estiramiento de la cabeza larga.",
+      "Extensiones de tríceps en máquina: recorrido guiado para concentrarte en la contracción sin sostener el torso."
+    ],
+    "variationsEn": [
+      "Dumbbell triceps kickbacks: the same movement without a cable, for home or when there is no pulley.",
+      "Cable extensions with the elbow at your side: the same elbow lockout with a more upright trunk.",
+      "Overhead dumbbell extensions: heavier load and a stretch of the long head.",
+      "Triceps machine extensions: a guided range so you can focus on the contraction without holding the trunk."
+    ]
+  },
+  {
+    "id": "banda-extensiones-triceps-arrodillado",
+    "equipmentEs": "Banda de resistencia y anclaje alto",
+    "equipmentEn": "Resistance band and high anchor",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Ancla la banda por encima de la cabeza y arrodíllate con los pies separados o de pie sobre base firme.",
+      "Agarra la banda con ambas manos a la altura del pecho y pega los codos al costado.",
+      "Tira extendiendo los codos hacia abajo hasta estirar los brazos por completo y aprieta el tríceps un instante.",
+      "Vuelve controlado hasta que los antebrazos queden paralelos al suelo: la banda no debe tirarte hacia arriba.",
+      "Mantén el tronco recto y el abdomen tenso, sin inclinarte hacia delante para ayudarte con el peso del cuerpo.",
+      "Exhala al extender e inhala al volver, con un segundo extendiendo y dos volviendo."
+    ],
+    "techniqueEn": [
+      "Anchor the band overhead and kneel with your feet apart, or stand on a firm base.",
+      "Hold the band with both hands at chest height and pin your elbows to your sides.",
+      "Pull by extending the elbows down until the arms are straight and squeeze the triceps for a moment.",
+      "Return under control until the forearms are parallel to the floor: the band must not pull you back up.",
+      "Keep the trunk straight and the abdomen tight, without leaning forward to help with body weight.",
+      "Exhale as you extend and inhale on the way back, with one second extending and two returning."
+    ],
+    "mistakesEs": [
+      "Inclinarte hacia delante y empujar con el torso: el ejercicio deja de aislar el tríceps y suma impulso.",
+      "Separar los codos del costado al estirar: el hombro se adelanta y el tríceps pierde la línea de tiro.",
+      "Soltar la banda de golpe al volver: pierdes la tensión justo en la fase que más fatiga el músculo.",
+      "Encoger los hombros hacia las orejas durante toda la serie: el trapecio compite con el tríceps desde el principio."
+    ],
+    "mistakesEn": [
+      "Leaning forward and pushing with the trunk: the exercise stops isolating the triceps and adds momentum.",
+      "Letting the elbows drift from your sides as you extend: the shoulder jumps ahead and the triceps loses its line of pull.",
+      "Releasing the band abruptly on the way back: you lose tension in the phase that fatigues the muscle most.",
+      "Shrugging the shoulders to your ears throughout the set: the traps compete with the triceps from the start."
+    ],
+    "risksEs": [
+      "Bandas muy tensas con codos abiertos: molestia en la parte delantera del hombro por repetir esa posición.",
+      "Descontrolar o soltar la banda al final: el retroceso golpea los antebrazos y puede alcanzarte en la cara.",
+      "Series largas con el tronco inestable: la zona lumbar asume el balanceo y acaba tensa tras la sesión."
+    ],
+    "risksEn": [
+      "Very tense bands with flared elbows: front shoulder discomfort from repeating that position.",
+      "Losing control of the band at the end: the snapback hits your forearms and can reach your face.",
+      "Long sets with an unstable trunk: the lower back takes the swinging and ends up tight after the session."
+    ],
+    "beginnerEs": [
+      "Empezar con una banda demasiado tensa: la primera señal es que los codos se abren para completar la extensión.",
+      "Olvidar fijar la altura del anclaje: si la banda tira en diagonal, el tríceps trabaja poco y el hombro mucho.",
+      "Hacerlas de pie antes de dominarlas arrodillado: la base con rodillas gana estabilidad y te deja mirar el codo."
+    ],
+    "beginnerEn": [
+      "Starting with a band that is too tense: the first sign is the elbows opening to finish the extension.",
+      "Forgetting to set the anchor height: if the band pulls at a diagonal, the triceps works little and the shoulder works a lot.",
+      "Doing them standing before mastering them kneeling: the knees-down base gains stability and lets you watch the elbow."
+    ],
+    "tipsEs": [
+      "Deja un segundo con los brazos estirados y aprieta el tríceps: ahí la banda tira más y hay que aguantar.",
+      "Comprueba que los codos no suben ni bajan: si se mueven, estás haciendo un press de hombro con la banda.",
+      "Notas el trabajo en la parte posterior del brazo: si arde el hombro, reduce la tensión o acerca el anclaje.",
+      "Hazlas frente al espejo: ambos brazos deben bajar a la misma altura y al mismo ritmo."
+    ],
+    "tipsEn": [
+      "Pause a second with the arms straight and squeeze the triceps: the band pulls hardest there and you have to hold.",
+      "Check that the elbows neither rise nor fall: if they move, you are doing a shoulder press with the band.",
+      "Feel the work at the back of the arm: if the shoulder burns, reduce the tension or move the anchor closer.",
+      "Do them in front of the mirror: both arms should come down to the same height at the same tempo."
+    ],
+    "variationsEs": [
+      "Extensiones de tríceps en polea alta: misma ejecución con carga ajustable y tensión constante.",
+      "Extensiones con banda a una mano: obliga a cada lado a tirar por igual y corrige desequilibrios.",
+      "Extensiones por encima de la cabeza con banda anclada abajo: estira la cabeza larga con tensión creciente.",
+      "Extensiones de tríceps en máquina: recorrido guiado para empezar con carga controlada y sin estabilizar la banda."
+    ],
+    "variationsEn": [
+      "High pulley triceps extensions: the same execution with adjustable load and constant tension.",
+      "One-arm band extensions: forces each side to pull evenly and evens out imbalances.",
+      "Overhead extensions with the band anchored low: stretches the long head with rising tension.",
+      "Triceps machine extensions: a guided range to start with controlled load and no band to stabilise."
+    ]
+  },
+  {
+    "id": "banda-extension-triceps-una-mano",
+    "equipmentEs": "Banda de resistencia y anclaje",
+    "equipmentEn": "Resistance band and anchor",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Ancla la banda por detrás de ti y sujétala con una mano, con el codo elevado por encima de la cabeza.",
+      "Baja la escápula y fija el hombro: solo el antebrazo se mueve mientras el codo permanece en su sitio.",
+      "Extiende el codo llevando la mano por encima de la cabeza, sin desplazar el codo hacia delante ni hacia los lados.",
+      "Vuelve controlado hasta que la mano quede detrás de la cabeza: ahí se estira la cabeza larga del tríceps.",
+      "Mantén el tronco recto y las costillas cerradas, sin arquear la espalda para compensar la tensión de la banda.",
+      "Exhala al extender e inhala al volver, con dos segundos por fase y una pausa breve arriba."
+    ],
+    "techniqueEn": [
+      "Anchor the band behind you and hold it with one hand, elbow raised above your head.",
+      "Pull the shoulder blade down and fix the shoulder: only the forearm moves while the elbow stays put.",
+      "Extend the elbow, bringing the hand above your head, without shifting the elbow forward or out to the sides.",
+      "Return under control until the hand sits behind your head: that is where the triceps long head stretches.",
+      "Keep the trunk straight and the ribs closed, without arching the back to compensate for the band's tension.",
+      "Exhale as you extend and inhale back, two seconds per phase with a brief pause at the top."
+    ],
+    "mistakesEs": [
+      "Dejar que el codo se desplace hacia delante al extender: pierdes el estiramiento de la cabeza larga y cargas el hombro.",
+      "Arquear la espalda y abrir las costillas para compensar una banda demasiado tensa.",
+      "Girar el tronco al terminar la extensión: el cuerpo termina lo que el tríceps no pudo completar.",
+      "Trabajar las dos manos sin control: el lado más fuerte tira más y el desequilibrio crece."
+    ],
+    "mistakesEn": [
+      "Letting the elbow drift forward as you extend: you lose the long head stretch and load the shoulder.",
+      "Arching the back and flaring the ribs to compensate for a band that is too tense.",
+      "Twisting the trunk at the end of the extension: the body finishes what the triceps could not.",
+      "Working both hands without control: the stronger side pulls more and the imbalance grows."
+    ],
+    "risksEs": [
+      "Codo desviado con la banda tensa: molestia en la parte delantera del hombro por repetir la extensión fuera de línea.",
+      "Banda demasiado tensa con la espalda arqueada: tensión en la zona lumbar que aparece al terminar la serie.",
+      "Muñeca doblada al sostener la banda: molestia en la articulación de la muñeca si el agarre no queda neutro."
+    ],
+    "risksEn": [
+      "A wandering elbow with a tense band: front shoulder discomfort from repeating the extension out of line.",
+      "A too-tense band with an arched back: lower back tightness that shows up when the set ends.",
+      "A bent wrist while holding the band: wrist joint discomfort if the grip does not stay neutral."
+    ],
+    "beginnerEs": [
+      "Elegir una banda demasiado corta o poco elástica: el rango se corta antes de que el tríceps trabaje.",
+      "Elevar el hombro junto con el codo: la escápula se desplaza y el ejercicio pierde el aislamiento.",
+      "Trabajar solo el brazo fuerte: dedica las mismas repeticiones al lado más débil para no aumentar el desequilibrio."
+    ],
+    "beginnerEn": [
+      "Picking a band that is too short or not elastic enough: the range stops before the triceps works.",
+      "Raising the shoulder with the elbow: the shoulder blade drifts and the exercise loses its isolation.",
+      "Training only the strong arm: give the same reps to the weaker side so the imbalance does not grow."
+    ],
+    "tipsEs": [
+      "Alinea el antebrazo con la oreja al extender: es la referencia que impide que el codo se desvíe.",
+      "Siente el estiramiento detrás de la cabeza antes de volver: ahí trabaja la cabeza larga que buscas.",
+      "Graba la serie desde atrás: el codo debe quedarse en el mismo sitio y el tronco no debe girar.",
+      "Termina con el tríceps ardiendo, no con el hombro: si manda el hombro, baja la tensión de la banda."
+    ],
+    "tipsEn": [
+      "Line your forearm up with your ear as you extend: that reference stops the elbow wandering.",
+      "Feel the stretch behind your head before coming back: that is where the long head you are after works.",
+      "Film the set from behind: the elbow should stay in the same spot and the trunk should not rotate.",
+      "Finish with the triceps burning, not the shoulder: if the shoulder leads, reduce the band tension."
+    ],
+    "variationsEs": [
+      "Extensión de tríceps a una mano con mancuerna: mismo patrón por encima de la cabeza con carga constante.",
+      "Extensiones de tríceps en polea alta con mango: tensión regulable y recorrido más largo que la banda.",
+      "Extensiones de tríceps a dos manos con barra: suma carga y trabaja los dos brazos con el mismo recorrido.",
+      "Extensiones de tríceps en máquina: guía estable para empezar sin que la banda oscile."
+    ],
+    "variationsEn": [
+      "Single-arm overhead dumbbell extensions: the same overhead pattern with constant load.",
+      "High pulley triceps extensions with a handle: adjustable tension and a longer range than the band.",
+      "Two-arm barbell triceps extensions: adds load and works both arms over the same range.",
+      "Triceps machine extensions: a stable guide to start with no band swinging around."
+    ]
+  },
+  {
+    "id": "banda-patadas-triceps",
+    "equipmentEs": "Banda de resistencia con asas y anclaje bajo",
+    "equipmentEn": "Resistance band with handles and low anchor",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Ancla la banda por delante de ti a la altura del muslo y agárrala con una mano, con el torso inclinado.",
+      "Pega el codo al costado y lleva el brazo hasta alinearlo con el torso, con la palma hacia dentro.",
+      "Extiende el antebrazo hacia atrás sin levantar el codo ni girar el tronco: solo el tríceps mueve la mano.",
+      "Aguanta un segundo con el brazo estirado y el tríceps apretado, sin bloquear del todo el codo.",
+      "Vuelve controlado hasta el ángulo recto y no dejes que la banda arrastre tu brazo hacia delante.",
+      "Exhala al extender e inhala al volver, con los pies separados y las rodillas ligeramente flexionadas para estabilizar."
+    ],
+    "techniqueEn": [
+      "Anchor the band in front of you at thigh height and hold it with one hand, trunk hinged forward.",
+      "Pin the elbow to your side and bring the arm in line with the trunk, palm facing in.",
+      "Extend the forearm back without lifting the elbow or twisting the trunk: only the triceps moves the hand.",
+      "Hold a second with the arm straight and the triceps squeezed, without fully locking the elbow.",
+      "Return under control to a right angle and do not let the band drag your arm forward.",
+      "Exhale as you extend and inhale back, feet apart and knees slightly bent for stability."
+    ],
+    "mistakesEs": [
+      "Lanzar el brazo para estirar la banda: el impulso del hombro se lleva el trabajo del tríceps.",
+      "Levantar el codo por encima del torso al extender: el deltoides toma el relevo y pierdes el aislamiento.",
+      "Girar el tronco para completar el recorrido: la banda gana terreno que tu brazo no controla.",
+      "Encoger los hombros y subir el cuello: el trapecio se tensa y el tríceps deja de mandar."
+    ],
+    "mistakesEn": [
+      "Swinging the arm to stretch the band: shoulder momentum takes the work away from the triceps.",
+      "Lifting the elbow above the trunk as you extend: the deltoid takes over and you lose isolation.",
+      "Rotating the trunk to complete the range: the band gains ground your arm is not controlling.",
+      "Shrugging and lifting the neck: the traps tighten and the triceps stop leading."
+    ],
+    "risksEs": [
+      "Brazo lanzado con la banda tensa: tirón brusco en el hombro al final del recorrido de cada repetición.",
+      "Tronco girado en series largas: la espalda media y la zona lumbar corrigen el giro y acaban tensas.",
+      "Recorrido corto sin apretar arriba: el tríceps apenas trabaja y la molestia se nota en la muñeca del agarre."
+    ],
+    "risksEn": [
+      "Swinging the arm with the band tense: a jerking pull in the shoulder at the end of every rep.",
+      "A rotated trunk in long sets: the mid back and lower back correct the twist and end up tight.",
+      "A short range with no squeeze at the top: the triceps barely works and the discomfort shows in the gripping wrist."
+    ],
+    "beginnerEs": [
+      "Empezar con una banda demasiado tensa: la primera señal es que el torso se gira para terminar la extensión.",
+      "Dejar el torso casi vertical: sin inclinación, el brazo solo recorre una fracción del recorrido útil.",
+      "Contar repeticiones sin revisar la postura: si el codo se despega, termina la serie antes de repetir el error."
+    ],
+    "beginnerEn": [
+      "Starting with a band that is too tense: the first sign is the trunk twisting to finish the extension.",
+      "Leaving the trunk almost upright: without the lean the arm covers only a fraction of the useful range.",
+      "Counting reps without reviewing your posture: if the elbow drifts, end the set before repeating the error."
+    ],
+    "tipsEs": [
+      "Aprieta el tríceps un segundo al final: la banda tira más al estirarse y hay que aguantar ahí.",
+      "Fija la mirada un metro por delante de ti: mantiene el cuello neutro y el torso inclinado estable.",
+      "Graba una serie de perfil: el brazo debe alinearse con el torso y el codo no debe moverse.",
+      "Siente el trabajo detrás del brazo: si arde el hombro, has levantado el codo o la banda es demasiado larga."
+    ],
+    "tipsEn": [
+      "Squeeze the triceps for a second at the end: the band pulls harder as it stretches and you have to hold there.",
+      "Fix your gaze a metre in front of you: it keeps the neck neutral and the hinged trunk steady.",
+      "Film one set from the side: the arm should line up with the trunk and the elbow should not move.",
+      "Feel the work behind the arm: if the shoulder burns, you lifted the elbow or the band is too long."
+    ],
+    "variationsEs": [
+      "Patadas de tríceps en polea baja: misma ejecución con carga regulable y tensión constante.",
+      "Patadas de tríceps con mancuerna: alternativa sin anclaje para hacerlo en casa o en el suelo.",
+      "Extensiones en polea con el codo fijo: recorrido distinto y carga mayor sobre el mismo bloqueo del brazo.",
+      "Extensiones de tríceps arrodillado con banda: el torso queda erguido y el ejercicio es más fácil de controlar."
+    ],
+    "variationsEn": [
+      "Low pulley kickbacks: the same execution with adjustable load and constant tension.",
+      "Dumbbell triceps kickbacks: an anchor-free alternative for doing them at home or on the floor.",
+      "Cable extensions with a fixed elbow: a different range and heavier load over the same arm lockout.",
+      "Kneeling band triceps extensions: the trunk stays upright and the exercise is easier to control."
+    ]
+  },
+  {
+    "id": "banda-extensiones-triceps-cabeza",
+    "equipmentEs": "Banda elástica larga",
+    "equipmentEn": "Long elastic band",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Pisa el centro de la banda con los pies separados al ancho de los hombros y sube las manos por encima de la cabeza.",
+      "Mantén los codos elevados y apuntando al techo, con los antebrazos detrás de la cabeza al inicio.",
+      "Extiende los codos llevando las manos por encima de la cabeza sin desplazar los codos hacia delante.",
+      "Vuelve controlado hasta que las manos queden detrás de la cabeza: ahí se estira la cabeza larga del tríceps.",
+      "Mantén las costillas cerradas y el abdomen tenso para que la espalda no se arquee con la tensión.",
+      "Exhala al extender e inhala al volver, con un segundo extendiendo y dos o tres volviendo."
+    ],
+    "techniqueEn": [
+      "Step on the centre of the band with feet shoulder width and bring your hands above your head.",
+      "Keep the elbows high and pointing at the ceiling, with the forearms behind your head at the start.",
+      "Extend the elbows, taking the hands above your head without pushing the elbows forward.",
+      "Return under control until the hands sit behind your head: that is where the triceps long head stretches.",
+      "Keep the ribs closed and the abdomen tight so the back does not arch against the tension.",
+      "Exhale as you extend and inhale back, one second extending and two or three returning."
+    ],
+    "mistakesEs": [
+      "Dejar caer los codos hacia delante: el recorrido se acorta y el trabajo se va al hombro.",
+      "Arquear la espalda y abrir las costillas para estirar más la banda.",
+      "Balancear el cuerpo para arrancar la extensión: el impulso del tronco sustituye al trabajo del tríceps.",
+      "Devolver la banda muy rápido: pierdes la tensión en la fase excéntrica, que es la que más fatiga."
+    ],
+    "mistakesEn": [
+      "Letting the elbows drop forward: the range shortens and the work moves to the shoulder.",
+      "Arching the back and flaring the ribs to stretch the band further.",
+      "Swinging the body to start the extension: trunk momentum replaces the triceps work.",
+      "Coming back too fast: you lose tension in the eccentric phase, which is the most fatiguing one."
+    ],
+    "risksEs": [
+      "Codos caídos y banda tensa: molestia en la parte delantera del hombro por repetir la extensión sobre la cabeza.",
+      "Espalda arqueada con tensión alta: la zona lumbar compensa el estiramiento y acaba irritada tras la serie.",
+      "Hombros hacia las orejas en series largas: tensión en cuello y trapecios que aparece al terminar."
+    ],
+    "risksEn": [
+      "Dropped elbows and a tense band: front shoulder discomfort from repeating the overhead extension.",
+      "An arched back with high tension: the lower back compensates the stretch and ends up irritated after the set.",
+      "Shoulders up to the ears in long sets: neck and trap tightness that shows when you finish."
+    ],
+    "beginnerEs": [
+      "Empezar con una banda demasiado larga: apenas hay tensión arriba y el ejercicio se queda en mover los brazos.",
+      "Subir los codos con cada repetición: el hombro termina haciendo el trabajo que debería hacer el tríceps.",
+      "Mirar hacia arriba para vigilar las manos: pierdes la línea del cuello y el tronco se desalinea."
+    ],
+    "beginnerEn": [
+      "Starting with a band that is too long: there is barely any tension at the top and the move reduces to moving the arms.",
+      "Raising the elbows on every rep: the shoulder ends up doing the job the triceps should do.",
+      "Looking up to watch your hands: you lose the neck line and the trunk goes out of alignment."
+    ],
+    "tipsEs": [
+      "Aprieta el tríceps un segundo con los brazos extendidos: ahí la banda tira más y hay que resistir.",
+      "Siente el estiramiento detrás de la cabeza antes de subir: ese punto confirma que el recorrido es completo.",
+      "Graba la serie desde el lateral: los codos deben quedarse altos y casi inmóviles en toda la serie.",
+      "Termina con dos repeticiones limpias: si la espalda se arquea, la serie ya ha terminado."
+    ],
+    "tipsEn": [
+      "Squeeze the triceps for a second with the arms extended: the band pulls hardest there and you have to hold.",
+      "Feel the stretch behind your head before pressing up: that point confirms the range is complete.",
+      "Film the set from the side: the elbows should stay high and almost motionless throughout.",
+      "Finish with two clean reps: if the back arches, the set is already over."
+    ],
+    "variationsEs": [
+      "Extensiones por encima de la cabeza con mancuerna: carga constante y recorrido más largo, algo más exigentes.",
+      "Extensiones de tríceps en polea alta con barra: tensión regulable en la misma posición sobre la cabeza.",
+      "Extensiones de tríceps a una mano con banda: reparte la tensión y corrige desequilibrios entre brazos.",
+      "Extensiones de tríceps arrodillado con banda anclada arriba: el tronco queda erguido y el control es mayor."
+    ],
+    "variationsEn": [
+      "Overhead dumbbell extensions: constant load and a longer range, a bit more demanding.",
+      "High pulley triceps extensions with a bar: adjustable tension in the same overhead position.",
+      "One-arm band triceps extensions: spreads the tension and evens out imbalances between arms.",
+      "Kneeling triceps extensions with the band anchored high: the trunk stays upright and control improves."
+    ]
+  }
+]

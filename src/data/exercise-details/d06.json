@@ -1,0 +1,792 @@
+[
+  {
+    "id": "remo-invertido",
+    "equipmentEs": "Barra baja, banco o mesa estable",
+    "equipmentEn": "Low bar, bench or sturdy table",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca la barra a la altura del pecho o un poco más baja, con el cuerpo tenso como una tabla desde los talones.",
+      "Agarra la barra un poco más ancho que los hombros, con las muñecas neutras y el pecho abierto desde el primer segundo.",
+      "Inhala al bajar y exhala al tirar; mantén el abdomen y los glúteos apretados para que la cadera no se hunda.",
+      "Tira del pecho hacia la barra con los codos cerca del costado, cerrando los omóplatos al final del recorrido.",
+      "Baja en dos o tres segundos hasta extender los brazos por completo, sin relajar los hombros en el punto más bajo.",
+      "Sube de forma explosiva y baja en tres segundos: el tramo excéntrico es donde estabilizas el tronco."
+    ],
+    "techniqueEn": [
+      "Set the bar at chest height or slightly lower, keeping your body tense as a board from your heels.",
+      "Grip slightly wider than shoulder width with neutral wrists and your chest open from the very first second.",
+      "Inhale as you lower and exhale as you pull; keep abs and glutes tight so the hips never drop.",
+      "Pull your chest to the bar with elbows close to your sides, squeezing the shoulder blades together at the top.",
+      "Lower over two or three seconds until your arms are fully extended, without letting the shoulders relax at the bottom.",
+      "Drive up fast and lower over three seconds: the eccentric is where you stabilise the whole trunk."
+    ],
+    "mistakesEs": [
+      "Dejar que la cadera se hunda hasta formar una V: convierte el remo en un ejercicio de hombros y cadera.",
+      "Balancear el cuerpo para llegar arriba: el impulso de la cadera roba trabajo a la espalda media.",
+      "Encoger los hombros hacia las orejas en vez de tirar con los omóplatos: el trapecio se lleva el trabajo.",
+      "Mirar al techo y arquear la zona lumbar para subir más: pierdes la alineación del tronco."
+    ],
+    "mistakesEn": [
+      "Letting the hips drop into a V: it turns the row into a shoulder and hip exercise.",
+      "Swinging the body to reach the top: hip momentum steals work from the mid back.",
+      "Shrugging the shoulders towards the ears instead of pulling with the shoulder blades: the traps take over.",
+      "Looking up at the ceiling and arching the lower back to rise higher: you lose trunk alignment."
+    ],
+    "risksEs": [
+      "Hundir la cadera o arquear la espalda: sobrecarga los erectores espinales y aparece tensión lumbar al final de la serie.",
+      "Tirar con los codos muy abiertos y las muñecas flexionadas: molestias en la parte delantera del hombro en cada repetición.",
+      "Rango incompleto y peso excesivo: apenas trabajas la espalda media y el bíceps termina tirando solo."
+    ],
+    "risksEn": [
+      "Dropping the hips or arching the back: it overloads the spinal erectors and lumbar tension appears by the end of the set.",
+      "Pulling with very open elbows and bent wrists: discomfort in the front of the shoulder on every repetition.",
+      "A short range and too much weight mean barely any mid back work and the biceps ending up pulling alone."
+    ],
+    "beginnerEs": [
+      "El primer fallo es la altura de la barra: demasiado alta acorta el movimiento y demasiado baja fuerza a encoger hombros.",
+      "Intentar dominadas antes de dominar el remo invertido: aquí aprendes a tirar con la espalda, no con los brazos.",
+      "Descuidar los pies: si los talones se deslizan, pierdes la base y mueves el tronco en lugar de tirar."
+    ],
+    "beginnerEn": [
+      "The first mistake is bar height: too high shortens the movement and too low forces you to shrug.",
+      "Trying pull-ups before owning the inverted row: here you learn to pull with the back, not with the arms.",
+      "Neglecting the feet: if the heels slide you lose your base and move the trunk instead of pulling."
+    ],
+    "tipsEs": [
+      "Mete los omóplatos en el bolsillo trasero al final de cada tiron: es la señal de que trabaja la espalda.",
+      "Graba un vídeo lateral: el tronco debe moverse en línea recta, sin que la cadera encabeze el recorrido.",
+      "Aprieta el puño sin bloquear la muñeca: el antebrazo debe continuar en línea con la mano.",
+      "Al terminar, los omóplatos deben arder más que los bíceps: si quema el brazo, es que jalas con él."
+    ],
+    "tipsEn": [
+      "Think of putting your shoulder blades in your back pocket at the end of every pull.",
+      "Film yourself from the side: the trunk should travel in a straight line, with the hips not leading the way.",
+      "Squeeze the fist without locking the wrist: the forearm should stay in line with the hand.",
+      "At the end of the set your shoulder blades should burn more than your biceps: if the arm burns, you are pulling with it."
+    ],
+    "variationsEs": [
+      "Añadir bandas a la barra: la resistencia crece al final del tiro y obliga a acelerar el arranque.",
+      "Remo Pendlay a una mano con mancuernas: más difícil porque exige antirotación del tronco.",
+      "Remo en polea baja sentado: misma tracción con la espalda apoyada y sin cargar la lumbar.",
+      "Remo invertido con el cuerpo inclinado: regresión con el peso corporal cuando la barra pesa demasiado."
+    ],
+    "variationsEn": [
+      "Adding bands to the bar: resistance grows at the end of the pull and forces a faster start.",
+      "One-arm Pendlay row with dumbbells: harder because it demands anti-rotation of the trunk.",
+      "Seated low-pulley row: the same pull with the back supported and less load on the lumbar spine.",
+      "Inverted row with the body inclined: a bodyweight regression for when the barbell feels too heavy."
+    ]
+  },
+  {
+    "id": "remo-pendley",
+    "equipmentEs": "Barra y discos en el suelo",
+    "equipmentEn": "Barbell and plates on the floor",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca la barra sobre los discos o el suelo, a la altura de los pies, con la espalda neutra.",
+      "Torso paralelo al suelo, cadera alta y rodillas ligeramente flexionadas: mira al suelo un metro delante.",
+      "Agarre un poco más ancho que los hombros, con los antebrazos verticales justo cuando la barra despega.",
+      "Tira la barra hacia el abdomen de forma explosiva, llevando los codos hacia atrás y juntando los omóplatos.",
+      "Devuelve la barra al suelo en cada repetición: el reposo elimina el rebote y obliga a arrancar de cero.",
+      "Exhala al tirar y vuelve a inhalar con la barra apoyada; el torso debe permanecer inmóvil durante toda la serie."
+    ],
+    "techniqueEn": [
+      "Place the bar on the plates or on the floor at foot height, with a neutral spine.",
+      "Torso parallel to the floor, hips high and knees slightly bent: look at a spot one metre ahead.",
+      "Grip slightly wider than shoulder width, with the forearms vertical the moment the bar leaves the floor.",
+      "Pull the bar towards your abdomen explosively, driving the elbows back and squeezing the shoulder blades together.",
+      "Return the bar to the floor on every rep: the dead stop removes the bounce and forces a clean start.",
+      "Exhale as you pull and inhale again with the bar resting; the torso must stay still throughout the set."
+    ],
+    "mistakesEs": [
+      "Redondear la espalda al arrancar: la carga se va a los discos lumbares en lugar de los dorsales.",
+      "Levantar el torso para ayudar a la barra: dejas de hacer remo y haces un tirón de cadera.",
+      "Dejar caer la barra al suelo sin control: pierdes la tensión y golpeas la plataforma en cada repetición.",
+      "Bajar el peso hasta tocar solo el muslo: el recorrido corto anula el trabajo de la espalda media."
+    ],
+    "mistakesEn": [
+      "Rounding the back as you start: the load shifts to the lumbar discs instead of the lats.",
+      "Rising with the torso to help the bar: you stop rowing and the movement becomes a hip pull.",
+      "Dropping the bar to the floor uncontrolled: you lose tension and slam the platform on every rep.",
+      "Lowering the weight only to mid-thigh: the short range cuts the work of the mid back."
+    ],
+    "risksEs": [
+      "Arrancar con la columna flexionada traslada el esfuerzo a los discos lumbares y puede derivar en dolor lumbar.",
+      "Tirar con la barra alejada del cuerpo carga los hombros y las muñecas en cada repetición explosiva.",
+      "Rango incompleto y control nulo: apenas estimulas el dorsal y el ejercicio se queda en un peso muerto a medias."
+    ],
+    "risksEn": [
+      "Starting with a flexed spine shifts the effort to the lumbar discs and can lead to low back pain.",
+      "Pulling with the bar away from the body loads the shoulders and wrists on every explosive rep.",
+      "A short range and no control mean barely any lat work, and the lift stays a half-finished deadlift."
+    ],
+    "beginnerEs": [
+      "Empezar con demasiado peso: la primera señal de fallo es que el torso se levanta antes que la barra.",
+      "Olvidar que cada repetición empieza en el suelo: seguir con la barra en el aire cambia el ejercicio.",
+      "Colocar los pies demasiado lejos o muy cerca: los antebrazos deben quedar verticales cuando la barra sale del suelo."
+    ],
+    "beginnerEn": [
+      "Starting with too much weight: the first sign of failure is that the torso rises before the bar.",
+      "Forgetting that every rep starts on the floor: keeping the bar in the air changes the exercise.",
+      "Placing the feet too far or too close: forearms should be vertical when the bar leaves the floor."
+    ],
+    "tipsEs": [
+      "Piensa en llevar los codos al techo: así el tiro lo encabeza la espalda y no los brazos.",
+      "Marca el punto del suelo donde reposa la barra y repítelo en todas las repeticiones: la precisión es el ejercicio.",
+      "Sube solo cuando el torso ya esté paralelo y quieto: si se mueve, el peso es demasiado alto.",
+      "Busca el golpe seco de la barra al abdomen, no al pecho: ahí el dorsal recibe la carga completa."
+    ],
+    "tipsEn": [
+      "Think of driving your elbows to the ceiling: that way the back leads the pull, not the arms.",
+      "Mark the spot on the floor where the bar rests and repeat it on every rep: precision is the exercise.",
+      "Only pull once the torso is parallel and still: if it moves, the load is too heavy.",
+      "Aim for a crisp touch of the bar at the abdomen, not the chest: that is where the lat takes the load."
+    ],
+    "variationsEs": [
+      "Añadir bandas a la barra: la resistencia aumenta al final del tiro y obliga a arrancar más rápido.",
+      "Remo Pendlay a una mano con mancuernas: más difícil porque exige antirotación del tronco.",
+      "Remo en polea baja sentado: progresión con tensión constante cuando el peso muerto resulta demasiado técnico.",
+      "Remo invertido con el cuerpo inclinado: regresión con el peso corporal cuando la barra pesa demasiado."
+    ],
+    "variationsEn": [
+      "Adding bands to the bar: resistance increases at the end of the pull and demands a faster start.",
+      "One-arm Pendlay row with dumbbells: harder because it demands trunk anti-rotation.",
+      "Seated low-pulley row: a progression with constant tension when the deadlift pattern still feels too technical.",
+      "Inverted row with the body inclined: a bodyweight regression for when the barbell feels too heavy."
+    ]
+  },
+  {
+    "id": "buenos-dias-barra-sentado",
+    "equipmentEs": "Barra, discos y banco plano",
+    "equipmentEn": "Barbell, plates and flat bench",
+    "levelEs": "Avanzado",
+    "levelEn": "Advanced",
+    "techniqueEs": [
+      "Siéntate en el borde del banco con los pies anclados y la barra sobre los trapecios, no sobre el cuello.",
+      "Agarre un poco más ancho que los hombros, codos hacia abajo y omóplatos juntos para crear una repisa estable.",
+      "Inhala, aprieta el abdomen y baja el pecho hacia delante girando sobre la cadera sin redondear la columna.",
+      "Recorre hasta sentir el estiramiento en los isquiotibiales o hasta que el tronco quede cerca de los muslos, sin forzar.",
+      "Exhala al volver y termina con la cadera completamente extendida, sin echar la cabeza hacia atrás.",
+      "Baja en tres o cuatro segundos y sube en uno: el tempo lento protege la zona lumbar bajo carga."
+    ],
+    "techniqueEn": [
+      "Sit on the edge of the bench with feet anchored and the bar on the traps, never on the neck.",
+      "Grip slightly wider than shoulder width, elbows down and shoulder blades together to build a stable shelf.",
+      "Inhale, brace the abs and bring the chest forward, hinging at the hips without rounding the spine.",
+      "Go until you feel the stretch in the hamstrings or the trunk is close to the thighs, without forcing it.",
+      "Exhale as you come back and finish with the hips fully extended, without throwing the head backwards.",
+      "Take three or four seconds down and one up: a slow tempo protects the lower back under load."
+    ],
+    "mistakesEs": [
+      "Redondear la espalda para bajar más: la barra se desplaza sobre los trapecios y la columna trabaja en flexión.",
+      "Bajar la cabeza o mirar al techo: arrastra la columna cervical y rompe la alineación del tronco.",
+      "Empujar con las piernas para volver a subir: el movimiento debe salir de la espalda, no del banco.",
+      "Subir con un tirón brusco de la cabeza y el cuello: la carga se escapa de los erectores espinales."
+    ],
+    "mistakesEn": [
+      "Rounding the back to go lower: the bar slides across the traps and the spine works in flexion.",
+      "Dropping the head or looking at the ceiling: it drags the cervical spine and breaks trunk alignment.",
+      "Pushing with the legs to come up: the movement must come from the back, not from the bench.",
+      "Coming up with a sharp jerk of the head and neck: the load escapes the spinal erectors."
+    ],
+    "risksEs": [
+      "Flexión lumbar con carga pesada: compresión de los discos lumbares que suele traducirse en rigidez al día siguiente.",
+      "Barra alta sobre las vértebras del cuello: presión directa y molestias cervicales si no hay almohadilla ni buena posición.",
+      "Si el tronco no llega a inclinarse de verdad, apenas hay trabajo lumbar y el movimiento se queda parcial."
+    ],
+    "risksEn": [
+      "Lumbar flexion under heavy load: compression of the lumbar discs that usually shows up as stiffness the next day.",
+      "The bar high on the neck vertebrae: direct pressure and neck discomfort without a pad or the right position.",
+      "If the trunk does not really lean forward there is barely any lumbar work and the movement stays partial."
+    ],
+    "beginnerEs": [
+      "Empezar con la barra sola: la técnica del bisagra de cadera se aprende mejor sin ningún disco.",
+      "Soltar la cadera antes de tiempo: muchos suben primero la cabeza y dejan la espalda atrás.",
+      "Sentarse demasiado hacia delante en el banco: los pies pierden anclaje y el tronco se desequilibra al bajar."
+    ],
+    "beginnerEn": [
+      "Start with the empty bar: the hip hinge technique is learned best with no plates at all.",
+      "Opening the hips too early: many lift the head first and leave the back behind.",
+      "Sitting too far forward on the bench: the feet lose their anchor and the trunk tips over on the way down."
+    ],
+    "tipsEs": [
+      "Apoya la barra sobre un paño o una almohadilla: evita que se claven los discos en los trapecios.",
+      "Imagina que llevas el pecho hacia la punta de los pies, no hacia el suelo: el recorrido es más limpio.",
+      "Pide a alguien que te grabe de perfil: la espalda debe mantener la misma forma en toda la bajada.",
+      "Detente cuando pierdas el arco natural: ese punto, no la altura del muslo, marca el final del rango."
+    ],
+    "tipsEn": [
+      "Put a towel or a pad under the bar: it stops the plates digging into your traps.",
+      "Think of taking your chest towards your toes, not towards the floor: the range comes out cleaner.",
+      "Have someone film you from the side: the back should keep the same shape all the way down.",
+      "Stop when you lose the natural arch: that point, not thigh height, marks the end of the range."
+    ],
+    "variationsEs": [
+      "Buenos días de pie con barra: progresión porque suma el trabajo de glúteos y equilibrio al de la lumbar.",
+      "Buenos días con mancuernas al pecho: regresión más fácil y sin carga sobre la columna.",
+      "Buenos días en polea con el cable delante: tensión constante y carga ajustable sin peso sobre la columna.",
+      "Buenos días a una pierna con mancuernas: alternativa unilateral que trabaja isquiotibiales y estabilidad de cadera."
+    ],
+    "variationsEn": [
+      "Standing good morning with the barbell: a progression that adds glute and balance work to the lumbar effort.",
+      "Good morning with dumbbells at the chest: an easier regression with no load on the spine.",
+      "Cable good morning with the cable in front: constant tension and adjustable load with more control.",
+      "Single-leg good morning with dumbbells: a unilateral option that trains hamstrings and hip stability."
+    ]
+  },
+  {
+    "id": "peso-muerto-sumo",
+    "equipmentEs": "Barra y discos",
+    "equipmentEn": "Barbell and plates",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Abre las piernas hasta que los tobillos queden bajo las rodillas, con las puntas giradas 30-45° hacia fuera.",
+      "Agarra la barra entre las piernas con agarre mixto o doble pronación, los brazos rectos y los hombros sobre la barra.",
+      "Baja la cadera hasta que los muslos queden paralelos, manteniendo el pecho alto y el arco lumbar natural.",
+      "Empuja el suelo con los pies en lugar de tirar con la espalda: el tronco sube a la vez que la cadera.",
+      "Exhala al pasar las rodillas y bloquea la cadera al final sin hiperextender la lumbar.",
+      "Baja en dos segundos y sube en uno, manteniendo la barra pegada a las piernas durante todo el recorrido."
+    ],
+    "techniqueEn": [
+      "Open the legs until the ankles sit under the knees, with the toes turned 30-45° outwards.",
+      "Take the bar between your legs with a mixed or double overhand grip, arms straight and shoulders over the bar.",
+      "Drop the hips until the thighs are parallel, keeping the chest high and the natural lumbar arch.",
+      "Push the floor away with your feet instead of pulling with the back: the trunk rises together with the hips.",
+      "Exhale past the knees and lock the hips at the top without hyperextending the lower back.",
+      "Two seconds down and one up, keeping the bar against the legs through the whole path."
+    ],
+    "mistakesEs": [
+      "Dejar que las rodillas se vayan hacia dentro al subir: pierdes aductores y glúteos y castigas la rodilla.",
+      "Levantar la cadera antes que el pecho: el tronco se inclina y la carga se va a la zona lumbar.",
+      "Separar la barra de las piernas: el brazo de palanca crece y el peso tira del hombro hacia delante.",
+      "Llegar a peso máximo antes de dominar la anchura: si la cadera queda muy baja, compensas con la espalda."
+    ],
+    "mistakesEn": [
+      "Letting the knees cave inwards as you rise: you lose glutes and adductors and stress the knee.",
+      "Hips rising before the chest: the trunk leans forward and the load shifts to the lower back.",
+      "Letting the bar drift from the legs: the lever arm grows and the weight pulls the shoulders forward.",
+      "Going to a max load before the stance feels right: if the hips sit too low, the back compensates."
+    ],
+    "risksEs": [
+      "Rodillas hacia dentro y lumbar redondeada: estrés combinado de rodilla y zona baja que aparece rápido con cargas altas.",
+      "Barrido de la barra contra las rodillas al subir: rozaduras y golpes que rompen el ritmo del levantamiento.",
+      "Si la cadera no bloquea arriba, el ejercicio se queda en un sube-baja y los glúteos apenas trabajan."
+    ],
+    "risksEn": [
+      "Knees in and lumbar rounded: combined knee and lower back stress that shows up fast with heavy loads.",
+      "The bar sweeping across the knees on the way up: scrapes and knocks that break the rhythm of the lift.",
+      "If the hips never lock at the top the lift stays an up-and-down and the glutes barely work."
+    ],
+    "beginnerEs": [
+      "Elegir una anchura copiada de otro atleta: los brazos largos o cortos cambian la posición ideal de los pies.",
+      "No llegar a bloquear arriba: la repetición incompleta no deja trabajar glúteos ni aprender el patrón.",
+      "Mirar hacia abajo y perder el equilibrio: la cabeza debe seguir la línea del tronco durante toda la subida."
+    ],
+    "beginnerEn": [
+      "Copying someone else's stance: longer or shorter arms change where your feet should be.",
+      "Not locking out at the top: an incomplete rep never trains the glutes or builds the pattern.",
+      "Looking down and losing balance: the head should follow the line of the trunk all the way up."
+    ],
+    "tipsEs": [
+      "Comprueba que puedas ver la punta de los pies al mirar abajo: así la anchura es coherente con tu cadera.",
+      "Aprieta el tronco antes de arrancar: si el abdomen se relaja, la barra se frena en el primer tramo.",
+      "Arrastra la barra por los muslos: apenas debe haber aire entre el acero y la piel durante todo el tiro.",
+      "Graba la serie desde el frente: las rodillas deben seguir la dirección de las puntas de los pies."
+    ],
+    "tipsEn": [
+      "Check that you can see your toes when you look down: the stance then matches your hips.",
+      "Brace the trunk before you start: if the abs relax, the bar stalls in the first half.",
+      "Drag the bar along the thighs until lockout: there should be barely any air between steel and skin.",
+      "Film the set from the front: the knees should track in the same direction as the toes."
+    ],
+    "variationsEs": [
+      "Sumo con bandas elásticas o cadena: añade resistencia al final y exige más bloqueo de cadera.",
+      "Peso muerto convencional: postura más estrecha que reparte la carga entre dorsales y erectores.",
+      "Sentadilla sumo con mancuernas: regresión con menos carga para aprender la apertura de caderas.",
+      "Peso muerto sumo en multipower: guía vertical estable para practicar la técnica sin dominar el equilibrio."
+    ],
+    "variationsEn": [
+      "Sumo with elastic bands or chains: adds resistance at the top and demands a stronger hip lockout.",
+      "Conventional deadlift: a narrower stance that shares the load between lats and spinal erectors.",
+      "Sumo squat with dumbbells: a lighter regression for learning to open the hips.",
+      "Sumo deadlift in the Smith machine: a fixed vertical path for practising the technique without balancing the bar."
+    ]
+  },
+  {
+    "id": "peso-muerto-piernas-rigidas-barra",
+    "equipmentEs": "Barra y discos",
+    "equipmentEn": "Barbell and plates",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca los pies al ancho de caderas con las rodillas apenas flexionadas: la bisagra se hace en la cadera.",
+      "Baja la barra por delante de las piernas empujando las caderas hacia atrás, como si quisieras tocar una pared con el glúteo.",
+      "Mantén la barra pegada a los muslos y las muñecas neutras; los brazos solo cuelgan, no tiran.",
+      "Inhala al bajar y mantén el aire hasta el punto de mayor estiramiento de los isquiotibiales.",
+      "Sube apretando glúteos primero y termina con la cadera completamente abierta, sin arquear la lumbar arriba.",
+      "Recorre de tres a cuatro segundos bajando y dos subiendo: el tramo excéntrico es el que trabaja los femorales."
+    ],
+    "techniqueEn": [
+      "Set the feet hip-width apart with the knees barely bent: the hinge happens at the hips.",
+      "Lower the bar in front of the legs by pushing the hips back, as if reaching for a wall behind you.",
+      "Keep the bar against the thighs and the wrists neutral; the arms only hang, they do not pull.",
+      "Inhale on the way down and hold the breath until the point of greatest hamstring stretch.",
+      "Rise squeezing the glutes first and finish with the hips fully open, without arching the lower back at the top.",
+      "Three or four seconds down and two up: the eccentric is what trains the hamstrings."
+    ],
+    "mistakesEs": [
+      "Redondear la espalda al bajar: la carga se va a los discos lumbares y los femorales dejan de estirarse.",
+      "Flexionar demasiado las rodillas: convierte el ejercicio en un peso muerto normal y quita trabajo a los isquiotibiales.",
+      "Llevar la barra lejos de las piernas: la lumbar compensa el brazo de palanca extra en cada repetición.",
+      "Bajar más allá de tu rango: cuando la cadera gira hacia atrás y la espalda se redondea, has sobrepasado el estiramiento útil."
+    ],
+    "mistakesEn": [
+      "Rounding the back as you lower: the load goes to the lumbar discs and the hamstrings stop stretching.",
+      "Bending the knees too much: it turns into a conventional deadlift and takes work off the hamstrings.",
+      "Carrying the bar away from the legs: the lower back compensates for the extra lever arm on every rep.",
+      "Going past your range: when the hips tuck under and the back rounds, you have passed the useful stretch."
+    ],
+    "risksEs": [
+      "Columna flexionada bajo carga: los erectores y los discos lumbares reciben el peso en lugar de los isquiotibiales.",
+      "Rodillas muy rígidas bloqueadas: la tensión pasa a la articulación y a la zona poplítea en vez del músculo.",
+      "Cargas altas con recorrido corto: apenas elongas los femorales y el trabajo se queda repartido en la espalda baja."
+    ],
+    "risksEn": [
+      "A flexed spine under load: the erectors and lumbar discs take the weight instead of the hamstrings.",
+      "Knees locked rigid: the tension moves to the joint and the back of the knee instead of the muscle.",
+      "Heavy loads with a short range barely stretch the hamstrings and leave the work sitting in the lower back."
+    ],
+    "beginnerEs": [
+      "Confundirlo con el peso muerto normal: aquí las rodillas apenas se mueven y la cadera manda.",
+      "Subir el peso antes de notar el estiramiento: si no sientes los femorales, la técnica aún no está lista.",
+      "Colocar los pies muy abiertos: estrecharlos al ancho de cadera alinea mejor el tiro de los isquiotibiales."
+    ],
+    "beginnerEn": [
+      "Confusing it with a conventional deadlift: here the knees barely move and the hips lead.",
+      "Adding weight before you feel the stretch: if the hamstrings say nothing, the technique is not ready.",
+      "Setting the feet too wide: bringing them to hip width lines up the pull of the hamstrings better."
+    ],
+    "tipsEs": [
+      "Coloca un disco delante de los pies para que la barra repita siempre la misma trayectoria vertical.",
+      "Busca la sensación de elongación en la parte alta del femoral, no detrás de la rodilla.",
+      "Deja la barra en el suelo tras cada serie y ajusta la carga sin caminar con ella.",
+      "Pega la espalda contra una pared sin cargas: si la cadera no retrocede, el ejercicio no está aprendido."
+    ],
+    "tipsEn": [
+      "Put a plate in front of your feet so the bar always repeats the same vertical path.",
+      "Look for the stretch high in the hamstring, not behind the knee.",
+      "Leave the bar on the floor after each set and adjust the load without walking around with it.",
+      "Press your back against a wall with no load: if the hips do not travel back, the movement is not learned."
+    ],
+    "variationsEs": [
+      "Peso muerto piernas rígidas en cajón elevado: progresión con más rango y las mancuernas por debajo de los pies.",
+      "Peso muerto rumano con rodillas más flexionadas: regresión que reparte mejor la carga y resulta más cómodo.",
+      "Peso muerto piernas rígidas con mancuernas: recorrido más natural y menos estrés sobre las muñecas.",
+      "Peso muerto piernas rígidas a una pierna: alternativa unilateral que suma estabilidad de cadera y corrige asimetrías."
+    ],
+    "variationsEn": [
+      "Deficit stiff-leg deadlift on a raised platform: a progression with more range below the level of the feet.",
+      "Romanian deadlift with slightly bent knees: a regression that spreads the load more comfortably.",
+      "Stiff-leg deadlift with dumbbells: a more natural path and less stress on the wrists.",
+      "Single-leg stiff-leg deadlift: a unilateral option that adds hip stability and evens out imbalances."
+    ]
+  },
+  {
+    "id": "peso-muerto-piernas-rigidas-mancuernas",
+    "equipmentEs": "Mancuernas",
+    "equipmentEn": "Dumbbells",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Sostén una mancuerna en cada mano delante de los muslos, con los hombros ligeramente por delante de los pies.",
+      "Piernas casi rectas con una flexión mínima: la cadera retrocede y el pecho se inclina hasta quedar casi paralelo.",
+      "Deja que las mancuernas bajen por el frente de las piernas hasta notar el estiramiento en los femorales.",
+      "Mantén los omóplatos juntos y el cuello neutro: la mirada acompaña al tronco, no se queda mirando al techo.",
+      "Exhala al subir apretando glúteos y abdomen, sin bloquear las rodillas ni arquear la lumbar arriba.",
+      "Controla tres segundos la bajada y sube en uno: cada mancuerna debe seguir la misma velocidad."
+    ],
+    "techniqueEn": [
+      "Hold a dumbbell in each hand in front of the thighs, with the shoulders slightly ahead of the feet.",
+      "Legs almost straight with minimal knee bend: the hips travel back and the chest leans until it is nearly parallel.",
+      "Let the dumbbells travel down the front of the legs until you feel the stretch in the hamstrings.",
+      "Keep the shoulder blades together and the neck neutral: the eyes follow the trunk instead of staring at the ceiling.",
+      "Exhale as you rise squeezing glutes and abs, without locking the knees or arching the lower back at the top.",
+      "Control three seconds down and one up: both dumbbells should move at the same speed."
+    ],
+    "mistakesEs": [
+      "Bajar las mancuernas hacia los pies en vez de por delante de las piernas: la lumbar arrastra el peso.",
+      "Redondear la espalda al final del recorrido: el estiramiento útil termina donde empieza la curva.",
+      "Mover las mancuernas en arco y golpear las rodillas al subir: pierdes el tramo vertical y el control.",
+      "Dejar caer los omóplatos y los hombros: el pecho se cierra y la carga se va a la zona lumbar."
+    ],
+    "mistakesEn": [
+      "Lowering the dumbbells towards the feet instead of in front of the legs: the lower back drags the weight.",
+      "Rounding the back at the bottom: the useful stretch ends where the curve begins.",
+      "Swinging the dumbbells in an arc and hitting the knees on the way up: you lose the vertical path and the control.",
+      "Letting the shoulder blades and shoulders drop: the chest closes and the load shifts to the lumbar spine."
+    ],
+    "risksEs": [
+      "Espalda redondeada con una mancuerna pesada en cada mano: la columna lumbar recibe el tirón completo en cada bajada.",
+      "Hombros desviados hacia delante por el peso: aparece tensión en la cara anterior del hombro y en la cervical.",
+      "Desequilibrio entre manos: si una mancuerna baja distinto, solo trabaja de verdad la mitad fuerte."
+    ],
+    "risksEn": [
+      "A rounded back with a heavy dumbbell in each hand: the lumbar spine takes the full pull on every descent.",
+      "Shoulders pulled forward by the weight: tension appears in the front of the shoulder and the neck.",
+      "An imbalance between hands: if one dumbbell moves differently, only the strong side really works."
+    ],
+    "beginnerEs": [
+      "Empezar con mancuernas demasiado pesadas: la carga alta redondea la espalda antes de que aprendas la bisagra.",
+      "Mirar al techo para no caer: la cabeza se echa atrás y rompe la alineación del tronco.",
+      "Ir demasiado abajo por costumbre: tu rango real depende de la movilidad de cadera, no del suelo."
+    ],
+    "beginnerEn": [
+      "Starting with dumbbells that are too heavy: a high load rounds the back before you learn the hinge.",
+      "Looking at the ceiling so you do not fall forward: the head tips back and breaks trunk alignment.",
+      "Going too deep out of habit: your real range depends on hip mobility, not on the floor."
+    ],
+    "tipsEs": [
+      "Apoya las mancuernas contra los muslos al bajar: así el peso no se aleja y la lumbar descansa.",
+      "Comprueba de perfil que las rodillas apenas se mueven: si doblas mucho, haces un peso muerto normal.",
+      "Notar el estiramiento detrás de los muslos antes de volver: ese punto marca el final del recorrido.",
+      "Alterna agarre neutro y pronación cuando las manos suden: el control de la mancuerna es prioridad."
+    ],
+    "tipsEn": [
+      "Rest the dumbbells against the thighs on the way down: the weight stays close and the lower back rests.",
+      "Check from the side that the knees barely move: bend them much more and you are doing a regular deadlift.",
+      "Feel the stretch behind the thighs before coming back up: that point marks the end of the range.",
+      "Switch between neutral and overhand grip when the hands sweat: controlling the dumbbell comes first."
+    ],
+    "variationsEs": [
+      "Peso muerto rumano con mancuernas: progresión con más rango cuando el tramo clásico se queda corto.",
+      "Peso muerto piernas rígidas a una pierna: regresión unilateral con menos carga y más estabilidad de cadera.",
+      "Peso muerto piernas rígidas con barra: alternativa que reparte mejor la carga y permite subir kilos.",
+      "Peso muerto piernas rígidas en polea baja: opción con tensión constante para quien tiene molestias al sostener peso."
+    ],
+    "variationsEn": [
+      "Romanian deadlift with dumbbells: a progression with more range when the classic version feels short.",
+      "Single-leg stiff-leg deadlift: a unilateral regression with less load and more hip stability.",
+      "Stiff-leg deadlift with a barbell: an alternative that shares the load better and allows heavier weights.",
+      "Cable stiff-leg deadlift: an option with constant tension for anyone who feels discomfort holding free weight."
+    ]
+  },
+  {
+    "id": "banda-remo",
+    "equipmentEs": "Banda de resistencia",
+    "equipmentEn": "Resistance band",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Ancla la banda a la altura del pecho o siéntate en el suelo con los pies apoyados en el elástico.",
+      "Tira hasta dejar la banda en tensión sin que se afloje al final de cada repetición.",
+      "Lleva los codos hacia atrás por el costado y junta los omóplatos al final del tiro.",
+      "Mantén el pecho abierto y el abdomen tenso para que el tronco no gire hacia la banda.",
+      "Exhala al tirar, inhala al estirar los brazos y busca que la resistencia suba con el movimiento.",
+      "Resiste la vuelta dos o tres segundos: la banda vuelve sola y ahí es donde más trabaja la espalda."
+    ],
+    "techniqueEn": [
+      "Anchor the band at chest height or sit on the floor with your feet braced against the band.",
+      "Pull until the band is taut, never letting it go slack at the end of each rep.",
+      "Drive the elbows back along your sides and squeeze the shoulder blades together at the end of the pull.",
+      "Keep the chest open and the abs tight so the trunk does not rotate towards the anchor.",
+      "Exhale as you pull, inhale as you extend the arms, and let the resistance rise with the movement.",
+      "Resist the return for two or three seconds: the band springs back on its own and that is where the back works hardest."
+    ],
+    "mistakesEs": [
+      "Dejar que la banda se afloje al final: sin tensión constante, la repetición no trabaja nada.",
+      "Girar el torso para estirar más la banda: el giro convierte el remo en rotación de la columna.",
+      "Encoger hombros hacia las orejas al tirar: el trapecio se lleva el trabajo del dorsal.",
+      "Acortar el recorrido sin estirar del todo los brazos: pierdes la fase en la que la espalda se elonga."
+    ],
+    "mistakesEn": [
+      "Letting the band go slack at the end: without steady tension the repetition trains nothing.",
+      "Rotating the torso to stretch the band further: the twist turns the row into spinal rotation.",
+      "Shrugging the shoulders to the ears as you pull: the traps take over from the lats.",
+      "Cutting the range short without fully straightening the arms: you lose the phase where the back stretches."
+    ],
+    "risksEs": [
+      "Si el anclaje cede o la banda se rompe, el golpe va directo a la cara y los hombros.",
+      "Remar con el torso girado y la columna rotada: sobrecarga de la zona media y de la cadera lumbar.",
+      "Series cortas sin tensión: apenas hay congestión en la espalda y el bíceps termina haciendo el trabajo."
+    ],
+    "risksEn": [
+      "If the anchor slips or the band snaps, the impact goes straight to the face and the shoulders.",
+      "Rowing with a rotated trunk: overload of the mid section and the lumbar region.",
+      "Short reps without tension mean almost no congestion in the back and the biceps ending up doing the work."
+    ],
+    "beginnerEs": [
+      "Elegir una banda demasiado dura: si no llegas a juntar los omóplatos, el recorrido queda incompleto.",
+      "Anclar la banda en un cajón o mueble que se mueve: la inestabilidad obliga a frenar el movimiento.",
+      "Remar desde la cintura en vez de la espalda: los brazos se cansan antes de fatigar el dorsal."
+    ],
+    "beginnerEn": [
+      "Choosing a band that is too hard: if you cannot squeeze the shoulder blades together, the range stays short.",
+      "Anchoring the band to a drawer or piece of furniture that moves: the instability forces you to brake the movement.",
+      "Rowing from the waist instead of the back: the arms tire before the lats do."
+    ],
+    "tipsEs": [
+      "Acerca o aléjate del anclaje para ajustar la dificultad sin cambiar de banda.",
+      "Busca la arruga entre los omóplatos: ese pliegue indica que la espalda media trabaja.",
+      "Deja un segundo de pausa con los codos atrás antes de soltar: elimina el rebote del elástico.",
+      "Revisa el anclaje antes de cada serie con un tirón corto y firme, nunca con el movimiento completo."
+    ],
+    "tipsEn": [
+      "Move closer to or further from the anchor to adjust difficulty without changing bands.",
+      "Look for the fold between your shoulder blades: that crease tells you the mid back is working.",
+      "Hold a one-second pause with the elbows back before releasing: it kills the elastic's bounce.",
+      "Check the anchor before every set with a short sharp tug, never with the full movement."
+    ],
+    "variationsEs": [
+      "Remo con banda sentado en el suelo y pies en el elástico: regresión estable y fácil de montar.",
+      "Remo a una mano con banda: alternativa unilateral que detecta diferencias de fuerza entre lados.",
+      "Remo en polea baja: progresión con carga constante y más peso que una banda.",
+      "Remo con mancuernas de pie o en banco: alternativa con peso libre que obliga a estabilizar más."
+    ],
+    "variationsEn": [
+      "Seated band row on the floor with the feet in the band: a stable regression that is easy to set up.",
+      "One-arm band row: a unilateral option that exposes strength differences between sides.",
+      "Low-pulley row: a progression with constant tension and more load than a band.",
+      "Dumbbell row standing or on a bench: a free-weight alternative that demands more stabilisation."
+    ]
+  },
+  {
+    "id": "banda-jalones-agarre-cerrado",
+    "equipmentEs": "Banda de resistencia anclada en alto",
+    "equipmentEn": "Resistance band anchored high",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Ancla la banda en alto y agarra los dos extremos juntos con las palmas enfrentadas.",
+      "Siéntate o arrodíllate debajo con el tronco ligeramente inclinado y el abdomen tenso.",
+      "Tira llevando los codos hacia abajo y hacia atrás hasta que las manos lleguen al pecho.",
+      "Lleva las escápulas hacia abajo antes de flexionar los codos: el dorsal inicia el movimiento.",
+      "Exhala al bajar y vuelve con control en dos o tres segundos, sin que la banda tire de los brazos.",
+      "Mantén los hombros alejados de las orejas en todo el recorrido y repite sin balancear el torso."
+    ],
+    "techniqueEn": [
+      "Anchor the band high and hold both ends together with your palms facing each other.",
+      "Sit or kneel underneath with the trunk slightly leaned forward and the abs braced.",
+      "Pull the elbows down and back until your hands reach your chest.",
+      "Depress the shoulder blades before bending the elbows: the lat starts the movement.",
+      "Exhale on the way down and return under control for two or three seconds, never letting the band yank the arms.",
+      "Keep the shoulders away from the ears through the whole path and repeat without swinging the trunk."
+    ],
+    "mistakesEs": [
+      "Tirar solo con los brazos sin mover los omóplatos: el dorsal apenas participa y el bíceps manda.",
+      "Inclinarse hacia atrás para bajar más: cambia la dirección de la fuerza y quita trabajo al dorsal.",
+      "Llevar las manos muy por debajo del pecho: los hombros se desplazan y la banda corta el recorrido.",
+      "Subir rápido sin control: la banda acelera la vuelta y los hombros reciben el tirón brusco."
+    ],
+    "mistakesEn": [
+      "Pulling only with the arms without moving the shoulder blades: the lats barely join in and the biceps lead.",
+      "Leaning back to pull lower: it changes the line of force and takes work off the lats.",
+      "Taking the hands far below the chest: the shoulders shift forward and the band cuts the range short.",
+      "Coming up fast with no control: the band accelerates the return and the shoulders take the jolt."
+    ],
+    "risksEs": [
+      "Codos y hombros descontrolados arriba: sobrecarga de la articulación del hombro al recibir el tirón de la banda.",
+      "Tirar con el cuello hacia delante y los hombros arriba: tensión cervical y trapecio en cada repetición.",
+      "Si solo flexionas los codos, la espalda no recibe el estímulo y el ejercicio se vuelve un curl vertical."
+    ],
+    "risksEn": [
+      "Uncontrolled elbows and shoulders at the top: shoulder joint overload from taking the band's pull unprepared.",
+      "Neck forward and shoulders up on every rep: tension in the neck and traps.",
+      "If you only bend the elbows the back never gets the stimulus and the exercise becomes a vertical curl."
+    ],
+    "beginnerEs": [
+      "Empezar con una banda demasiado dura: si el torso se inclina para terminar la serie, el elástico gana.",
+      "Anclar la banda a una altura que no te deje bajar las manos hasta el pecho: el rango queda corto.",
+      "Sentarse demasiado lejos del anclaje: la banda pierde tensión al subir y pierdes la fase excéntrica."
+    ],
+    "beginnerEn": [
+      "Starting with a band that is too hard: if the trunk leans to finish the set, the elastic is winning.",
+      "Anchoring the band too high to bring the hands down to the chest: the range stays short.",
+      "Sitting too far from the anchor: the band loses tension on the way up and you drop the eccentric."
+    ],
+    "tipsEs": [
+      "Lleva el pecho hacia arriba al tirar: así los hombros quedan atrás y el dorsal se cierra.",
+      "Siente el estiramiento en los costados al subir los brazos: ahí trabaja el dorsal en su tramo largo.",
+      "Fija los pies y las rodillas: cualquier balanceo del tronco significa que la banda es demasiado dura.",
+      "Cuenta una pausa de un segundo con las manos en el pecho: ahí el dorsal está completamente contraído."
+    ],
+    "tipsEn": [
+      "Lift the chest as you pull: the shoulders stay back and the lat closes properly.",
+      "Feel the stretch along your sides as the arms rise: that is the lat working its long range.",
+      "Fix the feet and knees: any swing of the trunk means the band is too strong.",
+      "Pause one second with the hands at the chest: that is where the lat is fully contracted."
+    ],
+    "variationsEs": [
+      "Jalón en polea agarre cerrado con barra triangular: progresión con carga constante y más peso.",
+      "Jalón a una mano con banda: regresión unilateral para concentrarse en un dorsal cada vez.",
+      "Jalón con agarre supino: alternativa que reparte el trabajo entre dorsal y bíceps.",
+      "Jalón en polea agarre neutro: opción más cómoda para hombros con el mismo recorrido vertical."
+    ],
+    "variationsEn": [
+      "Close-grip pulldown on a machine with a triangular bar: a progression with constant tension and more load.",
+      "One-arm band pulldown: a unilateral regression to focus on one lat at a time.",
+      "Supinated-grip pulldown: an alternative that shares the work between lats and biceps.",
+      "Neutral-grip pulldown on a machine: a shoulder-friendlier option with the same vertical path."
+    ]
+  },
+  {
+    "id": "banda-remo-una-mano",
+    "equipmentEs": "Banda de resistencia",
+    "equipmentEn": "Resistance band",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Ancla la banda a la altura del pecho y sujétala con una mano, con el tronco ligeramente girado.",
+      "Apoya la otra mano en el muslo o en una pared para estabilizar el cuerpo sin girar la cadera.",
+      "Tira del codo hacia atrás hasta que la mano llegue al costado, con la palma hacia el interior.",
+      "Exhala al tirar e inhala al estirar el brazo hasta notar el estiramiento completo del dorsal.",
+      "Gira ligeramente el tronco al final para juntar el omóplato, sin que la cadera gire con él.",
+      "Haz dos segundos de pausa en la contracción y tres en la vuelta, manteniendo la banda siempre tensa."
+    ],
+    "techniqueEn": [
+      "Anchor the band at chest height and hold it in one hand, with the trunk slightly turned.",
+      "Rest the other hand on your thigh or on a wall to stabilise the body without letting the hips rotate.",
+      "Drive the elbow back until the hand reaches your side, with the palm facing inwards.",
+      "Exhale as you pull and inhale as you straighten the arm until you feel the lat stretch fully.",
+      "Turn the trunk slightly at the end to bring the shoulder blade in, without letting the hips turn with it.",
+      "Hold two seconds in the contraction and three on the return, keeping the band under tension throughout."
+    ],
+    "mistakesEs": [
+      "Girar toda la cadera para llevar más banda: el giro quita carga al dorsal y la reparte en la columna.",
+      "Tirar con el hombro elevado hacia la oreja: el trapecio se adelanta y el dorsal deja de trabajar.",
+      "Estirar solo hasta la mitad: sin recorrido completo no hay elongación del músculo en la vuelta.",
+      "Apoyar mucho la mano libre: transfieres el equilibrio y pierdes la tensión del tronco."
+    ],
+    "mistakesEn": [
+      "Swinging the whole hip to stretch more band: the turn takes load off the lat and spreads it through the spine.",
+      "Pulling with the shoulder raised towards the ear: the traps jump in and the lat stops working.",
+      "Stopping halfway: without the full range there is no stretch of the muscle on the way back.",
+      "Bracing hard with the free hand: you shift the balance and lose trunk tension."
+    ],
+    "risksEs": [
+      "Rotar la columna con una banda dura en cada repetición: sobrecarga de la zona media y de la lumbar.",
+      "Hombro arriba y cuello tenso durante toda la serie: aparece tensión en trapecio y cervical.",
+      "Rango corto y cadera girada: apenas hay trabajo en la espalda y el brazo se fatiga antes que el dorsal."
+    ],
+    "risksEn": [
+      "Rotating the spine against a hard band on every rep: overload of the mid section and the lumbar spine.",
+      "Shoulder up and neck tight through the whole set: tension builds in the traps and the neck.",
+      "A short range and a rotated hip mean barely any back work and the arm tiring before the lat."
+    ],
+    "beginnerEs": [
+      "Elegir una banda demasiado larga: si no ofrece resistencia al final, la contracción nunca llega a completarse.",
+      "Olvidar la pausa final: sin un segundo quieto al costado, el elástico devuelve solo y tú repites sin más.",
+      "Poner los pies muy juntos: una base estrecha obliga a girar el tronco para mantener el equilibrio."
+    ],
+    "beginnerEn": [
+      "Choosing a band that is too long: if it offers no resistance at the end, the contraction never completes.",
+      "Skipping the final pause: without a second still at the side, the elastic returns alone and you just repeat.",
+      "Standing with the feet too close: a narrow base forces you to twist the trunk to stay balanced."
+    ],
+    "tipsEs": [
+      "Lleva el codo al bolsillo trasero: la mano solo acompaña, el movimiento lo encabeza el codo.",
+      "Coloca un pie ligeramente por delante del otro para bloquear la cadera durante el tiro.",
+      "Busca el estiramiento en el costado al estirar el brazo: ese tramo separa el ejercicio de un tironcito.",
+      "Cuenta las repeticiones por omóplatos, no por tirones: si el omóplato no se mueve, sigue sin trabajar."
+    ],
+    "tipsEn": [
+      "Take the elbow to your back pocket: the hand just follows, the elbow leads the movement.",
+      "Place one foot slightly ahead of the other to lock the hips during the pull.",
+      "Look for the stretch in your side as the arm straightens: that long phase is what defines the exercise.",
+      "Count reps by shoulder blade, not by pulls: if the blade does not move, the back is still not working."
+    ],
+    "variationsEs": [
+      "Remo a una mano con mancuernas: progresión con peso constante y más carga para la espalda.",
+      "Remo en polea a una mano: alternativa con tensión constante y ajuste fino de kilos.",
+      "Remo con banda a dos manos: regresión más estable cuando el unilateral todavía desequilibra el tronco.",
+      "Remo invertido a una mano: variante con el peso corporal que exige más control del core."
+    ],
+    "variationsEn": [
+      "One-arm dumbbell row: a progression with constant weight and more load for the back.",
+      "One-arm cable row: an alternative with steady tension and fine load adjustment.",
+      "Two-arm band row: a more stable regression while the unilateral version still tips the trunk.",
+      "One-arm inverted row: a bodyweight variation that demands more core control."
+    ]
+  },
+  {
+    "id": "banda-dominadas-asistidas",
+    "equipmentEs": "Banda de resistencia y barra de dominadas",
+    "equipmentEn": "Resistance band and pull-up bar",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca la banda en la barra y mete un pie o las dos rodillas en el bucle antes de colgarte.",
+      "Agarra la barra un poco más ancho que los hombros, con los omóplatos activos antes de arrancar.",
+      "Empieza con los brazos extendidos y el tronco tenso: la banda solo quita peso, no sostiene la postura.",
+      "Tira llevando el pecho hacia la barra y los codos hacia abajo, hasta que la barbilla quede arriba.",
+      "Exhala al subir, inhala al bajar y vuelve con control hasta extender los brazos por completo.",
+      "Sube en uno o dos segundos y baja en tres: la vuelta controlada es la que prepara las dominadas."
+    ],
+    "techniqueEn": [
+      "Loop the band over the bar and place one foot or both knees in it before you hang.",
+      "Grab the bar slightly wider than shoulder width with the shoulder blades active before you start.",
+      "Begin with arms extended and the trunk tight: the band only removes weight, it does not hold your posture.",
+      "Pull your chest towards the bar with the elbows driving down, until your chin clears the top.",
+      "Exhale going up, inhale coming down and return under control until your arms are fully extended.",
+      "One or two seconds up and three down: the controlled return is what prepares you for real pull-ups."
+    ],
+    "mistakesEs": [
+      "Dejar que la banda te tire de las piernas hacia adelante: el cuerpo oscila y pierdes la vertical.",
+      "Subir solo a medias sin pasar la barbilla: la repetición no completa el recorrido del dorsal.",
+      "Empezar con una banda demasiado elástica que te lanza hacia arriba: el dorsal apenas trabaja.",
+      "Encoger hombros al final del tiro: el trapecio se lleva el trabajo y la barbilla busca el techo."
+    ],
+    "mistakesEn": [
+      "Letting the band pull your legs forward: the body swings and you lose the vertical line.",
+      "Stopping halfway without clearing the chin: the rep never finishes the lat's range.",
+      "Starting with a band so elastic that it launches you upward: the lats barely work.",
+      "Shrugging at the top of the pull: the traps take over and the chin hunts for the ceiling."
+    ],
+    "risksEs": [
+      "Bandas mal sujetas que se deslizan de la barra: caída desde la posición de colgado y golpe en el suelo.",
+      "Balanceo repetido y hombros sin control: sobrecarga del manguito rotador al frenar el cuerpo en cada bajada.",
+      "Si solo subes con impulso de piernas, la espalda apenas recibe carga y el progreso no llega."
+    ],
+    "risksEn": [
+      "A band that slips off the bar: a fall from the hanging position and an impact with the floor.",
+      "Constant swinging and uncontrolled shoulders: rotator cuff overload from braking the body on every descent.",
+      "If you only learn to rise with leg drive, the back takes little load and progress stalls."
+    ],
+    "beginnerEs": [
+      "Meter solo una pierna en la banda sin asegurarla: el pie puede salirse en medio de la serie.",
+      "Subir de golpe ayudado por el elástico: sin control en la bajada no aprendes el patrón de las dominadas.",
+      "Cambiar de banda demasiado pronto: elige la que te permita completar ocho repeticiones con técnica limpia."
+    ],
+    "beginnerEn": [
+      "Putting only one foot in the band without securing it: the foot can slip out mid-set.",
+      "Shooting up with the elastic's help: without controlling the descent you never learn the pull-up pattern.",
+      "Changing bands too soon: pick the one that lets you finish eight reps with clean technique."
+    ],
+    "tipsEs": [
+      "Comprueba la banda tirando de ella con los pies en el suelo antes de colgarte.",
+      "Lleva el pecho a la barra, no la barbilla: así el dorsal tira y no solo el cuello.",
+      "Ajusta la asistencia cambiando de banda, no repitiendo más con la misma: menos elástico, más trabajo propio.",
+      "Cierra la serie con las extensiones completas: notarás la diferencia entre una dominada limpia y una a medias."
+    ],
+    "tipsEn": [
+      "Test the band by pulling on it with your feet on the floor before you hang from it.",
+      "Take your chest to the bar, not your chin: that way the lat pulls instead of the neck.",
+      "Adjust assistance by changing bands, not by doing more reps with the same one: less elastic, more of your own work.",
+      "Close the set with full extensions: you will feel the difference between a clean pull-up and a half one."
+    ],
+    "variationsEs": [
+      "Dominadas con banda más fina: progresión para acercarte a la dominada sin asistencia.",
+      "Dominadas con lastre en el cinturón: progresión avanzada cuando la banda ya sobra.",
+      "Jalón en polea agarre cerrado: regresión con carga ajustable que imita el patrón vertical.",
+      "Remo invertido: alternativa horizontal que prepara la tracción sin colgar los hombros."
+    ],
+    "variationsEn": [
+      "Pull-ups with a thinner band: a progression towards the unassisted pull-up.",
+      "Weighted pull-ups with a dipping belt: an advanced progression once the band no longer helps.",
+      "Close-grip lat pulldown: a regression with adjustable load that mimics the vertical pattern.",
+      "Inverted row: a horizontal alternative that builds pulling strength without hanging the shoulders."
+    ]
+  }
+]

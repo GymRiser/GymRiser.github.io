@@ -1,0 +1,792 @@
+[
+  {
+    "id": "fondos-entre-bancos",
+    "equipmentEs": "Dos bancos firmes y, opcional, un disco para sobrecargar",
+    "equipmentEn": "Two firm benches and, optionally, a plate for extra load",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Apoya las manos en el borde del banco de atrás, dedos hacia delante y hombros lejos de las orejas.",
+      "Mantén la cadera pegada al banco mientras bajas: si se separa, pierdes recorrido y control del tronco.",
+      "Flexiona los codos hasta que los brazos queden a unos 90°, sin bajar más de esa profundidad.",
+      "Mantén el tronco erguido para que el tríceps lidere; inclinarte un poco hacia delante suma el pecho inferior.",
+      "Inhala al descender en dos segundos y exhala al empujar, con las dos fases igual de controladas.",
+      "Sube hasta extender los brazos sin bloquear de golpe y repite sin descansar arriba."
+    ],
+    "techniqueEn": [
+      "Place your hands on the edge of the bench behind you, fingers forward and shoulders away from your ears.",
+      "Keep your hips close to the bench as you lower: drift away and you lose range and torso control.",
+      "Bend your elbows to about 90°, without going deeper than that.",
+      "Keep your torso upright so the triceps lead; leaning slightly forward brings the lower chest into the movement.",
+      "Inhale on the way down over two seconds and exhale as you push, with both phases equally controlled.",
+      "Rise until your arms extend without harsh locking and repeat without resting at the top."
+    ],
+    "mistakesEs": [
+      "Separar las caderas del banco en el descenso: el cuerpo se balancea y pierdes el recorrido completo.",
+      "Abrir los codos hacia los lados: cargas la cápsula del hombro en lugar del tríceps.",
+      "Bajar hasta hundir los hombros por debajo de la línea de las manos: la articulación queda aplastada.",
+      "Bloquear los codos de golpe arriba: descargas la tensión del músculo y solo castigas la articulación."
+    ],
+    "mistakesEn": [
+      "Letting your hips drift off the bench on the way down: the body swings and you lose the full range.",
+      "Flaring the elbows out to the sides: you load the shoulder capsule instead of the triceps.",
+      "Sinking the shoulders below the line of your hands: the joint ends up compressed at the bottom.",
+      "Locking the elbows hard at the top: you unload the muscle and only punish the joint."
+    ],
+    "risksEs": [
+      "Profundidad excesiva con los hombros hundidos: molestia anterior de hombro por compresión repetida de la cápsula.",
+      "Codos abiertos bajo carga: sobrecarga del codo y molestias en el tendón del tríceps al final de la serie.",
+      "Con recorrido corto o peso demasiado ligero, el pecho inferior apenas trabaja y el ejercicio se queda en brazos."
+    ],
+    "risksEn": [
+      "Excessive depth with the shoulders sunk: anterior shoulder pain from repeated compression of the capsule.",
+      "Elbows flared under load: elbow strain and triceps tendon discomfort by the end of the set.",
+      "With a short range or too little weight, the lower chest barely works and the exercise stays in the arms."
+    ],
+    "beginnerEs": [
+      "Practica la primera serie con los pies muy cerca del banco: así mueves menos peso corporal.",
+      "Intenta muchas repeticiones antes de mantener los codos apuntando atrás durante todo el recorrido.",
+      "Separa los bancos lo justo: demasiada distancia deja los pies sin apoyo y acorta el rango útil."
+    ],
+    "beginnerEn": [
+      "Start with your feet very close to the bench: you move less bodyweight that way.",
+      "Aim for many reps before keeping your elbows pointing backwards throughout the range.",
+      "Set the benches only a comfortable distance apart: too far leaves your feet without support and cuts the useful range."
+    ],
+    "tipsEs": [
+      "Escápulas hacia abajo antes de la primera repetición: los hombros deben mantenerse lejos de las orejas.",
+      "Siente el estiramiento del pecho inferior al llegar abajo: si no aparece, falta profundidad o inclinación.",
+      "Acércate más al banco para facilitar la subida y aléjate para añadir dificultad a la misma serie.",
+      "Baja contando tres segundos: la excéntrica larga delata si realmente controlas el movimiento o solo caes."
+    ],
+    "tipsEn": [
+      "Pull your shoulder blades down before the first rep: your shoulders should stay away from your ears.",
+      "Feel the lower chest stretch at the bottom: if it never shows up, you lack depth or forward lean.",
+      "Move your feet closer to the bench to make it easier, or further away to add difficulty within the same set.",
+      "Take three seconds on the way down: a long eccentric exposes whether you control the movement or just fall."
+    ],
+    "variationsEs": [
+      "Fondos en paralelas: recorrido completo y más carga sobre el propio cuerpo.",
+      "Fondos con los pies en el suelo y rodillas flexionadas: versión ligera para empezar.",
+      "Fondos con disco encima de los muslos: progresión cuando ya dominas el peso corporal.",
+      "Press declinado con barra: mismo énfasis en el pecho inferior con carga regulable."
+    ],
+    "variationsEn": [
+      "Parallel bar dips: full range and more load on your own body.",
+      "Dips with your feet on the floor and knees bent: an easier version to start with.",
+      "Dips with a plate on your thighs: a progression once bodyweight feels easy.",
+      "Decline barbell press: same lower-chest emphasis with adjustable load."
+    ]
+  },
+  {
+    "id": "press-declinado-barra",
+    "equipmentEs": "Banco declinado, barra y discos",
+    "equipmentEn": "Decline bench, barbell and plates",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Fija los pies en los soportes y ajusta el banco antes de desenganchar la barra.",
+      "Agarre algo más ancho que hombros, con los antebrazos verticales cuando la barra toca el pecho inferior.",
+      "Baja la barra hacia la línea de los pezones bajos en dos segundos, sin rebote ni impulso.",
+      "Inhala antes de bajar, mantén el aire en el punto más bajo y exhala al superar la mitad.",
+      "Empuja en línea recta hacia arriba manteniendo las escápulas juntas y los glúteos pegados al banco.",
+      "No bloquees los codos al final: conserva una flexión ligera para no soltar la tensión del pecho."
+    ],
+    "techniqueEn": [
+      "Lock your feet into the supports and set the bench before you unrack the bar.",
+      "Grip slightly wider than shoulders, with forearms vertical when the bar touches the lower chest.",
+      "Bring the bar to the line of the lower nipples over two seconds, with no bounce or momentum.",
+      "Inhale before lowering, hold your breath at the bottom and exhale past the halfway point.",
+      "Drive up in a straight line keeping the shoulder blades together and your glutes on the bench.",
+      "Do not lock the elbows at the top: keep a slight bend so tension stays on the chest."
+    ],
+    "mistakesEs": [
+      "Desenganchar la barra con el abdomen flojo o los codos rígidos: pierdes la base antes de la primera repetición.",
+      "Rebotar la barra sobre el esternón para asistir la subida con el impulso.",
+      "Despegar los glúteos o arcar la espalda: el press deja de dirigirse al pecho inferior.",
+      "Bajar la barra hacia el cuello o la cara en vez del pecho bajo."
+    ],
+    "mistakesEn": [
+      "Unracking the bar with a loose core or rigid elbows: you lose your base before the first rep.",
+      "Bouncing the bar off the sternum to help the ascent with momentum.",
+      "Lifting the glutes or arching the back: the press stops targeting the lower chest.",
+      "Lowering the bar towards the neck or face instead of the lower chest."
+    ],
+    "risksEs": [
+      "Hombros adelantados en el punto bajo: dolor anterior de hombro por mala colocación de las escápulas.",
+      "Impacto repetido sobre esternón y costillas cuando se rebota la carga en cada repetición.",
+      "Con agarre demasiado ancho, el pecho deja de liderar y el trabajo se reparte en hombros y brazos."
+    ],
+    "risksEn": [
+      "Shoulders rolling forward at the bottom: anterior shoulder pain from poor shoulder blade positioning.",
+      "Repeated impact on the sternum and ribs when the load is bounced on every rep.",
+      "With too wide a grip, the chest stops leading and the work spreads across shoulders and arms."
+    ],
+    "beginnerEs": [
+      "Aprende a enganchar la barra con el banco vacío antes de poner el primer disco.",
+      "Comprueba que los pies quedan firmes en los soportes: un mal apoyo hace que te resbales.",
+      "Controla la bajada antes de subir carga: en declinado la gravedad acelera la barra mucho más que en plano."
+    ],
+    "beginnerEn": [
+      "Learn to rack the bar with the empty bench before putting the first plate on.",
+      "Check that your feet are firm in the supports: a bad foothold will make you slip.",
+      "Master the descent before adding weight: in a decline the gravity accelerates the bar far more than on a flat bench."
+    ],
+    "tipsEs": [
+      "Mira el techo y sube la barra hacia él: cualquier desvío lateral delata un agarre desigual.",
+      "Aprieta glúteos y abdomen desde el principio para que la cadera no se eleve con la carga.",
+      "Deja un segundo de pausa sobre el pecho bajo: elimina el rebote y fuerza arrancar de cero.",
+      "Graba una serie desde el lateral: la barra debe caer sobre los antebrazos, nunca por delante de la cara."
+    ],
+    "tipsEn": [
+      "Look at the ceiling and press the bar towards it: any sideways drift shows an uneven grip.",
+      "Squeeze glutes and abs from the start so your hips do not rise with the load.",
+      "Pause a second on the lower chest: it kills the bounce and forces a dead-stop start.",
+      "Film a set from the side: the bar should fall over your forearms, never in front of your face."
+    ],
+    "variationsEs": [
+      "Press declinado con mancuernas: recorrido más natural y trabaja cada brazo por separado.",
+      "Press declinado en multipower: barra guiada para entrenar sin compañero y forzar la fase negativa.",
+      "Press declinado con agarre cerrado: desplaza parte del trabajo al tríceps y admite más carga.",
+      "Aperturas en banco declinado: mismo énfasis inferior con aislamiento y menos carga en los brazos."
+    ],
+    "variationsEn": [
+      "Decline dumbbell press: a more natural range and each arm works separately.",
+      "Decline Smith press: a guided bar for training alone and attacking the negative phase.",
+      "Close-grip decline press: shifts part of the work to the triceps and allows more load.",
+      "Decline dumbbell flyes: same lower-chest emphasis with isolation and less load on the arms."
+    ]
+  },
+  {
+    "id": "press-declinado-mancuernas",
+    "equipmentEs": "Banco declinado y dos mancuernas",
+    "equipmentEn": "Decline bench and two dumbbells",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Siéntate en el borde con las mancuernas sobre los muslos y acuéstate llevándolas al pecho.",
+      "Colócalas a la altura del pecho inferior con las muñecas rectas y los antebrazos verticales.",
+      "Empuja hacia arriba juntando ligeramente las mancuernas sin chocarlas y manteniendo los hombros abajo.",
+      "Baja en diagonal hasta sentir el estiramiento del pectoral inferior, sin que los codos pasen del tronco.",
+      "Inhala al bajar en tres segundos y exhala al empujar desde la mitad del recorrido.",
+      "Mantén las escápulas apoyadas y los pies firmes durante toda la serie."
+    ],
+    "techniqueEn": [
+      "Sit on the edge with the dumbbells on your thighs and lie back bringing them to your chest.",
+      "Set them at lower-chest height with straight wrists and vertical forearms.",
+      "Press up bringing the dumbbells slightly together without clashing them and keeping your shoulders down.",
+      "Lower diagonally until you feel the lower pec stretch, without the elbows passing the torso.",
+      "Inhale on the way down over three seconds and exhale as you push from the middle of the range.",
+      "Keep your shoulder blades on the bench and your feet firm throughout the set."
+    ],
+    "mistakesEs": [
+      "Abrir los codos a 90°: pierdes el pecho y dejas el hombro en una posición frágil.",
+      "Chocar las mancuernas al subir para marcar la repetición y quitar tensión al pectoral.",
+      "Balancear el torso o despegar los glúteos para mover cargas que no controlas.",
+      "Dejar que las muñecas se hundan hacia atrás: la mancuerna se desvía y el antebrazo se gasta estabilizando."
+    ],
+    "mistakesEn": [
+      "Opening the elbows to 90°: you lose the chest and leave the shoulder in a fragile position.",
+      "Clashing the dumbbells at the top to mark the rep and take tension off the pec.",
+      "Swinging the torso or lifting the glutes to move loads you do not control.",
+      "Letting the wrists collapse backwards: the dumbbell drifts and the forearm burns out stabilising it."
+    ],
+    "risksEs": [
+      "Hombro anterior sobrecargado por los codos abiertos en el punto más bajo con mancuernas pesadas.",
+      "Muñecas hiperextendidas si la carga avanza por delante de los antebrazos: molestias que se repiten serie tras serie.",
+      "Si las mancuernas quedan demasiado separadas al bajar, el pectoral inferior deja de liderar y el trabajo se va al hombro."
+    ],
+    "risksEn": [
+      "Anterior shoulder overload from flared elbows at the bottom with heavy dumbbells.",
+      "Hyperextended wrists if the load travels ahead of the forearms: discomfort that shows up set after set.",
+      "If the dumbbells stay too far apart at the bottom, the lower pec stops leading and the work shifts to the shoulder."
+    ],
+    "beginnerEs": [
+      "Túmbate con las mancuernas ya sobre el pecho; nunca las subas estirando los brazos desde el suelo.",
+      "Empieza con mancuernas ligeras para dominar la trayectoria antes de pensar en cargar peso.",
+      "Usa un banco con soportes para guardar las mancuernas: sin ellos, terminar la serie se vuelve peligroso."
+    ],
+    "beginnerEn": [
+      "Lie back with the dumbbells already on your chest; never press them up from the floor with straight arms.",
+      "Start with light dumbbells to master the path before thinking about loading weight.",
+      "Use a bench with supports to rack the dumbbells: without them, finishing the set gets risky."
+    ],
+    "tipsEs": [
+      "Imagina empujar los pies del banco: la tensión de las piernas fija la cadera en el apoyo.",
+      "Al subir, deja un hueco pequeño entre las mancuernas: la tensión no debe desaparecer en la contracción.",
+      "Siente el pectoral inferior estirarse al bajar; si solo quema el hombro, reduce el rango.",
+      "Varía la orientación de las manos entre sesiones: prono, neutra o ligeramente rotadas."
+    ],
+    "tipsEn": [
+      "Think of pushing the bench away with your feet: leg tension locks the hips in place.",
+      "Leave a small gap between the dumbbells at the top: tension must not vanish at contraction.",
+      "Feel the lower pec stretch on the way down; if only the shoulder burns, reduce the range.",
+      "Vary your hand orientation between sessions: pronated, neutral or slightly rotated."
+    ],
+    "variationsEs": [
+      "Press declinado con barra: más carga estable y menos demanda de equilibrio.",
+      "Press declinado en multipower: guía fija para enfocarte en el empuje sin estabilizar.",
+      "Aperturas con mancuernas en banco declinado: aislamiento del pectoral inferior con recorrido amplio.",
+      "Press declinado alternando un brazo cada vez: añade estabilidad y corrige desequilibrios."
+    ],
+    "variationsEn": [
+      "Decline barbell press: more stable load and less demand on balance.",
+      "Decline Smith press: a fixed path so you can focus on the push without stabilising.",
+      "Decline dumbbell flyes: lower-pec isolation with a wide range.",
+      "Single-arm alternating decline press: adds stability work and evens out imbalances."
+    ]
+  },
+  {
+    "id": "press-declinado-multipower",
+    "equipmentEs": "Multipower, banco declinado y discos",
+    "equipmentEn": "Smith machine, decline bench and plates",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca el banco bajo el raíl con la barra alineada sobre el pecho inferior antes de cargar.",
+      "Agarre algo más ancho que hombros y desencaja la barra solo con el tronco ya tenso.",
+      "Baja controlando la fase negativa durante tres segundos hasta dejar la barra a un dedo del pecho.",
+      "Empuja hacia arriba de forma más explosiva, manteniendo las escápulas juntas y la espalda pegada al respaldo.",
+      "Inhala al bajar y exhala al subir sin contener el aire durante toda la serie.",
+      "No separes la espalda del banco para ganar rango: la trayectoria la marca el raíl."
+    ],
+    "techniqueEn": [
+      "Place the bench under the rail with the bar lined up over your lower chest before loading.",
+      "Grip slightly wider than shoulders and unrack the bar only once your torso is braced.",
+      "Lower controlling the negative for three seconds until the bar sits a finger's width off the lower chest.",
+      "Press up more explosively, keeping the shoulder blades together and your back against the pad.",
+      "Inhale down and exhale up without holding your breath through the whole set.",
+      "Do not pull your back off the bench to chase range: the rail sets the path."
+    ],
+    "mistakesEs": [
+      "Desenganchar la barra antes de tensar el tronco: la carga cae sobre hombros y pecho sin control.",
+      "Apoyar la barra sobre el pecho entre repeticiones: pierdes la tensión continua del pectoral.",
+      "Girar los codos hacia el techo al subir: el raíl no perdona esa torsión bajo carga.",
+      "Hacer rebotes cortos en el punto bajo: la guía devuelve esa energía y el pecho trabaja menos."
+    ],
+    "mistakesEn": [
+      "Unracking the bar before bracing your torso: the load lands on shoulders and chest with no control.",
+      "Resting the bar on the chest between reps: you lose the continuous tension the exercise is built on.",
+      "Turning the elbows towards the ceiling as you press: the rail gives no mercy for that twist under load.",
+      "Doing short bounces at the bottom: the guide returns that energy and the chest does less work."
+    ],
+    "risksEs": [
+      "Espalda y glúteos despegados del banco: la columna se arquea y la zona lumbar recibe la carga.",
+      "Muñecas rígidas girando la barra del multipower: molestias en la articulación que se acumulan entre series.",
+      "Si solo empujas con la ayuda de la guía, el pecho inferior recibe menos estímulo del que parece."
+    ],
+    "risksEn": [
+      "Back and glutes coming off the bench: the spine arches and the lumbar area takes the load.",
+      "Rigid wrists twisting the Smith bar: joint discomfort that accumulates between sets.",
+      "If you simply push with the help of the guide, the lower chest gets less stimulus than the bar suggests."
+    ],
+    "beginnerEs": [
+      "Ajusta el banco y comprueba el recorrido con carga mínima antes de poner discos.",
+      "Aprende a desencajar y recolocar la barra con la barra sola antes de subir el peso.",
+      "No te fíes de la estabilidad del raíl para descuidar la posición de los codos."
+    ],
+    "beginnerEn": [
+      "Set the bench and check the path with minimal load before you put any plates on.",
+      "Learn to unrack and re-rack the bar with just the bar before increasing weight.",
+      "Do not trust the rail's stability to get careless with your elbow position."
+    ],
+    "tipsEs": [
+      "Deja medio segundo de pausa sin apoyar la barra: elimina el rebote y controlas el punto bajo.",
+      "Empuja imaginando que llevas la barra hacia los pies: arriba el recorrido se vuelve más corto y limpio.",
+      "Graba una serie desde el lateral: si la barra no baja recta, el banco está mal alineado.",
+      "Aprovecha la guía para una excéntrica de cuatro segundos: es donde más aprendes este press."
+    ],
+    "tipsEn": [
+      "Leave half a second of pause without resting the bar: it kills the bounce and controls the bottom.",
+      "Push as if you were sending the bar towards your feet: the path up turns shorter and cleaner.",
+      "Film a set from the side: if the bar does not drop straight, the bench is misaligned.",
+      "Use the guide for a four-second negative: that is where this press really teaches you."
+    ],
+    "variationsEs": [
+      "Press declinado con barra libre: añade estabilidad del core y exige más control.",
+      "Press declinado con mancuernas: recorrido libre y corrige desequilibrios entre ambos brazos.",
+      "Press declinado en máquina con discos: recorrido guiado con agarres independientes.",
+      "Press de pecho en máquina vertical: mismo patrón de empuje con carga ligera y sin descenso pronunciado."
+    ],
+    "variationsEn": [
+      "Decline barbell press: adds core stability and demands more control.",
+      "Decline dumbbell press: free range and it evens out left/right imbalances.",
+      "Plate-loaded decline machine: a guided path with independent handles.",
+      "Vertical chest press machine: same pressing pattern with light load and no deep descent."
+    ]
+  },
+  {
+    "id": "flexiones",
+    "equipmentEs": "Ninguno; suelo o superficie estable",
+    "equipmentEn": "None; floor or stable surface",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Coloca las manos un poco más abiertas que los hombros, con los dedos mirando ligeramente hacia fuera.",
+      "Aprieta glúteos y abdomen para que cabeza, tronco y cadera formen una sola línea rígida.",
+      "Baja con los codos a unos 45° del tronco hasta dejar el pecho a un puño del suelo.",
+      "Mantén el cuello neutro mirando al suelo: levantar la cabeza rompe la alineación de toda la columna.",
+      "Inhala al bajar en dos o tres segundos y exhala al empujar el suelo hasta arriba.",
+      "Sube sin bloquear del todo los codos y repite sin que la cadera se hunda entre repeticiones."
+    ],
+    "techniqueEn": [
+      "Set your hands a little wider than your shoulders, fingers pointing slightly outwards.",
+      "Squeeze glutes and abs so head, torso and hips form a single rigid line.",
+      "Lower with the elbows about 45° from the torso until the chest is a fist off the floor.",
+      "Keep your neck neutral looking at the floor: lifting the head breaks the alignment of the whole spine.",
+      "Inhale down over two or three seconds and exhale as you push the floor away.",
+      "Rise without fully locking the elbows and repeat without letting the hips sag between reps."
+    ],
+    "mistakesEs": [
+      "Dejar que la cadera se hunda o se eleve: rompes la alineación y descargas el pecho.",
+      "Abrir los codos a 90°: los hombros quedan frágiles en cada repetición.",
+      "Subir la cabeza mirando hacia delante: pierdes la línea del cuello y frenas el recorrido.",
+      "Hacer media flexión sin bajar al menos a la mitad: el rango incompleto reduce mucho el pectoral."
+    ],
+    "mistakesEn": [
+      "Letting the hips sag or pike: you break alignment and take the work out of the chest.",
+      "Flaring the elbows to 90°: the shoulders are fragile in that position on every rep.",
+      "Looking forward as you rise: you lose the neck line and cut the range short.",
+      "Doing half push-ups that never reach halfway: the incomplete range cuts pec work significantly."
+    ],
+    "risksEs": [
+      "Cadera hundida repetida: molestia lumbar por mantener la columna en extensión bajo el peso corporal.",
+      "Codos abiertos y cuello tenso de forma sostenida: dolor de hombro anterior que aparece al final de la serie.",
+      "Con recorrido corto, el pecho apenas se estira y el ejercicio se queda en un trabajo parcial de brazos."
+    ],
+    "risksEn": [
+      "Repeated hip sag: lumbar discomfort from holding the spine in extension under bodyweight.",
+      "Flared elbows and a strained neck held for too long: anterior shoulder pain that shows up at the end of the set.",
+      "With a short range the chest barely stretches and the exercise stays a partial arm movement."
+    ],
+    "beginnerEs": [
+      "Empieza con las rodillas en el suelo o las manos en una pared para dominar la alineación.",
+      "Prefiere cinco flexiones limpias a veinte encorvadas: la forma manda sobre el número.",
+      "Separa las manos con moderación: si los codos abren a 90°, el ejercicio castiga los hombros desde el inicio."
+    ],
+    "beginnerEn": [
+      "Start with your knees on the floor or hands on a wall to master the alignment.",
+      "Prefer five clean push-ups to twenty sloppy ones: form beats numbers.",
+      "Keep your hands moderate: if the elbows open to 90°, the exercise punishes the shoulders from the first rep."
+    ],
+    "tipsEs": [
+      "Aprieta los glúteos antes de la primera repetición: si no están tensos, la cadera se hunde tarde o temprano.",
+      "Empuja el suelo lejos de ti al subir: notarás más pecho que si solo levantas el cuerpo.",
+      "Marca un segundo de pausa con el pecho a un puño del suelo: elimina el impulso.",
+      "Graba una serie de frente: los codos deben salir en flecha, nunca abiertos en cruz."
+    ],
+    "tipsEn": [
+      "Squeeze your glutes before the first rep: if they are not tense, the hips will sag sooner or later.",
+      "Push the floor away from you as you rise: you will feel more chest than if you merely lift your body.",
+      "Pause a second with the chest a fist off the floor: it removes all momentum.",
+      "Film yourself from the front: your elbows should form an arrow, never a wide cross."
+    ],
+    "variationsEs": [
+      "Flexiones con las manos elevadas en un banco: quitan carga y facilitan la fase de subida.",
+      "Flexiones declinadas con los pies elevadas: más exigencia para el pecho alto y los hombros.",
+      "Flexiones con anillas o superficies inestables: añaden estabilidad a un patrón ya dominado.",
+      "Flexiones con banda a la espalda: resistencia extra justo en el punto más duro del recorrido."
+    ],
+    "variationsEn": [
+      "Hands-elevated push-ups on a bench: less load and an easier pressing phase.",
+      "Decline push-ups with feet elevated: more demand on the upper chest and shoulders.",
+      "Push-ups on rings or unstable surfaces: adds stability work to a pattern you already own.",
+      "Band push-ups: extra resistance right at the hardest point of the range."
+    ]
+  },
+  {
+    "id": "cruces-polea",
+    "equipmentEs": "Torre de poleas doble con mangos",
+    "equipmentEn": "Dual cable stack with handles",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Ajusta las poleas un poco por encima de la altura de los hombros y elige una carga controlable.",
+      "Da un paso adelante con el tronco ligeramente inclinado para que la tensión no te tire hacia atrás.",
+      "Mantén una flexión fija en los codos: solo el hombro debe mover el brazo en todo el recorrido.",
+      "Junta las manos delante del pecho cruzándolas ligeramente y aprieta el pectoral un instante.",
+      "Abre en arco hasta sentir el estiramiento del pecho, sin que los codos pasen por detrás del tronco.",
+      "Regresa controlado en dos o tres segundos: la polea nunca debe arrancarte los brazos."
+    ],
+    "techniqueEn": [
+      "Set the pulleys just above shoulder height and pick a load you can control.",
+      "Step forward with your torso slightly inclined so the tension does not pull you back.",
+      "Keep a fixed bend in the elbows: only the shoulder should move the arm through the range.",
+      "Bring your hands together in front of the chest, crossing them slightly, and squeeze the pec for a moment.",
+      "Open in an arc until you feel the chest stretch, without the elbows passing behind the torso.",
+      "Return under control over two or three seconds: the cable should never snatch your arms back."
+    ],
+    "mistakesEs": [
+      "Convertir el cruce en un press inclinando los codos: deja de ser un aislamiento de pecho.",
+      "Balancear el torso hacia delante y atrás para mover más peso con el impulso.",
+      "Bloquear los codos en cada repetición: cambia el ángulo y descarga el trabajo del pectoral.",
+      "Abrir demasiado el recorrido por detrás: los hombros se desplazan y pierdes tensión en el pecho."
+    ],
+    "mistakesEn": [
+      "Turning the crossover into a press by bending the elbows: it stops being a chest isolation.",
+      "Swinging the torso forward and backward to move more weight with momentum.",
+      "Locking the elbows on every rep: the angle changes and the pec loses the work.",
+      "Opening the range too far behind: the shoulders travel and tension leaves the chest."
+    ],
+    "risksEs": [
+      "Hombros redondeados hacia delante en la apertura: dolor anterior de hombro por repetir el gesto bajo tensión.",
+      "Codos bloqueados de forma repetida: sobrecarga del codo y molestias en el antebrazo que se acumulan.",
+      "Si el torso se balancea, el pecho deja de liderar y el trabajo se lo llevan hombro y espalda."
+    ],
+    "risksEn": [
+      "Shoulders rounded forward on the opening: anterior shoulder pain from repeating the gesture under tension.",
+      "Elbows repeatedly locked: elbow strain and forearm discomfort that pile up.",
+      "If the torso swings, the chest stops leading and the work goes to shoulder and back."
+    ],
+    "beginnerEs": [
+      "Empieza con poleas altas y carga ligera: el cruce exige más control del que parece.",
+      "Fija la inclinación del tronco y mantenla: cambiarla entre repeticiones cambia el músculo trabajado.",
+      "No busques cruzar las manos a cualquier precio: llega hasta donde el pecho siga teniendo tensión."
+    ],
+    "beginnerEn": [
+      "Start with high pulleys and light weight: the crossover demands more control than it looks.",
+      "Fix your torso lean and keep it: changing it between reps changes the muscle being worked.",
+      "Do not chase crossing your hands at any cost: stop where the chest still holds tension."
+    ],
+    "tipsEs": [
+      "Imagina abrazar un árbol al juntar las manos: el arco mantiene los codos en su sitio.",
+      "Deja un segundo en la contracción: si las manos llegan juntas sin quemar, la carga es alta.",
+      "Fija la mirada al frente y no muevas la cabeza: el impulso suele salir del cuello.",
+      "Sube la carga solo si puedes volver a abrir sin soltar la polea en el último tercio."
+    ],
+    "tipsEn": [
+      "Think of hugging a tree as you bring the hands together: the arc keeps the elbows in place.",
+      "Hold the contraction for a second: if the hands meet without burning, the load is too heavy.",
+      "Keep your eyes forward and your head still: the swing usually starts at the neck.",
+      "Increase the load only if you can open again without the cable unloading in the last third."
+    ],
+    "variationsEs": [
+      "Cruces en polea baja: suben el estímulo hacia la zona alta del pecho.",
+      "Aperturas en Peck-deck: recorrido guiado y tensión constante sin coordinar dos manos.",
+      "Cruces a una mano en polea: más rango y exige estabilizar el tronco.",
+      "Aperturas con mancuernas en banco plano: mismo patrón de apertura con gravedad en lugar de polea."
+    ],
+    "variationsEn": [
+      "Low cable crossover: shifts the stimulus towards the upper chest.",
+      "Pec deck flyes: a guided range with constant tension and no two-hand coordination.",
+      "Single-arm cable crossover: more range and it forces the torso to stabilise.",
+      "Flat bench dumbbell flyes: the same opening pattern with gravity instead of a cable."
+    ]
+  },
+  {
+    "id": "banda-cruces-polea",
+    "equipmentEs": "Banda de resistencia anclada en alto",
+    "equipmentEn": "Resistance band anchored high",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Ancla la banda en un punto alto y algo más ancho que tus hombros, con una pierna delante.",
+      "Flexiona ligeramente los codos y mantenlos así: solo el hombro debe abrir y cerrar el brazo.",
+      "Cruza los brazos delante del pecho llevando las manos por debajo de la línea de los hombros.",
+      "Aprieta el pectoral un instante al cruzar y regresa hasta sentir el estiramiento sin soltar la tensión.",
+      "Respira de forma continua: exhala al cruzar e inhala al abrir, sin contener el aire entre repeticiones.",
+      "Mantén un ritmo de dos segundos por fase: la banda gana resistencia al avanzar y el impulso engaña."
+    ],
+    "techniqueEn": [
+      "Anchor the band at a point slightly wider than your shoulders, with one foot forward.",
+      "Keep a slight bend in the elbows and hold it: only the shoulder should open and close the arm.",
+      "Cross your arms in front of the chest, bringing the hands below shoulder line.",
+      "Squeeze the pec for an instant as you cross and return until you feel the stretch without losing tension.",
+      "Breathe continuously: exhale as you cross and inhale as you open, never holding your breath between reps.",
+      "Keep a two-second tempo per phase: the band grows harder as you travel, and momentum only fools you."
+    ],
+    "mistakesEs": [
+      "Anclar la banda demasiado bajo o demasiado alto: cambia el ángulo y pierdes el cruce sobre el pecho.",
+      "Dejar que los codos se doblen más al cruzar: conviertes la apertura en un press con bandas.",
+      "Soltar la banda al abrir y dejar que tire hacia atrás: pierdes la tensión continua del pectoral.",
+      "Inclinarte hacia delante para ayudar: el tronco hace el trabajo en lugar del pecho."
+    ],
+    "mistakesEn": [
+      "Anchoring the band too low or too high: the angle changes and the cross stops landing on the chest.",
+      "Letting the elbows bend further as you cross: you turn the fly into a band press.",
+      "Letting the band snap back on the opening: you lose the continuous pec tension.",
+      "Leaning forward to help: the torso does the work instead of the chest."
+    ],
+    "risksEs": [
+      "Anclaje flojo que se suelta durante la serie: la banda golpea brazos o rostro al perder tensión.",
+      "Apertura excesiva con los codos rígidos: molestia en el hombro por llevar la banda por detrás del tronco.",
+      "Si cruzas con impulsos, el pecho apenas trabaja al final y la congestión que buscas no aparece."
+    ],
+    "risksEn": [
+      "A loose anchor that gives way mid-set: the band can hit your arms or face as tension drops.",
+      "Opening too far with rigid elbows: shoulder discomfort from taking the band behind the body line.",
+      "If you cross with momentum, the chest barely works at the end and the pump you are chasing never arrives."
+    ],
+    "beginnerEs": [
+      "Prueba varios puntos de anclaje antes de elegir el que te dé tensión sobre el pecho.",
+      "Empieza con una banda ligera: la resistencia crece rápido y la más dura te dejará a medias.",
+      "Coloca los pies separados y algo girados: sin esa base, la banda te arrastra hacia el anclaje."
+    ],
+    "beginnerEn": [
+      "Try several anchor points before picking the one that puts tension across your chest.",
+      "Start with a light band: resistance grows fast and the heavy one will leave you half done.",
+      "Stand with your feet apart and slightly turned: without that base, the band drags you towards the anchor."
+    ],
+    "tipsEs": [
+      "Siente la banda tirar de tus brazos al abrir: si no tira, estás demasiado cerca del anclaje.",
+      "Cruza las manos por debajo de la barbilla: por encima de la cabeza el hombro se lleva el trabajo.",
+      "Mantén el pecho alto y el abdomen tenso: la tensión extra debe notarse en el pecho, no en la cintura.",
+      "Cuenta tres segundos en la apertura: la banda solo será exigente si controlas esa fase."
+    ],
+    "tipsEn": [
+      "Feel the band pull on your arms as you open: if it does not pull, you are too close to the anchor.",
+      "Cross your hands below your chin: above your head, the shoulder steals the work.",
+      "Keep your chest up and your abs tight: the extra tension should be felt in the chest, not the waist.",
+      "Count three seconds on the opening: the band is only demanding if you control that phase."
+    ],
+    "variationsEs": [
+      "Cruces en polea alta: misma mecánica con tensión constante regulable por discos.",
+      "Aperturas a una mano con banda: trabaja un lado cada vez y corrige desequilibrios.",
+      "Aperturas con mancuernas en banco inclinado: aislamiento del pecho sin necesidad de anclaje.",
+      "Aperturas con bandas cortas sin cruzar las manos: versión ligera para empezar."
+    ],
+    "variationsEn": [
+      "High cable crossover: the same mechanics with plate-adjustable constant tension.",
+      "Single-arm band flyes: works one side at a time and evens out imbalances.",
+      "Incline dumbbell flyes: chest isolation with no anchor needed.",
+      "Short bands without crossing the hands: an easier version to start with."
+    ]
+  },
+  {
+    "id": "banda-aperturas-una-mano",
+    "equipmentEs": "Banda de resistencia con anclaje regulable",
+    "equipmentEn": "Resistance band with adjustable anchor",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Fija la banda a la altura del pecho y sujeta la otra punta con la mano de trabajo.",
+      "Apoya la mano libre en la cadera para evitar que el torso gire con la banda.",
+      "Mantén una flexión ligera y constante en el codo: el gesto es una apertura, no un press.",
+      "Lleva el brazo cruzando el pecho hasta la línea media y aprieta el pectoral un instante.",
+      "Vuelve abriendo sin dejar que la banda arrastre el hombro por detrás del tronco.",
+      "Respira de forma continua y termina las repeticiones de un lado antes de cambiar de brazo."
+    ],
+    "techniqueEn": [
+      "Fix the band at chest height and hold the other end with your working hand.",
+      "Rest your free hand on your hip so the torso does not rotate with the band.",
+      "Keep a slight, constant bend in the elbow: this is a fly, not a press.",
+      "Bring the arm across the chest to the midline and squeeze the pec for a moment.",
+      "Open back out without letting the band drag your shoulder behind the torso.",
+      "Breathe steadily and finish the reps on one side before switching arms."
+    ],
+    "mistakesEs": [
+      "Girar el torso con el brazo: el trabajo se va a la cintura y el pectoral apenas se contrae.",
+      "Cambiar el ángulo del codo entre repeticiones: pierdes la palanca y la tensión sobre el mismo punto.",
+      "Anclar la banda lejos del pecho: la resistencia se nota en el hombro antes que en el pectoral.",
+      "Dejar que el hombro suba hacia la oreja al cruzar: el trapecio se lleva el estímulo."
+    ],
+    "mistakesEn": [
+      "Rotating the torso with the arm: the work moves to the waist and the pec barely contracts.",
+      "Changing the elbow angle between reps: you lose the lever and the tension on the same spot.",
+      "Anchoring the band far from the chest: you feel the resistance in the shoulder before the pec.",
+      "Letting the shoulder creep up towards your ear as you cross: the trap takes the stimulus."
+    ],
+    "risksEs": [
+      "Hombro que avanza en cada repetición: dolor anterior por repetir la apertura con el brazo fuera de control.",
+      "Anclaje con poca sujeción: la banda puede soltarse y golpearte durante la apertura.",
+      "Trabajar con el torso girado, el pecho no llega a estirarse y el ejercicio se queda en un gesto de brazo."
+    ],
+    "risksEn": [
+      "A shoulder that travels forward on every rep: anterior pain from repeating the fly with an uncontrolled arm.",
+      "An anchor with poor grip: the band can slip free and hit you during the opening.",
+      "Work with a rotated torso and the chest never gets to stretch, leaving the exercise as a mere arm gesture."
+    ],
+    "beginnerEs": [
+      "Empieza con la banda más floja y el anclaje a la altura del pecho: la progresión llega por repeticiones.",
+      "Coloca un pie un poco adelantado: sin base, el anclaje te gira en cada repetición.",
+      "Haz primero las dos manos juntas para entender el recorrido antes de pasar al trabajo unilateral."
+    ],
+    "beginnerEn": [
+      "Start with the softest band and the anchor at chest height: progress comes from reps, not from pulling hard.",
+      "Put one foot slightly forward: without a base, the anchor spins you on every rep.",
+      "Do both hands together first to learn the range before moving to unilateral work."
+    ],
+    "tipsEs": [
+      "Comprueba que la mano libre no se mueve: si se despega de la cadera, estás engañando con el torso.",
+      "Siente el pectoral acortar al final del cruce: si solo quema el hombro, reduce el rango.",
+      "Mantén el pecho alto y mira al frente: girar la cabeza arrastra el hombro hacia la banda.",
+      "Mueve el anclaje unos centímetros arriba o abajo entre series: atacas el pectoral desde otro ángulo."
+    ],
+    "tipsEn": [
+      "Check that your free hand does not move: if it leaves your hip, you are cheating with the torso.",
+      "Feel the pec shorten at the end of the cross: if only the shoulder burns, shorten the range.",
+      "Keep your chest up and look forward: turning your head drags the shoulder towards the band.",
+      "Move the anchor a few centimetres up or down between sets: you hit the pec from another angle."
+    ],
+    "variationsEs": [
+      "Aperturas con mancuernas en banco plano: mismo patrón con gravedad constante.",
+      "Cruces en polea a una mano: tensión regulable y recorrido más largo.",
+      "Aperturas en Peck-deck: recorrido guiado sin necesidad de estabilizar el brazo.",
+      "Aperturas en banco inclinado con mancuernas: desplaza el trabajo al pectoral superior."
+    ],
+    "variationsEn": [
+      "Flat bench dumbbell flyes: the same pattern with constant gravity.",
+      "Single-arm cable crossover: adjustable tension and a longer range.",
+      "Pec deck flyes: a guided range with no need to stabilise the arm.",
+      "Incline dumbbell flyes: shifts the work to the upper chest."
+    ]
+  },
+  {
+    "id": "banda-press-pecho",
+    "equipmentEs": "Banda tubular con asas y anclaje regulable",
+    "equipmentEn": "Tubular resistance band with handles and adjustable anchor",
+    "levelEs": "Inicial",
+    "levelEn": "Beginner",
+    "techniqueEs": [
+      "Ancla la banda a la altura del pecho y agarra las asas algo más abiertas que los hombros.",
+      "Da un paso adelante hasta que la banda ya tire antes de empezar: sin tensión inicial no hay recorrido útil.",
+      "Empuja las asas hacia delante manteniendo los antebrazos paralelos al suelo durante todo el movimiento.",
+      "Junta las manos al final sin cruzarlas: la banda pierde resistencia en el punto más corto del recorrido.",
+      "Regresa controlado hasta que los codos pasen ligeramente del tronco: ahí el pecho se estira y la banda tira más.",
+      "Exhala al empujar e inhala al volver, manteniendo el tronco firme sin arquear la espalda."
+    ],
+    "techniqueEn": [
+      "Anchor the band at chest height and hold the handles a little wider than your shoulders.",
+      "Step forward until the band is already pulling before you start: without initial tension there is no useful range.",
+      "Push the handles forward keeping your forearms parallel to the floor through the whole movement.",
+      "Bring your hands together at the end without crossing them: the band loses resistance at the shortest point of the range.",
+      "Return under control until the elbows pass the torso slightly: there the chest stretches and the band pulls hardest.",
+      "Exhale as you push and inhale on the way back, keeping your torso firm without arching the back."
+    ],
+    "mistakesEs": [
+      "Anclar la banda a la espalda o al suelo: cambia el ángulo y el press deja de dirigirse al pecho.",
+      "Elevar los codos por encima de la línea del pecho: el hombro sufre y el tríceps se lleva el trabajo.",
+      "Empezar sin tensión en la banda: el primer tercio del recorrido no supone resistencia real.",
+      "Arquear la espalda para empujar más: la cintura hace de apoyo y el pecho descansa."
+    ],
+    "mistakesEn": [
+      "Anchoring the band behind your back or at the floor: the angle changes and the press stops targeting the chest.",
+      "Raising the elbows above the chest line: the shoulder suffers and the triceps takes the work.",
+      "Starting with no tension in the band: the first third of the range offers no real resistance.",
+      "Arching the back to push harder: the waist becomes a shelf and the chest rests."
+    ],
+    "risksEs": [
+      "Anclaje en objetos sueltos que ceden: la banda golpea brazos o rostro al soltarse.",
+      "Codos elevados y hombros encogidos de forma repetida: dolor de hombro anterior a mitad de la serie.",
+      "Sin tensión inicial ni tronco firme, el pecho apenas participa y el ejercicio se queda en un gesto de brazos."
+    ],
+    "risksEn": [
+      "Anchors on loose objects that give way: the band strikes your arms or face as it snaps back.",
+      "Elbows high and shoulders repeatedly shrugged: anterior shoulder pain that appears halfway through the set.",
+      "With no initial tension and a loose torso, the chest barely participates and the exercise stays an arm gesture."
+    ],
+    "beginnerEs": [
+      "Tira del anclaje con la mano antes de meterte de espaldas para comprobar que aguanta.",
+      "Empieza con una banda floja y un paso corto: más distancia significa mucha más resistencia de golpe.",
+      "Ajusta la altura hasta que las asas entren en línea con el pecho, nunca con el cuello."
+    ],
+    "beginnerEn": [
+      "Pull the anchor with your hand before standing in front of it to check it holds.",
+      "Start with a light band and a short step: more distance means far more resistance at once.",
+      "Adjust the height until the handles line up with your chest, never with your neck."
+    ],
+    "tipsEs": [
+      "Empieza la serie solo cuando notes la banda tirando: el primer empujón debe sentirse ya con carga.",
+      "Imagina empujar dos puertas pesadas: hombros abajo y pecho hacia delante, sin encoger el cuello.",
+      "Aprieta el pecho un instante al final: ahí la banda está más floja, así que compensa con intención.",
+      "Graba una serie de perfil: los antebrazos deben avanzar en horizontal, no subir en diagonal."
+    ],
+    "tipsEn": [
+      "Only start the set when you feel the band pulling: the first press should already have load.",
+      "Imagine pushing two heavy doors: shoulders down and chest forward, without shrugging your neck.",
+      "Squeeze the chest for a moment at the end: the band is loosest there, so make that intent count.",
+      "Film a set from the side: your forearms should travel horizontally, not rise on a diagonal."
+    ],
+    "variationsEs": [
+      "Press de pecho con mancuernas en banco: carga estable y recorrido completo.",
+      "Press en máquina horizontal: guía fija para sumar volumen sin estabilizar.",
+      "Flexiones con la banda a la espalda: el mismo gesto de empuje con resistencia extra.",
+      "Press de pecho a una mano con banda: corrige desequilibrios y exige estabilizar el tronco."
+    ],
+    "variationsEn": [
+      "Dumbbell bench press: stable load and a full range.",
+      "Horizontal chest press machine: a fixed path to add volume without stabilising.",
+      "Band push-ups behind your back: the same pressing gesture with extra resistance.",
+      "Single-arm band chest press: evens out imbalances and demands torso stability."
+    ]
+  },
+  {
+    "id": "banda-flexiones",
+    "equipmentEs": "Banda ancha o tubular y suelo firme",
+    "equipmentEn": "Wide or tubular band and firm floor",
+    "levelEs": "Intermedio",
+    "levelEn": "Intermediate",
+    "techniqueEs": [
+      "Coloca la banda por la espalda y sujeta los extremos con las manos antes de apoyarlas en el suelo.",
+      "Ajusta la banda para que ya tire en el punto más bajo: si está holgada ahí, la subida empieza sin carga.",
+      "Mantén glúteos y abdomen firmes para que la cadera no se hunda con la tensión extra.",
+      "Baja hasta dejar el pecho a un puño del suelo, con los codos a unos 45° del tronco.",
+      "Empuja el suelo de forma controlada y sube hasta extender sin bloquear los codos ni mover la banda.",
+      "Inhala al bajar y exhala al empujar, sin perder la alineación entre cabeza, tronco y cadera."
+    ],
+    "techniqueEn": [
+      "Loop the band across your back and hold the ends in your hands before planting them on the floor.",
+      "Set the band so it already pulls at the bottom: if it is slack there, the ascent starts with no load.",
+      "Keep glutes and abs firm so the hips do not sag under the extra tension.",
+      "Lower until the chest is a fist off the floor, with the elbows about 45° from the torso.",
+      "Push the floor away under control and rise until the arms extend without locking or shifting the band.",
+      "Inhale down and exhale as you push, keeping head, torso and hips aligned throughout."
+    ],
+    "mistakesEs": [
+      "Dejar que la banda se deslice por la espalda: tira del cuello y te obliga a encorvarte.",
+      "Subir con las caderas por delante para escapar de la resistencia en el punto más duro.",
+      "Hacer las flexiones muy rápidas: la banda devuelve energía y el pecho apenas trabaja la bajada.",
+      "Elegir una banda demasiado ancha desde el principio: cortas el rango y terminas haciendo medias flexiones."
+    ],
+    "mistakesEn": [
+      "Letting the band slide up your back: it tugs your neck and forces you to round up.",
+      "Driving the hips up first to escape the resistance at the hardest point.",
+      "Rushing the push-ups: the band returns energy and the chest barely works the lowering phase.",
+      "Choosing a band that is too wide from the start: you cut the range and end up doing half push-ups."
+    ],
+    "risksEs": [
+      "Banda que se sube al cuello o los brazos: roces y presión incómoda que te desvían de la postura.",
+      "Cadera hundida con resistencia extra: la zona lumbar recibe más carga que en una flexión normal.",
+      "Si recortas el recorrido por la banda, el pecho deja de estirarse y el ejercicio se queda en brazos."
+    ],
+    "risksEn": [
+      "A band riding up onto your neck or arms: rubbing and uncomfortable pressure that pulls you out of position.",
+      "Hips sagging with extra resistance: the lumbar area takes more load than in a normal push-up.",
+      "If you cut the range because of the band, the chest stops stretching and the exercise stays in the arms."
+    ],
+    "beginnerEs": [
+      "Domina primero las flexiones normales con buena forma: la banda amplifica cualquier error de postura.",
+      "Empieza con una banda estrecha y amplía solo cuando completes series enteras sin romper la alineación.",
+      "Coloca la banda a la altura de los omóplatos, no del cuello: ahí repartes mejor la tensión."
+    ],
+    "beginnerEn": [
+      "Master normal push-ups with good form first: the band magnifies any postural error.",
+      "Start with a narrow band and move up only when you complete full sets without losing alignment.",
+      "Place the band across the shoulder blades, not the neck: that is where tension spreads best."
+    ],
+    "tipsEs": [
+      "Aprieta los glúteos antes de bajar: si se aflojan, la cadera se hunde justo cuando la banda tira más.",
+      "Siente la banda frenarte al subir: si subes tan rápido como sin banda, la resistencia es baja.",
+      "Haz una serie lenta de cuatro segundos abajo: el control delata si la banda te está ayudando.",
+      "Comprueba que las manos no se deslizan: si la banda se mueve, apriétala mejor antes de cada serie."
+    ],
+    "tipsEn": [
+      "Squeeze your glutes before descending: if they give way, the hips sag exactly when the band pulls hardest.",
+      "Feel the band resisting you on the way up: if you rise as fast as without it, the load is light.",
+      "Do a slow set of four seconds down: control shows whether the band is helping you.",
+      "Check that your hands do not slip: if the band shifts, grip it better before each set."
+    ],
+    "variationsEs": [
+      "Flexiones sin banda: regresión natural cuando el rango completo se vuelve difícil.",
+      "Flexiones declinadas con los pies elevados y banda: más carga sobre el pecho alto.",
+      "Flexiones con mochila cargada: resistencia estable sin el tirón elástico de la banda.",
+      "Press de pecho con banda anclada: mismo empuje con la espalda apoyada y sin exigir el core."
+    ],
+    "variationsEn": [
+      "Normal push-ups: the natural regression once the full range gets hard.",
+      "Decline push-ups with feet elevated and a band: more load on the upper chest.",
+      "Push-ups with a loaded backpack: steady resistance without the band's elastic snap.",
+      "Band chest press: the same press with your back supported and no core demand."
+    ]
+  }
+]

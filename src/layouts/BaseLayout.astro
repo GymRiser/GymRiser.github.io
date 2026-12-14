@@ -35,6 +35,13 @@ const enUrl = lang === "en" ? currentUrl : otherUrl;
 const canonical = Astro.props.canonical
   ? new URL(Astro.props.canonical, Astro.site)
   : undefined;
+
+// Título y descripción por página (opcional). Sin props, se mantiene el
+// título del sitio, así que ningún fichero existente cambia de comportamiento.
+const pageTitle = Astro.props.title
+  ? `${Astro.props.title} · ${t("siteTitle")}`
+  : t("siteTitle");
+const pageDescription: string | undefined = Astro.props.description;
 ---
 
 <!doctype html>
@@ -42,7 +49,8 @@ const canonical = Astro.props.canonical
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{t("siteTitle")}</title>
+    <title>{pageTitle}</title>
+    {pageDescription && <meta name="description" content={pageDescription} />}
     {canonical && <link rel="canonical" href={canonical} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />

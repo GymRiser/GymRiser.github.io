@@ -1,6 +1,8 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import { exercises } from "../../../data/exercises";
+import { exerciseDetails } from "../../../data/exercise-details";
+import ExerciseDetail from "../../../components/ExerciseDetail.astro";
 
 export function getStaticPaths() {
   return exercises.map((exercise) => ({
@@ -10,29 +12,18 @@ export function getStaticPaths() {
 }
 
 const { exercise } = Astro.props;
+const detail = exerciseDetails[exercise.id];
+
+// Descripción SEO: objetivo + primer punto de la técnica, recortada.
+const recortar = (s: string, max = 155) =>
+  s.length <= max ? s : s.slice(0, max).replace(/\s+\S*$/, "") + "…";
+const meta = recortar(
+  detail
+    ? `${exercise.goalEs} ${detail.techniqueEs[0]}`
+    : exercise.goalEs
+);
 ---
 
-<BaseLayout>
-  <section class="hero">
-    <div class="container">
-      <div class="eyebrow">{exercise.categoryEs}</div>
-      <h1>{exercise.nameEs}</h1>
-      <p>{exercise.goalEs}</p>
-    </div>
-  </section>
-  <section class="section">
-    <div class="container" style="display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start;">
-      <img src={exercise.image} alt={exercise.nameEs} style="width:100%;border-radius:16px;border:1px solid var(--border);object-fit:cover;max-height:460px;" />
-      <div class="content-block" style="margin:0;">
-        <h3 style="margin-top:0;">Detalles</h3>
-        <p><strong>Músculos:</strong> {exercise.muscleEs}</p>
-        <p><strong>Objetivo:</strong> {exercise.goalEs}</p>
-        <h3>Técnica correcta</h3>
-        <ul class="list">
-          {exercise.howToEs.map((step) => <li>{step}</li>)}
-        </ul>
-        <p style="margin-top:1rem;"><a href="/es/exercises" style="color:var(--accent);">← Volver a ejercicios</a></p>
-      </div>
-    </div>
-  </section>
+<BaseLayout title={`${exercise.nameEs} · ${exercise.categoryEs}`} description={meta}>
+  <ExerciseDetail exercise={exercise} detail={detail} lang="es" />
 </BaseLayout>
