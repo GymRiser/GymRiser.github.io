@@ -257,20 +257,26 @@ const textos = {
       }
       if (status) status.textContent = "";
 
-      // SHA-256 publicado junto al APK en SHA256SUMS.txt (mejora: si la
-      // descarga de ese fichero falla, la ficha sigue siendo válida).
-      const sums = assets.find((a) => a.name === "SHA256SUMS.txt");
-      if (sums && sums.browser_download_url) {
-        try {
-          const txt = await fetch(sums.browser_download_url).then((r) =>
-            r.ok ? r.text() : ""
-          );
-          const linea = txt
-            .split(/\r?\n/)
-            .find((l) => l.includes(String(apk.name)));
-          if (linea) set("dl-sha", linea.trim().split(/\s+/)[0]);
-        } catch {
-          /* sin checksum no se estorba el resto de la ficha */
+      // SHA-256: la propia API de GitHub lo devuelve en `digest` del asset
+      // (no hay que descargar nada y no hay problema de CORS). Solo si la
+      // API no lo trae se intenta leerlo de SHA256SUMS.txt.
+      const digest = typeof apk.digest === "string" ? apk.digest : "";
+      if (digest) {
+        set("dl-sha", digest.replace(/^sha256:/i, "").toLowerCase());
+      } else {
+        const sums = assets.find((a) => a.name === "SHA256SUMS.txt");
+        if (sums && sums.browser_download_url) {
+          try {
+            const txt = await fetch(sums.browser_download_url).then((r) =>
+              r.ok ? r.text() : ""
+            );
+            const linea = txt
+              .split(/\r?\n/)
+              .find((l) => l.includes(String(apk.name)));
+            if (linea) set("dl-sha", linea.trim().split(/\s+/)[0]);
+          } catch {
+            /* sin checksum no se estorba el resto de la ficha */
+          }
         }
       }
     } catch {
