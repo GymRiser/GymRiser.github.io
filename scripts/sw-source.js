@@ -95,8 +95,12 @@ async function writeMeta(map) {
 
 async function precache() {
   const cache = await caches.open(CACHE);
-  const oldCache = await findOldCache();
-  const oldMeta = oldCache ? await readMeta() : {};
+  // Si el nombre de caché no cambió (se tocó solo el código del SW, que no
+  // entra en el manifiesto), la caché actual ES la del build anterior: se
+  // reutiliza igual y no se re-descargan 25 MB por nada. Los hashes siguen
+  // siendo la garantía de que lo que se copia coincide con lo pedido.
+  const oldCache = (await findOldCache()) || cache;
+  const oldMeta = await readMeta();
   const newMeta = {};
   const errors = [];
   let reused = 0;
@@ -205,10 +209,15 @@ async function navigate(req, url, cache) {
     if (timer) clearTimeout(timer);
   }
 
-  if (res && res.ok) {
-    // Se guarda para que la siguiente navegación sea instantánea.
-    const copies = navStoreKeys(url).map((k) => cache.put(k, res.clone()));
-    Promise.all(copies).catch(() => {});
+  // `ok` cubre el 200 normal; `opaqueredirect` es la respuesta de una
+  // redirección con redirect:"manual" (p. ej. /es → /es/), que hay que
+  // devolver tal cual para que el navegador la siga.
+  if (res && (res.ok || res.type === "opaqueredirect")) {
+    if (res.ok) {
+      // Se guarda para que la siguiente navegación sea instantánea.
+      const copies = navStoreKeys(url).map((k) => cache.put(k, res.clone()));
+      Promise.all(copies).catch(() => {});
+    }
     return res;
   }
 
