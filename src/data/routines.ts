@@ -1,3 +1,8 @@
+// Rutinas añadidas por bloques (mujeres y mixtas) en ficheros propios para
+// poder ampliarlas sin tocar este archivo.
+import { routinesWomen } from "./routines-women";
+import { routinesMixed } from "./routines-mixed";
+
 export type RoutineExercise = {
   nameEs: string;
   nameEn: string;
@@ -238,4 +243,8 @@ export const routines: Routine[] = [
     d("Día 3: Upper B","Day 3: Upper B",[ex("Press inclinado","Incline press","3x10","3x10"),ex("Remo mancuerna","DB row","4x10","4x10"),ex("Elevaciones laterales","Lateral raises","3x15","3x15"),ex("Face pulls","Face pulls","3x15","3x15"),ex("Tríceps polea","Triceps pushdown","3x12","3x12")]),
     d("Día 4: Lower B","Day 4: Lower B",[ex("RDL","RDL","3x10","3x10"),ex("Zancadas","Lunges","3x10/pierna","3x10/leg"),ex("Hip thrust","Hip thrust","3x12","3x12"),ex("Extensión","Leg extension","3x12","3x12"),ex("Plancha","Plank","3x40s","3x40s")])
   ]},
+  // ===== MUJERES (nuevas) =====
+  ...routinesWomen,
+  // ===== MIXTAS (nuevas) =====
+  ...routinesMixed,
 ];
