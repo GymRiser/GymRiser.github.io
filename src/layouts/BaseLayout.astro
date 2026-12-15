@@ -285,6 +285,20 @@ const pageDescription: string | undefined = Astro.props.description;
         navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((err) => {
           console.warn('Service worker no disponible:', err);
         });
+
+        // Actualización automática: cuando un SW nuevo toma el control de la
+        // página (skipWaiting + clients.claim), el HTML que se está viendo es
+        // todavía el del deploy anterior, porque salió de la caché. Con una
+        // sola recarga ya se sirve el nuevo desde la red. `controlaba` evita
+        // el bucle en la primera visita, donde aún no había controlador.
+        let controlaba = !!navigator.serviceWorker.controller;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (!controlaba) {
+            controlaba = true; // primera instalación: aún no había controlador
+            return;
+          }
+          window.location.reload();
+        });
         // Pide almacenamiento persistente: sin él, el navegador puede vaciar
         // las 18,9 MB de caché bajo presión de espacio y la app dejaría de
         // funcionar sin conexión. Si el navegador lo rechaza, no pasa nada.
