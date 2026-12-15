@@ -282,7 +282,10 @@ const pageDescription: string | undefined = Astro.props.description;
         'serviceWorker' in navigator &&
         !('Capacitor' in window)
       ) {
-        navigator.serviceWorker.register('/sw.js', { scope: '/' }).catch((err) => {
+        // updateViaCache:'none': GitHub Pages sirve sw.js con max-age=600, y
+        // con la configuración por defecto el navegador podría reutilizar la
+        // copia en caché hasta 10 minutos, retardando la actualización.
+        navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch((err) => {
           console.warn('Service worker no disponible:', err);
         });
 
