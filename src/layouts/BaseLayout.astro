@@ -93,9 +93,10 @@ const pageDescription: string | undefined = Astro.props.description;
 
         var enApp = location.hostname === 'localhost' || standalone;
         document.documentElement.dataset.ui = enApp ? 'app' : 'web';
-        // Las pantallas de herramientas (Ajustes y Registro) solo existen
-        // en la app y en la PWA: en el navegador normal vuelven al inicio.
-        if (!enApp && /\/(es\/ajustes|en\/settings|es\/registro|en\/log)\/?$/.test(location.pathname)) {
+        // Las pantallas de herramientas (Ajustes, Registro y Hoy) solo
+        // existen en la app y en la PWA: en el navegador normal vuelven
+        // al inicio.
+        if (!enApp && /\/(es\/ajustes|en\/settings|es\/registro|en\/log|es\/hoy|en\/today)\/?$/.test(location.pathname)) {
           var m = location.pathname.match(/^\/(es|en)\//);
           location.replace('/' + (m ? m[1] : 'es') + '/');
         }
@@ -167,6 +168,7 @@ const pageDescription: string | undefined = Astro.props.description;
           </div>
           <a href={`/${lang}/exercises`}>{t("nav.exercises")}</a>
           <a class="nav-log" href={`/${lang === "es" ? "es/registro" : "en/log"}`}>{lang === "es" ? "Registro" : "Log"}</a>
+          <a class="nav-hoy" href={`/${lang === "es" ? "es/hoy" : "en/today"}`}>{lang === "es" ? "Hoy" : "Today"}</a>
           <a href={`/${lang === "es" ? "es/mujer-fitness" : "en/women-fitness"}`}>{lang === "es" ? "Mujer Fitness" : "Women fitness"}</a>
           <a class="nav-download" href={`/${lang === "es" ? "es/descargar" : "en/download"}`}>{t("nav.download")}</a>
         </nav>

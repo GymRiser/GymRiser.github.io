@@ -1118,6 +1118,7 @@ table::-webkit-scrollbar-track { background: transparent; }
    pintado: la web no enlaza Ajustes (exclusivos de la app) y la app no
    enlaza Descarga (el APK ya viene empaquetado dentro). */
 html[data-ui="web"] .nav-settings,
-html[data-ui="web"] .nav-log { display: none; }
+html[data-ui="web"] .nav-log,
+html[data-ui="web"] .nav-hoy { display: none; }
 html[data-ui="app"] .nav-download,
 html[data-ui="app"] .hero-download { display: none; }
