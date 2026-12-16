@@ -84,10 +84,40 @@ const bloques = detail
 <section class="hero">
   <div class="container">
     <div class="eyebrow">{es ? exercise.categoryEs : exercise.categoryEn}</div>
-    <h1>{es ? exercise.nameEs : exercise.nameEn}</h1>
+    <div class="ex-title-row">
+      <h1>{es ? exercise.nameEs : exercise.nameEn}</h1>
+      <button
+        type="button"
+        class="ex-fav"
+        id="ex-fav"
+        data-id={exercise.id}
+        aria-pressed="false"
+        aria-label={es ? "Añadir a mis ejercicios" : "Add to my exercises"}
+        title={es ? "Añadir a mis ejercicios" : "Add to my exercises"}
+      >
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+      </button>
+    </div>
     <p>{es ? exercise.goalEs : exercise.goalEn}</p>
   </div>
 </section>
+
+<script>
+  // Estrella de «mis ejercicios»: se guarda en el dispositivo y se
+  // refleja en el catálogo (mismo almacén que scripts/favs.ts).
+  import { esFav, alternarFav } from "../scripts/favs";
+
+  const btn = document.getElementById("ex-fav") as HTMLButtonElement | null;
+  if (btn) {
+    const id = btn.dataset.id || "";
+    const pintar = (activo: boolean) => {
+      btn.classList.toggle("is-on", activo);
+      btn.setAttribute("aria-pressed", String(activo));
+    };
+    pintar(esFav(id));
+    btn.addEventListener("click", () => pintar(alternarFav(id)));
+  }
+</script>
 
 <section class="section">
   <div class="container ex-wrap">

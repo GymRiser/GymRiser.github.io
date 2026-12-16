@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Menú largo del icono: accesos directos a Ejercicios, Rutinas y
+     Ajustes. Cada intent apunta a MainActivity con una acción propia, que
+     decide la ruta según el idioma del teléfono y la carga en la WebView
+     (mismo camino que los enlaces de gymriser.github.io: App Links). -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="ejercicios"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_ejercicios"
+        android:shortcutLongLabel="@string/sc_ejercicios">
+        <intent
+            android:action="io.github.gymriser.app.OPEN_EJERCICIOS"
+            android:targetPackage="io.github.gymriser.app"
+            android:targetClass="io.github.gymriser.app.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="rutinas"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_rutinas"
+        android:shortcutLongLabel="@string/sc_rutinas">
+        <intent
+            android:action="io.github.gymriser.app.OPEN_RUTINAS"
+            android:targetPackage="io.github.gymriser.app"
+            android:targetClass="io.github.gymriser.app.MainActivity" />
+    </shortcut>
+
+    <shortcut
+        android:shortcutId="ajustes"
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutShortLabel="@string/sc_ajustes"
+        android:shortcutLongLabel="@string/sc_ajustes">
+        <intent
+            android:action="io.github.gymriser.app.OPEN_AJUSTES"
+            android:targetPackage="io.github.gymriser.app"
+            android:targetClass="io.github.gymriser.app.MainActivity" />
+    </shortcut>
+</shortcuts>

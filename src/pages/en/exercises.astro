@@ -26,6 +26,7 @@ const niveles: Record<string, string> = {
           <option value="all">All categories</option>
           {categories.map((cat) => <option value={cat}>{cat}</option>)}
         </select>
+        <button type="button" id="exercise-favs" class="pill-toggle" aria-pressed="false" style="padding:0.75rem 0.9rem;border-radius:10px;border:1px solid var(--border);background:var(--surface);color:var(--muted);font:inherit;cursor:pointer;">★ My exercises</button>
       </div>
     </div>
   </section>
@@ -36,7 +37,7 @@ const niveles: Record<string, string> = {
           <h2 style="font-family:'Bebas Neue',sans-serif;font-size:2.4rem;margin:0 0 1rem;color:var(--accent);">{cat}</h2>
           <div class="grid-3">
             {exercises.filter((e) => e.categoryEn === cat).map((exercise) => (
-              <a class="card exercise-card" href={`/en/exercises/${exercise.id}/`} data-name={exercise.nameEn.toLowerCase()} data-muscles={exercise.muscleEn.toLowerCase()} data-category={exercise.categoryEn} style="display:block;">
+              <a class="card exercise-card" href={`/en/exercises/${exercise.id}/`} data-id={exercise.id} data-name={exercise.nameEn.toLowerCase()} data-muscles={exercise.muscleEn.toLowerCase()} data-category={exercise.categoryEn} style="display:block;">
                 <img src={exercise.image} alt={exercise.nameEn} loading="lazy" />
                 <div class="card-body">
                   <div class="tag">{exercise.muscleEn}</div>
@@ -58,24 +59,31 @@ const niveles: Record<string, string> = {
     </div>
   </section>
   <script>
+    import { leerFavoritos, alCambiarFavoritos } from "../../scripts/favs";
+
     const searchInput = document.getElementById('exercise-search');
     const categorySelect = document.getElementById('exercise-category');
+    const favsBtn = document.getElementById('exercise-favs') as HTMLButtonElement | null;
     const cards = Array.from(document.querySelectorAll('.exercise-card'));
     const groups = Array.from(document.querySelectorAll('.exercise-group'));
     const emptyState = document.getElementById('exercise-empty');
+    let soloFavs = false;
 
     function filterExercises() {
       const q = (searchInput?.value || '').trim().toLowerCase();
       const cat = categorySelect?.value || 'all';
+      const favs = soloFavs ? leerFavoritos() : null;
       let visibleCount = 0;
 
       cards.forEach((card) => {
         const name = card.dataset.name || '';
         const muscles = card.dataset.muscles || '';
         const cardCat = card.dataset.category || '';
+        const id = card.dataset.id || '';
         const matchesText = !q || name.includes(q) || muscles.includes(q);
         const matchesCat = cat === 'all' || cardCat === cat;
-        const show = matchesText && matchesCat;
+        const matchesFavs = !favs || favs.includes(id);
+        const show = matchesText && matchesCat && matchesFavs;
         card.style.display = show ? 'block' : 'none';
         if (show) visibleCount += 1;
       });
@@ -89,6 +97,18 @@ const niveles: Record<string, string> = {
 
       if (emptyState) emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
     }
+
+    favsBtn?.addEventListener('click', () => {
+      soloFavs = !soloFavs;
+      favsBtn.setAttribute('aria-pressed', String(soloFavs));
+      favsBtn.style.color = soloFavs ? 'var(--accent)' : 'var(--muted)';
+      favsBtn.style.borderColor = soloFavs ? 'var(--accent)' : 'var(--border)';
+      filterExercises();
+    });
+
+    alCambiarFavoritos(() => {
+      if (soloFavs) filterExercises();
+    });
 
     searchInput?.addEventListener('input', filterExercises);
     categorySelect?.addEventListener('change', filterExercises);

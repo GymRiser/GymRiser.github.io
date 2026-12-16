@@ -29,7 +29,22 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="gymriser.github.io" />
             </intent-filter>
+
+            <!-- Menú largo del icono (res/xml/shortcuts.xml): cada acceso
+                 directo lanza una de estas acciones y MainActivity decide
+                 la ruta según el idioma del teléfono. -->
+            <intent-filter>
+                <action android:name="io.github.gymriser.app.OPEN_EJERCICIOS" />
+                <action android:name="io.github.gymriser.app.OPEN_RUTINAS" />
+                <action android:name="io.github.gymriser.app.OPEN_AJUSTES" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
         </activity>
+
+        <!-- Accesos directos del menú largo del icono -->
+        <meta-data
+            android:name="android.app.shortcuts"
+            android:resource="@xml/shortcuts" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

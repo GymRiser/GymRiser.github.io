@@ -217,6 +217,10 @@ const pageDescription: string | undefined = Astro.props.description;
       </div>
       <div class="container footer-bottom">
         <p>© {new Date().getFullYear()} {t("siteTitle")} · {t("footer.rights")}</p>
+        <button type="button" class="footer-share" id="share-btn" title={lang === "es" ? "Compartir esta página" : "Share this page"}>
+          <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81A2.99 2.99 0 0 0 6 9a3 3 0 1 0 3 3c0-.24-.04-.47-.09-.7l7.12 4.16c-.53.5-.85 1.19-.85 1.94a3 3 0 1 0 3-3z"/></svg>
+          <span id="share-label">{lang === "es" ? "Compartir" : "Share"}</span>
+        </button>
       </div>
     </footer>
     <script>
@@ -401,8 +405,9 @@ const pageDescription: string | undefined = Astro.props.description;
     <script>
       // App Android: al abrir se consulta el último release y, si hay uno más
       // nuevo que el instalado, se muestra el aviso del sistema (máx. una
-      // comprobación cada 30 minutos). Al tocar el aviso se entra en Ajustes
-      // con el botón de «Descargar e instalar» listo.
+      // comprobación cada 30 minutos). También se atiende lo que la app deba
+      // abrir: un enlace de la web (App Links), un atajo del menú largo del
+      // icono o el aviso de nueva versión tocado.
       if (import.meta.env.PROD && 'Capacitor' in window) {
         (async () => {
           try {
@@ -411,36 +416,72 @@ const pageDescription: string | undefined = Astro.props.description;
 
             Updater.comprobarAlAbrir().catch(() => {});
 
-            const abrir = async () => {
+            const destinoAjustes =
+              document.documentElement.lang === 'en'
+                ? '/en/settings/index.html'
+                : '/es/ajustes/index.html';
+
+            // Ruta concreta (enlace o atajo) o, en su defecto, el panel de
+            // actualizar. Se lee y se limpia en la propia llamada.
+            const manejarApertura = async () => {
               try {
-                await Updater.consumeOpen(); // limpia el marcado pendiente
+                const res = await Updater.consumeOpen();
+                if (res && res.url) {
+                  location.href = res.url;
+                } else if (res && res.pending) {
+                  location.href = destinoAjustes;
+                }
               } catch {
-                /* sin puente: la página siguiente ya lo comprobará */
+                /* sin puente no hay nada que abrir */
               }
-              location.href =
-                document.documentElement.lang === 'en'
-                  ? '/en/settings/index.html'
-                  : '/es/ajustes/index.html';
             };
 
-            // Aviso tocado con la app ya abierta y la página cargada.
-            window.addEventListener('gymriser:open-update', abrir);
+            // Intent recibido con la app ya abierta (atajo, enlace o aviso).
+            window.addEventListener('gymriser:navigate', manejarApertura);
 
-            // Aviso tocado al lanzar la app: el marcado llegó antes que
-            // esta página, así que se consume aquí. Lo mismo con un enlace
-            // de la web abierto desde fuera (App Links): en ese caso se
-            // carga la página concreta en lugar de Ajustes.
-            const res = await Updater.consumeOpen();
-            if (res && res.url) {
-              location.href = res.url;
-            } else if (res && res.pending) {
-              abrir();
-            }
+            // Al cargar la primera página se consume lo que esté pendiente
+            // (llegó antes de que existiera esta página).
+            manejarApertura();
           } catch {
             /* fuera de la app no hay nada que comprobar */
           }
         })();
       }
+    </script>
+    <script>
+      // Compartir la página actual: dentro de la app se usa el menú
+      // nativo de Android (plugin Share de Capacitor), en el navegador la
+      // Web Share API y, sin ninguna de las dos, el enlace se copia al
+      // portapapeles.
+      const shareBtn = document.getElementById('share-btn');
+      const shareLabel = document.getElementById('share-label');
+      shareBtn?.addEventListener('click', async () => {
+        const url = location.href;
+        const title = document.title;
+        const es = document.documentElement.lang !== 'en';
+        const cap = (window as any).Capacitor;
+        try {
+          if (cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()) {
+            const { Share } = await import('@capacitor/share');
+            await Share.share({ title, text: title, url });
+            return;
+          }
+          if (navigator.share) {
+            await navigator.share({ title, text: title, url });
+            return;
+          }
+          await navigator.clipboard.writeText(url);
+          if (shareLabel) {
+            const anterior = shareLabel.textContent;
+            shareLabel.textContent = es ? 'Enlace copiado' : 'Link copied';
+            setTimeout(() => {
+              shareLabel.textContent = anterior;
+            }, 2000);
+          }
+        } catch {
+          /* cancelado el menú de compartir o sin acceso al portapapeles */
+        }
+      });
     </script>
   </body>
 </html>

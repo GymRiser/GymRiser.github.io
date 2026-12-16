@@ -8,7 +8,12 @@ import androidx.activity.EdgeToEdge;
 
 import com.getcapacitor.BridgeActivity;
 
+import java.util.Locale;
+
 public class MainActivity extends BridgeActivity {
+
+    /** Acciones de los accesos directos del menú largo del icono. */
+    private static final String ACCION_ATAJO = "io.github.gymriser.app.OPEN_";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -18,6 +23,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(UpdaterPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
+        abrirAtajo(getIntent());
         guardarEnlace(getIntent());
     }
 
@@ -27,45 +33,70 @@ public class MainActivity extends BridgeActivity {
 
         if (intent == null) return;
 
-        // Enlace de gymriser.github.io abierto desde fuera (App Links).
-        guardarEnlace(intent);
+        // Puede ser un enlace de la web (App Links), un atajo del icono o
+        // la notificación de nueva versión: en los tres casos se marca lo
+        // que hay que abrir y se avisa a la página, que ya está cargada.
+        boolean pendiente = abrirAtajo(intent);
+        pendiente = guardarEnlace(intent) || pendiente;
 
-        if (!VersionNotification.ACTION_OPEN.equals(intent.getAction())) return;
-
-        // Tocar el aviso de nueva versión reutiliza esta actividad
-        // (launchMode=singleTask) y entra por aquí. Se marca como pendiente
-        // por si la página aún no existe (app recién lanzada: el JS la
-        // consume al cargar) y, si ya está cargada, se navega en el acto.
-        getSharedPreferences(UpdaterPlugin.PREFS, MODE_PRIVATE)
-                .edit()
-                .putBoolean(UpdaterPlugin.PREF_PENDIENTE, true)
-                .apply();
-
-        if (getBridge() != null && getBridge().getWebView() != null) {
-            getBridge().getWebView().evaluateJavascript(
-                    "(function(){try{window.dispatchEvent(new CustomEvent('gymriser:open-update'));}"
-                            + "catch(e){}})()",
-                    null
-            );
+        if (VersionNotification.ACTION_OPEN.equals(intent.getAction())) {
+            getSharedPreferences(UpdaterPlugin.PREFS, MODE_PRIVATE)
+                    .edit()
+                    .putBoolean(UpdaterPlugin.PREF_PENDIENTE, true)
+                    .apply();
+            pendiente = true;
         }
+
+        if (pendiente) avisarPagina();
+    }
+
+    /**
+     * Acceso directo del menú largo del icono: se guarda la ruta que
+     * corresponde al atajo, en el idioma del teléfono.
+     */
+    private boolean abrirAtajo(Intent intent) {
+        String action = intent.getAction();
+        if (action == null || !action.startsWith(ACCION_ATAJO)) return false;
+
+        boolean es = Locale.getDefault().getLanguage().equals("es");
+        String clave = action.substring(ACCION_ATAJO.length());
+        String ruta;
+        if ("EJERCICIOS".equals(clave)) {
+            ruta = es ? "/es/exercises/" : "/en/exercises/";
+        } else if ("RUTINAS".equals(clave)) {
+            ruta = es
+                    ? "/es/rutinas-objetivo/principiantes/"
+                    : "/en/routine-goals/principiantes/";
+        } else if ("AJUSTES".equals(clave)) {
+            ruta = es ? "/es/ajustes/" : "/en/settings/";
+        } else {
+            return false;
+        }
+
+        guardarRuta(ruta);
+        return true;
     }
 
     /**
      * Enlace de gymriser.github.io abierto desde el navegador u otra app:
      * se guarda la ruta para que el JS de la página la cargue cuando el
      * puente esté listo (la WebView aún no ha terminado de arrancar y un
-     * loadUrl inmediato se perdería). Las rutas de carpeta se resuelven a
-     * index.html, igual que hace scripts/app-fix-links.mjs dentro de la app.
+     * loadUrl inmediato se perdería).
      */
-    private void guardarEnlace(Intent intent) {
+    private boolean guardarEnlace(Intent intent) {
         Uri data = intent.getData();
         if (data == null
                 || !"https".equals(data.getScheme())
                 || !"gymriser.github.io".equals(data.getHost())) {
-            return;
+            return false;
         }
+        guardarRuta(data.getPath());
+        return true;
+    }
 
-        String path = data.getPath();
+    /** Ruta pendiente. Las carpetas se resuelven a index.html, igual que
+     *  hace scripts/app-fix-links.mjs dentro de la app. */
+    private void guardarRuta(String path) {
         if (path == null || path.isEmpty()) path = "/";
         if (path.endsWith("/")) {
             path = path + "index.html";
@@ -77,5 +108,15 @@ public class MainActivity extends BridgeActivity {
                 .edit()
                 .putString(UpdaterPlugin.PREF_ENLACE, path)
                 .apply();
+    }
+
+    /** La página ya está cargada: pide que compruebe qué hay que abrir. */
+    private void avisarPagina() {
+        if (getBridge() == null || getBridge().getWebView() == null) return;
+        getBridge().getWebView().evaluateJavascript(
+                "(function(){try{window.dispatchEvent(new CustomEvent('gymriser:navigate'));}"
+                        + "catch(e){}})()",
+                null
+        );
     }
 }
