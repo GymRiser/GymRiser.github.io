@@ -35,7 +35,7 @@ public class RecordatorioPlugin extends Plugin {
     public void programar(PluginCall call) {
         Integer hora = call.getInt("hora");
         Integer minuto = call.getInt("minuto");
-        JSArray dias = call.getJSArray("dias");
+        JSArray dias = call.getArray("dias");
 
         if (hora == null || minuto == null || dias == null || dias.length() == 0) {
             call.reject("Faltan hora, minuto o días");

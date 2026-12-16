@@ -26,8 +26,8 @@ public class WidgetPlugin extends Plugin {
     public void guardar(PluginCall call) {
         String rutina = call.getString("rutina", "");
         String lang = call.getString("lang", "");
-        JSArray dias = call.getJSArray("dias");
-        JSArray sesiones = call.getJSArray("sesiones");
+        JSArray dias = call.getArray("dias");
+        JSArray sesiones = call.getArray("sesiones");
 
         JSONObject datos = new JSONObject();
         try {
