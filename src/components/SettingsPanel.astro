@@ -33,6 +33,17 @@ const textos = {
     dataDesc: "Borra las preferencias guardadas en este dispositivo (tamaño de texto y demás). El contenido no se ve afectado.",
     dataBtn: "Borrar datos guardados",
     dataOk: "Datos borrados.",
+    rec: "Recordatorio de entrenamiento",
+    recDesc:
+      "Aviso a la hora que elijas en los días que entrenas. Sale con las notificaciones de Android, incluso con la app cerrada.",
+    recTime: "Hora",
+    recDays: "Días de entreno",
+    recOn: "Activar recordatorio",
+    recOff: "Desactivar recordatorio",
+    recActive: "Activo: {dias} a las {hora}.",
+    recInactive: "Sin recordatorio activo.",
+    recPermission:
+      "Android pide permiso para mostrar avisos. Concédelo para que el recordatorio salga.",
     upd: "Actualizar aplicación",
     updDesc:
       "Comprueba si hay una versión nueva publicada en GitHub, la descarga dentro de la app y abre el instalador de Android. Solo hace falta red para consultar y descargar.",
@@ -90,6 +101,17 @@ const textos = {
     dataDesc: "Deletes the preferences stored on this device (text size and so on). Your content is not affected.",
     dataBtn: "Clear saved data",
     dataOk: "Data cleared.",
+    rec: "Training reminder",
+    recDesc:
+      "Alert at the time you choose on the days you train. It appears through Android notifications, even with the app closed.",
+    recTime: "Time",
+    recDays: "Training days",
+    recOn: "Enable reminder",
+    recOff: "Disable reminder",
+    recActive: "On: {dias} at {hora}.",
+    recInactive: "No active reminder.",
+    recPermission:
+      "Android asks for permission to show notifications. Grant it so the reminder can appear.",
     upd: "Update app",
     updDesc:
       "Checks for a new version published on GitHub, downloads it inside the app and opens the Android installer. Network is only needed to check and download.",
@@ -160,6 +182,32 @@ const textos = {
       <p style="color:var(--muted);margin-bottom:.75rem;">{textos.dataDesc}</p>
       <button type="button" class="danger" id="clear-data">{textos.dataBtn}</button>
       <span id="clear-ok" role="status" aria-live="polite" data-ok={textos.dataOk}></span>
+    </div>
+
+    <!-- Recordatorio de entrenamiento: solo dentro de la app Android,
+         donde el plugin Recordatorio programa la alarma semanal con
+         AlarmManager (funciona con la app cerrada). Se oculta en la PWA,
+         que no puede avisar con el navegador cerrado. -->
+    <div class="content-block" id="rec-block" hidden data-active={textos.recActive} data-inactive={textos.recInactive}>
+      <h3>{textos.rec}</h3>
+      <p style="color:var(--muted);margin-bottom:.75rem;">{textos.recDesc}</p>
+      <div class="rec-fila">
+        <label class="rec-hora">
+          <span>{textos.recTime}</span>
+          <input type="time" id="rec-hora" value="18:00" />
+        </label>
+        <div class="rec-dias">
+          <span class="rec-dias-titulo">{textos.recDays}</span>
+          <div class="rec-dias-lista" id="rec-dias"></div>
+        </div>
+      </div>
+      <div class="upd-actions">
+        <button type="button" class="btn-upd primary" id="rec-toggle" data-on={textos.recOn} data-off={textos.recOff}>
+          {textos.recOn}
+        </button>
+      </div>
+      <p id="rec-status" role="status" aria-live="polite"></p>
+      <p id="rec-perm" hidden>{textos.recPermission}</p>
     </div>
 
     <!-- Actualizar la app: se muestra dentro de la app Android y también en
@@ -371,6 +419,64 @@ const textos = {
     background: var(--accent);
     border-color: var(--accent);
   }
+  /* Recordatorio de entrenamiento */
+  .rec-fila {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+  }
+  .rec-hora {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .rec-hora input {
+    padding: 0.5rem 0.6rem;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+  }
+  .rec-dias-titulo {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--muted);
+    margin-bottom: 0.45rem;
+  }
+  .rec-dias-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+  }
+  .rec-dias-lista button {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    border-radius: 999px;
+    padding: 0.35rem 0.75rem;
+    font: inherit;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .rec-dias-lista button.is-on {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+  #rec-status {
+    margin: 0.75rem 0 0;
+    color: var(--text);
+    font-size: 0.9rem;
+  }
+  #rec-perm {
+    margin: 0.5rem 0 0;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
   .upd-bar {
     max-width: 32rem;
     height: 8px;
@@ -402,6 +508,9 @@ const textos = {
 </style>
 
 <script>
+  // Días cortos del recordatorio (mismos valores que la pantalla Hoy).
+  import { DIAS_CORTOS_ES, DIAS_CORTOS_EN } from "../scripts/hoy";
+
   // Tamaño de texto: se guarda en localStorage y se aplica al instante
   // (la raíz va en rem, así que basta cambiar el font-size de <html>).
   const CLAVE = "gymriser:textScale";
@@ -657,4 +766,136 @@ const textos = {
     // el botón permite reintentarlo.
     comprobar();
   })();
+
+  // Recordatorio de entrenamiento: solo con puente nativo (app Android;
+  // en la PWA y en la web no se muestra, porque no pueden avisar con el
+  // navegador cerrado). La alarma la programa el plugin Recordatorio con
+  // AlarmManager y la preferencia se guarda aquí para reprogramarla.
+  const recBlock = document.getElementById("rec-block");
+  const hayPuente = "Capacitor" in window || location.hostname === "localhost";
+  if (recBlock && hayPuente) {
+    recBlock.hidden = false;
+
+    const CLAVE_REC = "gymriser:recordatorio";
+    type Rec = { on: boolean; hora: string; dias: number[] };
+
+    const leerRec = (): Rec => {
+      try {
+        const v = JSON.parse(localStorage.getItem(CLAVE_REC) || "null");
+        if (v && typeof v.hora === "string" && Array.isArray(v.dias)) {
+          return {
+            on: !!v.on,
+            hora: v.hora,
+            dias: v.dias.filter((d: unknown) => typeof d === "number"),
+          };
+        }
+      } catch {
+        /* dato ilegible: se usa el valor por defecto */
+      }
+      return { on: false, hora: "18:00", dias: [1, 3, 5] };
+    };
+
+    const guardarRec = (r: Rec) => {
+      try {
+        localStorage.setItem(CLAVE_REC, JSON.stringify(r));
+      } catch {
+        /* sin almacenamiento el cambio no se conserva */
+      }
+    };
+
+    const inpHora = document.getElementById("rec-hora") as HTMLInputElement | null;
+    const divDias = document.getElementById("rec-dias");
+    const btnRec = document.getElementById("rec-toggle") as HTMLButtonElement | null;
+    const estRec = document.getElementById("rec-status");
+    const permRec = document.getElementById("rec-perm");
+    const esRec = document.documentElement.lang !== "en";
+    const cortos = esRec ? DIAS_CORTOS_ES : DIAS_CORTOS_EN;
+
+    const pintarEstado = (r: Rec) => {
+      if (btnRec) btnRec.textContent = r.on ? btnRec.dataset.off || "" : btnRec.dataset.on || "";
+      if (!estRec) return;
+      if (!r.on) {
+        estRec.textContent = recBlock.dataset.inactive || "";
+        return;
+      }
+      const dias = [...r.dias].sort().map((d) => cortos[d]).join(", ");
+      estRec.textContent = (recBlock.dataset.active || "")
+        .replace("{dias}", dias)
+        .replace("{hora}", r.hora);
+    };
+
+    const pintarDias = (marcados: number[]) => {
+      if (!divDias) return;
+      divDias.innerHTML = "";
+      cortos.forEach((nombre, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.dia = String(i);
+        b.textContent = nombre;
+        const activo = marcados.includes(i);
+        b.setAttribute("aria-pressed", String(activo));
+        b.classList.toggle("is-on", activo);
+        b.addEventListener("click", () => {
+          const r = leerRec();
+          r.dias = activo ? r.dias.filter((d) => d !== i) : [...r.dias, i];
+          guardarRec(r);
+          b.setAttribute("aria-pressed", String(!activo));
+          b.classList.toggle("is-on", !activo);
+          pintarEstado(r);
+          if (r.on) aplicarRec(r);
+        });
+        divDias.appendChild(b);
+      });
+    };
+
+    const aplicarRec = async (r: Rec) => {
+      try {
+        const { registerPlugin } = await import("@capacitor/core");
+        const Recordatorio = registerPlugin<any>("Recordatorio");
+        if (!r.on) {
+          await Recordatorio.cancelar();
+          if (permRec) permRec.hidden = true;
+          return;
+        }
+        const [hh, mm] = r.hora.split(":").map(Number);
+        await Recordatorio.programar({
+          hora: Number.isFinite(hh) ? hh : 18,
+          minuto: Number.isFinite(mm) ? mm : 0,
+          dias: r.dias,
+        });
+        // Android 13+ exige permiso para avisar: se pide al activar y se
+        // recuerda mientras no esté concedido.
+        Recordatorio.pedirPermiso().catch(() => {});
+        const res = await Recordatorio.tienePermiso().catch(() => null);
+        if (permRec) permRec.hidden = !(res && res.concedido === false);
+      } catch {
+        /* sin plugin (PWA): solo se guarda la preferencia */
+      }
+    };
+
+    inpHora?.addEventListener("change", () => {
+      const r = leerRec();
+      r.hora = inpHora.value || "18:00";
+      guardarRec(r);
+      pintarEstado(r);
+      if (r.on) aplicarRec(r);
+    });
+
+    btnRec?.addEventListener("click", async () => {
+      const r = leerRec();
+      r.on = !r.on;
+      if (r.on && !r.dias.length) r.dias = [1, 3, 5];
+      if (inpHora && !inpHora.value) inpHora.value = r.hora;
+      guardarRec(r);
+      pintarEstado(r);
+      pintarDias(r.dias);
+      await aplicarRec(r);
+    });
+
+    // Estado inicial.
+    const inicial = leerRec();
+    if (inpHora) inpHora.value = inicial.hora;
+    pintarDias(inicial.dias);
+    pintarEstado(inicial);
+  }
 </script>

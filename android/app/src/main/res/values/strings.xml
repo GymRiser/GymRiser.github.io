@@ -6,6 +6,9 @@
     <string name="custom_url_scheme">io.github.gymriser.app</string>
     <string name="notif_channel">Actualizaciones</string>
     <string name="timer_channel">Temporizador de descanso</string>
+    <string name="recordatorio_channel">Recordatorios</string>
+    <string name="recordatorio_titulo">Es hora de entrenar</string>
+    <string name="recordatorio_cuerpo">Tu sesión de entrenamiento de hoy.</string>
     <string name="sc_ejercicios">Ejercicios</string>
     <string name="sc_rutinas">Rutinas</string>
     <string name="sc_ajustes">Ajustes</string>

@@ -4,6 +4,9 @@
 <resources>
     <string name="notif_channel">Updates</string>
     <string name="timer_channel">Rest timer</string>
+    <string name="recordatorio_channel">Reminders</string>
+    <string name="recordatorio_titulo">Time to train</string>
+    <string name="recordatorio_cuerpo">Your training session today.</string>
     <string name="sc_ejercicios">Exercises</string>
     <string name="sc_rutinas">Routines</string>
     <string name="sc_ajustes">Settings</string>

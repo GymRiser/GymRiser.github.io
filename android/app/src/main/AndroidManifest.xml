@@ -46,6 +46,12 @@
             android:name="android.app.shortcuts"
             android:resource="@xml/shortcuts" />
 
+        <!-- Recordatorio de entrenamiento: la alarma la dispara el sistema
+             (AlarmManager) aunque la app esté cerrada. -->
+        <receiver
+            android:name=".RecordatorioReceiver"
+            android:exported="false" />
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

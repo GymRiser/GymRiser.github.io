@@ -22,6 +22,7 @@ public class MainActivity extends BridgeActivity {
         // Ajustes (descarga el APK del último release y lo instala).
         registerPlugin(UpdaterPlugin.class);
         registerPlugin(RestTimerPlugin.class);
+        registerPlugin(RecordatorioPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         abrirAtajo(getIntent());
