@@ -139,12 +139,35 @@ const grupos = [
         if (vistaDiv) vistaDiv.hidden = true;
       };
 
+      /** Pasa la rutina al widget de la pantalla de inicio (solo app). */
+      const sincronizarWidget = async (rutinaId: string) => {
+        try {
+          const cap = (window as any).Capacitor;
+          if (!cap || typeof cap.isNativePlatform !== "function" || !cap.isNativePlatform()) return;
+          const r = routines.find((x) => x.id === rutinaId);
+          if (!r) return;
+          const { registerPlugin } = await import("@capacitor/core");
+          await registerPlugin<any>("Widget").guardar({
+            rutina: es ? r.titleEs : r.titleEn,
+            lang: es ? "es" : "en",
+            dias: leerConfig()?.dias || diasPorDefecto(r.daysPerWeek),
+            sesiones: r.days.map((d) => (es ? d.titleEs : d.titleEn)),
+          });
+        } catch {
+          /* sin puente nativo no hay widget que actualizar */
+        }
+      };
+
       const mostrarVista = () => {
         const estado = estadoDeHoy(routines);
         if (estado.tipo === "sin-rutina") {
           mostrarSelector();
           return;
         }
+
+        // El widget de la pantalla de inicio muestra esta misma sesión:
+        // se le pasan los datos para que se refresque sin leer la página.
+        sincronizarWidget(estado.rutina.id);
 
         const fechaEl = document.getElementById("hoy-fecha");
         const titulo = document.getElementById("hoy-titulo");

@@ -9,6 +9,11 @@
     <string name="recordatorio_channel">Recordatorios</string>
     <string name="recordatorio_titulo">Es hora de entrenar</string>
     <string name="recordatorio_cuerpo">Tu sesión de entrenamiento de hoy.</string>
+    <string name="widget_desc">Muestra la sesión de entrenamiento de hoy</string>
+    <string name="widget_hoy">Hoy</string>
+    <string name="widget_manana">Mañana</string>
+    <string name="widget_descanso">Día de descanso</string>
+    <string name="widget_sin">Elige tu rutina en la pantalla Hoy</string>
     <string name="sc_ejercicios">Ejercicios</string>
     <string name="sc_rutinas">Rutinas</string>
     <string name="sc_ajustes">Ajustes</string>

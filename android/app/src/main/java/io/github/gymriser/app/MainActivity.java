@@ -23,6 +23,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(UpdaterPlugin.class);
         registerPlugin(RestTimerPlugin.class);
         registerPlugin(RecordatorioPlugin.class);
+        registerPlugin(WidgetPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         abrirAtajo(getIntent());

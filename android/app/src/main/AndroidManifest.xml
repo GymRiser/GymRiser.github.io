@@ -52,6 +52,19 @@
             android:name=".RecordatorioReceiver"
             android:exported="false" />
 
+        <!-- Widget de la pantalla de inicio: muestra la sesión de hoy de
+             la rutina elegida y abre la app en la pantalla Hoy. -->
+        <receiver
+            android:name=".WidgetGymRiser"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

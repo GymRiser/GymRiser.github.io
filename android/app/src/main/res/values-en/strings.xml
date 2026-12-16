@@ -7,6 +7,11 @@
     <string name="recordatorio_channel">Reminders</string>
     <string name="recordatorio_titulo">Time to train</string>
     <string name="recordatorio_cuerpo">Your training session today.</string>
+    <string name="widget_desc">Shows today\'s training session</string>
+    <string name="widget_hoy">Today</string>
+    <string name="widget_manana">Tomorrow</string>
+    <string name="widget_descanso">Rest day</string>
+    <string name="widget_sin">Choose your routine on the Today screen</string>
     <string name="sc_ejercicios">Exercises</string>
     <string name="sc_rutinas">Routines</string>
     <string name="sc_ajustes">Settings</string>
