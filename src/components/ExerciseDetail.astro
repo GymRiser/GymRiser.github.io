@@ -99,6 +99,13 @@ const bloques = detail
       </button>
     </div>
     <p>{es ? exercise.goalEs : exercise.goalEn}</p>
+    <div class="ex-rest">
+      <span>{es ? "Empezar descanso:" : "Start rest:"}</span>
+      <button type="button" data-seg="30">30 s</button>
+      <button type="button" data-seg="60">60 s</button>
+      <button type="button" data-seg="90">90 s</button>
+      <button type="button" data-seg="120">120 s</button>
+    </div>
   </div>
 </section>
 
@@ -117,6 +124,16 @@ const bloques = detail
     pintar(esFav(id));
     btn.addEventListener("click", () => pintar(alternarFav(id)));
   }
+
+  // Botones de descanso: lanzan el temporizador flotante que vive en
+  // BaseLayout (solo se muestra en la app y en la PWA instalada).
+  document.querySelectorAll<HTMLButtonElement>(".ex-rest button").forEach((b) => {
+    b.addEventListener("click", () => {
+      window.dispatchEvent(
+        new CustomEvent("gymriser:timer-start", { detail: { seg: Number(b.dataset.seg) || 0 } })
+      );
+    });
+  });
 </script>
 
 <section class="section">

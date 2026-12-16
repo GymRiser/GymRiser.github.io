@@ -223,6 +223,34 @@ const pageDescription: string | undefined = Astro.props.description;
         </button>
       </div>
     </footer>
+
+    <!-- Temporizador de descanso: solo en la app (la web lo oculta la
+         regla html[data-ui="web"] .timer). La cuenta atrás está en el
+         script de abajo y se conserva al cambiar de página. -->
+    <div class="timer" id="timer">
+      <div class="timer-panel" id="timer-panel" hidden>
+        <p class="timer-heading">{lang === "es" ? "Descanso" : "Rest"}</p>
+        <div class="timer-presets">
+          <button type="button" data-seg="30">30 s</button>
+          <button type="button" data-seg="60">60 s</button>
+          <button type="button" data-seg="90">90 s</button>
+          <button type="button" data-seg="120">120 s</button>
+        </div>
+        <button type="button" class="timer-stop" id="timer-stop">{lang === "es" ? "Detener" : "Stop"}</button>
+      </div>
+      <button
+        type="button"
+        class="timer-fab"
+        id="timer-fab"
+        aria-expanded="false"
+        aria-label={lang === "es" ? "Temporizador de descanso" : "Rest timer"}
+        title={lang === "es" ? "Temporizador de descanso" : "Rest timer"}
+      >
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M15 1H9v2h6V1zm-4 13h2V8h-2v6zm8.03-6.61 1.42-1.42c-.43-.51-.9-.99-1.41-1.41l-1.42 1.42C16.07 4.74 14.12 4 12 4c-4.97 0-9 4.03-9 9s4.02 9 9 9 9-4.03 9-9c0-2.12-.74-4.07-1.97-5.61zM12 20c-3.87 0-7-3.13-7-7s3.13-7 7-7 7 3.13 7 7-3.13 7-7 7z"/></svg>
+        <span id="timer-left"></span>
+      </button>
+    </div>
+
     <script>
       const dds = document.querySelectorAll('.nav-dd');
       const closeDd = (dd) => {
@@ -482,6 +510,227 @@ const pageDescription: string | undefined = Astro.props.description;
           /* cancelado el menú de compartir o sin acceso al portapapeles */
         }
       });
+    </script>
+    <script>
+      // Temporizador de descanso (solo app): la cuenta atrás vive aquí y
+      // se guarda en el dispositivo, así que sigue al cambiar de página.
+      // Al terminar vibra y suena; en la app Android el aviso del sistema
+      // lo da RestTimer (sigue saliendo con la app en segundo plano) y en
+      // la PWA la notificación la lanza esta misma página.
+      const CLAVE_TIMER = 'gymriser:timer';
+      const TAG_TIMER = 'gymriser-timer';
+      const raizTimer = document.getElementById('timer');
+      const fabTimer = document.getElementById('timer-fab') as HTMLButtonElement | null;
+      const panelTimer = document.getElementById('timer-panel');
+      const izqTimer = document.getElementById('timer-left');
+      const btnParar = document.getElementById('timer-stop');
+      const esTimer = document.documentElement.lang !== 'en';
+      const enApp = 'Capacitor' in window;
+
+      // Vibración y audio solo funcionan tras un toque del usuario: se
+      // prepara todo en el primer gesto para poder avisar al terminar.
+      let huboGesto = false;
+      let audioCtx: any = null;
+      const prepararAviso = () => {
+        huboGesto = true;
+        if (audioCtx) return;
+        try {
+          const AC = (window as any).AudioContext || (window as any).webkitAudioContext;
+          audioCtx = new AC();
+          audioCtx.resume?.().catch?.(() => {});
+        } catch {
+          audioCtx = null;
+        }
+      };
+      (["pointerdown", "keydown", "touchstart"] as const).forEach((tipo) => {
+        window.addEventListener(tipo, prepararAviso, { once: true, passive: true });
+      });
+
+      if (raizTimer) {
+        type EstadoTimer = { fin: number; seg: number; url: string };
+        let estado: EstadoTimer | null = null;
+        let tictac: number | null = null;
+
+        const leerTimer = (): EstadoTimer | null => {
+          try {
+            const v = JSON.parse(localStorage.getItem(CLAVE_TIMER) || 'null');
+            return v && typeof v.fin === 'number' ? (v as EstadoTimer) : null;
+          } catch {
+            return null;
+          }
+        };
+
+        const guardarTimer = (e: EstadoTimer | null) => {
+          try {
+            if (e) localStorage.setItem(CLAVE_TIMER, JSON.stringify(e));
+            else localStorage.removeItem(CLAVE_TIMER);
+          } catch {
+            /* sin almacenamiento el temporizador no sobrevive a la página */
+          }
+        };
+
+        const cuentaAtras = (ms: number) => {
+          const s = Math.max(0, Math.ceil(ms / 1000));
+          return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+        };
+
+        // Vibración y pitido cortos al terminar.
+        const sonarTimer = () => {
+          if (huboGesto) {
+            try {
+              navigator.vibrate?.([400, 150, 400, 150, 600]);
+            } catch {
+              /* sin vibración */
+            }
+          }
+          if (!audioCtx || audioCtx.state === 'closed') return;
+          try {
+            audioCtx.resume?.().catch?.(() => {});
+            const t0 = audioCtx.currentTime;
+            [0, 0.35, 0.7].forEach((t) => {
+              const osc = audioCtx.createOscillator();
+              const gain = audioCtx.createGain();
+              osc.type = 'sine';
+              osc.frequency.value = 880;
+              gain.gain.setValueAtTime(0.0001, t0 + t);
+              gain.gain.exponentialRampToValueAtTime(0.2, t0 + t + 0.02);
+              gain.gain.exponentialRampToValueAtTime(0.0001, t0 + t + 0.3);
+              osc.connect(gain);
+              gain.connect(audioCtx.destination);
+              osc.start(t0 + t);
+              osc.stop(t0 + t + 0.32);
+            });
+          } catch {
+            /* sin audio */
+          }
+        };
+
+        // En la app: aviso del sistema programado (sobrevive a segundo
+        // plano). En la web y en la PWA: la notificación se lanza al
+        // terminar, desde esta página.
+        const avisarInicio = async (seg: number) => {
+          if (!enApp) return;
+          try {
+            const { registerPlugin } = await import('@capacitor/core');
+            await registerPlugin<any>('RestTimer').programar({
+              segundos: seg,
+              titulo: esTimer ? 'Descanso terminado' : 'Rest over',
+              cuerpo: esTimer ? 'Hora de la siguiente serie.' : 'Time for the next set.',
+            });
+          } catch {
+            /* sin puente: solo sonará en pantalla */
+          }
+        };
+
+        const avisarFin = async (e: EstadoTimer) => {
+          if (!('Notification' in window)) return;
+          try {
+            if (Notification.permission !== 'granted') return;
+            const reg = await navigator.serviceWorker.ready;
+            await reg.showNotification(
+              esTimer ? 'Descanso terminado' : 'Rest over',
+              {
+                body: esTimer ? 'Hora de la siguiente serie.' : 'Time for the next set.',
+                icon: '/icons/icon-192.png',
+                badge: '/icons/icon-192.png',
+                tag: TAG_TIMER,
+                data: { url: e.url },
+              }
+            );
+          } catch {
+            /* sin permiso o sin service worker: el pitido ya se ha dado */
+          }
+        };
+
+        const cancelarAvisos = async () => {
+          if (enApp) {
+            try {
+              const { registerPlugin } = await import('@capacitor/core');
+              await registerPlugin<any>('RestTimer').cancelar();
+            } catch {
+              /* sin puente no hay nada que cancelar */
+            }
+          }
+          try {
+            const reg = await navigator.serviceWorker.ready;
+            const lista = await reg.getNotifications({ tag: TAG_TIMER });
+            lista.forEach((n) => n.close());
+          } catch {
+            /* sin service worker no hay avisos que cerrar */
+          }
+        };
+
+        // `conAviso` es false cuando el usuario detiene a mano: no suena.
+        const pararTimer = (conAviso: boolean) => {
+          const e = estado;
+          estado = null;
+          guardarTimer(null);
+          if (tictac !== null) {
+            clearInterval(tictac);
+            tictac = null;
+          }
+          if (izqTimer) izqTimer.textContent = '';
+          fabTimer?.classList.remove('is-on');
+          if (e && conAviso) {
+            sonarTimer();
+            if (!enApp) avisarFin(e);
+          }
+        };
+
+        const refrescar = () => {
+          if (!estado) return;
+          const resto = estado.fin - Date.now();
+          if (resto <= 0) {
+            pararTimer(true);
+            return;
+          }
+          if (izqTimer) izqTimer.textContent = cuentaAtras(resto);
+          fabTimer?.classList.add('is-on');
+        };
+
+        const arrancar = (seg: number) => {
+          if (!seg || seg < 1) return;
+          estado = { fin: Date.now() + seg * 1000, seg, url: location.pathname };
+          guardarTimer(estado);
+          avisarInicio(seg);
+          if (tictac === null) tictac = window.setInterval(refrescar, 250);
+          refrescar();
+          if (panelTimer) panelTimer.hidden = true;
+          fabTimer?.setAttribute('aria-expanded', 'false');
+        };
+
+        // La ficha de un ejercicio lanza el temporizador con este evento.
+        window.addEventListener('gymriser:timer-start', (ev) => {
+          arrancar(Number((ev as CustomEvent).detail?.seg) || 0);
+        });
+
+        fabTimer?.addEventListener('click', () => {
+          if (!panelTimer) return;
+          panelTimer.hidden = !panelTimer.hidden;
+          fabTimer.setAttribute('aria-expanded', String(!panelTimer.hidden));
+        });
+
+        panelTimer?.querySelectorAll<HTMLButtonElement>('[data-seg]').forEach((b) => {
+          b.addEventListener('click', () => arrancar(Number(b.dataset.seg) || 0));
+        });
+
+        btnParar?.addEventListener('click', () => {
+          cancelarAvisos();
+          pararTimer(false);
+        });
+
+        // Al abrir otra página se retoma lo que quede (o se limpia si ya
+        // terminó mientras la app estaba cerrada).
+        estado = leerTimer();
+        if (estado && estado.fin <= Date.now()) {
+          guardarTimer(null);
+          estado = null;
+        }
+        if (estado) {
+          if (tictac === null) tictac = window.setInterval(refrescar, 250);
+          refrescar();
+        }
+      }
     </script>
   </body>
 </html>

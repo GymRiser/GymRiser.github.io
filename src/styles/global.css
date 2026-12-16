@@ -633,6 +633,136 @@ a { color: inherit; text-decoration: none; }
   border-color: var(--accent);
 }
 
+/* Accesos rápidos al temporizador de descanso desde la ficha. */
+.ex-rest {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.ex-rest button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.ex-rest button:hover,
+.ex-rest button:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* Temporizador flotante (solo app). */
+.timer {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.6rem;
+}
+
+html[data-ui="web"] .timer,
+html[data-ui="web"] .ex-rest {
+  display: none;
+}
+
+.timer-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.8rem;
+  min-width: 210px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.timer-panel[hidden] {
+  display: none;
+}
+
+.timer-heading {
+  margin: 0;
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.timer-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.timer-presets button {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.35rem 0.7rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.timer-presets button:hover,
+.timer-presets button:focus-visible {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.timer-stop {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.timer-fab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  border-radius: 999px;
+  padding: 0.6rem 0.95rem;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+.timer-fab.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+#timer-left {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+  min-width: 2.6em;
+  text-align: left;
+}
+
 .list {
   padding-left: 1.1rem;
 }
