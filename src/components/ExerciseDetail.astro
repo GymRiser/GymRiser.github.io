@@ -134,6 +134,91 @@ const bloques = detail
       );
     });
   });
+
+  // Registro de entrenamiento del ejercicio: series de hoy y días
+  // anteriores (mismo almacén que la página de registro completo).
+  import { agregarSerie, quitarSerie, entradaDe, leerRegistro, alCambiarRegistro, hoy, textoSeries } from "../scripts/log";
+
+  const raizLog = document.getElementById("ex-log");
+  if (raizLog) {
+    const ej = raizLog.dataset.ej || "";
+    const esLog = document.documentElement.lang !== "en";
+    const inpPeso = document.getElementById("log-peso") as HTMLInputElement | null;
+    const inpReps = document.getElementById("log-reps") as HTMLInputElement | null;
+    const btnAdd = document.getElementById("log-add") as HTMLButtonElement | null;
+    const ulHoy = document.getElementById("log-lista");
+    const pDia = document.getElementById("log-dia");
+    const pVacio = document.getElementById("log-vacio");
+    const divHist = document.getElementById("log-hist");
+
+    const fechaCorta = (f: string) => {
+      const [a, m, d] = f.split("-");
+      return `${d}/${m}/${a}`;
+    };
+
+    const pintar = () => {
+      const entrada = entradaDe(ej);
+      const series = entrada?.series || [];
+
+      if (ulHoy) {
+        ulHoy.innerHTML = "";
+        series.forEach((s, i) => {
+          const li = document.createElement("li");
+          const span = document.createElement("span");
+          span.textContent =
+            (s.peso == null ? "" : `${s.peso} kg `) + (s.reps == null ? "" : `× ${s.reps}`);
+          const quitar = document.createElement("button");
+          quitar.type = "button";
+          quitar.className = "ex-log-quitar";
+          quitar.textContent = "×";
+          quitar.setAttribute("aria-label", esLog ? "Quitar serie" : "Remove set");
+          quitar.addEventListener("click", () => quitarSerie(ej, i));
+          li.append(span, quitar);
+          ulHoy.appendChild(li);
+        });
+      }
+
+      if (pDia) pDia.textContent = series.length ? fechaCorta(hoy()) : "";
+      if (pVacio) pVacio.hidden = series.length > 0;
+
+      // Días anteriores del mismo ejercicio.
+      if (divHist) {
+        const previas = leerRegistro()
+          .filter((e) => e.ej === ej && e.fecha !== hoy() && e.series.length)
+          .slice(-5)
+          .reverse();
+        divHist.innerHTML = "";
+        divHist.hidden = previas.length === 0;
+        if (previas.length) {
+          const h4 = document.createElement("h4");
+          h4.textContent = esLog ? "Días anteriores" : "Previous days";
+          divHist.appendChild(h4);
+          const ul = document.createElement("ul");
+          previas.forEach((e) => {
+            const li = document.createElement("li");
+            const dia = document.createElement("strong");
+            dia.textContent = fechaCorta(e.fecha);
+            li.append(dia, document.createTextNode(` · ${textoSeries(e.series)}`));
+            ul.appendChild(li);
+          });
+          divHist.appendChild(ul);
+        }
+      }
+    };
+
+    btnAdd?.addEventListener("click", () => {
+      const peso = inpPeso?.value ? Number(inpPeso.value) : null;
+      const reps = inpReps?.value ? Number(inpReps.value) : null;
+      if ((peso == null || Number.isNaN(peso)) && (reps == null || Number.isNaN(reps))) return;
+      agregarSerie(ej, peso == null || Number.isNaN(peso) ? null : peso, reps == null || Number.isNaN(reps) ? null : reps);
+      if (inpPeso) inpPeso.value = "";
+      if (inpReps) inpReps.value = "";
+      inpPeso?.focus();
+    });
+
+    alCambiarRegistro(pintar);
+    pintar();
+  }
 </script>
 
 <section class="section">
@@ -172,6 +257,30 @@ const bloques = detail
         </div>
       ))
     }
+
+    <div class="content-block ex-log" id="ex-log" data-ej={exercise.id}>
+      <h3>{es ? "Registro de entrenamiento" : "Training log"}</h3>
+      <p class="ex-lead">
+        {es
+          ? "Anota el peso y las repeticiones de cada serie. Los datos se guardan en este dispositivo."
+          : "Note the weight and reps of each set. The data is stored on this device."}
+      </p>
+      <div class="ex-log-form">
+        <label>
+          <span>{es ? "Peso (kg)" : "Weight (kg)"}</span>
+          <input id="log-peso" type="number" inputmode="decimal" min="0" step="0.5" placeholder="60" />
+        </label>
+        <label>
+          <span>{es ? "Repeticiones" : "Reps"}</span>
+          <input id="log-reps" type="number" inputmode="numeric" min="1" step="1" placeholder="8" />
+        </label>
+        <button type="button" id="log-add">{es ? "Añadir serie" : "Add set"}</button>
+      </div>
+      <p class="ex-log-dia" id="log-dia"></p>
+      <ul class="ex-log-lista" id="log-lista"></ul>
+      <p class="ex-log-vacio" id="log-vacio">{es ? "Sin series registradas hoy." : "No sets recorded today."}</p>
+      <div class="ex-log-hist" id="log-hist" hidden></div>
+    </div>
 
     <p class="ex-back"><a href={es ? "/es/exercises" : "/en/exercises"}>{t.back}</a></p>
   </div>

@@ -1,0 +1,191 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Training log"
+  description="History of the sets recorded for each exercise, grouped by day, with weight and reps. The data is stored on the device."
+>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">Progress</div>
+      <h1>Training log</h1>
+      <p>
+        Every set you add on an exercise page shows up here, grouped by day.
+        The data is stored on this device.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 760px;">
+      <div class="content-block" id="reg-raiz" data-es="0">
+        <p class="reg-resumen" id="reg-resumen"></p>
+        <div id="reg-lista"></div>
+        <p class="reg-vacio" id="reg-vacio">You have not recorded any sets yet.</p>
+        <button type="button" class="reg-borrar" id="reg-borrar" hidden>Delete the whole log</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { leerRegistro, borrarEntrada, limpiarRegistro, textoSeries, hoy, alCambiarRegistro } from "../../scripts/log";
+    import { exercises } from "../../data/exercises";
+
+    const raiz = document.getElementById("reg-raiz");
+    if (raiz) {
+      const es = raiz.dataset.es === "1";
+      const nombres = new Map(exercises.map((e) => [e.id, es ? e.nameEs : e.nameEn]));
+      const ulResumen = document.getElementById("reg-resumen");
+      const divLista = document.getElementById("reg-lista");
+      const pVacio = document.getElementById("reg-vacio");
+      const btnBorrar = document.getElementById("reg-borrar") as HTMLButtonElement | null;
+
+      const fechaCorta = (f: string) => {
+        const [a, m, d] = f.split("-");
+        return `${d}/${m}/${a}`;
+      };
+
+      const pintar = () => {
+        const lista = leerRegistro().filter((e) => e.series.length);
+        const porDia = new Map<string, typeof lista>();
+        lista.forEach((e) => {
+          const grupo = porDia.get(e.fecha) || [];
+          grupo.push(e);
+          porDia.set(e.fecha, grupo);
+        });
+
+        const dias = [...porDia.keys()].sort().reverse();
+        const series = lista.reduce((n, e) => n + e.series.length, 0);
+        const ejercicios = new Set(lista.map((e) => e.ej)).size;
+
+        if (ulResumen) {
+          const nDias = `${dias.length} ${dias.length === 1 ? (es ? "día con registro" : "day logged") : (es ? "días con registro" : "days logged")}`;
+          ulResumen.textContent = lista.length
+            ? `${nDias} · ${ejercicios} ${es ? (ejercicios === 1 ? "ejercicio" : "ejercicios") : (ejercicios === 1 ? "exercise" : "exercises")} · ${series} ${es ? (series === 1 ? "serie" : "series") : (series === 1 ? "set" : "sets")}`
+            : "";
+        }
+
+        if (divLista) {
+          divLista.innerHTML = "";
+          dias.forEach((dia) => {
+            const bloque = document.createElement("div");
+            bloque.className = "reg-dia";
+
+            const h2 = document.createElement("h2");
+            h2.textContent = dia === hoy() ? (es ? "Hoy" : "Today") : fechaCorta(dia);
+            bloque.appendChild(h2);
+
+            porDia.get(dia)!.forEach((entrada) => {
+              const fila = document.createElement("div");
+              fila.className = "reg-fila";
+
+              const nombre = document.createElement("a");
+              nombre.className = "reg-nombre";
+              nombre.href = `/${es ? "es" : "en"}/exercises/${entrada.ej}/`;
+              nombre.textContent = nombres.get(entrada.ej) || entrada.ej;
+
+              const detalle = document.createElement("span");
+              detalle.className = "reg-series";
+              detalle.textContent = textoSeries(entrada.series);
+
+              const borrar = document.createElement("button");
+              borrar.type = "button";
+              borrar.className = "reg-quitar";
+              borrar.textContent = "×";
+              borrar.setAttribute("aria-label", es ? "Borrar esta entrada" : "Delete this entry");
+              borrar.addEventListener("click", () => borrarEntrada(entrada.fecha, entrada.ej));
+
+              fila.append(nombre, detalle, borrar);
+              bloque.appendChild(fila);
+            });
+
+            divLista.appendChild(bloque);
+          });
+        }
+
+        if (pVacio) pVacio.hidden = lista.length > 0;
+        if (btnBorrar) btnBorrar.hidden = lista.length === 0;
+      };
+
+      btnBorrar?.addEventListener("click", () => {
+        if (window.confirm(es ? "¿Borrar todo el registro?" : "Delete the whole log?")) {
+          limpiarRegistro();
+        }
+      });
+
+      alCambiarRegistro(pintar);
+      pintar();
+    }
+  </script>
+</BaseLayout>
+
+<style>
+  .reg-resumen {
+    margin: 0 0 1rem;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .reg-dia {
+    margin-bottom: 1.5rem;
+  }
+  .reg-dia h2 {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    margin: 0 0 0.6rem;
+  }
+  .reg-fila {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    padding: 0.55rem 0;
+  }
+  .reg-nombre {
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+    flex: 1 1 12rem;
+  }
+  .reg-nombre:hover {
+    color: var(--accent);
+  }
+  .reg-series {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    font-size: 0.92rem;
+  }
+  .reg-quitar {
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font-size: 1.1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .reg-quitar:hover {
+    color: var(--accent-2);
+  }
+  .reg-vacio {
+    color: var(--muted);
+    margin: 0;
+  }
+  .reg-borrar {
+    margin-top: 1.25rem;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 0.55rem 0.95rem;
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+  }
+  .reg-borrar:hover {
+    color: var(--accent-2);
+    border-color: var(--accent-2);
+  }
+</style>
