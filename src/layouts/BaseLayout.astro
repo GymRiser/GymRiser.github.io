@@ -310,5 +310,43 @@ const pageDescription: string | undefined = Astro.props.description;
         }
       }
     </script>
+    <script>
+      // App Android: al abrir se consulta el último release y, si hay uno más
+      // nuevo que el instalado, se muestra el aviso del sistema (máx. una
+      // comprobación cada 30 minutos). Al tocar el aviso se entra en Ajustes
+      // con el botón de «Descargar e instalar» listo.
+      if (import.meta.env.PROD && 'Capacitor' in window) {
+        (async () => {
+          try {
+            const { registerPlugin } = await import('@capacitor/core');
+            const Updater = registerPlugin<any>('Updater');
+
+            Updater.comprobarAlAbrir().catch(() => {});
+
+            const abrir = async () => {
+              try {
+                await Updater.consumeOpen(); // limpia el marcado pendiente
+              } catch {
+                /* sin puente: la página siguiente ya lo comprobará */
+              }
+              location.href =
+                document.documentElement.lang === 'en'
+                  ? '/en/settings/index.html'
+                  : '/es/ajustes/index.html';
+            };
+
+            // Aviso tocado con la app ya abierta y la página cargada.
+            window.addEventListener('gymriser:open-update', abrir);
+
+            // Aviso tocado al lanzar la app: el marcado llegó antes que
+            // esta página, así que se consume aquí.
+            const { pending } = await Updater.consumeOpen();
+            if (pending) abrir();
+          } catch {
+            /* fuera de la app no hay nada que comprobar */
+          }
+        })();
+      }
+    </script>
   </body>
 </html>

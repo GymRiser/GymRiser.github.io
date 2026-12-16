@@ -4,4 +4,5 @@
     <string name="title_activity_main">GymRiser</string>
     <string name="package_name">io.github.gymriser.app</string>
     <string name="custom_url_scheme">io.github.gymriser.app</string>
+    <string name="notif_channel">Actualizaciones</string>
 </resources>

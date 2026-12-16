@@ -1,11 +1,17 @@
 package io.github.gymriser.app;
 
+import android.Manifest;
 import android.app.Activity;
 import android.content.Context;
 import android.content.Intent;
+import android.content.SharedPreferences;
+import android.content.pm.PackageManager;
 import android.net.Uri;
+import android.os.Build;
 import android.provider.Settings;
 
+import androidx.core.app.NotificationManagerCompat;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 
 import com.getcapacitor.JSObject;
@@ -26,6 +32,7 @@ import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.util.Locale;
 
 /**
  * Actualizador de la app GymRiser.
@@ -45,6 +52,15 @@ public class UpdaterPlugin extends Plugin {
     private static final String API_LATEST =
             "https://api.github.com/repos/GymRiser/GymRiser.github.io/releases/latest";
     private static final String USER_AGENT = "GymRiser-Updater";
+
+    /** Preferencias de la app: aviso de versión y panel pendiente. */
+    static final String PREFS = "gymriser";
+    /** true mientras falte abrir el panel tras tocar la notificación. */
+    static final String PREF_PENDIENTE = "panel_pendiente";
+    private static final String PREF_AVISO_PEDIDO = "aviso_pedido";
+    private static final String PREF_AVISO_VERSION = "aviso_version";
+    private static final String PREF_ULTIMA = "ultima_comprobacion";
+    private static final long INTERVALO = 30 * 60 * 1000L;
 
     /** Consulta el último release publicado. */
     @PluginMethod
@@ -88,6 +104,11 @@ public class UpdaterPlugin extends Plugin {
                 out.put("apkUrl", apkUrl);
                 out.put("apkName", apkName);
                 out.put("apkSize", apkSize);
+
+                // Si el release es más nuevo que lo instalado, se avisa en la
+                // bandeja del sistema (además del texto en Ajustes).
+                avisar(release);
+
                 call.resolve(out);
             } catch (Exception e) {
                 call.reject(
@@ -99,6 +120,226 @@ public class UpdaterPlugin extends Plugin {
                 if (con != null) con.disconnect();
             }
         }, "gymriser-check").start();
+    }
+
+    /**
+     * Comprobación automática al abrir la app: consulta el último release y
+     * muestra el aviso si hay uno más nuevo que el instalado, sin pasar por
+     * Ajustes. Como mucho una vez cada 30 minutos para no gastar batería
+     * ni agotar la API de GitHub.
+     */
+    @PluginMethod
+    public void comprobarAlAbrir(PluginCall call) {
+        SharedPreferences prefs = prefs();
+        long ahora = System.currentTimeMillis();
+        if (ahora - prefs.getLong(PREF_ULTIMA, 0) < INTERVALO) {
+            call.resolve(new JSObject());
+            return;
+        }
+        prefs.edit().putLong(PREF_ULTIMA, ahora).apply();
+
+        new Thread(() -> {
+            HttpURLConnection con = null;
+            try {
+                con = open(API_LATEST, true);
+                avisar(new JSONObject(readAll(con)));
+            } catch (Exception ignored) {
+                // Sin red no hay aviso: Ajustes permite reintentar cuando
+                // quiera, así que esto no se considera un error.
+            } finally {
+                if (con != null) con.disconnect();
+            }
+            call.resolve(new JSObject());
+        }, "gymriser-open").start();
+    }
+
+    /**
+     * Devuelve true si el usuario tocó la notificación y el panel de
+     * actualizar sigue sin abrirse (app recién lanzada: el aviso llega
+     * antes de que exista la página que escucha el evento).
+     */
+    @PluginMethod
+    public void consumeOpen(PluginCall call) {
+        SharedPreferences prefs = prefs();
+        boolean pendiente = prefs.getBoolean(PREF_PENDIENTE, false);
+        if (pendiente) prefs.edit().putBoolean(PREF_PENDIENTE, false).apply();
+        JSObject out = new JSObject();
+        out.put("pending", pendiente);
+        call.resolve(out);
+    }
+
+    /** Muestra el aviso de nueva versión si el release supera lo instalado. */
+    private void avisar(JSONObject release) {
+        try {
+            String tag = release.optString("tag_name", "");
+            String instalado = versionInstalado();
+            if (tag.isEmpty() || instalado.isEmpty() || !masNueva(tag, instalado)) return;
+
+            if (!NotificationManagerCompat.from(getContext()).areNotificationsEnabled()) {
+                pedirPermisoAviso();
+                return;
+            }
+
+            // Cada versión se avisa una sola vez: al reentrar en Ajustes o
+            // reabrir la app no debe repetirse el mismo cartel.
+            SharedPreferences prefs = prefs();
+            if (tag.equals(prefs.getString(PREF_AVISO_VERSION, null))) return;
+            prefs.edit().putString(PREF_AVISO_VERSION, tag).apply();
+
+            boolean es = Locale.getDefault().getLanguage().equals("es");
+            String titulo = es ? "Nueva versión de GymRiser" : "New GymRiser version";
+            String texto = (es ? "Nueva versión disponible: " : "A new version is available: ") + tag;
+            String contenido = textoContenido(tag);
+            if (!contenido.isEmpty()) texto += " · " + contenido;
+
+            mostrarAviso(titulo, texto);
+        } catch (Exception ignored) {
+            // Un fallo en el aviso nunca debe impedir comprobar la versión.
+        }
+    }
+
+    /** Publica la notificación desde el hilo principal (la llamada llega de red). */
+    private void mostrarAviso(String titulo, String texto) {
+        Runnable aviso = () -> VersionNotification.show(getContext(), titulo, texto);
+        Activity act = getActivity();
+        if (act != null) {
+            act.runOnUiThread(aviso);
+        } else {
+            aviso.run();
+        }
+    }
+
+    /**
+     * Cuenta el contenido nuevo comparando el version.json del release
+     * publicado (raw, en el commit de la etiqueta) con el que viaja dentro
+     * del APK instalado. Si alguno de los dos falta —los releases antiguos
+     * no lo traían— se devuelve vacío y el aviso solo menciona la versión.
+     */
+    private String textoContenido(String tag) {
+        try {
+            JSONObject publicado = leerJson(
+                    "https://raw.githubusercontent.com/GymRiser/GymRiser.github.io/"
+                            + tag + "/version.json");
+            JSONObject dentro = leerJsonDeApk();
+            if (publicado == null || dentro == null) return "";
+
+            String hPub = publicado.optString("content", "");
+            String hDentro = dentro.optString("content", "");
+            if (hPub.isEmpty() || hDentro.isEmpty() || hPub.equals(hDentro)) return "";
+
+            int ejercicios = publicado.optInt("exercises", 0) - dentro.optInt("exercises", 0);
+            int rutinas = publicado.optInt("routines", 0) - dentro.optInt("routines", 0);
+            if (ejercicios <= 0 && rutinas <= 0) return "";
+
+            boolean es = Locale.getDefault().getLanguage().equals("es");
+            StringBuilder sb = new StringBuilder();
+            if (es) {
+                if (ejercicios > 0) {
+                    sb.append(ejercicios).append(ejercicios == 1 ? " ejercicio" : " ejercicios");
+                }
+                if (rutinas > 0) {
+                    if (sb.length() > 0) sb.append(" y ");
+                    sb.append(rutinas).append(rutinas == 1 ? " rutina" : " rutinas");
+                }
+                if (sb.length() > 0) {
+                    sb.append(ejercicios + rutinas == 1 ? " nuevo" : " nuevos");
+                }
+            } else {
+                if (ejercicios > 0) {
+                    sb.append(ejercicios)
+                      .append(ejercicios == 1 ? " new exercise" : " new exercises");
+                }
+                if (rutinas > 0) {
+                    if (sb.length() > 0) sb.append(" and ");
+                    sb.append(rutinas)
+                      .append(rutinas == 1 ? " new routine" : " new routines");
+                }
+            }
+            return sb.toString();
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    private JSONObject leerJson(String url) {
+        HttpURLConnection con = null;
+        try {
+            con = open(url, false);
+            return new JSONObject(readAll(con));
+        } catch (Exception e) {
+            return null;
+        } finally {
+            if (con != null) con.disconnect();
+        }
+    }
+
+    private JSONObject leerJsonDeApk() {
+        try (InputStream in = getContext().getAssets().open("version.json")) {
+            return new JSONObject(leerTodo(in));
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /** Versión que muestra la app en Ajustes (la misma que compara el JS). */
+    private String versionInstalado() {
+        try {
+            String v = getContext().getPackageManager()
+                    .getPackageInfo(getContext().getPackageName(), 0)
+                    .versionName;
+            return v == null ? "" : v;
+        } catch (Exception e) {
+            return "";
+        }
+    }
+
+    /** ¿`nueva` es una versión más nueva que `instalada`? (1.0.21 > 1.0.9) */
+    private static boolean masNueva(String nueva, String instalada) {
+        int[] a = numeros(nueva);
+        int[] b = numeros(instalada);
+        for (int i = 0; i < Math.max(a.length, b.length); i++) {
+            int x = i < a.length ? a[i] : 0;
+            int y = i < b.length ? b[i] : 0;
+            if (x > y) return true;
+            if (x < y) return false;
+        }
+        return false;
+    }
+
+    private static int[] numeros(String v) {
+        if (v == null) return new int[0];
+        String[] partes = v.trim().replaceFirst("^[vV]", "").split("\\.");
+        int[] out = new int[partes.length];
+        for (int i = 0; i < partes.length; i++) {
+            try {
+                out[i] = Integer.parseInt(partes[i].trim());
+            } catch (NumberFormatException e) {
+                out[i] = 0;
+            }
+        }
+        return out;
+    }
+
+    /** Android 13+: pide el permiso una sola vez y solo si falta. */
+    private void pedirPermisoAviso() {
+        if (Build.VERSION.SDK_INT < 33
+                || ContextCompat.checkSelfPermission(
+                        getContext(), Manifest.permission.POST_NOTIFICATIONS)
+                        == PackageManager.PERMISSION_GRANTED) {
+            return;
+        }
+        SharedPreferences prefs = prefs();
+        if (prefs.getBoolean(PREF_AVISO_PEDIDO, false)) return;
+        prefs.edit().putBoolean(PREF_AVISO_PEDIDO, true).apply();
+        Activity act = getActivity();
+        if (act != null) {
+            act.runOnUiThread(() -> act.requestPermissions(
+                    new String[]{Manifest.permission.POST_NOTIFICATIONS}, 1001));
+        }
+    }
+
+    private SharedPreferences prefs() {
+        return getContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
     }
 
     /**
@@ -235,9 +476,13 @@ public class UpdaterPlugin extends Plugin {
     }
 
     private String readAll(HttpURLConnection con) throws IOException {
+        return leerTodo(con.getInputStream());
+    }
+
+    private String leerTodo(InputStream in) throws IOException {
         StringBuilder sb = new StringBuilder();
         try (BufferedReader rd = new BufferedReader(
-                new InputStreamReader(con.getInputStream(), StandardCharsets.UTF_8))) {
+                new InputStreamReader(in, StandardCharsets.UTF_8))) {
             char[] buf = new char[8192];
             int n;
             while ((n = rd.read(buf)) > 0) sb.append(buf, 0, n);

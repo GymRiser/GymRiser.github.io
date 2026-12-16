@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icono de la notificación de nueva versión: flecha de descarga.
+     En API 23+ el sistema usa solo la alfa, así que el color da igual:
+     se pinta de blanco y se tiñe con el color de la app. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10,3 h4 v8 h5 l-7,8 l-7,-8 h5 z" />
+</vector>

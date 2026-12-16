@@ -34,4 +34,6 @@
     <uses-permission android:name="android.permission.INTERNET" />
     <!-- Instalar el APK descargado desde Ajustes → Actualizar aplicación -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <!-- Avisos de nueva versión (Android 13+ lo pide además en tiempo de ejecución) -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 </manifest>
