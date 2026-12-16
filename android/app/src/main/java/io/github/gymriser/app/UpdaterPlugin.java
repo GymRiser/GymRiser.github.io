@@ -189,7 +189,7 @@ public class UpdaterPlugin extends Plugin {
             boolean es = Locale.getDefault().getLanguage().equals("es");
             String titulo = es ? "Nueva versión de GymRiser" : "New GymRiser version";
             String texto = (es ? "Nueva versión disponible: " : "A new version is available: ") + tag;
-            String contenido = textoContenido(tag);
+            String contenido = textoContenido();
             if (!contenido.isEmpty()) texto += " · " + contenido;
 
             mostrarAviso(titulo, texto);
@@ -210,16 +210,15 @@ public class UpdaterPlugin extends Plugin {
     }
 
     /**
-     * Cuenta el contenido nuevo comparando el version.json del release
-     * publicado (raw, en el commit de la etiqueta) con el que viaja dentro
-     * del APK instalado. Si alguno de los dos falta —los releases antiguos
-     * no lo traían— se devuelve vacío y el aviso solo menciona la versión.
+     * Cuenta el contenido nuevo comparando el version.json publicado en la
+     * web (el último build, que sale en el mismo push que el release) con el
+     * que viaja dentro del APK instalado. Si alguno de los dos falta —los
+     * releases antiguos no lo traían— se devuelve vacío y el aviso solo
+     * menciona la versión.
      */
-    private String textoContenido(String tag) {
+    private String textoContenido() {
         try {
-            JSONObject publicado = leerJson(
-                    "https://raw.githubusercontent.com/GymRiser/GymRiser.github.io/"
-                            + tag + "/version.json");
+            JSONObject publicado = leerJson("https://gymriser.github.io/version.json");
             JSONObject dentro = leerJsonDeApk();
             if (publicado == null || dentro == null) return "";
 
