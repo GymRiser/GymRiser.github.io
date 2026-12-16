@@ -18,6 +18,17 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
+
+            <!-- Enlaces de gymriser.github.io: al tocarlos desde el
+                 navegador u otra app se abre GymRiser en la página concreta.
+                 autoVerify pide comprobar .well-known/assetlinks.json (se
+                 genera en la CI con la huella del certificado de firma). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="gymriser.github.io" />
+            </intent-filter>
         </activity>
 
         <provider

@@ -57,6 +57,8 @@ public class UpdaterPlugin extends Plugin {
     static final String PREFS = "gymriser";
     /** true mientras falte abrir el panel tras tocar la notificación. */
     static final String PREF_PENDIENTE = "panel_pendiente";
+    /** Ruta pendiente de abrir cuando llega un enlace externo (App Links). */
+    static final String PREF_ENLACE = "enlace_pendiente";
     private static final String PREF_AVISO_PEDIDO = "aviso_pedido";
     private static final String PREF_AVISO_VERSION = "aviso_version";
     private static final String PREF_ULTIMA = "ultima_comprobacion";
@@ -154,17 +156,26 @@ public class UpdaterPlugin extends Plugin {
     }
 
     /**
-     * Devuelve true si el usuario tocó la notificación y el panel de
-     * actualizar sigue sin abrirse (app recién lanzada: el aviso llega
-     * antes de que exista la página que escucha el evento).
+     * Devuelve lo que la app debe abrir al arrancar: `url` si el usuario
+     * tocó un enlace de la web (App Links) o `pending` si tocó la
+     * notificación de nueva versión sin que el panel llegara a abrirse
+     * (app recién lanzada: el aviso llega antes de que exista la página
+     * que escucha el evento). Todo se limpia al leerlo.
      */
     @PluginMethod
     public void consumeOpen(PluginCall call) {
         SharedPreferences prefs = prefs();
         boolean pendiente = prefs.getBoolean(PREF_PENDIENTE, false);
-        if (pendiente) prefs.edit().putBoolean(PREF_PENDIENTE, false).apply();
+        String enlace = prefs.getString(PREF_ENLACE, "");
+        if (pendiente || !enlace.isEmpty()) {
+            prefs.edit()
+                    .putBoolean(PREF_PENDIENTE, false)
+                    .putString(PREF_ENLACE, "")
+                    .apply();
+        }
         JSObject out = new JSObject();
-        out.put("pending", pendiente);
+        out.put("pending", pendiente || !enlace.isEmpty());
+        out.put("url", enlace);
         call.resolve(out);
     }
 

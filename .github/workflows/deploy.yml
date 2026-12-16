@@ -30,6 +30,49 @@ jobs:
         run: npm ci
       - name: Build
         run: npm run build
+
+      # App Links: .well-known/assetlinks.json es el fichero con el que
+      # Android verifica que gymriser.github.io pertenece a esta app, para
+      # que al tocar un enlace se abra GymRiser en vez del navegador. Lleva
+      # la huella SHA-256 del certificado con el que la CI firma el APK: se
+      # calcula del último APK publicado (el certificado no cambia entre
+      # compilaciones). Si todavía no hay releases, no se genera y los
+      # enlaces siguen abriendo el navegador.
+      - name: Setup Java (huella del certificado)
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: assetlinks.json (App Links)
+        run: |
+          set -u
+          if curl -fsSL --max-time 60 -o /tmp/gymriser.apk \
+            "https://github.com/GymRiser/GymRiser.github.io/releases/latest/download/gymriser.apk"; then
+            SHA="$(keytool -printcert -jarfile /tmp/gymriser.apk 2>/dev/null \
+              | grep -m1 'SHA256:' | sed 's/.*SHA256:[[:space:]]*//')"
+            if [ -n "$SHA" ]; then
+              mkdir -p dist/.well-known
+              printf '%s\n' \
+                '[{' \
+                '  "relation": ["delegate_permission/common.handle_all_urls"],' \
+                '  "target": {' \
+                '    "namespace": "android_app",' \
+                '    "package_name": "io.github.gymriser.app",' \
+                "    \"sha256_cert_fingerprints\": [\"$SHA\"]" \
+                '  }' \
+                '}]' > dist/.well-known/assetlinks.json
+              if node -e "JSON.parse(require('fs').readFileSync('dist/.well-known/assetlinks.json','utf8'))" 2>/dev/null; then
+                echo "assetlinks.json generado con $SHA"
+              else
+                echo "assetlinks.json inválido: se omite"
+                rm -f dist/.well-known/assetlinks.json
+              fi
+            else
+              echo "No se pudo leer la huella del certificado"
+            fi
+          else
+            echo "Aún no hay releases publicados: sin assetlinks.json"
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

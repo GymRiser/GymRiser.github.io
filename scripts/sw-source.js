@@ -275,3 +275,32 @@ async function asset(req, url, cache) {
     return Response.error();
   }
 }
+
+/* --------------------------------------------------------- notificaciones */
+
+// Aviso de nueva versión en la PWA instalada: al tocarlo se abre la
+// pantalla de actualizar. Si ya hay una ventana abierta se enfoca y se
+// navega en ella; si no, se abre una nueva.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const url = (event.notification.data && event.notification.data.url) || "/";
+
+  event.waitUntil(
+    self.clients
+      .matchAll({ type: "window", includeUncontrolled: true })
+      .then(async (lista) => {
+        for (const c of lista) {
+          if (!("focus" in c)) continue;
+          await c.focus();
+          try {
+            if (typeof c.navigate === "function") await c.navigate(url);
+          } catch {
+            /* sin navigate: la ventana queda donde estaba */
+          }
+          return;
+        }
+        await self.clients.openWindow(url);
+      })
+      .catch(() => {})
+  );
+});

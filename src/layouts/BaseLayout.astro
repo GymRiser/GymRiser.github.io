@@ -72,13 +72,26 @@ const pageDescription: string | undefined = Astro.props.description;
       } catch (e) {}
     </script>
     <!-- Entorno: dentro de la app Android (Capacitor) el WebView sirve todo
-         desde localhost. En la web se oculta el enlace a Ajustes (son
-         exclusivos de la app) y en la app el de Descarga (ya viene
-         empaquetado). Además, en la web /es/ajustes y /en/settings
-         redirigen al inicio. Se decide aquí, antes del primer pintado. -->
+         desde localhost, y en la PWA instalada el navegador la abre en
+         ventana propia (standalone). En ambos casos se muestra la interfaz
+         de la app —tuerca de Ajustes, sin enlace a Descarga— y /es/ajustes
+         y /en/settings no redirigen. En el navegador normal se oculta todo
+         eso. Se decide aquí, antes del primer pintado. -->
     <script is:inline>
       (function () {
-        var enApp = location.hostname === 'localhost';
+        var standalone = false;
+        try {
+          standalone =
+            !!window.matchMedia &&
+            (window.matchMedia('(display-mode: standalone)').matches ||
+              window.matchMedia('(display-mode: minimal-ui)').matches);
+        } catch (e) {}
+        try {
+          // iOS Safari (PWA añadida a la pantalla de inicio).
+          standalone = standalone || window.navigator.standalone === true;
+        } catch (e) {}
+
+        var enApp = location.hostname === 'localhost' || standalone;
         document.documentElement.dataset.ui = enApp ? 'app' : 'web';
         if (!enApp && /\/(es\/ajustes|en\/settings)\/?$/.test(location.pathname)) {
           var m = location.pathname.match(/^\/(es|en)\//);
@@ -311,6 +324,81 @@ const pageDescription: string | undefined = Astro.props.description;
       }
     </script>
     <script>
+      // PWA instalada (ventana propia, sin Capacitor): al abrirla se
+      // comprueba si hay una versión nueva publicada y se avisa con una
+      // notificación del navegador. No hay servidor de push, así que el
+      // aviso sale cuando se abre la PWA; en la app Android el mismo aviso
+      // lo da el sistema al abrir la app.
+      if (
+        import.meta.env.PROD &&
+        document.documentElement.dataset.ui === 'app' &&
+        !('Capacitor' in window) &&
+        'Notification' in window &&
+        'serviceWorker' in navigator
+      ) {
+        (async () => {
+          try {
+            const CLAVE = 'gymriser:lastCheck';
+            const AVISADA = 'gymriser:notified';
+            const ahora = Date.now();
+            const ultima = parseInt(localStorage.getItem(CLAVE) || '0', 10) || 0;
+            // Como mucho una comprobación cada 30 minutos (la API de
+            // GitHub admite 60 peticiones por hora y por IP).
+            if (ahora - ultima < 30 * 60 * 1000) return;
+            localStorage.setItem(CLAVE, String(ahora));
+
+            const r = await fetch(
+              'https://api.github.com/repos/GymRiser/GymRiser.github.io/releases/latest',
+              { headers: { Accept: 'application/vnd.github+json' } }
+            );
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            const rel = await r.json();
+            const tag = rel.tag_name || '';
+            // Cada versión se avisa una sola vez.
+            if (!tag || localStorage.getItem(AVISADA) === tag) return;
+
+            const es = document.documentElement.lang !== 'en';
+            const avisar = () => {
+              localStorage.setItem(AVISADA, tag);
+              navigator.serviceWorker.ready.then((reg) =>
+                reg.showNotification(
+                  es ? 'Nueva versión de GymRiser' : 'New GymRiser version',
+                  {
+                    body:
+                      (es ? 'Hay una versión nueva: ' : 'A new version is available: ') +
+                      tag +
+                      '.',
+                    icon: '/icons/icon-192.png',
+                    badge: '/icons/icon-192.png',
+                    tag: 'gymriser-update',
+                    data: { url: es ? '/es/ajustes/' : '/en/settings/' },
+                  }
+                )
+              ).catch(() => {});
+            };
+
+            if (Notification.permission === 'granted') {
+              avisar();
+            } else if (Notification.permission === 'default') {
+              // El navegador solo deja pedir el permiso tras un gesto del
+              // usuario, y solo interesa si de verdad hay algo que avisar.
+              const pedir = () => {
+                document.removeEventListener('click', pedir);
+                Notification.requestPermission()
+                  .then((p) => {
+                    if (p === 'granted') avisar();
+                  })
+                  .catch(() => {});
+              };
+              document.addEventListener('click', pedir, { once: true });
+            }
+          } catch {
+            /* sin red no hay aviso: se comprobará en la próxima apertura */
+          }
+        })();
+      }
+    </script>
+    <script>
       // App Android: al abrir se consulta el último release y, si hay uno más
       // nuevo que el instalado, se muestra el aviso del sistema (máx. una
       // comprobación cada 30 minutos). Al tocar el aviso se entra en Ajustes
@@ -339,9 +427,15 @@ const pageDescription: string | undefined = Astro.props.description;
             window.addEventListener('gymriser:open-update', abrir);
 
             // Aviso tocado al lanzar la app: el marcado llegó antes que
-            // esta página, así que se consume aquí.
-            const { pending } = await Updater.consumeOpen();
-            if (pending) abrir();
+            // esta página, así que se consume aquí. Lo mismo con un enlace
+            // de la web abierto desde fuera (App Links): en ese caso se
+            // carga la página concreta en lugar de Ajustes.
+            const res = await Updater.consumeOpen();
+            if (res && res.url) {
+              location.href = res.url;
+            } else if (res && res.pending) {
+              abrir();
+            }
           } catch {
             /* fuera de la app no hay nada que comprobar */
           }
