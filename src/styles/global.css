@@ -145,8 +145,8 @@ a { color: inherit; text-decoration: none; }
   align-items: center;
   gap: 0.7rem;
 }
-/* Botón de tuerca de Ajustes: solo dentro de la app (en la web lo oculta
-   html[data-ui="web"] .nav-settings). Mismo tamaño que la hamburguesa. */
+/* Botón de perfil del panel de usuario: solo dentro de la app (en la web
+   lo oculta html[data-ui="web"] .nav-perfil). Mismo tamaño que la hamburguesa. */
 .nav-gear {
   display: inline-flex;
   align-items: center;
@@ -1117,8 +1117,332 @@ table::-webkit-scrollbar-track { background: transparent; }
    WebView de la app, que sirve todo desde localhost) antes del primer
    pintado: la web no enlaza Ajustes (exclusivos de la app) y la app no
    enlaza Descarga (el APK ya viene empaquetado dentro). */
-html[data-ui="web"] .nav-settings,
-html[data-ui="web"] .nav-log,
-html[data-ui="web"] .nav-hoy { display: none; }
+html[data-ui="web"] .nav-perfil { display: none; }
 html[data-ui="app"] .nav-download,
 html[data-ui="app"] .hero-download { display: none; }
+
+/* ---------- Panel de usuario (/es/perfil y /en/profile) ---------- */
+.pf-bloque {
+  padding-top: 1.4rem;
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--border);
+}
+.pf-bloque:first-child {
+  padding-top: 0;
+  margin-top: 0;
+  border-top: 0;
+}
+.pf-bloque h4 {
+  margin: 1.2rem 0 0.6rem;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pf-desc {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.pf-estado {
+  margin: 0.7rem 0 0;
+  min-height: 1.2em;
+  color: var(--accent);
+  font-size: 0.9rem;
+}
+.pf-vacio {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.pf-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: center;
+}
+.pf-avatar {
+  width: 96px;
+  height: 96px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--surface);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 2.4rem;
+  letter-spacing: 0.03em;
+}
+.pf-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pf-nombre {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  flex: 1;
+  min-width: 220px;
+}
+.pf-campo-ancha,
+.pf-campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+.pf-campo-ancha input,
+.pf-campo input,
+.pf-dia-titulo,
+.pf-ej input {
+  padding: 0.55rem 0.65rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+}
+.pf-campo-ancha input:focus,
+.pf-campo input:focus,
+.pf-dia-titulo:focus,
+.pf-ej input:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.pf-acciones-fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  margin-top: 0.9rem;
+}
+.pf-btn-prim,
+.pf-btn-sec {
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #141821;
+  border-radius: 10px;
+  padding: 0.55rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.pf-btn-sec {
+  background: transparent;
+  color: var(--accent);
+  font-weight: 600;
+}
+.pf-btn-sec.danger {
+  border-color: var(--border);
+  color: var(--muted);
+}
+.pf-btn-prim:hover {
+  background: #ffc72c;
+  border-color: #ffc72c;
+}
+.pf-btn-sec:hover {
+  border-color: var(--accent);
+}
+.pf-fecha {
+  max-width: 220px;
+  margin-bottom: 1rem;
+}
+.pf-campos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
+}
+.pf-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+.pf-lista li {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.7rem 0.9rem;
+  background: var(--surface);
+}
+.pf-item-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.pf-item-fila time,
+.pf-item-fila span {
+  color: var(--muted);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+.pf-lista p {
+  margin: 0.3rem 0 0;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+.pf-borrar {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0 0.2rem;
+}
+.pf-borrar:hover {
+  color: var(--accent);
+}
+.pf-item-acc {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.6rem;
+}
+.pf-item-acc .pf-btn-sec {
+  padding: 0.35rem 0.75rem;
+  font-size: 0.83rem;
+}
+.pf-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+.pf-chips button {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font: inherit;
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+.pf-chips button.is-on {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+.pf-grafico {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.75rem;
+  background: var(--surface);
+}
+.pf-estad {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+.pf-estad div {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.6rem 0.75rem;
+  background: var(--surface);
+}
+.pf-estad span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+.pf-estad strong {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 1.05rem;
+  font-variant-numeric: tabular-nums;
+}
+#pf-rf-dias {
+  display: grid;
+  gap: 0.9rem;
+  margin-top: 1rem;
+}
+.pf-dia {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.8rem;
+  background: var(--surface);
+}
+.pf-dia-top {
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  margin-bottom: 0.6rem;
+}
+.pf-dia-titulo {
+  flex: 1;
+  font-weight: 600;
+}
+.pf-dia-quit,
+.pf-ej-add {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 8px;
+  padding: 0.4rem 0.7rem;
+  font: inherit;
+  font-size: 0.83rem;
+  cursor: pointer;
+}
+.pf-dia-quit:hover,
+.pf-ej-add:hover,
+.pf-ej-quit:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.pf-ejs {
+  display: grid;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+.pf-ej {
+  display: flex;
+  gap: 0.5rem;
+}
+.pf-ej-nombre {
+  flex: 2;
+  min-width: 0;
+}
+.pf-ej-detalle {
+  flex: 1;
+  min-width: 0;
+}
+.pf-ej-quit {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
+  border-radius: 8px;
+  width: 2.2rem;
+  font: inherit;
+  font-size: 1.05rem;
+  cursor: pointer;
+  flex: none;
+}
+.pf-accesos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.6rem;
+}
+.pf-accesos a {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--accent);
+  padding: 0.8rem 1rem;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.pf-accesos a:hover {
+  border-color: var(--accent);
+}

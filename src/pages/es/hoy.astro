@@ -81,10 +81,15 @@ const grupos = [
       DIAS_LARGOS_ES,
       DIAS_LARGOS_EN,
     } from "../../scripts/hoy";
+    import { rutinasCustom } from "../../scripts/rutinas-custom";
 
     const raiz = document.getElementById("hoy-raiz");
     if (raiz) {
       const es = raiz.dataset.es === "1";
+      // Las rutinas creadas en el panel de usuario se suman a las del
+      // sitio para que también se puedan elegir aquí.
+      const custom = rutinasCustom();
+      const todas = [...routines, ...custom];
       const cortos = es ? DIAS_CORTOS_ES : DIAS_CORTOS_EN;
       const largos = es ? DIAS_LARGOS_ES : DIAS_LARGOS_EN;
       const selDiv = document.getElementById("hoy-sel");
@@ -106,7 +111,7 @@ const grupos = [
           .filter((b) => b.getAttribute("aria-pressed") === "true")
           .map((b) => Number(b.dataset.dia));
         if (activos.length) return activos;
-        const r = routines.find((x) => x.id === selRutina?.value);
+        const r = todas.find((x) => x.id === selRutina?.value);
         return r ? diasPorDefecto(r.daysPerWeek) : [1, 3, 5];
       };
 
@@ -132,8 +137,14 @@ const grupos = [
 
       const mostrarSelector = () => {
         const cfg = leerConfig();
-        if (selRutina) selRutina.value = cfg?.rutina || routines[0]?.id || "";
-        const r = routines.find((x) => x.id === selRutina?.value);
+        // Si la rutina elegida ya no existe (por ejemplo, una propia
+        // borrada), se vuelve a la primera disponible.
+        const elegida =
+          cfg?.rutina && todas.some((x) => x.id === cfg.rutina)
+            ? cfg.rutina
+            : todas[0]?.id || "";
+        if (selRutina) selRutina.value = elegida;
+        const r = todas.find((x) => x.id === selRutina?.value);
         pintarDias(cfg?.dias || (r ? diasPorDefecto(r.daysPerWeek) : [1, 3, 5]));
         if (selDiv) selDiv.hidden = false;
         if (vistaDiv) vistaDiv.hidden = true;
@@ -144,7 +155,7 @@ const grupos = [
         try {
           const cap = (window as any).Capacitor;
           if (!cap || typeof cap.isNativePlatform !== "function" || !cap.isNativePlatform()) return;
-          const r = routines.find((x) => x.id === rutinaId);
+          const r = todas.find((x) => x.id === rutinaId);
           if (!r) return;
           const { registerPlugin } = await import("@capacitor/core");
           await registerPlugin<any>("Widget").guardar({
@@ -159,7 +170,7 @@ const grupos = [
       };
 
       const mostrarVista = () => {
-        const estado = estadoDeHoy(routines);
+        const estado = estadoDeHoy(todas);
         if (estado.tipo === "sin-rutina") {
           mostrarSelector();
           return;
@@ -178,7 +189,12 @@ const grupos = [
         const enlace = document.getElementById("hoy-verrutina") as HTMLAnchorElement | null;
 
         if (fechaEl) fechaEl.textContent = fecha(new Date());
-        if (enlace) enlace.href = `/${es ? "es" : "en"}/routines/${estado.rutina.id}/`;
+        // Las rutinas propias no tienen página propia: el enlace se oculta.
+        const esCustom = estado.rutina.id.startsWith("custom-");
+        if (enlace) {
+          enlace.hidden = esCustom;
+          if (!esCustom) enlace.href = `/${es ? "es" : "en"}/routines/${estado.rutina.id}/`;
+        }
 
         if (ul) ul.innerHTML = "";
         if (sesion) sesion.textContent = "";
@@ -223,16 +239,29 @@ const grupos = [
 
       btnGuardar?.addEventListener("click", () => {
         const rutina = selRutina?.value || "";
-        const r = routines.find((x) => x.id === rutina);
+        const r = todas.find((x) => x.id === rutina);
         guardarConfig({ rutina, dias: diasMarcados().length ? diasMarcados() : r ? diasPorDefecto(r.daysPerWeek) : [1, 3, 5] });
         mostrarVista();
       });
 
       btnCambiar?.addEventListener("click", mostrarSelector);
       selRutina?.addEventListener("change", () => {
-        const r = routines.find((x) => x.id === selRutina.value);
+        const r = todas.find((x) => x.id === selRutina.value);
         if (r) pintarDias(diasPorDefecto(r.daysPerWeek));
       });
+
+      // Opciones de las rutinas creadas en el panel de usuario.
+      if (custom.length && selRutina) {
+        const grupo = document.createElement("optgroup");
+        grupo.label = "Mis rutinas";
+        for (const r of custom) {
+          const o = document.createElement("option");
+          o.value = r.id;
+          o.textContent = r.titleEs;
+          grupo.appendChild(o);
+        }
+        selRutina.appendChild(grupo);
+      }
 
       mostrarVista();
     }

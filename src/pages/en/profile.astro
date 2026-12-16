@@ -1,0 +1,187 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const lang = "en";
+
+const textos = {
+  es: {
+    eyebrow: "Perfil",
+    title: "Perfil",
+    lead: "Tu nombre, tus medidas y tus rutinas personalizadas. Todo se guarda en este dispositivo y se usa sin conexión.",
+    perfil: "Perfil",
+    perfilDesc: "Nombre y foto que representan tus datos en este dispositivo.",
+    nombre: "Nombre",
+    nombrePh: "Tu nombre",
+    guardarNombre: "Guardar nombre",
+    subirFoto: "Subir foto",
+    quitarFoto: "Quitar foto",
+    tarjeta: "Tarjeta personal",
+    tarjetaDesc:
+      "Peso, altura y medidas de tu cuerpo con la fecha de cada registro. Al repetir la fecha se actualiza el registro de ese día.",
+    fecha: "Fecha",
+    guardarMedidas: "Guardar medidas",
+    registros: "Registros",
+    progreso: "Progreso mensual",
+    progresoDesc: "Evolución de cada medida mes a mes a partir de tus registros.",
+    rutinas: "Mis rutinas",
+    rutinasDesc:
+      "Rutinas que creas tú con tus ejercicios y tus series. Se pueden usar en la pantalla Hoy.",
+    nombreRutina: "Nombre de la rutina",
+    nombreRutinaPh: "Mi rutina",
+    guardarRutina: "Guardar rutina",
+    anadirDia: "Añadir día",
+    secciones: "Secciones",
+    copia: "Copia de seguridad",
+    copiaDesc: "Descarga tus datos a un archivo o restaura una copia guardada.",
+    exportar: "Exportar datos",
+    importar: "Importar datos",
+  },
+  en: {
+    eyebrow: "Profile",
+    title: "Profile",
+    lead: "Your name, your measurements and your custom routines. Everything is stored on this device and works offline.",
+    perfil: "Profile",
+    perfilDesc: "Name and photo representing your data on this device.",
+    nombre: "Name",
+    nombrePh: "Your name",
+    guardarNombre: "Save name",
+    subirFoto: "Upload photo",
+    quitarFoto: "Remove photo",
+    tarjeta: "Personal card",
+    tarjetaDesc:
+      "Weight, height and body measurements with the date of each entry. Repeating a date updates that day's entry.",
+    fecha: "Date",
+    guardarMedidas: "Save measurements",
+    registros: "Entries",
+    progreso: "Monthly progress",
+    progresoDesc: "How each measurement changes month by month from your entries.",
+    rutinas: "My routines",
+    rutinasDesc:
+      "Routines you build with your own exercises and sets. They can be used on the Today screen.",
+    nombreRutina: "Routine name",
+    nombreRutinaPh: "My routine",
+    guardarRutina: "Save routine",
+    anadirDia: "Add day",
+    secciones: "Sections",
+    copia: "Backup",
+    copiaDesc: "Download your data to a file or restore a saved copy.",
+    exportar: "Export data",
+    importar: "Import data",
+  },
+}[lang === "en" ? "en" : "es"];
+
+const href = (ruta: string) => `/${lang}/${ruta}/`;
+---
+
+<BaseLayout title={textos.title} description={textos.lead}>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">{textos.eyebrow}</div>
+      <h1>{textos.title}</h1>
+      <p>{textos.lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container" style="max-width: 820px;">
+      <div class="content-block" id="panel-raiz" data-es="0">
+        <!-- Profile -->
+        <div class="pf-bloque">
+          <h3>{textos.perfil}</h3>
+          <p class="pf-desc">{textos.perfilDesc}</p>
+          <div class="pf-cabecera">
+            <div class="pf-avatar" id="pf-avatar" aria-hidden="true"></div>
+            <div class="pf-nombre">
+              <label class="pf-campo-ancha">
+                <span>{textos.nombre}</span>
+                <input type="text" id="pf-nombre" maxlength="60" placeholder={textos.nombrePh} autocomplete="off" />
+              </label>
+              <div class="pf-acciones-fila">
+                <button type="button" class="pf-btn-sec" id="pf-guardar-nombre">{textos.guardarNombre}</button>
+                <label class="pf-btn-sec">{textos.subirFoto}<input type="file" id="pf-foto" accept="image/*" hidden /></label>
+                <button type="button" class="pf-btn-sec danger" id="pf-quitar-foto" hidden>{textos.quitarFoto}</button>
+              </div>
+            </div>
+          </div>
+          <p class="pf-estado" id="pf-est-perfil" role="status" aria-live="polite"></p>
+        </div>
+
+        <!-- Personal card -->
+        <div class="pf-bloque">
+          <h3>{textos.tarjeta}</h3>
+          <p class="pf-desc">{textos.tarjetaDesc}</p>
+          <form id="pf-form-medidas">
+            <label class="pf-campo pf-fecha">
+              <span>{textos.fecha}</span>
+              <input type="date" id="pf-fecha" />
+            </label>
+            <div class="pf-campos" id="pf-campos"></div>
+            <div class="pf-acciones-fila">
+              <button type="submit" class="pf-btn-prim">{textos.guardarMedidas}</button>
+            </div>
+            <p class="pf-estado" id="pf-est-medidas" role="status" aria-live="polite"></p>
+          </form>
+          <h4>{textos.registros}</h4>
+          <ul class="pf-lista" id="pf-lista"></ul>
+        </div>
+
+        <!-- Monthly progress -->
+        <div class="pf-bloque">
+          <h3>{textos.progreso}</h3>
+          <p class="pf-desc">{textos.progresoDesc}</p>
+          <div class="pf-chips" id="pf-chips" role="group" aria-label={textos.progreso}></div>
+          <div class="pf-grafico" id="pf-grafico"></div>
+          <div class="pf-estad" id="pf-estad"></div>
+        </div>
+
+        <!-- My routines -->
+        <div class="pf-bloque">
+          <h3>{textos.rutinas}</h3>
+          <p class="pf-desc">{textos.rutinasDesc}</p>
+          <form id="pf-form-rutina">
+            <label class="pf-campo-ancha">
+              <span>{textos.nombreRutina}</span>
+              <input type="text" id="pf-rf-nombre" maxlength="60" placeholder={textos.nombreRutinaPh} autocomplete="off" />
+            </label>
+            <div id="pf-rf-dias"></div>
+            <div class="pf-acciones-fila">
+              <button type="button" class="pf-btn-sec" id="pf-rf-anadir-dia">{textos.anadirDia}</button>
+              <button type="submit" class="pf-btn-prim">{textos.guardarRutina}</button>
+            </div>
+            <p class="pf-estado" id="pf-est-rutina" role="status" aria-live="polite"></p>
+          </form>
+          <ul class="pf-lista" id="pf-rutinas"></ul>
+        </div>
+
+        <!-- Sections -->
+        <div class="pf-bloque">
+          <h3>{textos.secciones}</h3>
+          <div class="pf-accesos">
+            <a href={href("today")}>{lang === "es" ? "Hoy" : "Today"}</a>
+            <a href={href("log")}>{lang === "es" ? "Registro" : "Log"}</a>
+            <a href={href("settings")}>{lang === "es" ? "Ajustes" : "Settings"}</a>
+            <a href={href("routines")}>{lang === "es" ? "Rutinas" : "Routines"}</a>
+          </div>
+        </div>
+
+        <!-- Backup -->
+        <div class="pf-bloque">
+          <h3>{textos.copia}</h3>
+          <p class="pf-desc">{textos.copiaDesc}</p>
+          <div class="pf-acciones-fila">
+            <button type="button" class="pf-btn-sec" id="pf-exportar">{textos.exportar}</button>
+            <label class="pf-btn-sec">{textos.importar}<input type="file" id="pf-importar" accept="application/json" hidden /></label>
+          </div>
+          <p class="pf-estado" id="pf-est-copia" role="status" aria-live="polite"></p>
+        </div>
+
+        <datalist id="pf-cat"></datalist>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    import { iniciarPanel } from "../../scripts/panel";
+    iniciarPanel();
+  </script>
+</BaseLayout>

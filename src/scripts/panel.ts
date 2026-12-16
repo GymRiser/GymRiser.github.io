@@ -1,0 +1,818 @@
+/**
+ * Panel de usuario: nombre y foto, tarjeta personal de medidas con
+ * gráfico mensual de progreso, rutinas personalizadas y copia de
+ * seguridad. Todo se guarda en el dispositivo y funciona sin red; el
+ * panel es además la puerta de entrada a Ajustes, Hoy y Registro, que
+ * en la web están ocultas.
+ */
+import { exercises } from "../data/exercises";
+import { diasPorDefecto, guardarConfig } from "./hoy";
+import {
+  leerRutinasCustom,
+  guardarRutinasCustom,
+  aRoutine,
+  PREFIJO_CUSTOM,
+  type RutinaCustom,
+  type RutinaDia,
+  type RutinaEjercicio,
+} from "./rutinas-custom";
+
+type Perfil = { nombre: string; avatar: string };
+type Medida = { id: string; fecha: string; valores: Record<string, number> };
+
+const CLAVE_PERFIL = "gymriser:perfil";
+const CLAVE_MEDIDAS = "gymriser:medidas";
+const MAX_MEDIDAS = 200;
+
+/** Medidas de la tarjeta personal: peso y perímetros en centímetros. */
+const METRICAS = [
+  { clave: "peso", es: "Peso", en: "Weight", unidad: "kg" },
+  { clave: "altura", es: "Altura", en: "Height", unidad: "cm" },
+  { clave: "cuello", es: "Cuello", en: "Neck", unidad: "cm" },
+  { clave: "hombros", es: "Hombros", en: "Shoulders", unidad: "cm" },
+  { clave: "pecho", es: "Pecho", en: "Chest", unidad: "cm" },
+  { clave: "cintura", es: "Cintura", en: "Waist", unidad: "cm" },
+  { clave: "cadera", es: "Cadera", en: "Hips", unidad: "cm" },
+  { clave: "brazo", es: "Brazo", en: "Arm", unidad: "cm" },
+  { clave: "antebrazo", es: "Antebrazo", en: "Forearm", unidad: "cm" },
+  { clave: "muslo", es: "Muslo", en: "Thigh", unidad: "cm" },
+  { clave: "gemelo", es: "Gemelo", en: "Calf", unidad: "cm" },
+];
+
+const MESES_ES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+const MESES_EN = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const T = {
+  es: {
+    nombreGuardado: "Nombre guardado.",
+    fotoGuardada: "Foto guardada.",
+    fotoQuitada: "Foto eliminada.",
+    guardadas: "Medidas guardadas.",
+    sinValores: "Introduce al menos un valor.",
+    sinRegistros: "Todavía no hay registros.",
+    borrarRegistro: "¿Eliminar este registro?",
+    vacio: "Todavía no hay datos para esta medida.",
+    ultimo: "Último",
+    variacion: "Variación",
+    minimo: "Mínimo",
+    maximo: "Máximo",
+    sinRutinas: "Todavía no has creado rutinas.",
+    dia: "Día",
+    anadirEj: "Añadir ejercicio",
+    anadirDia: "Añadir día",
+    quitarDia: "Quitar día",
+    quitarEj: "Quitar ejercicio",
+    guardarRutina: "Guardar rutina",
+    rutinaGuardada: "Rutina guardada.",
+    rutinaActualizada: "Rutina actualizada.",
+    errorNombre: "Escribe el nombre de la rutina.",
+    errorEjercicios: "Añade al menos un ejercicio con nombre en un día.",
+    usar: "Usar en Hoy",
+    editar: "Editar",
+    eliminar: "Eliminar",
+    usada: "Rutina «{nombre}» seleccionada para hoy.",
+    conteo: "{dias} días · {ejercicios} ejercicios",
+    borrarRutina: "¿Eliminar la rutina «{nombre}»?",
+    errorExportar: "No se pudieron exportar los datos.",
+    importados: "Datos importados. Se recarga la página.",
+    errorImportar: "El archivo no contiene datos de GymRiser.",
+    sinDatos: "No hay datos que exportar.",
+  },
+  en: {
+    nombreGuardado: "Name saved.",
+    fotoGuardada: "Photo saved.",
+    fotoQuitada: "Photo removed.",
+    guardadas: "Measurements saved.",
+    sinValores: "Enter at least one value.",
+    sinRegistros: "No entries yet.",
+    borrarRegistro: "Delete this entry?",
+    vacio: "No data for this measure yet.",
+    ultimo: "Latest",
+    variacion: "Change",
+    minimo: "Minimum",
+    maximo: "Maximum",
+    sinRutinas: "You have not created routines yet.",
+    dia: "Day",
+    anadirEj: "Add exercise",
+    anadirDia: "Add day",
+    quitarDia: "Remove day",
+    quitarEj: "Remove exercise",
+    guardarRutina: "Save routine",
+    rutinaGuardada: "Routine saved.",
+    rutinaActualizada: "Routine updated.",
+    errorNombre: "Enter the routine name.",
+    errorEjercicios: "Add at least one named exercise on a day.",
+    usar: "Use in Today",
+    editar: "Edit",
+    eliminar: "Delete",
+    usada: "Routine \"{nombre}\" selected for today.",
+    conteo: "{dias} days · {ejercicios} exercises",
+    borrarRutina: "Delete the routine \"{nombre}\"?",
+    errorExportar: "The data could not be exported.",
+    importados: "Data imported. The page will reload.",
+    errorImportar: "The file does not contain GymRiser data.",
+    sinDatos: "There is no data to export.",
+  },
+};
+
+const $ = <T extends HTMLElement = HTMLElement>(id: string) => document.getElementById(id) as T | null;
+
+const leerPerfil = (): Perfil => {
+  try {
+    const v = JSON.parse(localStorage.getItem(CLAVE_PERFIL) || "null");
+    if (v && typeof v === "object") {
+      return { nombre: String(v.nombre || ""), avatar: String(v.avatar || "") };
+    }
+  } catch {
+    /* dato ilegible: se usa el valor vacío */
+  }
+  return { nombre: "", avatar: "" };
+};
+
+const guardarPerfil = (p: Perfil): void => {
+  try {
+    localStorage.setItem(CLAVE_PERFIL, JSON.stringify(p));
+  } catch {
+    /* sin almacenamiento los cambios no se conservan */
+  }
+};
+
+const leerMedidas = (): Medida[] => {
+  try {
+    const v = JSON.parse(localStorage.getItem(CLAVE_MEDIDAS) || "[]");
+    if (!Array.isArray(v)) return [];
+    return v.filter(
+      (m: any) => m && typeof m.fecha === "string" && m.valores && typeof m.valores === "object",
+    );
+  } catch {
+    return [];
+  }
+};
+
+const guardarMedidas = (m: Medida[]): void => {
+  try {
+    localStorage.setItem(CLAVE_MEDIDAS, JSON.stringify(m));
+  } catch {
+    /* sin almacenamiento los cambios no se conservan */
+  }
+};
+
+const hoyISO = (): string => {
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
+
+const parseNum = (s: string): number | null => {
+  const t = s.trim().replace(",", ".");
+  if (!t) return null;
+  const v = Number(t);
+  return Number.isFinite(v) ? v : null;
+};
+
+const fmt = (v: number, es: boolean): string =>
+  v.toLocaleString(es ? "es" : "en", { maximumFractionDigits: 1 });
+
+const decir = (el: HTMLElement | null, msg: string): void => {
+  if (el) el.textContent = msg;
+};
+
+/** Entradas ordenadas de la más reciente a la más antigua. */
+const medidasOrdenadas = (): Medida[] =>
+  [...leerMedidas()].sort((a, b) => b.fecha.localeCompare(a.fecha));
+
+/** Último valor de cada mes (los registros del mismo día se fusionan). */
+const serieMensual = (clave: string): { mes: string; valor: number }[] => {
+  const porMes = new Map<string, number>();
+  for (const m of [...leerMedidas()].sort((a, b) => a.fecha.localeCompare(b.fecha))) {
+    const v = m.valores[clave];
+    if (typeof v === "number" && Number.isFinite(v)) porMes.set(m.fecha.slice(0, 7), v);
+  }
+  return [...porMes.entries()].map(([mes, valor]) => ({ mes, valor }));
+};
+
+export function iniciarPanel(): void {
+  const raiz = $("panel-raiz");
+  if (!raiz) return;
+  const es = document.documentElement.lang !== "en";
+  const t = T[es ? "es" : "en"];
+  const metricas = METRICAS.map((m) => ({ ...m, etiqueta: es ? m.es : m.en }));
+  let metricaActual = "peso";
+
+  /* ------------------------------------------------------------------ */
+  /* Perfil: nombre y foto                                              */
+  /* ------------------------------------------------------------------ */
+  const avatar = $("pf-avatar");
+  const inpNombre = $<HTMLInputElement>("pf-nombre");
+  const btnNombre = $<HTMLButtonElement>("pf-guardar-nombre");
+  const inpFoto = $<HTMLInputElement>("pf-foto");
+  const btnQuitarFoto = $<HTMLButtonElement>("pf-quitar-foto");
+  const estPerfil = $("pf-est-perfil");
+
+  const pintarAvatar = (): void => {
+    if (!avatar) return;
+    avatar.innerHTML = "";
+    const p = leerPerfil();
+    if (p.avatar) {
+      const img = document.createElement("img");
+      img.src = p.avatar;
+      img.alt = "";
+      avatar.appendChild(img);
+    } else if (p.nombre.trim()) {
+      const iniciales = p.nombre
+        .trim()
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((w) => w.charAt(0))
+        .join("")
+        .toUpperCase();
+      const s = document.createElement("span");
+      s.textContent = iniciales;
+      avatar.appendChild(s);
+    } else {
+      avatar.innerHTML =
+        '<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
+    }
+    if (btnQuitarFoto) btnQuitarFoto.hidden = !p.avatar;
+  };
+
+  btnNombre?.addEventListener("click", () => {
+    const p = leerPerfil();
+    p.nombre = (inpNombre?.value || "").trim().slice(0, 60);
+    guardarPerfil(p);
+    pintarAvatar();
+    decir(estPerfil, t.nombreGuardado);
+  });
+
+  inpFoto?.addEventListener("change", () => {
+    const archivo = inpFoto.files && inpFoto.files[0];
+    if (!archivo) return;
+    const lector = new FileReader();
+    lector.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        // Recorte centrado a 128x128 para que la foto no ocupe espacio.
+        const lienzo = document.createElement("canvas");
+        lienzo.width = 128;
+        lienzo.height = 128;
+        const ctx = lienzo.getContext("2d");
+        if (!ctx) return;
+        const lado = Math.min(img.width, img.height);
+        ctx.drawImage(
+          img,
+          (img.width - lado) / 2,
+          (img.height - lado) / 2,
+          lado,
+          lado,
+          0,
+          0,
+          128,
+          128,
+        );
+        const p = leerPerfil();
+        p.avatar = lienzo.toDataURL("image/jpeg", 0.85);
+        guardarPerfil(p);
+        pintarAvatar();
+        decir(estPerfil, t.fotoGuardada);
+      };
+      img.src = String(lector.result);
+    };
+    lector.readAsDataURL(archivo);
+    inpFoto.value = "";
+  });
+
+  btnQuitarFoto?.addEventListener("click", () => {
+    const p = leerPerfil();
+    p.avatar = "";
+    guardarPerfil(p);
+    pintarAvatar();
+    decir(estPerfil, t.fotoQuitada);
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Tarjeta personal: registros de medidas                             */
+  /* ------------------------------------------------------------------ */
+  const formMedidas = $<HTMLFormElement>("pf-form-medidas");
+  const inpFecha = $<HTMLInputElement>("pf-fecha");
+  const contCampos = $("pf-campos");
+  const estMedidas = $("pf-est-medidas");
+  const listaRegistros = $("pf-lista");
+
+  if (inpFecha) inpFecha.value = hoyISO();
+
+  if (contCampos) {
+    for (const m of metricas) {
+      const label = document.createElement("label");
+      label.className = "pf-campo";
+      const span = document.createElement("span");
+      span.textContent = `${m.etiqueta} (${m.unidad})`;
+      const inp = document.createElement("input");
+      inp.type = "text";
+      inp.inputMode = "decimal";
+      inp.dataset.m = m.clave;
+      inp.autocomplete = "off";
+      label.append(span, inp);
+      contCampos.appendChild(label);
+    }
+  }
+
+  const pintarLista = (): void => {
+    if (!listaRegistros) return;
+    listaRegistros.innerHTML = "";
+    const medidas = medidasOrdenadas();
+    if (!medidas.length) {
+      const li = document.createElement("li");
+      li.className = "pf-vacio";
+      li.textContent = t.sinRegistros;
+      listaRegistros.appendChild(li);
+      return;
+    }
+    for (const m of medidas) {
+      const li = document.createElement("li");
+      const fila = document.createElement("div");
+      fila.className = "pf-item-fila";
+      const fecha = document.createElement("time");
+      fecha.textContent = m.fecha.split("-").reverse().join("/");
+      const borrar = document.createElement("button");
+      borrar.type = "button";
+      borrar.className = "pf-borrar";
+      borrar.textContent = "×";
+      borrar.setAttribute("aria-label", t.eliminar);
+      borrar.addEventListener("click", () => {
+        if (!window.confirm(t.borrarRegistro)) return;
+        guardarMedidas(leerMedidas().filter((x) => x.id !== m.id));
+        pintarLista();
+        pintarGrafico();
+      });
+      fila.append(fecha, borrar);
+      const valores = document.createElement("p");
+      const partes: string[] = [];
+      for (const met of metricas) {
+        const v = m.valores[met.clave];
+        if (typeof v === "number") partes.push(`${met.etiqueta} ${fmt(v, es)} ${met.unidad}`);
+      }
+      valores.textContent = partes.join(" · ");
+      li.append(fila, valores);
+      listaRegistros.appendChild(li);
+    }
+  };
+
+  formMedidas?.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const fecha = inpFecha?.value || hoyISO();
+    const valores: Record<string, number> = {};
+    if (contCampos) {
+      for (const inp of contCampos.querySelectorAll<HTMLInputElement>("input[data-m]")) {
+        const v = parseNum(inp.value);
+        if (v !== null) valores[inp.dataset.m || ""] = v;
+      }
+    }
+    if (!Object.keys(valores).length) {
+      decir(estMedidas, t.sinValores);
+      return;
+    }
+    const medidas = leerMedidas();
+    const existente = medidas.find((m) => m.fecha === fecha);
+    if (existente) {
+      existente.valores = { ...existente.valores, ...valores };
+    } else {
+      medidas.push({ id: `m-${Date.now().toString(36)}`, fecha, valores });
+    }
+    medidas.sort((a, b) => a.fecha.localeCompare(b.fecha));
+    guardarMedidas(medidas.slice(-MAX_MEDIDAS));
+    if (contCampos) {
+      for (const inp of contCampos.querySelectorAll<HTMLInputElement>("input[data-m]")) inp.value = "";
+    }
+    decir(estMedidas, t.guardadas);
+    pintarLista();
+    pintarGrafico();
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Progreso mensual: gráfico y estadísticas                            */
+  /* ------------------------------------------------------------------ */
+  const contChips = $("pf-chips");
+  const contGrafico = $("pf-grafico");
+  const contEstad = $("pf-estad");
+
+  const pintarChips = (): void => {
+    if (!contChips) return;
+    contChips.innerHTML = "";
+    for (const m of metricas) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = m.etiqueta;
+      const on = m.clave === metricaActual;
+      b.setAttribute("aria-pressed", String(on));
+      b.classList.toggle("is-on", on);
+      b.addEventListener("click", () => {
+        metricaActual = m.clave;
+        pintarChips();
+        pintarGrafico();
+      });
+      contChips.appendChild(b);
+    }
+  };
+
+  const pintarEstadisticas = (puntos: { mes: string; valor: number }[] | null): void => {
+    if (!contEstad) return;
+    contEstad.innerHTML = "";
+    if (!puntos || !puntos.length) return;
+    const met = metricas.find((m) => m.clave === metricaActual) || metricas[0];
+    const valores = puntos.map((p) => p.valor);
+    const ultimo = valores[valores.length - 1];
+    const variacion = valores.length > 1 ? ultimo - valores[0] : null;
+    const filas: [string, string][] = [
+      [t.ultimo, `${fmt(ultimo, es)} ${met.unidad}`],
+      [
+        t.variacion,
+        variacion === null ? "—" : `${variacion > 0 ? "+" : ""}${fmt(variacion, es)} ${met.unidad}`,
+      ],
+      [t.minimo, `${fmt(Math.min(...valores), es)} ${met.unidad}`],
+      [t.maximo, `${fmt(Math.max(...valores), es)} ${met.unidad}`],
+    ];
+    for (const [etiqueta, valor] of filas) {
+      const caja = document.createElement("div");
+      const span = document.createElement("span");
+      span.textContent = etiqueta;
+      const strong = document.createElement("strong");
+      strong.textContent = valor;
+      caja.append(span, strong);
+      contEstad.appendChild(caja);
+    }
+  };
+
+  const pintarGrafico = (): void => {
+    if (!contGrafico) return;
+    const puntos = serieMensual(metricaActual);
+    pintarEstadisticas(puntos.length ? puntos : null);
+    if (!puntos.length) {
+      const p = document.createElement("p");
+      p.className = "pf-vacio";
+      p.textContent = t.vacio;
+      contGrafico.innerHTML = "";
+      contGrafico.appendChild(p);
+      return;
+    }
+
+    const met = metricas.find((m) => m.clave === metricaActual) || metricas[0];
+    const W = 640;
+    const H = 250;
+    const IZQ = 52;
+    const DER = 16;
+    const ARR = 20;
+    const ABA = 32;
+    const n = puntos.length;
+    const valores = puntos.map((p) => p.valor);
+    let min = Math.min(...valores);
+    let max = Math.max(...valores);
+    if (min === max) {
+      const margen = Math.abs(min) * 0.05 || 1;
+      min -= margen;
+      max += margen;
+    }
+    const ancho = W - IZQ - DER;
+    const alto = H - ARR - ABA;
+    const x = (i: number) => (n === 1 ? IZQ + ancho / 2 : IZQ + (i * ancho) / (n - 1));
+    const y = (v: number) => ARR + (1 - (v - min) / (max - min)) * alto;
+
+    const partes: string[] = [];
+    partes.push(
+      `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${met.etiqueta}" style="width:100%;height:auto">`,
+    );
+
+    // Rejilla horizontal con las etiquetas del eje de valores.
+    for (let k = 0; k <= 3; k++) {
+      const v = min + ((max - min) * k) / 3;
+      const yy = y(v);
+      partes.push(
+        `<line x1="${IZQ}" y1="${yy.toFixed(1)}" x2="${W - DER}" y2="${yy.toFixed(1)}" stroke="#2a3245" stroke-width="1"/>`,
+      );
+      partes.push(
+        `<text x="${IZQ - 8}" y="${(yy + 4).toFixed(1)}" text-anchor="end" fill="#a9b3c9" font-size="11">${fmt(v, es)}</text>`,
+      );
+    }
+
+    // Etiquetas del eje de meses (se espacian si hay muchas).
+    const paso = Math.ceil(n / 10);
+    const meses = es ? MESES_ES : MESES_EN;
+    puntos.forEach((p, i) => {
+      if (i % paso !== 0 && i !== n - 1) return;
+      const [anio, mes] = p.mes.split("-");
+      const etiqueta =
+        (meses[Number(mes) - 1] || "") + (i === 0 || mes === "01" ? " " + anio.slice(2) : "");
+      partes.push(
+        `<text x="${x(i).toFixed(1)}" y="${H - 10}" text-anchor="middle" fill="#a9b3c9" font-size="11">${etiqueta}</text>`,
+      );
+    });
+
+    // Línea de progreso y puntos.
+    const linea = puntos.map((p, i) => `${x(i).toFixed(1)},${y(p.valor).toFixed(1)}`).join(" ");
+    partes.push(
+      `<polyline points="${linea}" fill="none" stroke="#f2b705" stroke-width="2.5" stroke-linejoin="round"/>`,
+    );
+    puntos.forEach((p, i) => {
+      partes.push(
+        `<circle cx="${x(i).toFixed(1)}" cy="${y(p.valor).toFixed(1)}" r="4" fill="#f2b705"/>`,
+      );
+      if (n <= 12) {
+        partes.push(
+          `<text x="${x(i).toFixed(1)}" y="${(y(p.valor) - 10).toFixed(1)}" text-anchor="middle" fill="#ffffff" font-size="11">${fmt(p.valor, es)}</text>`,
+        );
+      }
+    });
+
+    partes.push("</svg>");
+    contGrafico.innerHTML = partes.join("");
+  };
+
+  /* ------------------------------------------------------------------ */
+  /* Mis rutinas: editor y listado                                      */
+  /* ------------------------------------------------------------------ */
+  const formRutina = $<HTMLFormElement>("pf-form-rutina");
+  const inpRutNombre = $<HTMLInputElement>("pf-rf-nombre");
+  const contDias = $("pf-rf-dias");
+  const estRutina = $("pf-est-rutina");
+  const listaRutinas = $("pf-rutinas");
+  const btnAnadirDia = $<HTMLButtonElement>("pf-rf-anadir-dia");
+  const datalist = $("pf-cat");
+  let editandoId: string | null = null;
+
+  // Sugerencias del catálogo de ejercicios del sitio.
+  if (datalist) {
+    for (const e of exercises) {
+      const o = document.createElement("option");
+      o.value = es ? e.nameEs : e.nameEn;
+      datalist.appendChild(o);
+    }
+  }
+
+  const nuevoEjercicio = (nombre = "", detalle = ""): HTMLDivElement => {
+    const fila = document.createElement("div");
+    fila.className = "pf-ej";
+    const inpNombre = document.createElement("input");
+    inpNombre.className = "pf-ej-nombre";
+    inpNombre.placeholder = es ? "Ejercicio" : "Exercise";
+    inpNombre.setAttribute("list", "pf-cat");
+    inpNombre.value = nombre;
+    inpNombre.autocomplete = "off";
+    const inpDet = document.createElement("input");
+    inpDet.className = "pf-ej-detalle";
+    inpDet.placeholder = "3x10";
+    inpDet.value = detalle;
+    inpDet.autocomplete = "off";
+    const quitar = document.createElement("button");
+    quitar.type = "button";
+    quitar.className = "pf-ej-quit";
+    quitar.textContent = "×";
+    quitar.setAttribute("aria-label", t.quitarEj);
+    fila.append(inpNombre, inpDet, quitar);
+    return fila;
+  };
+
+  const nuevaDia = (titulo: string, ejerciciosVacios = 1): HTMLDivElement => {
+    const card = document.createElement("div");
+    card.className = "pf-dia";
+    const top = document.createElement("div");
+    top.className = "pf-dia-top";
+    const inpTitulo = document.createElement("input");
+    inpTitulo.className = "pf-dia-titulo";
+    inpTitulo.value = titulo;
+    inpTitulo.autocomplete = "off";
+    const quitarDia = document.createElement("button");
+    quitarDia.type = "button";
+    quitarDia.className = "pf-dia-quit";
+    quitarDia.textContent = t.quitarDia;
+    top.append(inpTitulo, quitarDia);
+    const ejs = document.createElement("div");
+    ejs.className = "pf-ejs";
+    for (let i = 0; i < ejerciciosVacios; i++) ejs.appendChild(nuevoEjercicio());
+    const anadir = document.createElement("button");
+    anadir.type = "button";
+    anadir.className = "pf-ej-add";
+    anadir.textContent = t.anadirEj;
+    card.append(top, ejs, anadir);
+    return card;
+  };
+
+  const renderDias = (dias: RutinaDia[]): void => {
+    if (!contDias) return;
+    contDias.innerHTML = "";
+    if (!dias.length) dias = [{ titulo: `${t.dia} 1`, ejercicios: [] }];
+    for (const d of dias) {
+      // Solo se deja una fila vacía si el día no trae ejercicios.
+      const card = nuevaDia(d.titulo, d.ejercicios.length ? 0 : 1);
+      const ejs = card.querySelector(".pf-ejs");
+      for (const e of d.ejercicios) {
+        ejs?.appendChild(nuevoEjercicio(e.nombre, e.detalle));
+      }
+      contDias.appendChild(card);
+    }
+  };
+
+  contDias?.addEventListener("click", (ev) => {
+    const objetivo = ev.target as HTMLElement;
+    if (objetivo.classList.contains("pf-ej-add")) {
+      const ejs = objetivo.parentElement?.querySelector(".pf-ejs");
+      ejs?.appendChild(nuevoEjercicio());
+    } else if (objetivo.classList.contains("pf-ej-quit")) {
+      objetivo.parentElement?.remove();
+    } else if (objetivo.classList.contains("pf-dia-quit")) {
+      objetivo.closest(".pf-dia")?.remove();
+    }
+  });
+
+  btnAnadirDia?.addEventListener("click", () => {
+    if (!contDias) return;
+    const n = contDias.querySelectorAll(".pf-dia").length + 1;
+    contDias.appendChild(nuevaDia(`${t.dia} ${n}`));
+  });
+
+  const pintarRutinas = (): void => {
+    if (!listaRutinas) return;
+    listaRutinas.innerHTML = "";
+    const rutinas = leerRutinasCustom();
+    if (!rutinas.length) {
+      const li = document.createElement("li");
+      li.className = "pf-vacio";
+      li.textContent = t.sinRutinas;
+      listaRutinas.appendChild(li);
+      return;
+    }
+    for (const r of rutinas) {
+      const li = document.createElement("li");
+      const fila = document.createElement("div");
+      fila.className = "pf-item-fila";
+      const nombre = document.createElement("strong");
+      nombre.textContent = r.nombre;
+      const conteo = document.createElement("span");
+      const totalEj = r.dias.reduce((n, d) => n + d.ejercicios.length, 0);
+      conteo.textContent = t.conteo
+        .replace("{dias}", String(r.dias.length))
+        .replace("{ejercicios}", String(totalEj));
+      fila.append(nombre, conteo);
+
+      const acciones = document.createElement("div");
+      acciones.className = "pf-item-acc";
+      const btnUsar = document.createElement("button");
+      btnUsar.type = "button";
+      btnUsar.className = "pf-btn-sec";
+      btnUsar.textContent = t.usar;
+      btnUsar.addEventListener("click", () => {
+        guardarConfig({ rutina: r.id, dias: diasPorDefecto(aRoutine(r).daysPerWeek) });
+        decir(estRutina, t.usada.replace("{nombre}", r.nombre));
+      });
+      const btnEditar = document.createElement("button");
+      btnEditar.type = "button";
+      btnEditar.className = "pf-btn-sec";
+      btnEditar.textContent = t.editar;
+      btnEditar.addEventListener("click", () => {
+        editandoId = r.id;
+        if (inpRutNombre) inpRutNombre.value = r.nombre;
+        renderDias(r.dias);
+        formRutina?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+      const btnEliminar = document.createElement("button");
+      btnEliminar.type = "button";
+      btnEliminar.className = "pf-btn-sec danger";
+      btnEliminar.textContent = t.eliminar;
+      btnEliminar.addEventListener("click", () => {
+        if (!window.confirm(t.borrarRutina.replace("{nombre}", r.nombre))) return;
+        guardarRutinasCustom(leerRutinasCustom().filter((x) => x.id !== r.id));
+        if (editandoId === r.id) {
+          editandoId = null;
+          if (inpRutNombre) inpRutNombre.value = "";
+          renderDias([]);
+        }
+        pintarRutinas();
+      });
+      acciones.append(btnUsar, btnEditar, btnEliminar);
+      li.append(fila, acciones);
+      listaRutinas.appendChild(li);
+    }
+  };
+
+  formRutina?.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const nombre = (inpRutNombre?.value || "").trim().slice(0, 60);
+    if (!nombre) {
+      decir(estRutina, t.errorNombre);
+      return;
+    }
+    const dias: RutinaDia[] = [];
+    if (contDias) {
+      for (const card of contDias.querySelectorAll<HTMLElement>(".pf-dia")) {
+        const titulo =
+          (card.querySelector(".pf-dia-titulo") as HTMLInputElement | null)?.value.trim() ||
+          `${t.dia} ${dias.length + 1}`;
+        const ejercicios: RutinaEjercicio[] = [];
+        for (const fila of card.querySelectorAll<HTMLElement>(".pf-ej")) {
+          const nom = (fila.querySelector(".pf-ej-nombre") as HTMLInputElement | null)?.value.trim() || "";
+          const det = (fila.querySelector(".pf-ej-detalle") as HTMLInputElement | null)?.value.trim() || "";
+          if (nom) ejercicios.push({ nombre: nom, detalle: det });
+        }
+        if (ejercicios.length) dias.push({ titulo, ejercicios });
+      }
+    }
+    if (!dias.length) {
+      decir(estRutina, t.errorEjercicios);
+      return;
+    }
+
+    const rutinas = leerRutinasCustom();
+    if (editandoId) {
+      const i = rutinas.findIndex((x) => x.id === editandoId);
+      if (i >= 0) rutinas[i] = { ...rutinas[i], nombre, dias };
+      decir(estRutina, t.rutinaActualizada);
+    } else {
+      const nueva: RutinaCustom = { id: `${PREFIJO_CUSTOM}${Date.now().toString(36)}`, nombre, dias };
+      rutinas.push(nueva);
+      decir(estRutina, t.rutinaGuardada);
+    }
+    guardarRutinasCustom(rutinas);
+    editandoId = null;
+    if (inpRutNombre) inpRutNombre.value = "";
+    renderDias([]);
+    pintarRutinas();
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Copia de seguridad: exportar e importar los datos del dispositivo   */
+  /* ------------------------------------------------------------------ */
+  const btnExportar = $<HTMLButtonElement>("pf-exportar");
+  const inpImportar = $<HTMLInputElement>("pf-importar");
+  const estCopia = $("pf-est-copia");
+
+  const recogerDatos = (): Record<string, string> => {
+    const datos: Record<string, string> = {};
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (k && k.startsWith("gymriser:")) {
+        const v = localStorage.getItem(k);
+        if (v !== null) datos[k] = v;
+      }
+    }
+    return datos;
+  };
+
+  btnExportar?.addEventListener("click", async () => {
+    const datos = recogerDatos();
+    if (!Object.keys(datos).length) {
+      decir(estCopia, t.sinDatos);
+      return;
+    }
+    const json = JSON.stringify({ app: "gymriser", datos });
+    try {
+      const cap = (window as any).Capacitor;
+      const nativo = cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform();
+      if (nativo && navigator.share) {
+        // En la app Android la hoja de compartir lleva el archivo a
+        // donde la persona quiera guardarlo.
+        await navigator.share({ title: "GymRiser", text: json });
+      } else {
+        const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "gymriser-datos.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      }
+      decir(estCopia, "");
+    } catch {
+      decir(estCopia, t.errorExportar);
+    }
+  });
+
+  inpImportar?.addEventListener("change", async () => {
+    const archivo = inpImportar.files && inpImportar.files[0];
+    if (!archivo) return;
+    try {
+      const obj = JSON.parse(await archivo.text());
+      const datos = obj && typeof obj.datos === "object" ? obj.datos : null;
+      if (!datos) throw new Error("formato");
+      let n = 0;
+      for (const k of Object.keys(datos)) {
+        if (k.startsWith("gymriser:") && typeof datos[k] === "string") {
+          localStorage.setItem(k, datos[k]);
+          n++;
+        }
+      }
+      if (!n) throw new Error("formato");
+      decir(estCopia, t.importados);
+      window.setTimeout(() => location.reload(), 900);
+    } catch {
+      decir(estCopia, t.errorImportar);
+    }
+    inpImportar.value = "";
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Estado inicial                                                     */
+  /* ------------------------------------------------------------------ */
+  if (inpNombre) inpNombre.value = leerPerfil().nombre;
+  pintarAvatar();
+  pintarLista();
+  pintarChips();
+  pintarGrafico();
+  renderDias([]);
+  pintarRutinas();
+}
