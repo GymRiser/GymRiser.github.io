@@ -50,6 +50,11 @@ const T = {
     guardadas: "Medidas guardadas.",
     sinValores: "Introduce al menos un valor.",
     sinRegistros: "Todavía no hay registros.",
+    resumen: "{registros} · {rutinas}",
+    registro: "registro",
+    registros: "registros",
+    rutina: "rutina",
+    rutinas: "rutinas",
     borrarRegistro: "¿Eliminar este registro?",
     vacio: "Todavía no hay datos para esta medida.",
     ultimo: "Último",
@@ -85,6 +90,11 @@ const T = {
     guardadas: "Measurements saved.",
     sinValores: "Enter at least one value.",
     sinRegistros: "No entries yet.",
+    resumen: "{registros} · {rutinas}",
+    registro: "entry",
+    registros: "entries",
+    rutina: "routine",
+    rutinas: "routines",
     borrarRegistro: "Delete this entry?",
     vacio: "No data for this measure yet.",
     ultimo: "Latest",
@@ -207,6 +217,21 @@ export function iniciarPanel(): void {
   const inpFoto = $<HTMLInputElement>("pf-foto");
   const btnQuitarFoto = $<HTMLButtonElement>("pf-quitar-foto");
   const estPerfil = $("pf-est-perfil");
+  const resumen = $("pf-resumen");
+
+  /** Línea de la cabecera: número de registros y de rutinas guardadas. */
+  const pintarResumen = (): void => {
+    if (!resumen) return;
+    const registros = medidasOrdenadas().length;
+    const rutinas = leerRutinasCustom().length;
+    if (!registros && !rutinas) {
+      resumen.textContent = "";
+      return;
+    }
+    const a = `${registros} ${registros === 1 ? t.registro : t.registros}`;
+    const b = `${rutinas} ${rutinas === 1 ? t.rutina : t.rutinas}`;
+    resumen.textContent = t.resumen.replace("{registros}", a).replace("{rutinas}", b);
+  };
 
   const pintarAvatar = (): void => {
     if (!avatar) return;
@@ -328,10 +353,17 @@ export function iniciarPanel(): void {
     }
     for (const m of medidas) {
       const li = document.createElement("li");
-      const fila = document.createElement("div");
-      fila.className = "pf-item-fila";
+      li.className = "pf-item";
       const fecha = document.createElement("time");
       fecha.textContent = m.fecha.split("-").reverse().join("/");
+      const valores = document.createElement("p");
+      valores.className = "pf-item-texto";
+      const partes: string[] = [];
+      for (const met of metricas) {
+        const v = m.valores[met.clave];
+        if (typeof v === "number") partes.push(`${met.etiqueta} ${fmt(v, es)} ${met.unidad}`);
+      }
+      valores.textContent = partes.join(" · ");
       const borrar = document.createElement("button");
       borrar.type = "button";
       borrar.className = "pf-borrar";
@@ -343,17 +375,10 @@ export function iniciarPanel(): void {
         pintarLista();
         pintarGrafico();
       });
-      fila.append(fecha, borrar);
-      const valores = document.createElement("p");
-      const partes: string[] = [];
-      for (const met of metricas) {
-        const v = m.valores[met.clave];
-        if (typeof v === "number") partes.push(`${met.etiqueta} ${fmt(v, es)} ${met.unidad}`);
-      }
-      valores.textContent = partes.join(" · ");
-      li.append(fila, valores);
+      li.append(fecha, valores, borrar);
       listaRegistros.appendChild(li);
     }
+    pintarResumen();
   };
 
   formMedidas?.addEventListener("submit", (ev) => {
@@ -455,9 +480,13 @@ export function iniciarPanel(): void {
     }
 
     const met = metricas.find((m) => m.clave === metricaActual) || metricas[0];
-    const W = 640;
-    const H = 250;
-    const IZQ = 52;
+    // Lienzo proporcional al ancho disponible: en pantallas estrechas se
+    // reduce el viewBox para que las etiquetas del eje se lean a escala.
+    const anchoDisp = Math.max(260, (contGrafico.clientWidth || 656) - 16);
+    const angosto = anchoDisp < 460;
+    const W = angosto ? Math.round(anchoDisp * 0.95) : 640;
+    const H = angosto ? 240 : 250;
+    const IZQ = angosto ? 46 : 52;
     const DER = 16;
     const ARR = 20;
     const ABA = 32;
@@ -640,8 +669,9 @@ export function iniciarPanel(): void {
     }
     for (const r of rutinas) {
       const li = document.createElement("li");
-      const fila = document.createElement("div");
-      fila.className = "pf-item-fila";
+      li.className = "pf-item pf-item-rutina";
+      const info = document.createElement("div");
+      info.className = "pf-item-info";
       const nombre = document.createElement("strong");
       nombre.textContent = r.nombre;
       const conteo = document.createElement("span");
@@ -649,13 +679,13 @@ export function iniciarPanel(): void {
       conteo.textContent = t.conteo
         .replace("{dias}", String(r.dias.length))
         .replace("{ejercicios}", String(totalEj));
-      fila.append(nombre, conteo);
+      info.append(nombre, conteo);
 
       const acciones = document.createElement("div");
       acciones.className = "pf-item-acc";
       const btnUsar = document.createElement("button");
       btnUsar.type = "button";
-      btnUsar.className = "pf-btn-sec";
+      btnUsar.className = "pf-btn-sec acento";
       btnUsar.textContent = t.usar;
       btnUsar.addEventListener("click", () => {
         guardarConfig({ rutina: r.id, dias: diasPorDefecto(aRoutine(r).daysPerWeek) });
@@ -686,9 +716,10 @@ export function iniciarPanel(): void {
         pintarRutinas();
       });
       acciones.append(btnUsar, btnEditar, btnEliminar);
-      li.append(fila, acciones);
+      li.append(info, acciones);
       listaRutinas.appendChild(li);
     }
+    pintarResumen();
   };
 
   formRutina?.addEventListener("submit", (ev) => {
