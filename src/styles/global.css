@@ -23,6 +23,8 @@ body {
   background: radial-gradient(circle at top right, rgba(242,183,5,0.12), transparent 30%), var(--bg);
   color: var(--text);
   line-height: 1.6;
+  /* Reserva para la barra de pestañas fija al pie */
+  padding-bottom: calc(3.6rem + env(safe-area-inset-bottom, 0px));
 }
 
 a { color: inherit; text-decoration: none; }
@@ -39,8 +41,8 @@ a { color: inherit; text-decoration: none; }
   background: rgba(11,13,16,0.85);
   border-bottom: 1px solid var(--border);
 }
-/* El blur solo en escritorio: en móvil el backdrop-filter crearía un bloque
-   contenedor y aprisionaría el position:fixed del menú lateral (lo rompía). */
+/* El blur solo en escritorio: en móvil el backdrop-filter tiene coste y
+   apenas se nota porque el fondo del header ya es casi opaco. */
 @media (min-width: 721px) {
   .site-header { backdrop-filter: blur(10px); }
 }
@@ -64,89 +66,14 @@ a { color: inherit; text-decoration: none; }
 }
 .brand-logo { display: block; width: 34px; height: 34px; }
 
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.nav a {
-  color: var(--muted);
-}
-.nav a:hover { color: var(--text); }
-.nav-dd { position: relative; }
-.nav-dd-btn {
-  background: transparent;
-  border: 0;
-  color: var(--muted);
-  font: inherit;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 0;
-}
-.nav-dd-btn:hover { color: var(--text); }
-.nav-dd-caret {
-  display: inline-block;
-  color: var(--muted);
-  font-size: 0.8em;
-  transition: transform 0.25s ease;
-}
-.nav-dd.is-open .nav-dd-caret { transform: rotate(180deg); }
-.nav-dd-menu {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  min-width: 300px;
-  max-height: min(70vh, 560px);
-  overflow: auto;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  padding: 0.75rem;
-  margin-top: 10px;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.35);
-  z-index: 50;
-}
-.nav-dd.is-open .nav-dd-menu { display: block; }
-.nav-dd-menu a {
-  display: block;
-  padding: 0.35rem 0.25rem;
-  border-radius: 8px;
-}
-.nav-dd-menu a:hover {
-  background: rgba(255,255,255,0.06);
-  color: var(--text);
-}
-.nav-dd-title {
-  font-size: 0.72rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin: 0.35rem 0;
-}
-.nav-dd-sep { height: 1px; background: var(--border); margin: 0.55rem 0; }
-
-/* Scrollbars oscuros y finos en menús con scroll */
-.nav, .nav-dd-menu {
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
-}
-.nav::-webkit-scrollbar,
-.nav-dd-menu::-webkit-scrollbar { width: 8px; height: 8px; }
-.nav::-webkit-scrollbar-thumb,
-.nav-dd-menu::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
-.nav::-webkit-scrollbar-track,
-.nav-dd-menu::-webkit-scrollbar-track { background: transparent; }
-
-/* Acciones de cabecera: tuerca de ajustes (solo app) + idioma + hamburguesa */
+/* Acciones de cabecera: botón de perfil (solo app) + selector de idioma */
 .nav-actions {
   display: flex;
   align-items: center;
   gap: 0.7rem;
 }
 /* Botón de perfil del panel de usuario: solo dentro de la app (en la web
-   lo oculta html[data-ui="web"] .nav-perfil). Mismo tamaño que la hamburguesa. */
+   lo oculta html[data-ui="web"] .nav-perfil). */
 .nav-gear {
   display: inline-flex;
   align-items: center;
@@ -176,29 +103,163 @@ a { color: inherit; text-decoration: none; }
   background-position: center;
   background-color: var(--surface-2);
 }
-.nav-burger {
-  display: none;
-  flex-direction: column;
+/* ---------- Barra de pestañas inferior (navegación principal) ----------
+   Sustituye al menú lateral: los botones del menú salen al pie y los
+   menús con varias categorías abren una pantalla propia (.pantalla). */
+.tabbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 90;
+  display: flex;
   justify-content: center;
+  height: calc(3.6rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  background: rgba(11, 13, 16, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+}
+.tabbar-tab {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 130px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: 5px;
-  width: 42px;
-  height: 38px;
+  justify-content: center;
+  gap: 0.1rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: "DM Sans", sans-serif;
+  /* Siete pestañas: el cuerpo baja hasta 0.43rem en las pantallas más
+     estrechas y el interletraje se reduce para que "Entrenamiento" (la
+     etiqueta más larga) quepa entera sin cortarse ni desbordar. */
+  font-size: clamp(0.43rem, 1.9vw, 0.62rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+.tabbar-tab svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+}
+.tabbar-txt {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tabbar-tab:hover { color: var(--text); }
+.tabbar-tab.is-on { color: var(--accent); }
+/* Filete superior de la pestaña activa (como en la referencia) */
+.tabbar-tab.is-on::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1.5rem;
+  height: 3px;
+  border-radius: 0 0 3px 3px;
+  background: var(--accent);
+}
+.tabbar-tab:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -3px;
+  border-radius: 8px;
+}
+
+/* Pantallas de los menús con varias categorías: se abren sobre la página
+   pero por debajo de la barra de pestañas, que sigue visible. */
+.pantalla {
+  position: fixed;
+  inset: 0 0 calc(3.6rem + env(safe-area-inset-bottom, 0px)) 0;
+  z-index: 80;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--bg);
+  animation: pantalla-entra 0.18s ease;
+}
+.pantalla[hidden] { display: none; }
+@keyframes pantalla-entra {
+  from { opacity: 0; transform: translateY(10px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pantalla { animation: none; }
+}
+.pantalla-cab {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.8rem 1rem;
+  background: rgba(11, 13, 16, 0.95);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+.pantalla-cab h2 {
+  margin: 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+.pantalla-atras {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
   padding: 0;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
+  color: var(--text);
   cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease;
 }
-.nav-burger span {
-  display: block;
-  width: 20px;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--text);
-  transition: transform 0.25s ease, opacity 0.2s ease;
+.pantalla-atras:hover {
+  color: var(--accent);
+  border-color: rgba(242, 183, 5, 0.5);
 }
-.nav-backdrop { display: none; }
+.pantalla-atras:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pantalla-cuerpo {
+  width: min(720px, 92vw);
+  margin: 0 auto;
+  padding: 1rem 0 2rem;
+}
+.pantalla-cuerpo .pf-tarjeta {
+  padding-top: 0.15rem;
+  padding-bottom: 0.15rem;
+}
+/* Con una pantalla abierta la página de fondo no se desplaza */
+html.pantalla-abierta { overflow: hidden; }
+
+/* Enlaces de sección fuera de pantalla para buscadores y lectores */
+.solo-lector {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 
 /* Selector de idioma (estilo OlympusWoW): píldora con código de 2 letras */
 .lang-select { position: relative; }
@@ -792,7 +853,8 @@ html[data-ui="web"] .ex-log {
 .timer {
   position: fixed;
   right: 1rem;
-  bottom: 1rem;
+  /* Por encima de la barra de pestañas */
+  bottom: calc(4.6rem + env(safe-area-inset-bottom, 0px));
   z-index: 70;
   display: flex;
   flex-direction: column;
@@ -1026,97 +1088,6 @@ table::-webkit-scrollbar-track { background: transparent; }
   .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }
   .lang-menu { right: -0.5rem; min-width: 160px; }
 
-  /* Menú móvil: hamburguesa + panel lateral */
-  .nav-wrap { flex-direction: row; align-items: center; justify-content: space-between; }
-  .nav-burger { display: flex; }
-  .brand,
-  .nav-actions { position: relative; z-index: 62; }
-  html.nav-open .nav-burger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-  html.nav-open .nav-burger span:nth-child(2) { opacity: 0; }
-  html.nav-open .nav-burger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-  .nav {
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    width: min(84vw, 330px);
-    flex-direction: column;
-    align-items: stretch;
-    gap: 0;
-    padding: 4.75rem 0 2rem;
-    overflow-y: auto;
-    background: var(--surface);
-    border-left: 1px solid var(--border);
-    box-shadow: -18px 0 40px rgba(0, 0, 0, 0.45);
-    z-index: 60;
-    transform: translateX(105%);
-    visibility: hidden;
-    transition: transform 0.3s ease, visibility 0.3s;
-  }
-  html.nav-open .nav { transform: translateX(0); visibility: visible; }
-
-  .nav > a,
-  .nav-dd-btn {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.5rem;
-    width: 100%;
-    text-align: left;
-    padding: 0.78rem 1.3rem;
-    font-size: 0.98rem;
-    font-weight: 600;
-    color: var(--text);
-    background: transparent;
-    border: 0;
-    border-bottom: 1px solid var(--border);
-  }
-  .nav > a:hover,
-  .nav-dd-btn:hover { background: rgba(255, 255, 255, 0.05); }
-  .nav-dd { width: 100%; }
-  .nav-dd-caret { font-size: 0.75rem; }
-  .nav-dd.is-open .nav-dd-caret { color: var(--accent); }
-  .nav-dd-menu {
-    position: static;
-    display: none;
-    min-width: 0;
-    max-height: 52vh;
-    overflow-y: auto;
-    background: rgba(0, 0, 0, 0.28);
-    border: 0;
-    border-left: 3px solid var(--accent);
-    border-radius: 0;
-    box-shadow: none;
-    margin: 0;
-    padding: 0.35rem 0 0.5rem;
-  }
-  .nav-dd.is-open .nav-dd-menu { display: block; }
-  .nav-dd-title { padding: 0.5rem 1.3rem 0.1rem; margin: 0.35rem 0 0; }
-  .nav-dd-sep { margin: 0.45rem 1.3rem; }
-  .nav-dd-menu a {
-    padding: 0.42rem 1.3rem 0.42rem 1.55rem;
-    font-size: 0.92rem;
-    color: var(--muted);
-    border: 0;
-    border-radius: 0;
-  }
-  .nav-dd-menu a:hover { background: rgba(255, 255, 255, 0.06); color: var(--text); }
-
-  .nav-backdrop {
-    display: block;
-    position: fixed;
-    inset: 0;
-    background: rgba(0, 0, 0, 0.55);
-    opacity: 0;
-    visibility: hidden;
-    transition: opacity 0.3s ease, visibility 0.3s;
-    z-index: 55;
-  }
-  html.nav-open .nav-backdrop { opacity: 1; visibility: visible; }
-  html.nav-open .site-header { z-index: 61; }
-  html.nav-open { overflow: hidden; }
-
   .brand { font-size: 1.6rem; }
   .brand-logo { width: 28px; height: 28px; }
   .lang-switch { padding: 0.45rem 0.7rem; }
@@ -1127,8 +1098,9 @@ table::-webkit-scrollbar-track { background: transparent; }
    WebView de la app, que sirve todo desde localhost) antes del primer
    pintado: la web no enlaza Ajustes (exclusivos de la app) y la app no
    enlaza Descarga (el APK ya viene empaquetado dentro). */
-html[data-ui="web"] .nav-perfil { display: none; }
-html[data-ui="app"] .nav-download,
+html[data-ui="web"] .nav-perfil,
+html[data-ui="web"] .solo-app { display: none; }
+html[data-ui="app"] .solo-web,
 html[data-ui="app"] .hero-download { display: none; }
 
 /* ---------- Panel de usuario (/es/perfil y /en/profile) ---------- */
