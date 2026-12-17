@@ -76,7 +76,7 @@ public class MainActivity extends BridgeActivity {
             return false;
         }
 
-        guardarRuta(ruta);
+        guardarRuta(ruta, null, null);
         return true;
     }
 
@@ -93,18 +93,28 @@ public class MainActivity extends BridgeActivity {
                 || !"gymriser.github.io".equals(data.getHost())) {
             return false;
         }
-        guardarRuta(data.getPath());
+        guardarRuta(data.getPath(), data.getEncodedQuery(), data.getEncodedFragment());
         return true;
     }
 
-    /** Ruta pendiente. Las carpetas se resuelven a index.html, igual que
-     *  hace scripts/app-fix-links.mjs dentro de la app. */
-    private void guardarRuta(String path) {
+    /**
+     * Ruta pendiente. Las carpetas se resuelven a index.html, igual que
+     * hace scripts/app-fix-links.mjs dentro de la app. La consulta y el
+     * fragmento se conservan: la rutina compartida viaja en «?r=» y sin
+     * ellos la pantalla de rutina compartida no la recibiría.
+     */
+    private void guardarRuta(String path, String consulta, String fragmento) {
         if (path == null || path.isEmpty()) path = "/";
         if (path.endsWith("/")) {
             path = path + "index.html";
         } else if (!path.contains(".")) {
             path = path + "/index.html";
+        }
+        if (consulta != null && !consulta.isEmpty()) {
+            path = path + "?" + consulta;
+        }
+        if (fragmento != null && !fragmento.isEmpty()) {
+            path = path + "#" + fragmento;
         }
 
         getSharedPreferences(UpdaterPlugin.PREFS, MODE_PRIVATE)

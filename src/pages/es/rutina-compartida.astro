@@ -1,0 +1,167 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+
+const textos = {
+  eyebrow: "Rutinas",
+  title: "Rutina compartida",
+  lead: "Revísala y agrégala a tus rutinas.",
+  etiqueta: "Rutina",
+  invalido: "Enlace no válido",
+  invalidoTexto: "Este enlace no contiene una rutina. Pide de nuevo la rutina compartida.",
+  agregar: "Agregar a mis rutinas",
+  verRutinas: "Ver las rutinas del sitio",
+  dia: "Día",
+  dias1: "día",
+  diasN: "días",
+  ej1: "ejercicio",
+  ejN: "ejercicios",
+  agregada: "Rutina agregada a tus rutinas.",
+  yaExiste: "Esta rutina ya está en tus rutinas.",
+  error: "No se pudo agregar la rutina.",
+};
+---
+
+<BaseLayout title={textos.title} description={textos.lead}>
+  <section class="hero">
+    <div class="container">
+      <div class="eyebrow">{textos.eyebrow}</div>
+      <h1>{textos.title}</h1>
+      <p>{textos.lead}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div
+        class="content-block sc-tarjeta"
+        id="sc-tarjeta"
+        data-agregada={textos.agregada}
+        data-ya={textos.yaExiste}
+        data-error={textos.error}
+        data-dias1={textos.dias1}
+        data-diasn={textos.diasN}
+        data-ej1={textos.ej1}
+        data-ejn={textos.ejN}
+        data-dia={textos.dia}
+      >
+        <div id="sc-vacio" hidden>
+          <h2>{textos.invalido}</h2>
+          <p>{textos.invalidoTexto}</p>
+          <div class="sc-acciones">
+            <a class="sc-sec" href="/es/routines/">{textos.verRutinas}</a>
+          </div>
+        </div>
+
+        <div id="sc-rutina" hidden>
+          <p class="sc-etiqueta">{textos.etiqueta}</p>
+          <h2 id="sc-nombre"></h2>
+          <p class="sc-conteo" id="sc-conteo"></p>
+          <div id="sc-dias"></div>
+          <div class="sc-acciones">
+            <button type="button" class="sc-prim" id="sc-agregar">{textos.agregar}</button>
+            <a class="sc-sec" href="/es/routines/">{textos.verRutinas}</a>
+          </div>
+          <p class="pf-estado" id="sc-estado" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // La rutina viaja codificada en el enlace (parámetro «r»). Se valida,
+    // se muestra y se añade a las rutinas del dispositivo al tocar el botón.
+    import { decodificarRutina } from "../../scripts/compartir";
+    import {
+      leerRutinasCustom,
+      guardarRutinasCustom,
+      PREFIJO_CUSTOM,
+    } from "../../scripts/rutinas-custom";
+
+    const raiz = document.getElementById("sc-tarjeta");
+    const vacio = document.getElementById("sc-vacio");
+    const bloque = document.getElementById("sc-rutina");
+    const estado = document.getElementById("sc-estado");
+    const nombre = document.getElementById("sc-nombre");
+    const conteo = document.getElementById("sc-conteo");
+    const dias = document.getElementById("sc-dias");
+    const agregar = document.getElementById("sc-agregar") as HTMLButtonElement | null;
+
+    const params = new URLSearchParams(location.search);
+    const desdeHash = (location.hash.match(/^#r=(.+)$/) || [])[1] || "";
+    const codigo = params.get("r") || desdeHash;
+    const rutina = codigo ? decodificarRutina(codigo) : null;
+
+    if (!raiz || !rutina) {
+      if (vacio) vacio.hidden = false;
+    } else if (bloque && nombre && conteo && dias && agregar) {
+      bloque.hidden = false;
+      nombre.textContent = rutina.nombre;
+      const total = rutina.dias.reduce((n, d) => n + d.ejercicios.length, 0);
+      if (conteo) {
+        const cuenta = (n: number, uno: string, muchos: string): string =>
+          `${n} ${n === 1 ? uno : muchos}`;
+        conteo.textContent = `${cuenta(
+          rutina.dias.length,
+          raiz.dataset.dias1 || "",
+          raiz.dataset.diasn || "",
+        )} · ${cuenta(total, raiz.dataset.ej1 || "", raiz.dataset.ejn || "")}`;
+      }
+
+      rutina.dias.forEach((dia, i) => {
+        const caja = document.createElement("div");
+        caja.className = "content-block";
+        caja.style.margin = "0";
+        const h3 = document.createElement("h3");
+        h3.style.marginTop = "0";
+        h3.textContent = dia.titulo || `${raiz.dataset.dia || "Día"} ${i + 1}`;
+        const ul = document.createElement("ul");
+        ul.className = "list";
+        for (const ej of dia.ejercicios) {
+          const li = document.createElement("li");
+          const fuerte = document.createElement("strong");
+          fuerte.textContent = ej.nombre;
+          li.appendChild(fuerte);
+          if (ej.detalle) li.appendChild(document.createTextNode(` — ${ej.detalle}`));
+          ul.appendChild(li);
+        }
+        caja.append(h3, ul);
+        dias.appendChild(caja);
+      });
+
+      const mismaRutina = () =>
+        leerRutinasCustom().some(
+          (x) => x.nombre === rutina!.nombre && JSON.stringify(x.dias) === JSON.stringify(rutina!.dias),
+        );
+
+      if (mismaRutina()) {
+        agregar.disabled = true;
+        if (estado) estado.textContent = raiz.dataset.ya || "";
+      }
+
+      agregar.addEventListener("click", () => {
+        try {
+          if (mismaRutina()) {
+            if (estado) estado.textContent = raiz.dataset.ya || "";
+            return;
+          }
+          guardarRutinasCustom([
+            ...leerRutinasCustom(),
+            { id: `${PREFIJO_CUSTOM}${Date.now().toString(36)}`, nombre: rutina!.nombre, dias: rutina!.dias },
+          ]);
+          agregar.disabled = true;
+          if (estado) estado.textContent = raiz.dataset.agregada || "";
+        } catch {
+          if (estado) estado.textContent = raiz.dataset.error || "";
+        }
+      });
+    }
+
+    // Al cambiar de idioma se conserva el enlace con la rutina.
+    if (location.search) {
+      document.querySelectorAll<HTMLAnchorElement>(".lang-select a[href]").forEach((a) => {
+        const href = a.getAttribute("href") || "";
+        a.setAttribute("href", `${href}${href.includes("?") ? "&" : "?"}${location.search.slice(1)}`);
+      });
+    }
+  </script>
+</BaseLayout>

@@ -8,6 +8,13 @@
 import { exercises } from "../data/exercises";
 import { diasPorDefecto, guardarConfig } from "./hoy";
 import {
+  compartirTexto,
+  compartirImagen,
+  codificarRutina,
+  mensajeCompartir,
+  enlacePublico,
+} from "./compartir";
+import {
   leerRutinasCustom,
   guardarRutinasCustom,
   aRoutine,
@@ -76,7 +83,10 @@ const T = {
     editar: "Editar",
     eliminar: "Eliminar",
     usada: "Rutina «{nombre}» seleccionada para hoy.",
-    conteo: "{dias} días · {ejercicios} ejercicios",
+    dia1: "día",
+    diasN: "días",
+    ej1: "ejercicio",
+    ejN: "ejercicios",
     borrarRutina: "¿Eliminar la rutina «{nombre}»?",
     errorExportar: "No se pudieron exportar los datos.",
     importados: "Datos importados. Se recarga la página.",
@@ -84,6 +94,14 @@ const T = {
     sinDatos: "No hay datos que exportar.",
     sinFoto: "Sin foto",
     fotoOk: "Foto guardada en este dispositivo",
+    compartir: "Compartir",
+    compartirTarjeta: "Compartir tarjeta",
+    rutinaLarga: "La rutina es demasiado larga para compartirla.",
+    cardRegistros: "Registros",
+    cardRutinas: "Rutinas",
+    cardPeso: "Peso",
+    cardProgreso: "Progreso mensual",
+    cardSinDatos: "Todavía no hay datos suficientes.",
   },
   en: {
     nombreGuardado: "Name saved.",
@@ -118,7 +136,10 @@ const T = {
     editar: "Edit",
     eliminar: "Delete",
     usada: "Routine \"{nombre}\" selected for today.",
-    conteo: "{dias} days · {ejercicios} exercises",
+    dia1: "day",
+    diasN: "days",
+    ej1: "exercise",
+    ejN: "exercises",
     borrarRutina: "Delete the routine \"{nombre}\"?",
     errorExportar: "The data could not be exported.",
     importados: "Data imported. The page will reload.",
@@ -126,6 +147,14 @@ const T = {
     sinDatos: "There is no data to export.",
     sinFoto: "No photo yet",
     fotoOk: "Photo stored on this device",
+    compartir: "Share",
+    compartirTarjeta: "Share card",
+    rutinaLarga: "The routine is too long to share.",
+    cardRegistros: "Entries",
+    cardRutinas: "Routines",
+    cardPeso: "Weight",
+    cardProgreso: "Monthly progress",
+    cardSinDatos: "Not enough data yet.",
   },
 };
 
@@ -185,6 +214,10 @@ const parseNum = (s: string): number | null => {
 
 const fmt = (v: number, es: boolean): string =>
   v.toLocaleString(es ? "es" : "en", { maximumFractionDigits: 1 });
+
+/** «1 día · 3 ejercicios», con el singular correcto. */
+const cuenta = (n: number, uno: string, muchos: string): string =>
+  `${n} ${n === 1 ? uno : muchos}`;
 
 const decir = (el: HTMLElement | null, msg: string): void => {
   if (el) el.textContent = msg;
@@ -706,9 +739,8 @@ export function iniciarPanel(): void {
       nombre.textContent = r.nombre;
       const conteo = document.createElement("small");
       const totalEj = r.dias.reduce((n, d) => n + d.ejercicios.length, 0);
-      conteo.textContent = t.conteo
-        .replace("{dias}", String(r.dias.length))
-        .replace("{ejercicios}", String(totalEj));
+      const textoConteo = `${cuenta(r.dias.length, t.dia1, t.diasN)} · ${cuenta(totalEj, t.ej1, t.ejN)}`;
+      conteo.textContent = textoConteo;
       info.append(nombre, conteo);
 
       const acciones = document.createElement("div");
@@ -745,7 +777,26 @@ export function iniciarPanel(): void {
         }
         pintarRutinas();
       });
-      acciones.append(btnUsar, btnEditar, btnEliminar);
+      const btnCompartir = document.createElement("button");
+      btnCompartir.type = "button";
+      btnCompartir.className = "pf-btn-sec";
+      btnCompartir.textContent = t.compartir;
+      btnCompartir.addEventListener("click", async () => {
+        // La rutina viaja codificada en el enlace: quien la reciba puede
+        // añadirla con un toque desde la pantalla de rutina compartida.
+        const codigo = codificarRutina(r);
+        if (!codigo) {
+          decir(estRutina, t.rutinaLarga);
+          return;
+        }
+        const res = await compartirTexto({
+          titulo: r.nombre,
+          texto: `${r.nombre} · ${textoConteo}`,
+          url: `${enlacePublico(`/${es ? "es" : "en"}/rutina-compartida/`)}?r=${codigo}`,
+        });
+        decir(estRutina, mensajeCompartir(res, es, "texto"));
+      });
+      acciones.append(btnUsar, btnEditar, btnCompartir, btnEliminar);
       li.append(icono, info, acciones);
       listaRutinas.appendChild(li);
     }
@@ -794,6 +845,322 @@ export function iniciarPanel(): void {
     if (inpRutNombre) inpRutNombre.value = "";
     renderDias([]);
     pintarRutinas();
+  });
+
+  /* ------------------------------------------------------------------ */
+  /* Tarjeta personal como imagen: se dibuja en un canvas y se comparte */
+  /* ------------------------------------------------------------------ */
+  const btnTarjeta = $<HTMLButtonElement>("pf-compartir-tarjeta");
+  const estTarjeta = $("pf-est-tarjeta");
+
+  const cargarImagen = (src: string): Promise<HTMLImageElement | null> =>
+    new Promise((res) => {
+      const img = new Image();
+      img.onload = () => res(img);
+      img.onerror = () => res(null);
+      img.src = src;
+    });
+
+  /** Tarjeta 1080x1350 con el nombre de la persona y su progreso. */
+  const dibujarTarjeta = async (): Promise<string | null> => {
+    const W = 1080;
+    const H = 1350;
+    const lienzo = document.createElement("canvas");
+    lienzo.width = W;
+    lienzo.height = H;
+    const ctx = lienzo.getContext("2d");
+    if (!ctx) return null;
+
+    try {
+      await document.fonts.ready;
+      await document.fonts.load('400 88px "Bebas Neue"');
+      await document.fonts.load('700 58px "DM Sans"');
+      await document.fonts.load('400 32px "DM Sans"');
+    } catch {
+      /* sin fuentes propias se dibuja con las del sistema */
+    }
+
+    const ACENTO = "#f2b705";
+    const TEXTO = "#f5f7fa";
+    const TENUE = "#a9b3c9";
+    const BORDE = "#2a3245";
+    const FONDO = "#0b0d10";
+    const SUPERFICIE = "#141821";
+    const bebas = (px: number): string => `${px}px "Bebas Neue", Impact, sans-serif`;
+    const sans = (px: number, peso = 400): string => `${peso} ${px}px "DM Sans", system-ui, sans-serif`;
+
+    const redondeado = (x: number, y: number, w: number, h: number, r: number): void => {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    };
+
+    const cortar = (txt: string, max: number): string => {
+      if (ctx.measureText(txt).width <= max) return txt;
+      let t = txt;
+      while (t.length > 1 && ctx.measureText(`${t}…`).width > max) t = t.slice(0, -1);
+      return `${t}…`;
+    };
+
+    const perfil = leerPerfil();
+    const medidas = medidasOrdenadas();
+    const rutinas = leerRutinasCustom();
+    const peso = serieMensual("peso");
+
+    redondeado(0, 0, W, H, 56);
+    ctx.save();
+    ctx.clip();
+    ctx.fillStyle = FONDO;
+    ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = ACENTO;
+    ctx.fillRect(0, 0, W, 18);
+
+    // Cabecera: marca y fecha de hoy.
+    ctx.textAlign = "left";
+    ctx.textBaseline = "alphabetic";
+    ctx.fillStyle = ACENTO;
+    ctx.font = bebas(88);
+    ctx.fillText("GymRiser", 72, 178);
+    ctx.fillStyle = TENUE;
+    ctx.font = sans(30);
+    ctx.textAlign = "right";
+    ctx.fillText(
+      new Date().toLocaleDateString(es ? "es-ES" : "en-GB", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      }),
+      W - 72,
+      170,
+    );
+    ctx.textAlign = "left";
+
+    // Foto o iniciales.
+    const cx = 168;
+    const cy = 380;
+    const rAv = 96;
+    const avatarImg = perfil.avatar ? await cargarImagen(perfil.avatar) : null;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, rAv, 0, Math.PI * 2);
+    ctx.closePath();
+    ctx.clip();
+    if (avatarImg) {
+      const lado = Math.min(avatarImg.width, avatarImg.height);
+      ctx.drawImage(
+        avatarImg,
+        (avatarImg.width - lado) / 2,
+        (avatarImg.height - lado) / 2,
+        lado,
+        lado,
+        cx - rAv,
+        cy - rAv,
+        rAv * 2,
+        rAv * 2,
+      );
+    } else {
+      ctx.fillStyle = SUPERFICIE;
+      ctx.fillRect(cx - rAv, cy - rAv, rAv * 2, rAv * 2);
+    }
+    ctx.restore();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = ACENTO;
+    ctx.beginPath();
+    ctx.arc(cx, cy, rAv, 0, Math.PI * 2);
+    ctx.stroke();
+    const nombre = (perfil.nombre || "GymRiser").trim();
+    if (!avatarImg) {
+      const iniciales = nombre
+        .split(/\s+/)
+        .slice(0, 2)
+        .map((w) => w.charAt(0))
+        .join("")
+        .toUpperCase();
+      ctx.fillStyle = ACENTO;
+      ctx.font = bebas(76);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(iniciales, cx, cy + 8);
+      ctx.textAlign = "left";
+      ctx.textBaseline = "alphabetic";
+    }
+
+    // Nombre y subtítulo.
+    const nombreX = cx + rAv + 40;
+    ctx.font = sans(58, 700);
+    ctx.fillStyle = TEXTO;
+    ctx.fillText(cortar(nombre, W - 72 - nombreX), nombreX, cy - 6);
+    ctx.font = sans(32);
+    ctx.fillStyle = TENUE;
+    ctx.fillText(es ? "Mi progreso" : "My progress", nombreX, cy + 48);
+
+    ctx.strokeStyle = BORDE;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(72, 530);
+    ctx.lineTo(W - 72, 530);
+    ctx.stroke();
+
+    // Tres cifras: registros, rutinas y último peso.
+    const ultimoPeso = peso.length ? peso[peso.length - 1].valor : null;
+    const cajas = [
+      { valor: String(medidas.length), etiqueta: t.cardRegistros },
+      { valor: String(rutinas.length), etiqueta: t.cardRutinas },
+      { valor: ultimoPeso == null ? "—" : `${fmt(ultimoPeso, es)} kg`, etiqueta: t.cardPeso },
+    ];
+    const anchoCaja = (W - 144 - 48) / 3;
+    cajas.forEach((c, i) => {
+      const x = 72 + i * (anchoCaja + 24);
+      redondeado(x, 580, anchoCaja, 190, 24);
+      ctx.fillStyle = SUPERFICIE;
+      ctx.fill();
+      ctx.strokeStyle = BORDE;
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.textAlign = "center";
+      ctx.fillStyle = TEXTO;
+      ctx.font = bebas(78);
+      ctx.fillText(c.valor, x + anchoCaja / 2, 686);
+      ctx.fillStyle = TENUE;
+      ctx.font = sans(28);
+      ctx.fillText(c.etiqueta, x + anchoCaja / 2, 735);
+      ctx.textAlign = "left";
+    });
+
+    // Serie mensual (peso; si no hay suficientes datos, otra medida).
+    let claveSerie = "peso";
+    let serie = peso;
+    if (serie.length < 2) {
+      for (const m of METRICAS) {
+        const s = serieMensual(m.clave);
+        if (s.length >= 2) {
+          serie = s;
+          claveSerie = m.clave;
+          break;
+        }
+      }
+    }
+    const metrica = METRICAS.find((m) => m.clave === claveSerie) || METRICAS[0];
+    ctx.fillStyle = TEXTO;
+    ctx.font = sans(34, 700);
+    ctx.fillText(`${t.cardProgreso} · ${es ? metrica.es : metrica.en}`, 72, 858);
+
+    const areaX = 72;
+    const areaW = W - 144;
+    const areaY = 900;
+    const areaH = 250;
+    serie = serie.slice(-12);
+    if (serie.length < 2) {
+      ctx.fillStyle = TENUE;
+      ctx.font = sans(32);
+      ctx.textAlign = "center";
+      ctx.fillText(t.cardSinDatos, W / 2, areaY + areaH / 2);
+      ctx.textAlign = "left";
+    } else {
+      const valores = serie.map((p) => p.valor);
+      let min = Math.min(...valores);
+      let max = Math.max(...valores);
+      if (min === max) {
+        min -= 1;
+        max += 1;
+      }
+      const margen = (max - min) * 0.15;
+      min -= margen;
+      max += margen;
+      const px = (i: number): number => areaX + (i * areaW) / (serie.length - 1);
+      const py = (v: number): number => areaY + areaH - ((v - min) / (max - min)) * areaH;
+
+      ctx.strokeStyle = BORDE;
+      ctx.lineWidth = 2;
+      for (let g = 0; g <= 3; g++) {
+        const y = areaY + (areaH * g) / 3;
+        ctx.beginPath();
+        ctx.moveTo(areaX, y);
+        ctx.lineTo(areaX + areaW, y);
+        ctx.stroke();
+      }
+
+      ctx.strokeStyle = ACENTO;
+      ctx.lineWidth = 6;
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      serie.forEach((p, i) => {
+        if (i) ctx.lineTo(px(i), py(p.valor));
+        else ctx.moveTo(px(i), py(p.valor));
+      });
+      ctx.stroke();
+      serie.forEach((p, i) => {
+        ctx.beginPath();
+        ctx.arc(px(i), py(p.valor), 8, 0, Math.PI * 2);
+        ctx.fillStyle = ACENTO;
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = FONDO;
+        ctx.stroke();
+      });
+
+      const mes = (cod: string): string => {
+        const partes = cod.split("-");
+        const idx = Number(partes[1]) - 1;
+        return `${(es ? MESES_ES : MESES_EN)[idx] || ""} ${partes[0].slice(2)}`;
+      };
+      ctx.fillStyle = TENUE;
+      ctx.font = sans(26);
+      ctx.textAlign = "left";
+      ctx.fillText(mes(serie[0].mes), areaX, areaY + areaH + 44);
+      ctx.textAlign = "right";
+      ctx.fillText(mes(serie[serie.length - 1].mes), areaX + areaW, areaY + areaH + 44);
+      ctx.fillStyle = ACENTO;
+      ctx.font = sans(30, 700);
+      ctx.fillText(
+        `${fmt(serie[serie.length - 1].valor, es)} ${metrica.unidad}`,
+        areaX + areaW,
+        areaY - 20,
+      );
+      ctx.textAlign = "left";
+    }
+
+    // Pie: dominio y marca.
+    ctx.fillStyle = TENUE;
+    ctx.font = sans(30);
+    ctx.fillText("gymriser.github.io", 72, H - 78);
+    ctx.fillStyle = ACENTO;
+    ctx.font = bebas(44);
+    ctx.textAlign = "right";
+    ctx.fillText("GymRiser", W - 72, H - 74);
+    ctx.textAlign = "left";
+    ctx.restore();
+
+    ctx.strokeStyle = BORDE;
+    ctx.lineWidth = 4;
+    redondeado(2, 2, W - 4, H - 4, 54);
+    ctx.stroke();
+
+    return lienzo.toDataURL("image/png");
+  };
+
+  btnTarjeta?.addEventListener("click", async () => {
+    if (btnTarjeta) btnTarjeta.disabled = true;
+    try {
+      const dataUrl = await dibujarTarjeta();
+      if (!dataUrl) {
+        decir(estTarjeta, mensajeCompartir("error", es, "imagen"));
+        return;
+      }
+      const res = await compartirImagen({
+        dataUrl,
+        nombre: "gymriser-tarjeta.png",
+        titulo: "GymRiser",
+      });
+      decir(estTarjeta, mensajeCompartir(res, es, "imagen"));
+    } finally {
+      if (btnTarjeta) btnTarjeta.disabled = false;
+    }
   });
 
   /* ------------------------------------------------------------------ */

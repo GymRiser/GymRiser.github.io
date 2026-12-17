@@ -18,6 +18,7 @@ const enToEs: Record<string, string> = {
   "profile": "perfil",
   "today": "hoy",
   "log": "registro",
+  "shared-routine": "rutina-compartida",
 };
 const esToEn: Record<string, string> = Object.fromEntries(
   Object.entries(enToEs).map(([en, es]) => [es, en])
@@ -383,6 +384,8 @@ const pageDescription: string | undefined = Astro.props.description;
       const seccionDeRuta = (ruta) => {
         if (/^\/(es|en)\/?$/.test(ruta)) return 'inicio';
         if (/^\/(es\/(routines|rutinas-objetivo|rutinas-musculo)|en\/(routines|routine-goals|routine-muscles))(\/|$)/.test(ruta)) return 'rutinas';
+        // La rutina compartida se abre desde el enlace de una rutina.
+        if (/^\/(es\/rutina-compartida|en\/shared-routine)(\/|$)/.test(ruta)) return 'rutinas';
         if (/^\/(es|en)\/nutrition(\/|$)/.test(ruta)) return 'nutricion';
         if (/^\/(es\/entrenamiento|en\/training)(\/|$)/.test(ruta)) return 'entrenamiento';
         if (/^\/(es|en)\/exercises(\/|$)/.test(ruta)) return 'ejercicios';

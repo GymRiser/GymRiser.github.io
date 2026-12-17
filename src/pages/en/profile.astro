@@ -56,6 +56,7 @@ const textos = {
     tarjeta: "Personal card",
     fecha: "Date",
     guardarMedidas: "Save measurements",
+    compartirTarjeta: "Share card",
     registros: "Entries",
     progreso: "Monthly progress",
     rutinas: "My routines",
@@ -141,8 +142,10 @@ const href = (ruta: string) => `/${lang}/${ruta}/`;
               </div>
               <div class="pf-acciones-fila">
                 <button type="submit" class="pf-btn-prim">{textos.guardarMedidas}</button>
+                <button type="button" class="pf-btn-sec" id="pf-compartir-tarjeta">{textos.compartirTarjeta}</button>
               </div>
               <p class="pf-estado" id="pf-est-medidas" role="status" aria-live="polite"></p>
+              <p class="pf-estado" id="pf-est-tarjeta" role="status" aria-live="polite"></p>
             </form>
             <div class="pf-sub">{textos.registros}</div>
             <ul class="pf-lista" id="pf-lista"></ul>
