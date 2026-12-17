@@ -177,6 +177,24 @@ const pageDescription: string | undefined = Astro.props.description;
         <a class="nav-perfil nav-gear" href={`/${lang === "es" ? "es/perfil" : "en/profile"}`} aria-label={lang === "es" ? "Perfil" : "Profile"} title={lang === "es" ? "Perfil" : "Profile"}>
           <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
         </a>
+        <script is:inline>
+          // Icono de perfil con la foto guardada en el dispositivo (si la hay).
+          (function () {
+            var b = document.querySelector(".nav-perfil");
+            if (!b) return;
+            try {
+              var p = JSON.parse(localStorage.getItem("gymriser:perfil") || "{}");
+              var f = p && typeof p.avatar === "string" ? p.avatar : "";
+              if (!f) return;
+              b.classList.add("nav-perfil-foto");
+              b.style.backgroundImage = 'url("' + f + '")';
+              var s = b.querySelector("svg");
+              if (s) s.style.display = "none";
+            } catch (e) {
+              /* sin dato: se queda el icono de persona */
+            }
+          })();
+        </script>
         <div class="lang-select">
           <button class="lang-switch" type="button" aria-haspopup="menu" aria-expanded="false" aria-label={lang === "es" ? "Seleccionar idioma" : "Select language"}>
             <span aria-hidden="true">🌐</span> {lang.toUpperCase()} <span class="lang-caret" aria-hidden="true">▾</span>

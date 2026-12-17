@@ -35,6 +35,10 @@ const textos = {
     copiaDesc: "Descarga tus datos a un archivo o restaura una copia guardada.",
     exportar: "Exportar datos",
     importar: "Importar datos",
+    tabPerfil: "Perfil",
+    tabProgreso: "Progreso",
+    tabRutinas: "Rutinas",
+    tabSecciones: "Secciones",
   },
   en: {
     eyebrow: "Profile",
@@ -67,6 +71,10 @@ const textos = {
     copiaDesc: "Download your data to a file or restore a saved copy.",
     exportar: "Export data",
     importar: "Import data",
+    tabPerfil: "Profile",
+    tabProgreso: "Progress",
+    tabRutinas: "Routines",
+    tabSecciones: "Sections",
   },
 }[lang === "en" ? "en" : "es"];
 
@@ -89,6 +97,16 @@ const href = (ruta: string) => `/${lang}/${ruta}/`;
       </header>
 
       <div class="pf-raiz" id="panel-raiz">
+        <!-- Pestañas: cada área del panel en su propia vista -->
+        <div class="pf-tabs" role="tablist" aria-label={textos.title}>
+          <button type="button" class="pf-tab is-on" role="tab" id="pf-tab-perfil" aria-controls="pf-pestana-perfil" aria-selected="true" data-tab="perfil">{textos.tabPerfil}</button>
+          <button type="button" class="pf-tab" role="tab" id="pf-tab-progreso" aria-controls="pf-pestana-progreso" aria-selected="false" tabindex="-1" data-tab="progreso">{textos.tabProgreso}</button>
+          <button type="button" class="pf-tab" role="tab" id="pf-tab-rutinas" aria-controls="pf-pestana-rutinas" aria-selected="false" tabindex="-1" data-tab="rutinas">{textos.tabRutinas}</button>
+          <button type="button" class="pf-tab" role="tab" id="pf-tab-secciones" aria-controls="pf-pestana-secciones" aria-selected="false" tabindex="-1" data-tab="secciones">{textos.tabSecciones}</button>
+        </div>
+
+        <!-- Vista 1: perfil y tarjeta personal -->
+        <div class="pf-pestana" id="pf-pestana-perfil" data-pane="perfil" role="tabpanel" aria-labelledby="pf-tab-perfil">
         <!-- Perfil -->
         <section class="pf-bloque">
           <div class="pf-etiqueta">
@@ -136,7 +154,10 @@ const href = (ruta: string) => `/${lang}/${ruta}/`;
             <ul class="pf-lista" id="pf-lista"></ul>
           </div>
         </section>
+        </div>
 
+        <!-- Vista 2: progreso mensual -->
+        <div class="pf-pestana" id="pf-pestana-progreso" data-pane="progreso" role="tabpanel" aria-labelledby="pf-tab-progreso" hidden>
         <!-- Progreso mensual -->
         <section class="pf-bloque">
           <div class="pf-etiqueta">
@@ -149,7 +170,10 @@ const href = (ruta: string) => `/${lang}/${ruta}/`;
             <div class="pf-estad" id="pf-estad"></div>
           </div>
         </section>
+        </div>
 
+        <!-- Vista 3: mis rutinas -->
+        <div class="pf-pestana" id="pf-pestana-rutinas" data-pane="rutinas" role="tabpanel" aria-labelledby="pf-tab-rutinas" hidden>
         <!-- Mis rutinas -->
         <section class="pf-bloque">
           <div class="pf-etiqueta">
@@ -172,7 +196,10 @@ const href = (ruta: string) => `/${lang}/${ruta}/`;
             <ul class="pf-lista" id="pf-rutinas"></ul>
           </div>
         </section>
+        </div>
 
+        <!-- Vista 4: secciones y copia de seguridad -->
+        <div class="pf-pestana" id="pf-pestana-secciones" data-pane="secciones" role="tabpanel" aria-labelledby="pf-tab-secciones" hidden>
         <!-- Secciones -->
         <section class="pf-bloque">
           <div class="pf-etiqueta">
@@ -223,6 +250,7 @@ const href = (ruta: string) => `/${lang}/${ruta}/`;
             <p class="pf-estado" id="pf-est-copia" role="status" aria-live="polite"></p>
           </div>
         </section>
+        </div>
 
         <datalist id="pf-cat"></datalist>
       </div>

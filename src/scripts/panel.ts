@@ -258,6 +258,18 @@ export function iniciarPanel(): void {
         '<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
     }
     if (btnQuitarFoto) btnQuitarFoto.hidden = !p.avatar;
+    pintarNav();
+  };
+
+  /** Icono de perfil de la barra superior: muestra la foto si existe. */
+  const pintarNav = (): void => {
+    const btn = document.querySelector<HTMLElement>(".nav-perfil");
+    if (!btn) return;
+    const foto = leerPerfil().avatar;
+    btn.classList.toggle("nav-perfil-foto", !!foto);
+    btn.style.backgroundImage = foto ? `url("${foto}")` : "";
+    const svg = btn.querySelector("svg");
+    if (svg) svg.style.display = foto ? "none" : "";
   };
 
   btnNombre?.addEventListener("click", () => {
@@ -837,6 +849,41 @@ export function iniciarPanel(): void {
   });
 
   /* ------------------------------------------------------------------ */
+  /* Pestañas del panel                                                  */
+  /* ------------------------------------------------------------------ */
+  const tabs = Array.from(raiz.querySelectorAll<HTMLButtonElement>("[data-tab]"));
+  const paneles = Array.from(raiz.querySelectorAll<HTMLElement>("[data-pane]"));
+
+  const activarPestana = (id: string): void => {
+    if (!paneles.some((p) => p.dataset.pane === id)) id = paneles[0]?.dataset.pane || "";
+    for (const p of paneles) p.hidden = p.dataset.pane !== id;
+    for (const b of tabs) {
+      const on = b.dataset.tab === id;
+      b.classList.toggle("is-on", on);
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+    }
+    // El gráfico se dibuja con el ancho de su vista: al mostrarla se recalcula.
+    if (id === "progreso") pintarGrafico();
+  };
+
+  for (const b of tabs) {
+    b.addEventListener("click", () => activarPestana(b.dataset.tab || ""));
+    b.addEventListener("keydown", (ev) => {
+      const i = tabs.indexOf(b);
+      let j = -1;
+      if (ev.key === "ArrowRight") j = (i + 1) % tabs.length;
+      else if (ev.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
+      else if (ev.key === "Home") j = 0;
+      else if (ev.key === "End") j = tabs.length - 1;
+      if (j < 0) return;
+      ev.preventDefault();
+      tabs[j].focus();
+      activarPestana(tabs[j].dataset.tab || "");
+    });
+  }
+
+  /* ------------------------------------------------------------------ */
   /* Estado inicial                                                     */
   /* ------------------------------------------------------------------ */
   if (inpNombre) inpNombre.value = leerPerfil().nombre;
@@ -846,4 +893,5 @@ export function iniciarPanel(): void {
   pintarGrafico();
   renderDias([]);
   pintarRutinas();
+  activarPestana("perfil");
 }
