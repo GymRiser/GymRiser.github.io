@@ -1132,77 +1132,74 @@ html[data-ui="app"] .nav-download,
 html[data-ui="app"] .hero-download { display: none; }
 
 /* ---------- Panel de usuario (/es/perfil y /en/profile) ---------- */
-/* Diseño compacto: cabecera breve con avatar y resumen, etiquetas de
-   sección pequeñas y tarjetas con filas de lista. Los colores salen de
-   los tokens de la marca (--surface, --border, --accent). */
+/* Estilo lista: título de página, etiquetas de sección en versalitas y
+   tarjetas con filas (icono + título + subtítulo + flecha). Los colores
+   salen de los tokens de la marca (--surface, --border, --accent). */
 .pf-pagina {
-  padding-top: 1.5rem;
+  padding-top: 1.25rem;
 }
 .pf-contenedor {
   max-width: 760px;
 }
 
-/* Cabecera: título, línea de resumen y avatar */
+/* Cabecera: solo título, línea de resumen y avatar */
 .pf-cabecera {
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
+  align-items: center;
   justify-content: space-between;
-  gap: 0.75rem 1rem;
-  padding-bottom: 1rem;
-  margin-bottom: 1.25rem;
+  gap: 1rem;
+  padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--border);
 }
 .pf-cabecera-texto {
   flex: 1;
-  min-width: min(100%, 260px);
-}
-.pf-cabecera .eyebrow {
-  font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  min-width: 0;
 }
 .pf-cabecera h1 {
-  font-family: "Bebas Neue", sans-serif;
-  font-size: clamp(2.2rem, 6vw, 2.9rem);
-  line-height: 1;
-  letter-spacing: 0.04em;
-  margin: 0.25rem 0 0.4rem;
-}
-.pf-lead {
   margin: 0;
-  max-width: 56ch;
-  color: var(--muted);
-  font-size: 0.88rem;
-  line-height: 1.5;
-}
-.pf-cabecera-acciones {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-left: auto;
+  font-family: "DM Sans", sans-serif;
+  font-size: clamp(1.7rem, 5vw, 2.1rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
 }
 .pf-resumen {
-  border: 1px solid var(--border);
-  background: var(--surface);
-  border-radius: 999px;
-  padding: 0.35rem 0.8rem;
-  font-size: 0.78rem;
+  margin: 0.3rem 0 0;
   color: var(--muted);
-  white-space: nowrap;
+  font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
 }
 .pf-resumen:empty {
   display: none;
 }
+.pf-avatar {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  background: var(--surface-2);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.03em;
+}
+.pf-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 
-/* Pestañas: cada área del panel en su propia vista (estilo segmentado) */
+/* Pestañas: cada área del panel en su propia vista */
 .pf-tabs {
   display: flex;
   gap: 0.25rem;
   padding: 0.3rem;
-  margin-bottom: 1.35rem;
+  margin: 1rem 0 1.15rem;
   background: var(--surface-2);
   border: 1px solid var(--border);
   border-radius: 14px;
@@ -1220,7 +1217,7 @@ html[data-ui="app"] .hero-download { display: none; }
   font-weight: 600;
   white-space: nowrap;
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease;
 }
 .pf-tab:hover {
   background: rgba(255, 255, 255, 0.05);
@@ -1235,56 +1232,39 @@ html[data-ui="app"] .hero-download { display: none; }
   outline-offset: 2px;
 }
 
-/* Bloques: etiqueta pequeña con descripción y tarjeta contenedora */
+/* Bloques: etiqueta de sección en versalitas y tarjeta contenedora */
 .pf-bloque {
   margin-bottom: 1.3rem;
 }
-.pf-etiqueta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.15rem 1rem;
-  margin-bottom: 0.5rem;
-}
-.pf-etiqueta h2 {
-  flex: none;
-  margin: 0;
-  font-family: "Bebas Neue", sans-serif;
-  font-size: 1.2rem;
-  letter-spacing: 0.07em;
-  color: var(--text);
-}
-.pf-etiqueta p {
-  flex: 1;
-  min-width: 14rem;
-  margin: 0;
+.pf-seccion {
+  margin: 1.3rem 0 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   color: var(--muted);
-  font-size: 0.78rem;
-  line-height: 1.45;
 }
-@media (min-width: 640px) {
-  .pf-etiqueta p {
-    text-align: right;
-  }
+.pf-bloque:first-child .pf-seccion {
+  margin-top: 0;
 }
 .pf-tarjeta {
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: 14px;
-  padding: 0.9rem 1rem;
+  border-radius: 18px;
+  padding: 0.55rem 1rem;
   overflow: hidden;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 24px rgba(0, 0, 0, 0.16);
 }
 .pf-sub {
-  margin: 1.1rem 0 0.1rem;
-  font-size: 0.7rem;
+  margin: 1rem 0 0.1rem;
+  font-size: 0.68rem;
   font-weight: 700;
-  letter-spacing: 0.09em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--muted);
 }
 .pf-estado {
-  margin: 0.7rem 0 0;
+  margin: 0.7rem 0 0.15rem;
   color: var(--accent);
   font-size: 0.82rem;
   line-height: 1.4;
@@ -1296,34 +1276,6 @@ html[data-ui="app"] .hero-download { display: none; }
   margin: 0;
   color: var(--muted);
   font-size: 0.84rem;
-}
-
-/* Perfil: avatar y nombre */
-.pf-avatar {
-  width: 64px;
-  height: 64px;
-  flex: none;
-  border-radius: 50%;
-  border: 2px solid var(--accent);
-  background: var(--surface-2);
-  color: var(--accent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  font-family: "Bebas Neue", sans-serif;
-  font-size: 1.6rem;
-  letter-spacing: 0.03em;
-}
-.pf-avatar img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-.pf-nombre {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
 }
 
 /* Campos y botones */
@@ -1433,8 +1385,36 @@ html[data-ui="app"] .hero-download { display: none; }
 label.pf-btn-sec {
   cursor: pointer;
 }
+/* Botón de texto dentro de una fila (Guardar, Subir, Quitar) */
+.pf-btn-txt {
+  flex: none;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+  padding: 0.35rem 0.45rem;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.pf-btn-txt:hover {
+  background: rgba(242, 183, 5, 0.1);
+}
+.pf-btn-txt.danger {
+  color: #ff6b6b;
+}
+.pf-btn-txt.danger:hover {
+  background: rgba(255, 107, 107, 0.1);
+}
+label.pf-btn-txt {
+  cursor: pointer;
+}
 .pf-btn-prim:focus-visible,
 .pf-btn-sec:focus-visible,
+.pf-btn-txt:focus-visible,
 .pf-chips button:focus-visible,
 .pf-acceso:focus-visible,
 .pf-borrar:focus-visible {
@@ -1453,36 +1433,15 @@ label.pf-btn-sec {
   margin: 0;
   padding: 0;
 }
-.pf-lista .pf-item {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.3rem 0.75rem;
-  margin-inline: -1rem;
-  padding: 0.6rem 1rem;
-}
-.pf-lista .pf-item + .pf-item {
-  border-top: 1px solid var(--border);
-}
-.pf-lista .pf-item time {
-  flex: none;
-  min-width: 6.2rem;
-  color: var(--muted);
-  font-size: 0.78rem;
-  font-variant-numeric: tabular-nums;
-}
-.pf-item-texto {
-  flex: 1;
-  min-width: 11rem;
-  margin: 0;
-  color: var(--text);
-  font-size: 0.8rem;
-  line-height: 1.45;
-}
 .pf-lista .pf-vacio {
   margin-inline: -1rem;
   padding: 0.6rem 1rem;
-  font-size: 0.82rem;
+}
+#pf-rutinas {
+  margin-top: 0.5rem;
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
 }
 .pf-borrar {
   flex: none;
@@ -1503,6 +1462,95 @@ label.pf-btn-sec {
 .pf-borrar:hover {
   color: #ff6b6b;
   border-color: rgba(255, 107, 107, 0.5);
+}
+
+/* Filas de lista: icono + título + subtítulo + acción (estilo referencia) */
+.pf-accesos {
+  display: flex;
+  flex-direction: column;
+}
+.pf-acceso {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-inline: -1rem;
+  padding: 0.7rem 1rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+.pf-acceso + .pf-acceso {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+.pf-acceso:hover {
+  background: rgba(255, 255, 255, 0.035);
+}
+.pf-lista .pf-acceso {
+  cursor: default;
+}
+.pf-acceso-icono {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+}
+.pf-acceso-icono svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: block;
+}
+.pf-acceso-texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.pf-acceso-texto strong {
+  font-size: 0.9rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.pf-acceso-texto small {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+.pf-acceso-flecha {
+  flex: none;
+  color: var(--muted);
+}
+.pf-acceso-flecha svg {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+/* Fila con campo editable (nombre) */
+.pf-acceso-campo input {
+  width: 100%;
+  padding: 0.2rem 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+}
+.pf-acceso-campo input::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+.pf-acceso-campo input:focus {
+  outline: none;
+  border-bottom-color: var(--accent);
 }
 
 /* Progreso mensual: chips, gráfico y estadísticas */
@@ -1642,95 +1690,13 @@ label.pf-btn-sec {
 }
 
 /* Rutinas guardadas: filas con acciones */
-.pf-item-info {
-  flex: 1;
-  min-width: 11rem;
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
-.pf-item-info strong {
-  font-size: 0.9rem;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-.pf-item-info span {
-  color: var(--muted);
-  font-size: 0.75rem;
-  font-variant-numeric: tabular-nums;
-}
 .pf-item-acc {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
+  margin-left: auto;
 }
 .pf-item-acc .pf-btn-sec {
   padding: 0.35rem 0.7rem;
   font-size: 0.78rem;
-}
-
-/* Secciones y copia de seguridad: filas de acceso */
-.pf-accesos {
-  display: flex;
-  flex-direction: column;
-}
-.pf-acceso {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-inline: -1rem;
-  padding: 0.6rem 1rem;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background-color 0.15s;
-}
-.pf-acceso + .pf-acceso {
-  border-top: 1px solid var(--border);
-}
-.pf-acceso:hover {
-  background: rgba(255, 255, 255, 0.035);
-}
-.pf-acceso-icono {
-  flex: none;
-  width: 2.1rem;
-  height: 2.1rem;
-  border-radius: 9px;
-  background: rgba(242, 183, 5, 0.12);
-  color: var(--accent);
-  display: grid;
-  place-items: center;
-}
-.pf-acceso-icono svg {
-  width: 1.15rem;
-  height: 1.15rem;
-  display: block;
-}
-.pf-acceso-texto {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-.pf-acceso-texto strong {
-  font-size: 0.9rem;
-  font-weight: 600;
-}
-.pf-acceso-texto small {
-  color: var(--muted);
-  font-size: 0.75rem;
-  line-height: 1.4;
-}
-.pf-acceso-flecha {
-  flex: none;
-  color: var(--muted);
-}
-.pf-acceso-flecha svg {
-  width: 1rem;
-  height: 1rem;
-  display: block;
 }

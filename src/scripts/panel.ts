@@ -82,6 +82,8 @@ const T = {
     importados: "Datos importados. Se recarga la página.",
     errorImportar: "El archivo no contiene datos de GymRiser.",
     sinDatos: "No hay datos que exportar.",
+    sinFoto: "Sin foto",
+    fotoOk: "Foto guardada en este dispositivo",
   },
   en: {
     nombreGuardado: "Name saved.",
@@ -122,6 +124,8 @@ const T = {
     importados: "Data imported. The page will reload.",
     errorImportar: "The file does not contain GymRiser data.",
     sinDatos: "There is no data to export.",
+    sinFoto: "No photo yet",
+    fotoOk: "Photo stored on this device",
   },
 };
 
@@ -258,6 +262,8 @@ export function iniciarPanel(): void {
         '<svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>';
     }
     if (btnQuitarFoto) btnQuitarFoto.hidden = !p.avatar;
+    const fotoValor = $("pf-foto-valor");
+    if (fotoValor) fotoValor.textContent = p.avatar ? t.fotoOk : t.sinFoto;
     pintarNav();
   };
 
@@ -363,19 +369,26 @@ export function iniciarPanel(): void {
       listaRegistros.appendChild(li);
       return;
     }
+    const iconoCal =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10.5h18"/></svg>';
     for (const m of medidas) {
       const li = document.createElement("li");
-      li.className = "pf-item";
-      const fecha = document.createElement("time");
+      li.className = "pf-acceso";
+      const icono = document.createElement("span");
+      icono.className = "pf-acceso-icono";
+      icono.innerHTML = iconoCal;
+      const texto = document.createElement("span");
+      texto.className = "pf-acceso-texto";
+      const fecha = document.createElement("strong");
       fecha.textContent = m.fecha.split("-").reverse().join("/");
-      const valores = document.createElement("p");
-      valores.className = "pf-item-texto";
+      const valores = document.createElement("small");
       const partes: string[] = [];
       for (const met of metricas) {
         const v = m.valores[met.clave];
         if (typeof v === "number") partes.push(`${met.etiqueta} ${fmt(v, es)} ${met.unidad}`);
       }
       valores.textContent = partes.join(" · ");
+      texto.append(fecha, valores);
       const borrar = document.createElement("button");
       borrar.type = "button";
       borrar.className = "pf-borrar";
@@ -387,7 +400,7 @@ export function iniciarPanel(): void {
         pintarLista();
         pintarGrafico();
       });
-      li.append(fecha, valores, borrar);
+      li.append(icono, texto, borrar);
       listaRegistros.appendChild(li);
     }
     pintarResumen();
@@ -679,14 +692,19 @@ export function iniciarPanel(): void {
       listaRutinas.appendChild(li);
       return;
     }
+    const iconoRut =
+      '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9.5v5M17.5 6.5v11M20.5 9.5v5M6.5 12h11"/></svg>';
     for (const r of rutinas) {
       const li = document.createElement("li");
-      li.className = "pf-item pf-item-rutina";
-      const info = document.createElement("div");
-      info.className = "pf-item-info";
+      li.className = "pf-acceso";
+      const icono = document.createElement("span");
+      icono.className = "pf-acceso-icono";
+      icono.innerHTML = iconoRut;
+      const info = document.createElement("span");
+      info.className = "pf-acceso-texto";
       const nombre = document.createElement("strong");
       nombre.textContent = r.nombre;
-      const conteo = document.createElement("span");
+      const conteo = document.createElement("small");
       const totalEj = r.dias.reduce((n, d) => n + d.ejercicios.length, 0);
       conteo.textContent = t.conteo
         .replace("{dias}", String(r.dias.length))
@@ -728,7 +746,7 @@ export function iniciarPanel(): void {
         pintarRutinas();
       });
       acciones.append(btnUsar, btnEditar, btnEliminar);
-      li.append(info, acciones);
+      li.append(icono, info, acciones);
       listaRutinas.appendChild(li);
     }
     pintarResumen();
@@ -863,6 +881,10 @@ export function iniciarPanel(): void {
       b.setAttribute("aria-selected", String(on));
       b.tabIndex = on ? 0 : -1;
     }
+    // El título de página sigue a la pestaña activa.
+    const titulo = $("pf-titulo");
+    const btnActivo = tabs.find((b) => b.dataset.tab === id);
+    if (titulo && btnActivo) titulo.textContent = btnActivo.textContent || "";
     // El gráfico se dibuja con el ancho de su vista: al mostrarla se recalcula.
     if (id === "progreso") pintarGrafico();
   };

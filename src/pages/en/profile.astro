@@ -5,72 +5,74 @@ const lang = "en";
 
 const textos = {
   es: {
-    eyebrow: "Perfil",
     title: "Perfil",
     lead: "Tu nombre, tus medidas y tus rutinas personalizadas. Todo se guarda en este dispositivo y se usa sin conexión.",
     perfil: "Perfil",
-    perfilDesc: "Nombre y foto que representan tus datos en este dispositivo.",
     nombre: "Nombre",
     nombrePh: "Tu nombre",
-    guardarNombre: "Guardar nombre",
-    subirFoto: "Subir foto",
-    quitarFoto: "Quitar foto",
+    guardar: "Guardar",
+    foto: "Foto de perfil",
+    sinFoto: "Sin foto",
+    fotoOk: "Foto guardada en este dispositivo",
+    subir: "Subir",
+    quitar: "Quitar",
     tarjeta: "Tarjeta personal",
-    tarjetaDesc:
-      "Peso, altura y medidas de tu cuerpo con la fecha de cada registro. Al repetir la fecha se actualiza el registro de ese día.",
     fecha: "Fecha",
     guardarMedidas: "Guardar medidas",
     registros: "Registros",
     progreso: "Progreso mensual",
-    progresoDesc: "Evolución de cada medida mes a mes a partir de tus registros.",
     rutinas: "Mis rutinas",
-    rutinasDesc:
-      "Rutinas que creas tú con tus ejercicios y tus series. Se pueden usar en la pantalla Hoy.",
     nombreRutina: "Nombre de la rutina",
     nombreRutinaPh: "Mi rutina",
     guardarRutina: "Guardar rutina",
     anadirDia: "Añadir día",
     secciones: "Secciones",
+    subHoy: "Tu entrenamiento de hoy",
+    subRegistro: "Historial de sesiones",
+    subAjustes: "Idioma, recordatorios y datos",
+    subRutinas: "Catálogo de rutinas",
     copia: "Copia de seguridad",
-    copiaDesc: "Descarga tus datos a un archivo o restaura una copia guardada.",
     exportar: "Exportar datos",
+    subExportar: "Descarga tus datos a un archivo",
     importar: "Importar datos",
+    subImportar: "Restaura una copia guardada",
     tabPerfil: "Perfil",
     tabProgreso: "Progreso",
     tabRutinas: "Rutinas",
     tabSecciones: "Secciones",
   },
   en: {
-    eyebrow: "Profile",
     title: "Profile",
     lead: "Your name, your measurements and your custom routines. Everything is stored on this device and works offline.",
     perfil: "Profile",
-    perfilDesc: "Name and photo representing your data on this device.",
     nombre: "Name",
     nombrePh: "Your name",
-    guardarNombre: "Save name",
-    subirFoto: "Upload photo",
-    quitarFoto: "Remove photo",
+    guardar: "Save",
+    foto: "Profile photo",
+    sinFoto: "No photo yet",
+    fotoOk: "Photo stored on this device",
+    subir: "Upload",
+    quitar: "Remove",
     tarjeta: "Personal card",
-    tarjetaDesc:
-      "Weight, height and body measurements with the date of each entry. Repeating a date updates that day's entry.",
     fecha: "Date",
     guardarMedidas: "Save measurements",
     registros: "Entries",
     progreso: "Monthly progress",
-    progresoDesc: "How each measurement changes month by month from your entries.",
     rutinas: "My routines",
-    rutinasDesc:
-      "Routines you build with your own exercises and sets. They can be used on the Today screen.",
     nombreRutina: "Routine name",
     nombreRutinaPh: "My routine",
     guardarRutina: "Save routine",
     anadirDia: "Add day",
     secciones: "Sections",
+    subHoy: "Your training for today",
+    subRegistro: "Session history",
+    subAjustes: "Language, reminders and data",
+    subRutinas: "Routine catalogue",
     copia: "Backup",
-    copiaDesc: "Download your data to a file or restore a saved copy.",
     exportar: "Export data",
+    subExportar: "Download your data to a file",
     importar: "Import data",
+    subImportar: "Restore a saved copy",
     tabPerfil: "Profile",
     tabProgreso: "Progress",
     tabRutinas: "Routines",
@@ -86,14 +88,10 @@ const href = (ruta: string) => `/${lang}/${ruta}/`;
     <div class="container pf-contenedor">
       <header class="pf-cabecera">
         <div class="pf-cabecera-texto">
-          <div class="eyebrow">{textos.eyebrow}</div>
-          <h1>{textos.title}</h1>
-          <p class="pf-lead">{textos.lead}</p>
+          <h1 id="pf-titulo">{textos.tabPerfil}</h1>
+          <p class="pf-resumen" id="pf-resumen"></p>
         </div>
-        <div class="pf-cabecera-acciones">
-          <div class="pf-avatar" id="pf-avatar" aria-hidden="true"></div>
-          <span class="pf-resumen" id="pf-resumen"></span>
-        </div>
+        <div class="pf-avatar" id="pf-avatar" aria-hidden="true"></div>
       </header>
 
       <div class="pf-raiz" id="panel-raiz" data-es="0">
@@ -107,36 +105,32 @@ const href = (ruta: string) => `/${lang}/${ruta}/`;
 
         <!-- View 1: profile and personal card -->
         <div class="pf-pestana" id="pf-pestana-perfil" data-pane="perfil" role="tabpanel" aria-labelledby="pf-tab-perfil">
-        <!-- Profile -->
         <section class="pf-bloque">
-          <div class="pf-etiqueta">
-            <h2>{textos.perfil}</h2>
-            <p>{textos.perfilDesc}</p>
-          </div>
-          <div class="pf-tarjeta">
-            <div class="pf-nombre">
-              <label class="pf-campo-ancha">
-                <span>{textos.nombre}</span>
-                <span class="pf-fila-input">
-                  <input type="text" id="pf-nombre" maxlength="60" placeholder={textos.nombrePh} autocomplete="off" />
-                  <button type="button" class="pf-btn-prim" id="pf-guardar-nombre">{textos.guardarNombre}</button>
-                </span>
-              </label>
-              <div class="pf-acciones-fila">
-                <label class="pf-btn-sec">{textos.subirFoto}<input type="file" id="pf-foto" accept="image/*" hidden /></label>
-                <button type="button" class="pf-btn-sec danger" id="pf-quitar-foto" hidden>{textos.quitarFoto}</button>
-              </div>
+          <div class="pf-seccion">{textos.perfil}</div>
+          <div class="pf-tarjeta pf-accesos">
+            <div class="pf-acceso pf-acceso-campo">
+              <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
+              <span class="pf-acceso-texto">
+                <strong>{textos.nombre}</strong>
+                <input type="text" id="pf-nombre" maxlength="60" placeholder={textos.nombrePh} autocomplete="off" />
+              </span>
+              <button type="button" class="pf-btn-txt" id="pf-guardar-nombre">{textos.guardar}</button>
+            </div>
+            <div class="pf-acceso">
+              <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+              <span class="pf-acceso-texto">
+                <strong>{textos.foto}</strong>
+                <small id="pf-foto-valor">{textos.sinFoto}</small>
+              </span>
+              <label class="pf-btn-txt">{textos.subir}<input type="file" id="pf-foto" accept="image/*" hidden /></label>
+              <button type="button" class="pf-btn-txt danger" id="pf-quitar-foto" hidden>{textos.quitar}</button>
             </div>
             <p class="pf-estado" id="pf-est-perfil" role="status" aria-live="polite"></p>
           </div>
         </section>
 
-        <!-- Personal card -->
         <section class="pf-bloque">
-          <div class="pf-etiqueta">
-            <h2>{textos.tarjeta}</h2>
-            <p>{textos.tarjetaDesc}</p>
-          </div>
+          <div class="pf-seccion">{textos.tarjeta}</div>
           <div class="pf-tarjeta">
             <form id="pf-form-medidas">
               <div class="pf-campos" id="pf-campos">
@@ -158,12 +152,8 @@ const href = (ruta: string) => `/${lang}/${ruta}/`;
 
         <!-- View 2: monthly progress -->
         <div class="pf-pestana" id="pf-pestana-progreso" data-pane="progreso" role="tabpanel" aria-labelledby="pf-tab-progreso" hidden>
-        <!-- Monthly progress -->
         <section class="pf-bloque">
-          <div class="pf-etiqueta">
-            <h2>{textos.progreso}</h2>
-            <p>{textos.progresoDesc}</p>
-          </div>
+          <div class="pf-seccion">{textos.progreso}</div>
           <div class="pf-tarjeta">
             <div class="pf-chips" id="pf-chips" role="group" aria-label={textos.progreso}></div>
             <div class="pf-grafico" id="pf-grafico"></div>
@@ -174,12 +164,8 @@ const href = (ruta: string) => `/${lang}/${ruta}/`;
 
         <!-- View 3: my routines -->
         <div class="pf-pestana" id="pf-pestana-rutinas" data-pane="rutinas" role="tabpanel" aria-labelledby="pf-tab-rutinas" hidden>
-        <!-- My routines -->
         <section class="pf-bloque">
-          <div class="pf-etiqueta">
-            <h2>{textos.rutinas}</h2>
-            <p>{textos.rutinasDesc}</p>
-          </div>
+          <div class="pf-seccion">{textos.rutinas}</div>
           <div class="pf-tarjeta">
             <form id="pf-form-rutina">
               <label class="pf-campo-ancha">
@@ -200,50 +186,43 @@ const href = (ruta: string) => `/${lang}/${ruta}/`;
 
         <!-- View 4: sections and backup -->
         <div class="pf-pestana" id="pf-pestana-secciones" data-pane="secciones" role="tabpanel" aria-labelledby="pf-tab-secciones" hidden>
-        <!-- Sections -->
         <section class="pf-bloque">
-          <div class="pf-etiqueta">
-            <h2>{textos.secciones}</h2>
-          </div>
+          <div class="pf-seccion">{textos.secciones}</div>
           <div class="pf-tarjeta pf-accesos">
             <a class="pf-acceso" href={href("today")}>
               <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 10.5h18"/></svg></span>
-              <span class="pf-acceso-texto"><strong>{lang === "es" ? "Hoy" : "Today"}</strong></span>
+              <span class="pf-acceso-texto"><strong>{lang === "es" ? "Hoy" : "Today"}</strong><small>{textos.subHoy}</small></span>
               <span class="pf-acceso-flecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></span>
             </a>
             <a class="pf-acceso" href={href("log")}>
               <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 6h12M8.5 12h12M8.5 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg></span>
-              <span class="pf-acceso-texto"><strong>{lang === "es" ? "Registro" : "Log"}</strong></span>
+              <span class="pf-acceso-texto"><strong>{lang === "es" ? "Registro" : "Log"}</strong><small>{textos.subRegistro}</small></span>
               <span class="pf-acceso-flecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></span>
             </a>
             <a class="pf-acceso" href={href("settings")}>
               <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 8 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 8a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></span>
-              <span class="pf-acceso-texto"><strong>{lang === "es" ? "Ajustes" : "Settings"}</strong></span>
+              <span class="pf-acceso-texto"><strong>{lang === "es" ? "Ajustes" : "Settings"}</strong><small>{textos.subAjustes}</small></span>
               <span class="pf-acceso-flecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></span>
             </a>
             <a class="pf-acceso" href={href("routines")}>
               <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 6.5v11M3.5 9.5v5M17.5 6.5v11M20.5 9.5v5M6.5 12h11"/></svg></span>
-              <span class="pf-acceso-texto"><strong>{lang === "es" ? "Rutinas" : "Routines"}</strong></span>
+              <span class="pf-acceso-texto"><strong>{lang === "es" ? "Rutinas" : "Routines"}</strong><small>{textos.subRutinas}</small></span>
               <span class="pf-acceso-flecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></span>
             </a>
           </div>
         </section>
 
-        <!-- Backup -->
         <section class="pf-bloque">
-          <div class="pf-etiqueta">
-            <h2>{textos.copia}</h2>
-            <p>{textos.copiaDesc}</p>
-          </div>
+          <div class="pf-seccion">{textos.copia}</div>
           <div class="pf-tarjeta pf-accesos">
             <button type="button" class="pf-acceso" id="pf-exportar">
               <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4 20.5h16"/></svg></span>
-              <span class="pf-acceso-texto"><strong>{textos.exportar}</strong></span>
+              <span class="pf-acceso-texto"><strong>{textos.exportar}</strong><small>{textos.subExportar}</small></span>
               <span class="pf-acceso-flecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></span>
             </button>
             <label class="pf-acceso">
               <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5v-11M7.5 9l4.5-4.5L16.5 9M4 20.5h16"/></svg></span>
-              <span class="pf-acceso-texto"><strong>{textos.importar}</strong></span>
+              <span class="pf-acceso-texto"><strong>{textos.importar}</strong><small>{textos.subImportar}</small></span>
               <span class="pf-acceso-flecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></span>
               <input type="file" id="pf-importar" accept="application/json" hidden />
             </label>
