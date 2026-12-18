@@ -1122,6 +1122,10 @@ table::-webkit-scrollbar-track { background: transparent; }
   color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
+  /* El correo es una sola palabra larga: sin cortarlo, forzaba la
+     columna a ensancharse y la página desbordaba a la derecha en
+     pantallas muy estrechas. */
+  overflow-wrap: anywhere;
 }
 .footer-contact a:hover { color: var(--accent-2); }
 .footer-bottom {
@@ -1735,10 +1739,12 @@ label.pf-btn-txt {
 }
 
 /* Sugerencias del catálogo: lista propia (el datalist nativo del
-   WebView se quedaba pintado en transparente al tocar fuera). */
+   WebView se quedaba pintado en transparente al tocar fuera). Por
+   encima de la barra de pestañas (z 90) para que ningún toque caiga
+   en la barra en lugar de en la lista. */
 .pf-sug {
   position: fixed;
-  z-index: 90;
+  z-index: 110;
   max-height: 13rem;
   overflow: auto;
   background: var(--surface-2);
@@ -1762,6 +1768,8 @@ label.pf-btn-txt {
   padding: 0.45rem 0.6rem;
   border-radius: 7px;
   cursor: pointer;
+  /* Tacto: sin retardo de clic y sin gestos de scroll fantasma. */
+  touch-action: manipulation;
 }
 .pf-sug-op:hover,
 .pf-sug-op:focus-visible {
@@ -1769,31 +1777,39 @@ label.pf-btn-txt {
   color: var(--accent);
 }
 
-/* Rutinas guardadas: filas con acciones. Van siempre en su propia línea:
-   en pantallas estrechas, cuatro botones en la misma fila que el nombre
-   dejaban la columna de texto en pocos píxeles y el título se partía
-   letra por letra. */
+/* Rutinas guardadas: filas con acciones. Van siempre en su propia línea
+   y los cinco botones se mantienen en fila (sin agrupar en grupos de
+   dos): en pantallas estrechas se estrechan hasta caber y, si aun así
+   no llega el texto, se corta con puntos suspensivos. */
 .pf-item-acc {
   flex: 1 0 100%;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
+  flex-wrap: nowrap;
+  gap: 0.25rem;
   margin-left: 0;
-  padding-left: 3rem;
 }
 .pf-item-acc .pf-btn-sec {
-  padding: 0.35rem 0.7rem;
-  font-size: 0.78rem;
+  /* Crece para repartir todo el ancho de la fila (en pantallas grandes
+     los botones se estiran) y solo se estrecha si no caben. */
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0.35rem 0.3rem;
+  font-size: 0.7rem;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
-/* Vista de solo lectura de una rutina guardada ("Ver") */
+/* Vista de solo lectura de una rutina guardada ("Ver"). El padding
+   interno (no margin) alinea el contenido con el nombre: un margin
+   sobre flex-basis 100% desbordaba la fila hacia la derecha. */
 .pf-ver {
   flex: 1 0 100%;
-  margin-left: 3rem;
   border: 1px solid var(--border);
   border-radius: 12px;
   background: var(--bg);
-  padding: 0.7rem 0.9rem;
+  padding: 0.7rem 0.9rem 0.7rem 3rem;
   display: grid;
   gap: 0.6rem;
 }

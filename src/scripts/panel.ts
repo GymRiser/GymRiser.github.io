@@ -80,7 +80,7 @@ const T = {
     rutinaActualizada: "Rutina actualizada.",
     errorNombre: "Escribe el nombre de la rutina.",
     errorEjercicios: "Añade al menos un ejercicio con nombre en un día.",
-    usar: "Usar en Hoy",
+    usar: "Usar",
     editar: "Editar",
     eliminar: "Eliminar",
     ver: "Ver",
@@ -136,7 +136,7 @@ const T = {
     rutinaActualizada: "Routine updated.",
     errorNombre: "Enter the routine name.",
     errorEjercicios: "Add at least one named exercise on a day.",
-    usar: "Use in Today",
+    usar: "Use",
     editar: "Edit",
     eliminar: "Delete",
     ver: "View",
@@ -640,9 +640,11 @@ export function iniciarPanel(): void {
   // Sugerencias del catálogo con lista propia: el <datalist> nativo del
   // WebView se quedaba pintado en transparente al tocar fuera del campo.
   let cajaSug: HTMLDivElement | null = null;
+  let inpSug: HTMLInputElement | null = null;
   const cerrarSug = (): void => {
     cajaSug?.remove();
     cajaSug = null;
+    inpSug = null;
   };
   const conSugerencias = (inp: HTMLInputElement): void => {
     const mostrar = (): void => {
@@ -657,12 +659,18 @@ export function iniciarPanel(): void {
         op.type = "button";
         op.className = "pf-sug-op";
         op.textContent = nombre;
-        // El click llega tras el blur del campo: la lista se cierra con
-        // retardo, así que da tiempo a elegir la opción.
-        op.addEventListener("click", () => {
+        // En táctil el «click» puede llegar tarde (o no llegar si el
+        // toque se interpreta como scroll): se elige también en
+        // «pointerup», que cae siempre dentro del mismo gesto. El blur
+        // del campo cierra con retaso, dando tiempo a ambos eventos.
+        const elegir = () => {
           inp.value = nombre;
           cerrarSug();
+        };
+        op.addEventListener("pointerup", (ev) => {
+          if (op.contains(ev.target as Node)) elegir();
         });
+        op.addEventListener("click", elegir);
         caja.appendChild(op);
       }
       const r = inp.getBoundingClientRect();
@@ -674,10 +682,11 @@ export function iniciarPanel(): void {
       caja.style.width = `${r.width}px`;
       document.body.appendChild(caja);
       cajaSug = caja;
+      inpSug = inp;
     };
     inp.addEventListener("focus", mostrar);
     inp.addEventListener("input", mostrar);
-    inp.addEventListener("blur", () => window.setTimeout(cerrarSug, 150));
+    inp.addEventListener("blur", () => window.setTimeout(cerrarSug, 250));
   };
 
   // Toque fuera de cualquier lista abierta: se cierra al momento.
@@ -687,7 +696,21 @@ export function iniciarPanel(): void {
     const enCampo = destino instanceof HTMLInputElement && destino.classList.contains("pf-ej-nombre");
     if (!cajaSug.contains(destino) && !enCampo) cerrarSug();
   });
-  window.addEventListener("scroll", cerrarSug, true);
+  // Al cambiar el tamaño de la ventana (teclado del móvil) la lista se
+  // vuelve a colocar; solo se cierra si el desplazamiento viene de
+  // fuera de la propia lista, que es scrollable en táctil.
+  window.addEventListener("resize", () => {
+    if (inpSug && document.activeElement === inpSug) inpSug.dispatchEvent(new Event("input"));
+  });
+  window.addEventListener(
+    "scroll",
+    (ev) => {
+      if (!cajaSug) return;
+      const tgt = ev.target;
+      if (!(tgt instanceof Node) || !cajaSug.contains(tgt)) cerrarSug();
+    },
+    true
+  );
 
   const nuevoEjercicio = (nombre = "", detalle = ""): HTMLDivElement => {
     const fila = document.createElement("div");
