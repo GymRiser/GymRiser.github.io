@@ -1,7 +1,7 @@
 {
   "name": "gym",
   "type": "module",
-  "version": "0.0.1",
+  "version": "2.0.0",
   "engines": {
     "node": ">=24.0.0"
   },

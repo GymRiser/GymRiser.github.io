@@ -1253,17 +1253,24 @@ html[data-ui="app"] .hero-download { display: none; }
   border-radius: 14px;
 }
 .pf-tab {
-  flex: 1 1 0;
+  /* Ancho natural de la etiqueta, creciendo para llenar la barra: con
+     «flex-basis: 0» todas recibían lo mismo y «Entrenador» se cortaba
+     en pantallas estrechas. Solo se estrechan si no caben. */
+  flex: 1 1 auto;
   min-width: 0;
-  padding: 0.5rem 0.2rem;
+  padding: 0.5rem 0.1rem;
   border: 0;
   border-radius: 10px;
   background: transparent;
   color: var(--muted);
   font-family: "DM Sans", sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.76rem;
   font-weight: 600;
   white-space: nowrap;
+  /* Con cinco pestañas el texto se estrecha hasta caber: nunca debe
+     desbordar la barra ni la página. */
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -1774,6 +1781,172 @@ label.pf-btn-txt {
 .pf-sug-op:hover,
 .pf-sug-op:focus-visible {
   background: rgba(255, 255, 255, 0.07);
+  color: var(--accent);
+}
+
+/* ---------------------------------------------------------------- */
+/* Menú de entrenador (2.0): activación, clientes, progreso,          */
+/* rutinas por cliente y membresía con sus pagos.                     */
+/* ---------------------------------------------------------------- */
+.ent-intro {
+  margin: 0.2rem 0 0.9rem;
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.55;
+}
+.ent-nota {
+  margin: 0.9rem 0 0.2rem;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+.ent-form {
+  margin-top: 0.2rem;
+}
+.ent-notas {
+  margin-top: 0.6rem;
+}
+.ent-notas textarea {
+  width: 100%;
+  padding: 0.5rem 0.7rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.875rem;
+  resize: vertical;
+}
+.ent-notas textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(242, 183, 5, 0.18);
+}
+
+/* Resumen de la lista de clientes */
+.ent-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+  gap: 0.5rem;
+  margin: 0.35rem 0 0.4rem;
+}
+.ent-stat {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 0.5rem 0.3rem;
+  text-align: center;
+}
+.ent-stat strong {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+.ent-stat span {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Filas de clientes, registros y pagos */
+.ent-fila {
+  cursor: pointer;
+}
+.ent-inicial {
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 12px;
+  background: var(--surface-2);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+.ent-vacio strong {
+  display: block;
+  color: var(--text);
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.2rem;
+}
+.ent-vacio span {
+  color: var(--muted);
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+/* Ficha del cliente */
+.ent-cab {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.7rem;
+}
+.ent-cab-texto {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ent-cab-texto strong {
+  font-size: 1rem;
+  overflow-wrap: anywhere;
+}
+.ent-cab-texto small {
+  color: var(--muted);
+  font-size: 0.75rem;
+}
+.ent-accion {
+  font-size: 0.78rem;
+  padding: 0.3rem 0.4rem;
+}
+.ent-activa {
+  flex: none;
+  color: var(--accent);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Progreso: gráfico y tabla de registros */
+.ent-grafico {
+  margin-top: 0.3rem;
+}
+.ent-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ent-eje {
+  fill: var(--muted);
+  font-size: 11px;
+  font-family: "DM Sans", sans-serif;
+}
+.ent-tabla {
+  margin-top: 0.2rem;
+}
+
+/* Rutinas del cliente: mismo editor que «Mis rutinas» */
+.ent-dias {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+}
+
+/* Membresía */
+.ent-vence {
+  margin: 0.6rem 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+.ent-total strong {
   color: var(--accent);
 }
 

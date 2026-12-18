@@ -24,6 +24,7 @@ import {
   type RutinaEjercicio,
 } from "./rutinas-custom";
 import { confirmar } from "./confirmar";
+import { conSugerencias } from "./sugerencias";
 
 type Perfil = { nombre: string; avatar: string };
 type Medida = { id: string; fecha: string; valores: Record<string, number> };
@@ -637,81 +638,6 @@ export function iniciarPanel(): void {
   const nombresCat = exercises.map((e) => (es ? e.nameEs : e.nameEn));
   let editandoId: string | null = null;
 
-  // Sugerencias del catálogo con lista propia: el <datalist> nativo del
-  // WebView se quedaba pintado en transparente al tocar fuera del campo.
-  let cajaSug: HTMLDivElement | null = null;
-  let inpSug: HTMLInputElement | null = null;
-  const cerrarSug = (): void => {
-    cajaSug?.remove();
-    cajaSug = null;
-    inpSug = null;
-  };
-  const conSugerencias = (inp: HTMLInputElement): void => {
-    const mostrar = (): void => {
-      const q = inp.value.trim().toLowerCase();
-      const lista = (q ? nombresCat.filter((n) => n.toLowerCase().includes(q)) : nombresCat).slice(0, 8);
-      cerrarSug();
-      if (!lista.length) return;
-      const caja = document.createElement("div");
-      caja.className = "pf-sug";
-      for (const nombre of lista) {
-        const op = document.createElement("button");
-        op.type = "button";
-        op.className = "pf-sug-op";
-        op.textContent = nombre;
-        // En táctil el «click» puede llegar tarde (o no llegar si el
-        // toque se interpreta como scroll): se elige también en
-        // «pointerup», que cae siempre dentro del mismo gesto. El blur
-        // del campo cierra con retaso, dando tiempo a ambos eventos.
-        const elegir = () => {
-          inp.value = nombre;
-          cerrarSug();
-        };
-        op.addEventListener("pointerup", (ev) => {
-          if (op.contains(ev.target as Node)) elegir();
-        });
-        op.addEventListener("click", elegir);
-        caja.appendChild(op);
-      }
-      const r = inp.getBoundingClientRect();
-      const alto = Math.min(lista.length * 33 + 10, 212);
-      const arriba = r.bottom + 4 + alto > window.innerHeight && r.top - alto - 4 > 0;
-      if (arriba) caja.classList.add("arriba");
-      caja.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - r.width - 8))}px`;
-      caja.style.top = arriba ? `${r.top - 4}px` : `${r.bottom + 4}px`;
-      caja.style.width = `${r.width}px`;
-      document.body.appendChild(caja);
-      cajaSug = caja;
-      inpSug = inp;
-    };
-    inp.addEventListener("focus", mostrar);
-    inp.addEventListener("input", mostrar);
-    inp.addEventListener("blur", () => window.setTimeout(cerrarSug, 250));
-  };
-
-  // Toque fuera de cualquier lista abierta: se cierra al momento.
-  document.addEventListener("pointerdown", (ev) => {
-    if (!cajaSug) return;
-    const destino = ev.target as Node;
-    const enCampo = destino instanceof HTMLInputElement && destino.classList.contains("pf-ej-nombre");
-    if (!cajaSug.contains(destino) && !enCampo) cerrarSug();
-  });
-  // Al cambiar el tamaño de la ventana (teclado del móvil) la lista se
-  // vuelve a colocar; solo se cierra si el desplazamiento viene de
-  // fuera de la propia lista, que es scrollable en táctil.
-  window.addEventListener("resize", () => {
-    if (inpSug && document.activeElement === inpSug) inpSug.dispatchEvent(new Event("input"));
-  });
-  window.addEventListener(
-    "scroll",
-    (ev) => {
-      if (!cajaSug) return;
-      const tgt = ev.target;
-      if (!(tgt instanceof Node) || !cajaSug.contains(tgt)) cerrarSug();
-    },
-    true
-  );
-
   const nuevoEjercicio = (nombre = "", detalle = ""): HTMLDivElement => {
     const fila = document.createElement("div");
     fila.className = "pf-ej";
@@ -720,7 +646,7 @@ export function iniciarPanel(): void {
     inpNombre.placeholder = es ? "Ejercicio" : "Exercise";
     inpNombre.value = nombre;
     inpNombre.autocomplete = "off";
-    conSugerencias(inpNombre);
+    conSugerencias(inpNombre, nombresCat);
     const inpDet = document.createElement("input");
     inpDet.className = "pf-ej-detalle";
     inpDet.placeholder = "3x10";

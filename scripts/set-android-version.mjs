@@ -5,7 +5,8 @@
  *
  * appVersionCode = número de commits del repo (monótono creciente, exigido
  * por Android para poder actualizar la app instalada) y appVersionName =
- * 1.0.<lo mismo>, que es lo que se muestra en Ajustes.
+ * 2.0.<lo mismo>, que es lo que se muestra en Ajustes. La serie mayor
+ * cambió con el menú de entrenador (2.0.0).
  *
  * Si no hay historia de git disponible (checkout sin `--depth 0`, contenedor
  * sin git…) se usa GITHUB_RUN_NUMBER como respaldo y se emite una anotación
@@ -49,7 +50,7 @@ function versionCode() {
 
 async function main() {
   const { code, src } = versionCode();
-  const name = "1.0." + code;
+  const name = "2.0." + code;
 
   const raw = await readFile(PROPS, "utf8");
   const prev = /^appVersionCode=(.*)$/m.exec(raw)?.[1];

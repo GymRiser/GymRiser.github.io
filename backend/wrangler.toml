@@ -1,0 +1,11 @@
+name = "gymriser-activador"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# Base de datos con los códigos (tabla `codigos`) y los canjes ya
+# hechos (tabla `canjes`). El `database_id` lo escribe wrangler al
+# crearla: `npx wrangler d1 create gymriser-codigos`
+[[d1_databases]]
+binding = "D1"
+database_name = "gymriser-codigos"
+database_id = "RELLENA-CON-EL-ID-QUE-DA-WRANGLER"

@@ -40,6 +40,7 @@ const textos = {
     tabProgreso: "Progreso",
     tabRutinas: "Rutinas",
     tabSecciones: "Secciones",
+    tabEntrenador: "Entrenador",
   },
   en: {
     title: "Profile",
@@ -78,6 +79,7 @@ const textos = {
     tabProgreso: "Progress",
     tabRutinas: "Routines",
     tabSecciones: "Sections",
+    tabEntrenador: "Trainer",
   },
 }[lang === "en" ? "en" : "es"];
 
@@ -102,6 +104,7 @@ const href = (ruta: string) => `/${lang}/${ruta}/`;
           <button type="button" class="pf-tab" role="tab" id="pf-tab-progreso" aria-controls="pf-pestana-progreso" aria-selected="false" tabindex="-1" data-tab="progreso">{textos.tabProgreso}</button>
           <button type="button" class="pf-tab" role="tab" id="pf-tab-rutinas" aria-controls="pf-pestana-rutinas" aria-selected="false" tabindex="-1" data-tab="rutinas">{textos.tabRutinas}</button>
           <button type="button" class="pf-tab" role="tab" id="pf-tab-secciones" aria-controls="pf-pestana-secciones" aria-selected="false" tabindex="-1" data-tab="secciones">{textos.tabSecciones}</button>
+          <button type="button" class="pf-tab" role="tab" id="pf-tab-entrenador" aria-controls="pf-pestana-entrenador" aria-selected="false" tabindex="-1" data-tab="entrenador">{textos.tabEntrenador}</button>
         </div>
 
         <!-- View 1: profile and personal card -->
@@ -233,12 +236,21 @@ const href = (ruta: string) => `/${lang}/${ruta}/`;
           </div>
         </section>
         </div>
+
+        <!-- Vista 5: menú de entrenador. Solo se usa tras canjear un
+             código de activación en línea; el contenido lo pinta
+             src/scripts/entrenador.ts. -->
+        <div class="pf-pestana" id="pf-pestana-entrenador" data-pane="entrenador" role="tabpanel" aria-labelledby="pf-tab-entrenador" hidden>
+          <div id="ent-raiz"></div>
+        </div>
       </div>
     </div>
   </section>
 
   <script>
     import { iniciarPanel } from "../../scripts/panel";
+    import { iniciarEntrenador } from "../../scripts/entrenador";
     iniciarPanel();
+    iniciarEntrenador();
   </script>
 </BaseLayout>
