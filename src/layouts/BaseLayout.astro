@@ -214,6 +214,20 @@ const pageDescription: string | undefined = Astro.props.description;
         <a class="nav-descarga nav-gear solo-web" href={`/${lang === "es" ? "es/descargar" : "en/download"}`} aria-label={t("nav.download")} title={t("nav.download")}>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4 20.5h16" /></svg>
         </a>
+        <!-- Campanita de notificaciones (solo app): consulta el archivo de
+             anuncios publicado en la web y muestra cada aviso una sola vez.
+             En la web pública la oculta la regla .solo-app. -->
+        <div class="nav-campana-wrap solo-app">
+          <button class="nav-gear nav-campana" id="nav-campana" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="campana-panel" aria-label={lang === "es" ? "Notificaciones" : "Notifications"} title={lang === "es" ? "Notificaciones" : "Notifications"}>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5" /><path d="M10.3 19.8a2 2 0 0 0 3.4 0" /></svg>
+            <span class="campana-badge" id="campana-badge" hidden>0</span>
+          </button>
+          <div class="campana-panel" id="campana-panel" role="dialog" aria-label={lang === "es" ? "Notificaciones" : "Notifications"} hidden>
+            <p class="campana-titulo">{lang === "es" ? "Notificaciones" : "Notifications"}</p>
+            <ul class="campana-lista" id="campana-lista"></ul>
+            <p class="campana-vacio" id="campana-vacio" hidden>{lang === "es" ? "No hay notificaciones." : "No notifications."}</p>
+          </div>
+        </div>
         <!-- Panel de usuario (solo app): botón de perfil entre la marca y
              el idioma. Es la puerta de entrada a Ajustes, Hoy y Registro.
              En la web lo oculta la regla html[data-ui="web"] .nav-perfil. -->
@@ -617,6 +631,189 @@ const pageDescription: string | undefined = Astro.props.description;
           } catch {
             /* sin red no hay aviso: se comprobará en la próxima apertura */
           }
+        })();
+      }
+    </script>
+    <script>
+      // Campanita de notificaciones (solo app): consulta el archivo de
+      // anuncios publicado en la web (public/anuncios.json) y muestra cada
+      // anuncio una sola vez. Sin conexión no hay aviso: se vuelve a
+      // comprobar al recuperarla, que es justo cuando toca.
+      if (document.documentElement.dataset.ui === 'app') {
+        (async () => {
+          const es = document.documentElement.lang !== 'en';
+          const btn = document.getElementById('nav-campana');
+          const panel = document.getElementById('campana-panel');
+          const lista = document.getElementById('campana-lista');
+          const badge = document.getElementById('campana-badge');
+          const vacio = document.getElementById('campana-vacio');
+          if (!btn || !panel || !lista || !badge || !vacio) return;
+
+          const LEIDOS = 'gymriser:anuncios-leidos';
+          const AVISADOS = 'gymriser:anuncios-avisados';
+          const leer = (k) => {
+            try {
+              const v = JSON.parse(localStorage.getItem(k) || '[]');
+              return Array.isArray(v) ? v.filter((x) => typeof x === 'string') : [];
+            } catch {
+              return [];
+            }
+          };
+          const guardar = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+          let anuncios = [];
+          let pidioPermiso = false;
+
+          // Dibuja la lista y el contador de avisos pendientes.
+          function pintar() {
+            const leidos = new Set(leer(LEIDOS));
+            const pendientes = anuncios.filter((a) => !leidos.has(a.id)).length;
+            badge.hidden = pendientes === 0;
+            badge.textContent = String(pendientes);
+            lista.textContent = '';
+            for (const a of anuncios) {
+              const li = document.createElement('li');
+              li.className = 'campana-item' + (leidos.has(a.id) ? ' campana-leido' : '');
+              const fecha = document.createElement('time');
+              fecha.dateTime = a.fecha;
+              try {
+                fecha.textContent = new Intl.DateTimeFormat(es ? 'es' : 'en', {
+                  day: '2-digit',
+                  month: 'short',
+                  year: 'numeric',
+                }).format(new Date(a.fecha + 'T12:00:00'));
+              } catch {
+                fecha.textContent = a.fecha;
+              }
+              const titulo = document.createElement('p');
+              titulo.className = 'campana-item-t';
+              titulo.textContent = a.titulo;
+              li.append(fecha, titulo);
+              if (a.texto) {
+                const texto = document.createElement('p');
+                texto.className = 'campana-item-x';
+                texto.textContent = a.texto;
+                li.append(texto);
+              }
+              lista.append(li);
+            }
+            vacio.hidden = anuncios.length > 0;
+          }
+
+          // Aviso del sistema para un anuncio: la PWA usa el service
+          // worker (como el de versiones) y la app Android, si el WebView
+          // deja. Si no, se queda el contador de la campanita.
+          function notificar(a) {
+            const titulo = a.titulo || (es ? 'Aviso de GymRiser' : 'GymRiser notice');
+            const opciones = {
+              body: a.texto,
+              icon: '/icons/icon-192.png',
+              badge: '/icons/icon-192.png',
+              tag: 'gymriser-anuncio-' + a.id,
+              data: { url: es ? '/es/' : '/en/' },
+            };
+            try {
+              if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                  new Notification(titulo, opciones);
+                  return;
+                } catch {
+                  /* el WebView no deja notificaciones sueltas: sigue el SW */
+                }
+              }
+              if ('serviceWorker' in navigator) {
+                navigator.serviceWorker.ready
+                  .then((reg) => reg.showNotification(titulo, opciones))
+                  .catch(() => {});
+              }
+            } catch {
+              /* sin aviso del sistema: la campanita informa igualmente */
+            }
+          }
+
+          // El navegador solo deja pedir permiso tras un toque, y solo
+          // interesa si de verdad hay algo que avisar.
+          function pedirPermiso(pendiente) {
+            if (pidioPermiso || !('Notification' in window) || Notification.permission !== 'default') return;
+            pidioPermiso = true;
+            const alTocar = (ev) => {
+              const tgt = ev.target;
+              if (!(tgt instanceof Element) || !tgt.closest('button, a, [role="button"]')) return;
+              document.removeEventListener('click', alTocar);
+              Notification.requestPermission()
+                .then((p) => {
+                  if (p === 'granted') notificar(pendiente);
+                })
+                .catch(() => {});
+            };
+            document.addEventListener('click', alTocar);
+          }
+
+          // Cada anuncio se avisa una sola vez, guardando su id.
+          function avisarNuevos() {
+            const avisados = new Set(leer(AVISADOS));
+            const nuevos = anuncios.filter((a) => !avisados.has(a.id));
+            if (nuevos.length === 0) return;
+            guardar(AVISADOS, [...avisados, ...nuevos.map((a) => a.id)]);
+            if ('Notification' in window && Notification.permission === 'granted') {
+              notificar(nuevos[0]);
+            } else {
+              pedirPermiso(nuevos[0]);
+            }
+          }
+
+          async function sondear() {
+            try {
+              // La app Android consulta la web publicada (dentro del APK
+              // solo está la copia del momento de compilar); la PWA y el
+              // desarrollo usan el archivo del propio sitio.
+              const base = 'Capacitor' in window ? 'https://gymriser.github.io' : '';
+              const r = await fetch(base + '/anuncios.json', { cache: 'no-cache' });
+              if (!r.ok) return;
+              const datos = await r.json();
+              if (!datos || !Array.isArray(datos.anuncios)) return;
+              anuncios = datos.anuncios
+                .filter((a) => a && typeof a.id === 'string' && typeof a.fecha === 'string')
+                .map((a) => ({
+                  id: String(a.id),
+                  fecha: String(a.fecha),
+                  titulo: typeof a.titulo === 'string' ? a.titulo : '',
+                  texto: typeof a.texto === 'string' ? a.texto : '',
+                }))
+                .sort((a, b) => b.fecha.localeCompare(a.fecha));
+              pintar();
+              avisarNuevos();
+            } catch {
+              /* sin conexión: se comprobará al recuperarla */
+            }
+          }
+
+          btn.addEventListener('click', () => {
+            const abrir = panel.hidden;
+            panel.hidden = !abrir;
+            btn.setAttribute('aria-expanded', String(abrir));
+            if (abrir) {
+              guardar(LEIDOS, anuncios.map((a) => a.id));
+              pintar();
+            }
+          });
+          document.addEventListener('click', (ev) => {
+            if (panel.hidden) return;
+            const tgt = ev.target;
+            if (tgt instanceof Node && (panel.contains(tgt) || btn.contains(tgt))) return;
+            panel.hidden = true;
+            btn.setAttribute('aria-expanded', 'false');
+          });
+          document.addEventListener('keydown', (ev) => {
+            if (ev.key !== 'Escape' || panel.hidden) return;
+            panel.hidden = true;
+            btn.setAttribute('aria-expanded', 'false');
+            btn.focus();
+          });
+
+          await sondear();
+          window.addEventListener('online', sondear);
+          window.setInterval(sondear, 10 * 60 * 1000);
         })();
       }
     </script>

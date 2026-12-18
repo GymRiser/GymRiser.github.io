@@ -1,0 +1,4 @@
+{
+  "_instrucciones": "Cada anuncio necesita un id unico (si se repite un id ya avisado, no vuelve a avisarse), una fecha AAAA-MM-DD, un titulo y un texto. Anade los bloques en el arreglo 'anuncios'; se muestran del mas reciente al mas antiguo. Los avisos salen en la app cuando el movil tenga conexion a internet.",
+  "anuncios": []
+}

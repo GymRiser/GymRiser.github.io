@@ -173,7 +173,12 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
 
   // Recursos de otro origen (analítica, embeds): comportamiento normal.
-  if (new URL(req.url).origin !== self.location.origin) return;
+  const url = new URL(req.url);
+  if (url.origin !== self.location.origin) return;
+
+  // El archivo de anuncios pasa siempre a la red: si se sirviera de la
+  // caché nunca llegarían los avisos nuevos.
+  if (url.pathname === "/anuncios.json") return;
 
   event.respondWith(handle(req));
 });

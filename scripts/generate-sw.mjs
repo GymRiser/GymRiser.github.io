@@ -17,8 +17,13 @@ const DIST = path.join(ROOT, "dist");
 const TEMPLATE = path.join(ROOT, "scripts", "sw-source.js");
 
 /** Archivos de desarrollo que no deben ir al sitio ni a la caché. */
+// anuncios.json no se precachea: la campanita lo consulta siempre a la red
+// para que los avisos nuevos lleguen sin esperar a un deploy.
 const skip = (rel) =>
-  rel === "sw.js" || path.basename(rel).startsWith("_") || rel.endsWith(".map");
+  rel === "sw.js" ||
+  rel === "anuncios.json" ||
+  path.basename(rel).startsWith("_") ||
+  rel.endsWith(".map");
 
 /** Ruta de URL que sirve GitHub Pages para un fichero de dist/. */
 function toUrl(rel) {
