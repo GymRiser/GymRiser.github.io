@@ -1,23 +1,23 @@
 /**
- * Servicio de canje de códigos del menú de entrenador.
+ * Activación del menú de entrenador.
  *
- * La activación es lo único de GymRiser que necesita red: el código se
- * comprueba en el servicio, que guarda los códigos y controla que cada
- * uno sirva una sola vez. Una vez canjeado, todo el menú de
- * entrenador funciona sin conexión (los datos se guardan en el
- * dispositivo).
+ * `CLAVE_PUBLICA` es la clave pública Ed25519 con la que la app
+ * comprueba, SIN conexión, las claves de activación. Cada clave se
+ * firma para el ID de un dispositivo concreto (backend/crear-clave.mjs
+ * y la clave privada backend/privada.pem, que nunca se publica), así
+ * que una clave solo funciona en el móvil que la pidió: compartirla no
+ * sirve de nada.
  *
- * `url` se deja vacía mientras no haya ningún servicio desplegado: en
- * ese caso el menú muestra el aviso de que la activación en línea no
- * está disponible. `cabeceras` existe para los servicios que exigen
- * una clave pública en cada petición (Supabase, p. ej.).
+ * - Generar el par de claves (solo una vez): node backend/crear-par.mjs
+ * - Crear una clave para un cliente:        node backend/crear-clave.mjs <id>
+ * - Flujo y detalles:                       backend/README.md
  *
- * Contrato del servicio: recibe `POST { codigo, equipo }` y contesta
- * `{ ok: true }` o `{ ok: false, motivo }` con `motivo` igual a
- * `invalido`, `usado`, `formato` o `sin-servicio`.
- *
- * Cómo desplegarlo: backend/README.md
+ * ACTIVADOR queda como configuración RESERVADA para un servicio
+ * online opcional (comprobación de uso único global cuando hay
+ * conexión). La activación actual no lo usa.
  */
+export const CLAVE_PUBLICA = "ICI+xtVMLHw9f+WOD59wsKcVUgODQzdvgb3b3Lx0O7I=";
+
 export const ACTIVADOR = {
   url: "https://rneahewarlankmzeentr.supabase.co",
     cabeceras: {

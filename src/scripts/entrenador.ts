@@ -13,7 +13,7 @@
  * y membresía con sus pagos.
  */
 import { exercises } from "../data/exercises";
-import { ACTIVADOR } from "../data/activador";
+import { CLAVE_PUBLICA } from "../data/activador";
 import { confirmar } from "./confirmar";
 import { conSugerencias } from "./sugerencias";
 
@@ -24,18 +24,19 @@ const TXT_ES = {
   seccion: "Entrenador",
 
   actIntro:
-    "El menú de entrenador se abre con un código de activación comprobado en línea. Después de activarlo, todas sus funciones funcionan sin conexión.",
-  actNota: "Cada código sirve una sola vez y solo sirve para abrir este menú.",
-  actCampo: "Código de activación",
-  actPh: "XXXX-XXXX",
-  actBoton: "Canjear código",
-  actComprobando: "Comprobando el código…",
-  actSinServicio: "La activación en línea todavía no está disponible.",
-  actSinRed: "No hay conexión. Comprueba la red e inténtalo otra vez.",
-  actInvalido: "Ese código no es válido.",
-  actUsado: "Ese código ya se usó.",
-  actFormato: "Escribe el código completo.",
+    "La activación funciona sin conexión: copia tu ID de dispositivo y pídeselo al entrenador. Recibirás una clave que solo sirve en este dispositivo.",
+  actId: "ID de dispositivo",
+  actCopiar: "Copiar ID",
+  actCopiado: "ID copiado. Envíaselo al entrenador.",
+  actCampo: "Clave de activación",
+  actPh: "Pega aquí la clave que te dio el entrenador",
+  actBoton: "Activar",
+  actComprobando: "Comprobando la clave…",
+  actInvalido: "Esa clave no corresponde a este dispositivo.",
+  actFormato: "Pega la clave completa.",
+  actSinSoporte: "Este dispositivo no puede comprobar claves sin conexión.",
   actOk: "Menú de entrenador activado.",
+  actNota: "La clave solo funciona en este dispositivo: compartirla no sirve. Si borras los datos de la app hará falta una clave nueva.",
 
   clientes: "Clientes",
   nuevo: "Nuevo cliente",
@@ -128,18 +129,19 @@ const T: Record<"es" | "en", Textos> = {
     seccion: "Trainer",
 
     actIntro:
-      "The trainer menu opens with an activation code checked online. Once activated, all its functions work offline.",
-    actNota: "Each code works once and only opens this menu.",
-    actCampo: "Activation code",
-    actPh: "XXXX-XXXX",
-    actBoton: "Redeem code",
-    actComprobando: "Checking the code…",
-    actSinServicio: "Online activation is not available yet.",
-    actSinRed: "No connection. Check the network and try again.",
-    actInvalido: "That code is not valid.",
-    actUsado: "That code has already been used.",
-    actFormato: "Enter the full code.",
+      "Activation works offline: copy your device ID and send it to the trainer. You will receive a key that only works on this device.",
+    actId: "Device ID",
+    actCopiar: "Copy ID",
+    actCopiado: "ID copied. Send it to the trainer.",
+    actCampo: "Activation key",
+    actPh: "Paste the key your trainer gave you",
+    actBoton: "Activate",
+    actComprobando: "Checking the key…",
+    actInvalido: "That key does not belong to this device.",
+    actFormato: "Paste the full key.",
+    actSinSoporte: "This device cannot verify keys offline.",
     actOk: "Trainer menu activated.",
+    actNota: "The key only works on this device: sharing it is useless. If you clear the app data you will need a new key.",
 
     clientes: "Clients",
     nuevo: "New client",
@@ -366,7 +368,7 @@ const cliente = (cid: string | null): Cliente | null =>
   cid ? estado.clientes.find((c) => c.id === cid) || null : null;
 
 /* ------------------------------------------------------------------ */
-/* Activación en línea                                                 */
+/* Activación sin conexión (clave atada al dispositivo)                */
 /* ------------------------------------------------------------------ */
 const equipoId = (): string => {
   try {
@@ -381,37 +383,43 @@ const equipoId = (): string => {
   }
 };
 
-/**
- * Canjea un código en el servicio. Con la URL vacía (sin servicio
- * desplegado) se contesta el aviso de que la activación en línea no
- * está disponible todavía; en desarrollo se usa el servidor local de
- * backend/local.mjs.
- */
-const canjear = async (codigo: string): Promise<{ ok: boolean; motivo: string }> => {
-  const url = ACTIVADOR.url || (import.meta.env.DEV ? "http://localhost:8787/canjear" : "");
-  if (!url) return { ok: false, motivo: "sin-servicio" };
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", ...ACTIVADOR.cabeceras },
-      body: JSON.stringify({ codigo, equipo: equipoId() }),
-    });
-    const datos = (await res.json()) as { ok?: boolean; motivo?: string };
-    if (datos && typeof datos.ok === "boolean") {
-      return { ok: datos.ok, motivo: String(datos.motivo || "") };
-    }
-    return { ok: false, motivo: res.ok ? "invalido" : "sin-servicio" };
-  } catch {
-    return { ok: false, motivo: "sin-red" };
-  }
+/** Mensaje que firma el entrenador: debe coincidir con backend/crear-clave.mjs */
+const mensajeClave = (equipo: string): Uint8Array =>
+  new TextEncoder().encode(`gymriser-entrenador:v1:${equipo}`);
+
+/** Decodifica base64url (y base64 normal) a bytes. */
+const decodificar = (b64: string): Uint8Array => {
+  const normal = b64.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (b64.length % 4)) % 4);
+  const bin = atob(normal);
+  return Uint8Array.from(bin, (c) => c.charCodeAt(0));
 };
 
-const mensajeCanje = (motivo: string, tx: Textos): string => {
-  if (motivo === "usado") return tx.actUsado;
-  if (motivo === "formato") return tx.actFormato;
-  if (motivo === "sin-red") return tx.actSinRed;
-  if (motivo === "sin-servicio") return tx.actSinServicio;
-  return tx.actInvalido;
+type Verificacion = "ok" | "invalida" | "sin-soporte";
+
+/**
+ * Comprueba una clave de activación con la clave pública incrustada
+ * en la app (Ed25519 por WebCrypto). Todo ocurre en el propio
+ * dispositivo: no hace falta red. Una clave firmada para el ID de
+ * otro dispositivo no valida, y sin la clave privada
+ * (backend/crear-clave.mjs) no puede fabricarse ninguna.
+ */
+const verificarClave = async (clave: string, equipo: string): Promise<Verificacion> => {
+  let pub: CryptoKey;
+  try {
+    const publica = decodificar(CLAVE_PUBLICA);
+    pub = await crypto.subtle.importKey("raw", publica, { name: "Ed25519" }, false, ["verify"]);
+  } catch {
+    // WebCrypto sin soporte Ed25519 (navegador antiguo o contexto inseguro).
+    return "sin-soporte";
+  }
+  try {
+    const firma = decodificar(clave);
+    if (firma.length !== 64) return "invalida";
+    const ok = await crypto.subtle.verify({ name: "Ed25519" }, pub, firma, mensajeClave(equipo));
+    return ok ? "ok" : "invalida";
+  } catch {
+    return "invalida";
+  }
 };
 
 /* ------------------------------------------------------------------ */
@@ -460,16 +468,24 @@ const render = (): void => {
 
 /* ---------------------------- Activación --------------------------- */
 const pantallaActivacion = (): HTMLElement => {
+  const equipo = equipoId();
   const el = h(`
     <section class="pf-bloque">
       <div class="pf-seccion">${esc(t.seccion)}</div>
       <div class="pf-tarjeta">
         <p class="ent-intro">${esc(t.actIntro)}</p>
+        <div class="ent-id">
+          <label class="pf-campo-ancha">
+            <span>${esc(t.actId)}</span>
+            <input type="text" id="ent-equipo" readonly value="${esc(equipo)}" spellcheck="false" />
+          </label>
+          <button type="button" class="pf-btn-sec" id="ent-copiar">${esc(t.actCopiar)}</button>
+        </div>
         <form id="ent-form-activar" class="ent-form">
           <label class="pf-campo-ancha">
             <span>${esc(t.actCampo)}</span>
-            <input type="text" id="ent-codigo" maxlength="40" placeholder="${esc(t.actPh)}"
-              autocomplete="off" autocapitalize="characters" spellcheck="false" />
+            <input type="text" id="ent-codigo" maxlength="220" placeholder="${esc(t.actPh)}"
+              autocomplete="off" spellcheck="false" />
           </label>
           <div class="pf-acciones-fila">
             <button type="submit" class="pf-btn-prim">${esc(t.actBoton)}</button>
@@ -482,23 +498,42 @@ const pantallaActivacion = (): HTMLElement => {
 
   const form = el.querySelector<HTMLFormElement>("#ent-form-activar");
   const inp = el.querySelector<HTMLInputElement>("#ent-codigo");
+  const inpEquipo = el.querySelector<HTMLInputElement>("#ent-equipo");
   const est = el.querySelector<HTMLElement>("#ent-estado");
   const btn = el.querySelector<HTMLButtonElement>("button[type=submit]");
+
+  const seleccionar = (): void => {
+    inpEquipo?.select();
+  };
+  el.querySelector("#ent-copiar")?.addEventListener("click", () => {
+    if (navigator.clipboard?.writeText) {
+      navigator.clipboard.writeText(equipo).then(
+        () => {
+          if (est) est.textContent = t.actCopiado;
+        },
+        seleccionar
+      );
+    } else seleccionar();
+  });
 
   form?.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     if (!inp || !est || !btn) return;
-    const codigo = inp.value.trim().toUpperCase().replace(/\s+/g, "");
-    if (codigo.length < 6) {
+    const clave = inp.value.replace(/\s+/g, "");
+    if (clave.length < 60) {
       est.textContent = t.actFormato;
       return;
     }
     btn.disabled = true;
     est.textContent = t.actComprobando;
-    const r = await canjear(codigo);
+    const r = await verificarClave(clave, equipo);
     btn.disabled = false;
-    if (!r.ok) {
-      est.textContent = mensajeCanje(r.motivo, t);
+    if (r === "sin-soporte") {
+      est.textContent = t.actSinSoporte;
+      return;
+    }
+    if (r !== "ok") {
+      est.textContent = t.actInvalido;
       return;
     }
     estado.activado = true;

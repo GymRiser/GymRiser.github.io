@@ -25,3 +25,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# clave privada del activador del entrenador: solo en el ordenador
+# del entrenador, nunca se sube al repositorio
+backend/privada.pem

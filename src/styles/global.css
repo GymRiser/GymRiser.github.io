@@ -1794,6 +1794,27 @@ label.pf-btn-txt {
   font-size: 0.875rem;
   line-height: 1.55;
 }
+/* ID de dispositivo: campo + botón de copiar en la misma fila */
+.ent-id {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+.ent-id .pf-campo-ancha {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.ent-id .pf-btn-sec {
+  flex: none;
+  padding-left: 0.7rem;
+  padding-right: 0.7rem;
+  font-size: 0.8rem;
+}
+.ent-id input {
+  font-size: 0.8rem;
+  cursor: copy;
+}
 .ent-nota {
   margin: 0.9rem 0 0.2rem;
   color: var(--muted);
