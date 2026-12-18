@@ -222,11 +222,6 @@ const pageDescription: string | undefined = Astro.props.description;
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5" /><path d="M10.3 19.8a2 2 0 0 0 3.4 0" /></svg>
             <span class="campana-badge" id="campana-badge" hidden>0</span>
           </button>
-          <div class="campana-panel" id="campana-panel" role="dialog" aria-label={lang === "es" ? "Notificaciones" : "Notifications"} hidden>
-            <p class="campana-titulo">{lang === "es" ? "Notificaciones" : "Notifications"}</p>
-            <ul class="campana-lista" id="campana-lista"></ul>
-            <p class="campana-vacio" id="campana-vacio" hidden>{lang === "es" ? "No hay notificaciones." : "No notifications."}</p>
-          </div>
         </div>
         <!-- Panel de usuario (solo app): botón de perfil entre la marca y
              el idioma. Es la puerta de entrada a Ajustes, Hoy y Registro.
@@ -252,7 +247,10 @@ const pageDescription: string | undefined = Astro.props.description;
             }
           })();
         </script>
-        <div class="lang-select">
+        <!-- Selector de idioma (solo web): en la app la opción está en
+             Ajustes, así que la regla html[data-ui="app"] .solo-web lo
+             oculta; en la web pública no hay Ajustes y se queda aquí. -->
+        <div class="lang-select solo-web">
           <button class="lang-switch" type="button" aria-haspopup="menu" aria-expanded="false" aria-label={lang === "es" ? "Seleccionar idioma" : "Select language"}>
             <span aria-hidden="true">🌐</span> {lang.toUpperCase()} <span class="lang-caret" aria-hidden="true">▾</span>
           </button>
@@ -647,7 +645,12 @@ const pageDescription: string | undefined = Astro.props.description;
           const lista = document.getElementById('campana-lista');
           const badge = document.getElementById('campana-badge');
           const vacio = document.getElementById('campana-vacio');
-          if (!btn || !panel || !lista || !badge || !vacio) return;
+          const detalle = document.getElementById('campana-detalle');
+          const detalleT = document.getElementById('campana-detalle-t');
+          const detalleC = document.getElementById('campana-detalle-c');
+          const detalleFecha = document.getElementById('campana-detalle-fecha');
+          const volverBtn = document.getElementById('campana-volver');
+          if (!btn || !panel || !lista || !badge || !vacio || !detalle || !detalleT || !detalleC || !detalleFecha || !volverBtn) return;
 
           const LEIDOS = 'gymriser:anuncios-leidos';
           const AVISADOS = 'gymriser:anuncios-avisados';
@@ -664,6 +667,33 @@ const pageDescription: string | undefined = Astro.props.description;
           let anuncios = [];
           let pidioPermiso = false;
 
+          // Fecha con formato local (o la cruda si el navegador falla).
+          function fechaTexto(fecha) {
+            try {
+              return new Intl.DateTimeFormat(es ? 'es' : 'en', {
+                day: '2-digit',
+                month: 'short',
+                year: 'numeric',
+              }).format(new Date(fecha + 'T12:00:00'));
+            } catch {
+              return fecha;
+            }
+          }
+
+          // Resumen corto para la campanita: el texto propio o, si no lo
+          // trae, las primeras palabras del contenido completo.
+          function resumenDe(a) {
+            if (a.texto) return a.texto;
+            if (!a.contenido) return '';
+            const plano = a.contenido
+              .replace(/!\[([^\]]*)\]\([^()]*\)/g, '$1')
+              .replace(/\[([^\]]+)\]\([^()]*\)/g, '$1')
+              .replace(/\n+/g, ' ')
+              .replace(/\s+/g, ' ')
+              .trim();
+            return plano.length > 150 ? plano.slice(0, 150).trimEnd() + '…' : plano;
+          }
+
           // Dibuja la lista y el contador de avisos pendientes.
           function pintar() {
             const leidos = new Set(leer(LEIDOS));
@@ -674,35 +704,127 @@ const pageDescription: string | undefined = Astro.props.description;
             for (const a of anuncios) {
               const li = document.createElement('li');
               li.className = 'campana-item' + (leidos.has(a.id) ? ' campana-leido' : '');
+              li.setAttribute('role', 'button');
+              li.setAttribute('tabindex', '0');
               const fecha = document.createElement('time');
               fecha.dateTime = a.fecha;
-              try {
-                fecha.textContent = new Intl.DateTimeFormat(es ? 'es' : 'en', {
-                  day: '2-digit',
-                  month: 'short',
-                  year: 'numeric',
-                }).format(new Date(a.fecha + 'T12:00:00'));
-              } catch {
-                fecha.textContent = a.fecha;
-              }
+              fecha.textContent = fechaTexto(a.fecha);
               const titulo = document.createElement('p');
               titulo.className = 'campana-item-t';
               titulo.textContent = a.titulo;
               li.append(fecha, titulo);
-              if (a.texto) {
+              const resumen = resumenDe(a);
+              if (resumen) {
                 const texto = document.createElement('p');
                 texto.className = 'campana-item-x';
-                texto.textContent = a.texto;
+                texto.textContent = resumen;
                 li.append(texto);
               }
+              // Tocar el anuncio abre su contenido completo aparte.
+              li.addEventListener('click', () => abrirDetalle(a));
+              li.addEventListener('keydown', (ev) => {
+                if (ev.key !== 'Enter' && ev.key !== ' ') return;
+                ev.preventDefault();
+                abrirDetalle(a);
+              });
               lista.append(li);
             }
             vacio.hidden = anuncios.length > 0;
           }
 
-          // Aviso del sistema para un anuncio: la PWA usa el service
-          // worker (como el de versiones) y la app Android, si el WebView
-          // deja. Si no, se queda el contador de la campanita.
+          /* -------- Contenido completo del anuncio (vista aparte) -------- */
+
+          // Solo se admiten rutas locales o http(s): ni javascript:, ni
+          // rutas de otro sitio que empiecen por //.
+          const srcSeguro = (s) => /^\/(?!\/)|^https?:\/\//i.test(s);
+          const hrefSeguro = (s) => /^https?:\/\/|^mailto:|^\/(?!\/)/i.test(s);
+
+          // Enlaces [texto](url) e imagenes ![descripcion](ruta).
+          function agregarInline(nodo, texto) {
+            const re = /!\[([^\]]*)\]\(([^()\s]+)\)|\[([^\]]+)\]\(([^()\s]+)\)/g;
+            let pos = 0;
+            let m;
+            while ((m = re.exec(texto)) !== null) {
+              if (m.index > pos) nodo.append(document.createTextNode(texto.slice(pos, m.index)));
+              if (m[0].charAt(0) === '!') {
+                if (srcSeguro(m[2])) {
+                  const img = document.createElement('img');
+                  img.src = m[2];
+                  img.alt = m[1] || '';
+                  img.loading = 'lazy';
+                  nodo.append(img);
+                }
+              } else if (hrefSeguro(m[4])) {
+                const a = document.createElement('a');
+                a.href = m[4];
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                a.textContent = m[3];
+                nodo.append(a);
+              } else {
+                nodo.append(document.createTextNode(m[0]));
+              }
+              pos = m.index + m[0].length;
+            }
+            if (pos < texto.length) nodo.append(document.createTextNode(texto.slice(pos)));
+          }
+
+          // Párrafos separados por línea en blanco; dentro, salto de
+          // línea simple y enlaces o imágenes marcados.
+          function pintarContenido(destino, contenido) {
+            destino.textContent = '';
+            for (const bloque of contenido.split(/\n{2,}/)) {
+              const p = document.createElement('p');
+              bloque.split('\n').forEach((linea, i) => {
+                if (i > 0) p.append(document.createElement('br'));
+                agregarInline(p, linea);
+              });
+              destino.append(p);
+            }
+          }
+
+          // Coloca el panel contra la ventana: justo debajo de la barra
+          // superior y siempre dentro de los márgenes de la pantalla,
+          // por estrecha que sea.
+          function colocarPanel() {
+            const r = btn.getBoundingClientRect();
+            const cab = document.querySelector('.site-header');
+            const h = cab ? cab.getBoundingClientRect() : null;
+            const ancho = Math.min(340, window.innerWidth - 24);
+            const left = Math.max(12, Math.min(r.right - ancho, window.innerWidth - ancho - 12));
+            const top = Math.max(r.bottom, h ? h.bottom : 0) + 8;
+            const disponible = window.innerHeight - top - 12;
+            panel.style.left = left + 'px';
+            panel.style.right = 'auto';
+            panel.style.top = top + 'px';
+            panel.style.maxHeight = Math.max(160, Math.min(470, disponible)) + 'px';
+          }
+
+          function abrirDetalle(a) {
+            detalleT.textContent = a.titulo;
+            detalleFecha.dateTime = a.fecha;
+            detalleFecha.textContent = fechaTexto(a.fecha);
+            pintarContenido(detalleC, a.contenido || a.texto || '');
+            detalle.hidden = false;
+            document.documentElement.classList.add('detalle-abierto');
+            volverBtn.focus();
+          }
+
+          function cerrarDetalle() {
+            detalle.hidden = true;
+            document.documentElement.classList.remove('detalle-abierto');
+            btn.focus();
+          }
+
+          // Ruta que abre la campanita con ese anuncio concreto.
+          const rutaAnuncio = (id) =>
+            (es ? '/es/' : '/en/') + '?anuncio=' + encodeURIComponent(id);
+
+          // Aviso del sistema para un anuncio: la app Android usa el
+          // plugin de notificaciones locales (al tocarlo se reabre la
+          // campanita con ese anuncio), la PWA el service worker (como el
+          // de versiones) y el resto, si el navegador deja. Si no, se
+          // queda el contador de la campanita.
           function notificar(a) {
             const titulo = a.titulo || (es ? 'Aviso de GymRiser' : 'GymRiser notice');
             const opciones = {
@@ -710,8 +832,27 @@ const pageDescription: string | undefined = Astro.props.description;
               icon: '/icons/icon-192.png',
               badge: '/icons/icon-192.png',
               tag: 'gymriser-anuncio-' + a.id,
-              data: { url: es ? '/es/' : '/en/' },
+              data: { url: rutaAnuncio(a.id) },
             };
+            if ('Capacitor' in window) {
+              import('@capacitor/local-notifications')
+                .then(({ LocalNotifications }) => {
+                  let h = 0;
+                  for (const ch of a.id) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+                  return LocalNotifications.schedule({
+                    notifications: [
+                      {
+                        title: titulo,
+                        body: a.texto || '',
+                        id: (h % 100000) || 1,
+                        extra: { anuncio: a.id },
+                      },
+                    ],
+                  });
+                })
+                .catch(() => {});
+              return;
+            }
             try {
               if ('Notification' in window && Notification.permission === 'granted') {
                 try {
@@ -755,6 +896,23 @@ const pageDescription: string | undefined = Astro.props.description;
             const nuevos = anuncios.filter((a) => !avisados.has(a.id));
             if (nuevos.length === 0) return;
             guardar(AVISADOS, [...avisados, ...nuevos.map((a) => a.id)]);
+            if ('Capacitor' in window) {
+              // App Android: el permiso del sistema se pide la primera
+              // vez que hay algo que avisar (Android 13 en adelante).
+              import('@capacitor/local-notifications')
+                .then(({ LocalNotifications }) =>
+                  LocalNotifications.checkPermissions().then((p) => {
+                    if (p.display === 'granted') return notificar(nuevos[0]);
+                    return LocalNotifications.requestPermissions()
+                      .then((r) => {
+                        if (r.display === 'granted') notificar(nuevos[0]);
+                      })
+                      .catch(() => {});
+                  })
+                )
+                .catch(() => {});
+              return;
+            }
             if ('Notification' in window && Notification.permission === 'granted') {
               notificar(nuevos[0]);
             } else {
@@ -779,6 +937,7 @@ const pageDescription: string | undefined = Astro.props.description;
                   fecha: String(a.fecha),
                   titulo: typeof a.titulo === 'string' ? a.titulo : '',
                   texto: typeof a.texto === 'string' ? a.texto : '',
+                  contenido: typeof a.contenido === 'string' ? a.contenido : '',
                 }))
                 .sort((a, b) => b.fecha.localeCompare(a.fecha));
               pintar();
@@ -793,9 +952,21 @@ const pageDescription: string | undefined = Astro.props.description;
             panel.hidden = !abrir;
             btn.setAttribute('aria-expanded', String(abrir));
             if (abrir) {
+              colocarPanel();
               guardar(LEIDOS, anuncios.map((a) => a.id));
               pintar();
             }
+          });
+          // El panel sigue al botón al hacer scroll o girar la pantalla.
+          window.addEventListener(
+            'scroll',
+            () => {
+              if (!panel.hidden) colocarPanel();
+            },
+            { passive: true }
+          );
+          window.addEventListener('resize', () => {
+            if (!panel.hidden) colocarPanel();
           });
           document.addEventListener('click', (ev) => {
             if (panel.hidden) return;
@@ -804,14 +975,56 @@ const pageDescription: string | undefined = Astro.props.description;
             panel.hidden = true;
             btn.setAttribute('aria-expanded', 'false');
           });
+          volverBtn.addEventListener('click', cerrarDetalle);
           document.addEventListener('keydown', (ev) => {
-            if (ev.key !== 'Escape' || panel.hidden) return;
+            if (ev.key !== 'Escape') return;
+            // Primero la vista de detalle; después, el panel.
+            if (!detalle.hidden) {
+              cerrarDetalle();
+              return;
+            }
+            if (panel.hidden) return;
             panel.hidden = true;
             btn.setAttribute('aria-expanded', 'false');
             btn.focus();
           });
 
+          // App Android: al tocar la notificación se reabre la campanita
+          // con ese anuncio en la página que estaba el usuario.
+          if ('Capacitor' in window) {
+            import('@capacitor/local-notifications')
+              .then(({ LocalNotifications }) =>
+                LocalNotifications.addListener('localNotificationActionPerformed', (ev) => {
+                  const id = ev && ev.notification && ev.notification.extra && ev.notification.extra.anuncio;
+                  if (typeof id === 'string' && id) {
+                    location.href = location.pathname + '?anuncio=' + encodeURIComponent(id);
+                  }
+                })
+              )
+              .catch(() => {});
+          }
+
           await sondear();
+
+          // Aviso tocado (enlace de la notificación): se abre la
+          // campanita con ese anuncio y se limpia la URL.
+          const paramsAnuncio = new URLSearchParams(location.search);
+          const idAnuncio = paramsAnuncio.get('anuncio');
+          if (idAnuncio) {
+            paramsAnuncio.delete('anuncio');
+            const q = paramsAnuncio.toString();
+            history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
+            if (anuncios.some((x) => x.id === idAnuncio)) {
+              panel.hidden = false;
+              btn.setAttribute('aria-expanded', 'true');
+              colocarPanel();
+              guardar(LEIDOS, anuncios.map((x) => x.id));
+              pintar();
+              const anuncio = anuncios.find((x) => x.id === idAnuncio);
+              if (anuncio) abrirDetalle(anuncio);
+            }
+          }
+
           window.addEventListener('online', sondear);
           window.setInterval(sondear, 10 * 60 * 1000);
         })();
@@ -1131,5 +1344,25 @@ const pageDescription: string | undefined = Astro.props.description;
         }
       }
     </script>
+    <!-- Panel de notificaciones y vista de detalle del anuncio: van al
+         final del documento y se colocan contra la ventana (fijo), de
+         modo que caben siempre en cualquier pantalla, por estrecha que
+         sea, y quedan por encima de la barra de pestañas. -->
+    <div class="campana-panel" id="campana-panel" role="dialog" aria-label={lang === "es" ? "Notificaciones" : "Notifications"} hidden>
+      <p class="campana-titulo">{lang === "es" ? "Notificaciones" : "Notifications"}</p>
+      <ul class="campana-lista" id="campana-lista"></ul>
+      <p class="campana-vacio" id="campana-vacio" hidden>{lang === "es" ? "No hay notificaciones." : "No notifications."}</p>
+    </div>
+    <div class="campana-detalle" id="campana-detalle" role="dialog" aria-modal="true" aria-label={lang === "es" ? "Detalle del aviso" : "Notice details"} hidden>
+      <div class="campana-detalle-top">
+        <button type="button" class="campana-detalle-volver" id="campana-volver">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M12 19l-7-7 7-7" /></svg>
+          {lang === "es" ? "Volver" : "Back"}
+        </button>
+        <time class="campana-detalle-fecha" id="campana-detalle-fecha"></time>
+      </div>
+      <h2 class="campana-detalle-t" id="campana-detalle-t"></h2>
+      <div class="campana-detalle-c" id="campana-detalle-c"></div>
+    </div>
   </body>
 </html>

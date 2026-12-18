@@ -107,7 +107,6 @@ a { color: inherit; text-decoration: none; }
    Botón en la cabecera con el contador de avisos pendientes y el panel
    con la lista de anuncios publicados (public/anuncios.json). */
 .nav-campana-wrap {
-  position: relative;
   display: flex;
 }
 .nav-campana {
@@ -129,13 +128,15 @@ a { color: inherit; text-decoration: none; }
   line-height: 17px;
   text-align: center;
 }
+/* Fijo contra la ventana: el JS lo coloca debajo del botón y dentro de
+   los márgenes de la pantalla, así que sirve en cualquier tamaño. */
 .campana-panel {
-  position: absolute;
-  top: calc(100% + 8px);
-  right: 0;
-  z-index: 60;
-  width: min(310px, calc(100vw - 24px));
-  max-height: 65vh;
+  position: fixed;
+  top: 80px;
+  right: 12px;
+  z-index: 110;
+  width: min(340px, calc(100vw - 24px));
+  max-height: min(62vh, 470px);
   overflow-y: auto;
   padding: 0.7rem;
   border: 1px solid var(--border);
@@ -159,10 +160,31 @@ a { color: inherit; text-decoration: none; }
   gap: 0.5rem;
 }
 .campana-item {
-  padding: 0.55rem 0.65rem;
+  position: relative;
+  padding: 0.55rem 1.5rem 0.55rem 0.65rem;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.campana-item:hover,
+.campana-item:focus-visible {
+  border-color: rgba(242, 183, 5, 0.5);
+  background: rgba(242, 183, 5, 0.05);
+  outline: none;
+}
+/* Flecha que invita a abrir el anuncio completo. */
+.campana-item::after {
+  content: "›";
+  position: absolute;
+  top: 50%;
+  right: 0.6rem;
+  transform: translateY(-50%);
+  color: var(--accent);
+  font-size: 1.25rem;
+  line-height: 1;
 }
 .campana-item time {
   display: block;
@@ -176,12 +198,20 @@ a { color: inherit; text-decoration: none; }
   font-weight: 700;
   overflow-wrap: anywhere;
 }
+/* La campanita solo enseña un resumen de tres lineas: el contenido
+   completo (enlaces, imagenes, texto largo) se abre en la vista de
+   detalle al tocar el anuncio. */
 .campana-item-x {
   margin: 0.25rem 0 0;
   font-size: 0.88rem;
   color: var(--muted);
   white-space: pre-line;
   overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 .campana-leido {
   opacity: 0.65;
@@ -190,6 +220,87 @@ a { color: inherit; text-decoration: none; }
   margin: 0;
   font-size: 0.88rem;
   color: var(--muted);
+}
+/* ---------- Vista de detalle del anuncio ----------
+   Se abre desde la campanita (o desde el aviso del sistema) y ocupa
+   toda la pantalla para enseñar el contenido completo: parrafos,
+   enlaces e imagenes. */
+.campana-detalle {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 1rem 1rem calc(4.6rem + env(safe-area-inset-bottom, 0px));
+  background: var(--bg);
+}
+html.detalle-abierto,
+html.detalle-abierto body {
+  overflow: hidden;
+}
+.campana-detalle-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
+}
+.campana-detalle-volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--muted);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.campana-detalle-volver:hover {
+  color: var(--accent);
+  border-color: rgba(242, 183, 5, 0.5);
+}
+.campana-detalle-fecha {
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.campana-detalle-t {
+  margin: 0 0 0.9rem;
+  font-family: "Bebas Neue", sans-serif;
+  font-size: clamp(1.6rem, 7vw, 2.3rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.campana-detalle-c {
+  max-width: 680px;
+  color: var(--text);
+  line-height: 1.65;
+}
+.campana-detalle-c p {
+  margin: 0 0 0.9rem;
+  overflow-wrap: anywhere;
+}
+.campana-detalle-c img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 0.8rem 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.campana-detalle-c a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
 }
 /* ---------- Barra de pestañas inferior (navegación principal) ----------
    Sustituye al menú lateral: los botones del menú salen al pie y los

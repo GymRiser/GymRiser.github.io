@@ -1,4 +1,12 @@
 {
-  "_instrucciones": "Cada anuncio necesita un id unico (si se repite un id ya avisado, no vuelve a avisarse), una fecha AAAA-MM-DD, un titulo y un texto. Anade los bloques en el arreglo 'anuncios'; se muestran del mas reciente al mas antiguo. Los avisos salen en la app cuando el movil tenga conexion a internet.",
-  "anuncios": []
+  "_instrucciones": "Cada anuncio: id unico (si se repite un id ya avisado no vuelve a avisarse), fecha AAAA-MM-DD, titulo, texto (resumen corto de la campanita, que solo muestra tres lineas) y contenido (opcional: todo lo que se abre al tocar el anuncio; los parrafos se separan con una linea en blanco y dentro se admiten enlaces [texto](https://...) e imagenes ![descripcion](/ruta-de-public).",
+  "anuncios": [
+    {
+      "id": "ejemplo",
+      "fecha": "2026-12-18",
+      "titulo": "Anuncio de ejemplo",
+      "texto": "Este es el resumen que se muestra en la campanita: solo caben tres lineas, para que la lista de avisos quepa en cualquier pantalla.",
+      "contenido": "Este es el contenido completo, que se abre en una ventana aparte al tocar el anuncio desde la campanita.\n\nAqui cabe todo el texto que haga falta, repartido en tantos parrafos como quieras, separados por una linea en blanco.\n\nDentro se admiten [enlaces](https://example.com) e imagenes locales:\n\n![Logo del sitio](/logo.svg)\n\nPara publicar un aviso basta con copiar este bloque, cambiar el id, la fecha y los textos, y guardar el archivo."
+    }
+  ]
 }

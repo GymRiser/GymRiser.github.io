@@ -283,9 +283,10 @@ async function asset(req, url, cache) {
 
 /* --------------------------------------------------------- notificaciones */
 
-// Aviso de nueva versión en la PWA instalada: al tocarlo se abre la
-// pantalla de actualizar. Si ya hay una ventana abierta se enfoca y se
-// navega en ella; si no, se abre una nueva.
+// Aviso tocado en la PWA instalada (versión nueva o anuncio): se abre
+// la URL que llevaba dentro de la notificación —la campanita con ese
+// anuncio—. Si ya hay una ventana abierta se enfoca y se navega en
+// ella; si no, se abre una nueva.
 self.addEventListener("notificationclick", (event) => {
   event.notification.close();
   const url = (event.notification.data && event.notification.data.url) || "/";
