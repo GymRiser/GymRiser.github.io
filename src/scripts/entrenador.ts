@@ -384,11 +384,11 @@ const equipoId = (): string => {
 };
 
 /** Mensaje que firma el entrenador: debe coincidir con backend/crear-clave.mjs */
-const mensajeClave = (equipo: string): Uint8Array =>
+const mensajeClave = (equipo: string): Uint8Array<ArrayBuffer> =>
   new TextEncoder().encode(`gymriser-entrenador:v1:${equipo}`);
 
 /** Decodifica base64url (y base64 normal) a bytes. */
-const decodificar = (b64: string): Uint8Array => {
+const decodificar = (b64: string): Uint8Array<ArrayBuffer> => {
   const normal = b64.replace(/-/g, "+").replace(/_/g, "/") + "=".repeat((4 - (b64.length % 4)) % 4);
   const bin = atob(normal);
   return Uint8Array.from(bin, (c) => c.charCodeAt(0));
