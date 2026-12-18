@@ -10,7 +10,6 @@ import android.net.Uri;
 import android.os.Build;
 import android.provider.Settings;
 
-import androidx.core.app.NotificationManagerCompat;
 import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 
@@ -132,6 +131,12 @@ public class UpdaterPlugin extends Plugin {
      */
     @PluginMethod
     public void comprobarAlAbrir(PluginCall call) {
+        // El permiso de notificaciones se pide ya al arrancar (una sola
+        // vez): así el diálogo del sistema no aparece segundos después,
+        // mientras el usuario está leyendo o seleccionando texto, y se
+        // asocia claramente a la apertura de la app.
+        pedirPermisoAviso();
+
         SharedPreferences prefs = prefs();
         long ahora = System.currentTimeMillis();
         if (ahora - prefs.getLong(PREF_ULTIMA, 0) < INTERVALO) {
@@ -186,10 +191,8 @@ public class UpdaterPlugin extends Plugin {
             String instalado = versionInstalado();
             if (tag.isEmpty() || instalado.isEmpty() || !masNueva(tag, instalado)) return;
 
-            if (!NotificationManagerCompat.from(getContext()).areNotificationsEnabled()) {
-                pedirPermisoAviso();
-                return;
-            }
+            // Si faltaba el permiso ya se pidió al abrir (pedirPermisoAviso);
+            // con notificaciones desactivadas el aviso simplemente no sale.
 
             // Cada versión se avisa una sola vez: al reentrar en Ajustes o
             // reabrir la app no debe repetirse el mismo cartel.

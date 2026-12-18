@@ -31,6 +31,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
   <script>
     import { leerRegistro, borrarEntrada, limpiarRegistro, textoSeries, hoy, alCambiarRegistro } from "../../scripts/log";
     import { exercises } from "../../data/exercises";
+    import { confirmar } from "../../scripts/confirmar";
 
     const raiz = document.getElementById("reg-raiz");
     if (raiz) {
@@ -108,8 +109,14 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
         if (btnBorrar) btnBorrar.hidden = lista.length === 0;
       };
 
-      btnBorrar?.addEventListener("click", () => {
-        if (window.confirm(es ? "¿Borrar todo el registro?" : "Delete the whole log?")) {
+      btnBorrar?.addEventListener("click", async () => {
+        const ok = await confirmar({
+          mensaje: es ? "¿Borrar todo el registro?" : "Delete the whole log?",
+          ok: es ? "Borrar" : "Delete",
+          cancelar: es ? "Cancelar" : "Cancel",
+          peligro: true,
+        });
+        if (ok) {
           limpiarRegistro();
         }
       });

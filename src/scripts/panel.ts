@@ -23,6 +23,7 @@ import {
   type RutinaDia,
   type RutinaEjercicio,
 } from "./rutinas-custom";
+import { confirmar } from "./confirmar";
 
 type Perfil = { nombre: string; avatar: string };
 type Medida = { id: string; fecha: string; valores: Record<string, number> };
@@ -82,6 +83,9 @@ const T = {
     usar: "Usar en Hoy",
     editar: "Editar",
     eliminar: "Eliminar",
+    ver: "Ver",
+    ocultar: "Ocultar",
+    cancelar: "Cancelar",
     usada: "Rutina «{nombre}» seleccionada para hoy.",
     dia1: "día",
     diasN: "días",
@@ -135,6 +139,9 @@ const T = {
     usar: "Use in Today",
     editar: "Edit",
     eliminar: "Delete",
+    ver: "View",
+    ocultar: "Hide",
+    cancelar: "Cancel",
     usada: "Routine \"{nombre}\" selected for today.",
     dia1: "day",
     diasN: "days",
@@ -427,8 +434,14 @@ export function iniciarPanel(): void {
       borrar.className = "pf-borrar";
       borrar.textContent = "×";
       borrar.setAttribute("aria-label", t.eliminar);
-      borrar.addEventListener("click", () => {
-        if (!window.confirm(t.borrarRegistro)) return;
+      borrar.addEventListener("click", async () => {
+        const ok = await confirmar({
+          mensaje: t.borrarRegistro,
+          ok: t.eliminar,
+          cancelar: t.cancelar,
+          peligro: true,
+        });
+        if (!ok) return;
         guardarMedidas(leerMedidas().filter((x) => x.id !== m.id));
         pintarLista();
         pintarGrafico();
@@ -621,17 +634,60 @@ export function iniciarPanel(): void {
   const estRutina = $("pf-est-rutina");
   const listaRutinas = $("pf-rutinas");
   const btnAnadirDia = $<HTMLButtonElement>("pf-rf-anadir-dia");
-  const datalist = $("pf-cat");
+  const nombresCat = exercises.map((e) => (es ? e.nameEs : e.nameEn));
   let editandoId: string | null = null;
 
-  // Sugerencias del catálogo de ejercicios del sitio.
-  if (datalist) {
-    for (const e of exercises) {
-      const o = document.createElement("option");
-      o.value = es ? e.nameEs : e.nameEn;
-      datalist.appendChild(o);
-    }
-  }
+  // Sugerencias del catálogo con lista propia: el <datalist> nativo del
+  // WebView se quedaba pintado en transparente al tocar fuera del campo.
+  let cajaSug: HTMLDivElement | null = null;
+  const cerrarSug = (): void => {
+    cajaSug?.remove();
+    cajaSug = null;
+  };
+  const conSugerencias = (inp: HTMLInputElement): void => {
+    const mostrar = (): void => {
+      const q = inp.value.trim().toLowerCase();
+      const lista = (q ? nombresCat.filter((n) => n.toLowerCase().includes(q)) : nombresCat).slice(0, 8);
+      cerrarSug();
+      if (!lista.length) return;
+      const caja = document.createElement("div");
+      caja.className = "pf-sug";
+      for (const nombre of lista) {
+        const op = document.createElement("button");
+        op.type = "button";
+        op.className = "pf-sug-op";
+        op.textContent = nombre;
+        // El click llega tras el blur del campo: la lista se cierra con
+        // retardo, así que da tiempo a elegir la opción.
+        op.addEventListener("click", () => {
+          inp.value = nombre;
+          cerrarSug();
+        });
+        caja.appendChild(op);
+      }
+      const r = inp.getBoundingClientRect();
+      const alto = Math.min(lista.length * 33 + 10, 212);
+      const arriba = r.bottom + 4 + alto > window.innerHeight && r.top - alto - 4 > 0;
+      if (arriba) caja.classList.add("arriba");
+      caja.style.left = `${Math.max(8, Math.min(r.left, window.innerWidth - r.width - 8))}px`;
+      caja.style.top = arriba ? `${r.top - 4}px` : `${r.bottom + 4}px`;
+      caja.style.width = `${r.width}px`;
+      document.body.appendChild(caja);
+      cajaSug = caja;
+    };
+    inp.addEventListener("focus", mostrar);
+    inp.addEventListener("input", mostrar);
+    inp.addEventListener("blur", () => window.setTimeout(cerrarSug, 150));
+  };
+
+  // Toque fuera de cualquier lista abierta: se cierra al momento.
+  document.addEventListener("pointerdown", (ev) => {
+    if (!cajaSug) return;
+    const destino = ev.target as Node;
+    const enCampo = destino instanceof HTMLInputElement && destino.classList.contains("pf-ej-nombre");
+    if (!cajaSug.contains(destino) && !enCampo) cerrarSug();
+  });
+  window.addEventListener("scroll", cerrarSug, true);
 
   const nuevoEjercicio = (nombre = "", detalle = ""): HTMLDivElement => {
     const fila = document.createElement("div");
@@ -639,9 +695,9 @@ export function iniciarPanel(): void {
     const inpNombre = document.createElement("input");
     inpNombre.className = "pf-ej-nombre";
     inpNombre.placeholder = es ? "Ejercicio" : "Exercise";
-    inpNombre.setAttribute("list", "pf-cat");
     inpNombre.value = nombre;
     inpNombre.autocomplete = "off";
+    conSugerencias(inpNombre);
     const inpDet = document.createElement("input");
     inpDet.className = "pf-ej-detalle";
     inpDet.placeholder = "3x10";
@@ -745,6 +801,39 @@ export function iniciarPanel(): void {
 
       const acciones = document.createElement("div");
       acciones.className = "pf-item-acc";
+      // Vista de solo lectura: los días y ejercicios de la rutina sin
+      // tener que cargarla en el editor.
+      const vista = document.createElement("div");
+      vista.className = "pf-ver";
+      vista.hidden = true;
+      for (const d of r.dias) {
+        const tit = document.createElement("p");
+        tit.className = "pf-ver-dia";
+        tit.textContent = d.titulo;
+        const ul = document.createElement("ul");
+        for (const e of d.ejercicios) {
+          const item = document.createElement("li");
+          if (e.detalle) {
+            const det = document.createElement("small");
+            det.textContent = ` — ${e.detalle}`;
+            item.append(e.nombre, det);
+          } else {
+            item.textContent = e.nombre;
+          }
+          ul.appendChild(item);
+        }
+        vista.append(tit, ul);
+      }
+      const btnVer = document.createElement("button");
+      btnVer.type = "button";
+      btnVer.className = "pf-btn-sec";
+      btnVer.textContent = t.ver;
+      btnVer.setAttribute("aria-expanded", "false");
+      btnVer.addEventListener("click", () => {
+        vista.hidden = !vista.hidden;
+        btnVer.textContent = vista.hidden ? t.ver : t.ocultar;
+        btnVer.setAttribute("aria-expanded", String(!vista.hidden));
+      });
       const btnUsar = document.createElement("button");
       btnUsar.type = "button";
       btnUsar.className = "pf-btn-sec acento";
@@ -767,8 +856,14 @@ export function iniciarPanel(): void {
       btnEliminar.type = "button";
       btnEliminar.className = "pf-btn-sec danger";
       btnEliminar.textContent = t.eliminar;
-      btnEliminar.addEventListener("click", () => {
-        if (!window.confirm(t.borrarRutina.replace("{nombre}", r.nombre))) return;
+      btnEliminar.addEventListener("click", async () => {
+        const ok = await confirmar({
+          mensaje: t.borrarRutina.replace("{nombre}", r.nombre),
+          ok: t.eliminar,
+          cancelar: t.cancelar,
+          peligro: true,
+        });
+        if (!ok) return;
         guardarRutinasCustom(leerRutinasCustom().filter((x) => x.id !== r.id));
         if (editandoId === r.id) {
           editandoId = null;
@@ -796,8 +891,8 @@ export function iniciarPanel(): void {
         });
         decir(estRutina, mensajeCompartir(res, es, "texto"));
       });
-      acciones.append(btnUsar, btnEditar, btnCompartir, btnEliminar);
-      li.append(icono, info, acciones);
+      acciones.append(btnVer, btnUsar, btnEditar, btnCompartir, btnEliminar);
+      li.append(icono, info, acciones, vista);
       listaRutinas.appendChild(li);
     }
     pintarResumen();

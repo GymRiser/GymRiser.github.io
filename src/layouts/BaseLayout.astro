@@ -361,7 +361,7 @@ const pageDescription: string | undefined = Astro.props.description;
       </div>
       <button
         type="button"
-        class="timer-fab"
+        class="timer-fab is-idle"
         id="timer-fab"
         aria-expanded="false"
         aria-label={lang === "es" ? "Temporizador de descanso" : "Rest timer"}
@@ -593,7 +593,18 @@ const pageDescription: string | undefined = Astro.props.description;
             } else if (Notification.permission === 'default') {
               // El navegador solo deja pedir el permiso tras un gesto del
               // usuario, y solo interesa si de verdad hay algo que avisar.
-              const pedir = () => {
+              // Solo cuenta un toque sobre un botón o enlace: un toque
+              // para seleccionar texto no debe sacar el diálogo del
+              // sistema (sale negro y con el icono de la aplicación).
+              const pedir = (ev: Event) => {
+                const tgt = ev.target;
+                const enControl =
+                  tgt instanceof Element &&
+                  tgt.closest('button, a, [role="button"], [role="link"]');
+                if (!enControl) {
+                  document.addEventListener('click', pedir, { once: true });
+                  return;
+                }
                 document.removeEventListener('click', pedir);
                 Notification.requestPermission()
                   .then((p) => {
@@ -850,6 +861,7 @@ const pageDescription: string | undefined = Astro.props.description;
           }
           if (izqTimer) izqTimer.textContent = '';
           fabTimer?.classList.remove('is-on');
+          fabTimer?.classList.add('is-idle');
           if (e && conAviso) {
             sonarTimer();
             if (!enApp) avisarFin(e);
@@ -865,6 +877,7 @@ const pageDescription: string | undefined = Astro.props.description;
           }
           if (izqTimer) izqTimer.textContent = cuentaAtras(resto);
           fabTimer?.classList.add('is-on');
+          fabTimer?.classList.remove('is-idle');
         };
 
         const arrancar = (seg: number) => {
@@ -887,6 +900,16 @@ const pageDescription: string | undefined = Astro.props.description;
           if (!panelTimer) return;
           panelTimer.hidden = !panelTimer.hidden;
           fabTimer.setAttribute('aria-expanded', String(!panelTimer.hidden));
+        });
+
+        // El panel también se cierra al tocar fuera (el menú de idioma
+        // funciona igual); así no hace falta volver a pulsar el icono.
+        document.addEventListener('click', (ev) => {
+          if (!panelTimer || panelTimer.hidden) return;
+          if (!raizTimer.contains(ev.target as Node)) {
+            panelTimer.hidden = true;
+            fabTimer?.setAttribute('aria-expanded', 'false');
+          }
         });
 
         panelTimer?.querySelectorAll<HTMLButtonElement>('[data-seg]').forEach((b) => {
