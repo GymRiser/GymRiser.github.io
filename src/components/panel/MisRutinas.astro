@@ -1,0 +1,31 @@
+---
+/**
+ * Vista «Mis rutinas»: creación y lista de las rutinas propias.
+ */
+import { TEXTOS } from "../../i18n/panel";
+
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+const t = TEXTOS[lang];
+---
+
+<section class="pf-bloque">
+  <div class="pf-seccion">{t.rutinas}</div>
+  <div class="pf-tarjeta">
+    <form id="pf-form-rutina">
+      <label class="pf-campo-ancha">
+        <span>{t.nombreRutina}</span>
+        <input type="text" id="pf-rf-nombre" maxlength="60" placeholder={t.nombreRutinaPh} autocomplete="off" />
+      </label>
+      <div id="pf-rf-dias"></div>
+      <div class="pf-acciones-fila">
+        <button type="button" class="pf-btn-sec" id="pf-rf-anadir-dia">{t.anadirDia}</button>
+        <button type="submit" class="pf-btn-prim">{t.guardarRutina}</button>
+      </div>
+      <p class="pf-estado" id="pf-est-rutina" role="status" aria-live="polite"></p>
+    </form>
+    <ul class="pf-lista" id="pf-rutinas"></ul>
+  </div>
+</section>

@@ -42,10 +42,31 @@ const esToEn: Record<string, string> = Object.fromEntries(
   Object.entries(enToEs).map(([en, es]) => [es, en])
 );
 const segMap = otherLang === "es" ? enToEs : esToEn;
-const translatedPath = path
-  .split("/")
-  .map((seg) => segMap[seg] ?? seg)
-  .join("/");
+// Las opciones del panel tienen slug propio en cada idioma (i18n/panel) y
+// no se pueden sacar del mapa general: «routines», por ejemplo, es a la vez
+// el catálogo /en/routines/ y la opción My routines del panel.
+const enToEsPanel: Record<string, string> = {
+  "personal-card": "tarjeta-personal",
+  customize: "personalizar",
+  progress: "progreso",
+  routines: "rutinas",
+  trainer: "entrenador",
+  backup: "copia-de-seguridad",
+  about: "acerca-de",
+  "release-notes": "notas-de-version",
+  update: "actualizar",
+};
+const esToEnPanel = Object.fromEntries(
+  Object.entries(enToEsPanel).map(([en, es]) => [es, en])
+);
+const segMapPanel = otherLang === "es" ? enToEsPanel : esToEnPanel;
+const segmentos = path.split("/");
+// /perfil/<opción> y /profile/<option>: el primer segmento lo traduce el
+// mapa general y el segundo, el del panel.
+if (segmentos[1] === "perfil" || segmentos[1] === "profile") {
+  if (segmentos[2]) segmentos[2] = segMapPanel[segmentos[2]] ?? segmentos[2];
+}
+const translatedPath = segmentos.map((seg) => segMap[seg] ?? seg).join("/");
 const otherUrl = `${BASE}${otherLang}${translatedPath === "/" ? "" : translatedPath}`;
 
 // Rutas de cada idioma para el selector (ambas clicables, la activa con aria-current)

@@ -14,7 +14,7 @@
  * funciona en Windows.
  */
 import { spawnSync } from "node:child_process";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile, writeFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -77,13 +77,8 @@ if (nombre === "web") {
     "en/today",
     "en/profile",
   ];
-  for (const ruta of HERRAMIENTAS) {
-    const destino = `/app/${ruta}/`;
-    const lang = ruta.startsWith("es/") ? "es" : "en";
-    const titulo = lang === "es" ? "GymRiser" : "GymRiser";
-    await writeFile(
-      path.join(OUT, ruta, "index.html"),
-      `<!doctype html>
+  /** Página estática que redirige a la app sin depender de JavaScript. */
+  const paginaRedireccion = (lang, destino) => `<!doctype html>
 <html lang="${lang}">
 <head>
 <meta charset="utf-8">
@@ -91,17 +86,32 @@ if (nombre === "web") {
 <meta http-equiv="refresh" content="0;url=${destino}">
 <link rel="canonical" href="${destino}">
 <meta name="robots" content="noindex">
-<title>${titulo}</title>
+<title>GymRiser</title>
 </head>
 <body>
-<p><a href="${destino}">${titulo}</a></p>
+<p><a href="${destino}">GymRiser</a></p>
 </body>
 </html>
-`,
-      "utf8"
-    );
+`;
+  let redirecciones = 0;
+  for (const ruta of HERRAMIENTAS) {
+    const destino = `/app/${ruta}/`;
+    const lang = ruta.startsWith("es/") ? "es" : "en";
+    await writeFile(path.join(OUT, ruta, "index.html"), paginaRedireccion(lang, destino), "utf8");
+    redirecciones++;
+    // Cada opción del panel es una página propia bajo /es/perfil/… y
+    // /en/profile/…: en la web pública se redirige también su contenido.
+    const subs = await readdir(path.join(OUT, ruta), { withFileTypes: true }).catch(() => []);
+    for (const s of subs.filter((e) => e.isDirectory())) {
+      await writeFile(
+        path.join(OUT, ruta, s.name, "index.html"),
+        paginaRedireccion(lang, `${destino}${s.name}/`),
+        "utf8"
+      );
+      redirecciones++;
+    }
   }
-  console.log(`redirecciones a /app/: ${HERRAMIENTAS.length} pantallas de herramientas`);
+  console.log(`redirecciones a /app/: ${redirecciones} pantallas de herramientas`);
 }
 
 // El manifest de la app pública (/app/) tiene que declarar un scope que

@@ -1,0 +1,46 @@
+---
+/**
+ * Páginas de cada opción del panel en inglés: /en/profile/<option>.
+ * La lista de opciones y sus textos están en src/i18n/panel.ts.
+ */
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import Vista from "../../../components/panel/Vista.astro";
+import Personalizar from "../../../components/panel/Personalizar.astro";
+import TarjetaPersonal from "../../../components/panel/TarjetaPersonal.astro";
+import Progreso from "../../../components/panel/Progreso.astro";
+import MisRutinas from "../../../components/panel/MisRutinas.astro";
+import Copia from "../../../components/panel/Copia.astro";
+import Entrenador from "../../../components/panel/Entrenador.astro";
+import Notas from "../../../components/panel/Notas.astro";
+import AcercaDe from "../../../components/AcercaDe.astro";
+import Actualizacion from "../../../components/Actualizacion.astro";
+import { TEXTOS } from "../../../i18n/panel";
+
+/** Componente de cada opción (las claves son los slugs de las rutas). */
+const VISTAS: Record<string, unknown> = {
+  customize: Personalizar,
+  "personal-card": TarjetaPersonal,
+  progress: Progreso,
+  routines: MisRutinas,
+  backup: Copia,
+  trainer: Entrenador,
+  about: AcercaDe,
+  "release-notes": Notas,
+  update: Actualizacion,
+};
+
+export function getStaticPaths() {
+  return Object.keys(TEXTOS.en.vistas).map((vista) => ({ params: { vista } }));
+}
+
+const vista = Astro.params.vista || "";
+const lang = "en";
+const meta = TEXTOS.en.vistas[vista];
+const Contenido = VISTAS[vista] as typeof Personalizar;
+---
+
+<BaseLayout title={meta.titulo} description={meta.lead}>
+  <Vista lang={lang} vista={vista} titulo={meta.titulo}>
+    <Contenido lang={lang} />
+  </Vista>
+</BaseLayout>

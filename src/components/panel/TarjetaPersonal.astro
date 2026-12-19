@@ -1,0 +1,35 @@
+---
+/**
+ * Vista «Tarjeta personal»: formulario de medidas con un registro por
+ * fecha y la lista de lo ya guardado.
+ */
+import { TEXTOS } from "../../i18n/panel";
+
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+const t = TEXTOS[lang];
+---
+
+<section class="pf-bloque">
+  <div class="pf-seccion">{t.tarjeta}</div>
+  <div class="pf-tarjeta">
+    <form id="pf-form-medidas">
+      <div class="pf-campos" id="pf-campos">
+        <label class="pf-campo pf-fecha">
+          <span>{t.fecha}</span>
+          <input type="date" id="pf-fecha" />
+        </label>
+      </div>
+      <div class="pf-acciones-fila">
+        <button type="submit" class="pf-btn-prim">{t.guardarMedidas}</button>
+        <button type="button" class="pf-btn-sec" id="pf-compartir-tarjeta">{t.compartirTarjeta}</button>
+      </div>
+      <p class="pf-estado" id="pf-est-medidas" role="status" aria-live="polite"></p>
+      <p class="pf-estado" id="pf-est-tarjeta" role="status" aria-live="polite"></p>
+    </form>
+    <div class="pf-sub">{t.registros}</div>
+    <ul class="pf-lista" id="pf-lista"></ul>
+  </div>
+</section>

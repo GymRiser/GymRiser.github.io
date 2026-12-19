@@ -17,6 +17,10 @@
    scroll, así que position: sticky del header sigue funcionando. */
 html { overflow-x: clip; }
 
+/* El atributo hidden manda sobre cualquier display que ponga una clase
+   (el menú del panel usa display:grid/flex y si no, nunca se oculta). */
+[hidden] { display: none !important; }
+
 body {
   margin: 0;
   font-family: "DM Sans", sans-serif;
@@ -1389,35 +1393,70 @@ html[data-ui="app"] .hero-download { display: none; }
   max-width: 760px;
 }
 
-/* Cabecera: solo título, línea de resumen y avatar */
+/* Cabecera: título y tarjeta de perfil (avatar y nombre) */
 .pf-cabecera {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
+  display: block;
   padding-bottom: 0.9rem;
   border-bottom: 1px solid var(--border);
 }
-.pf-cabecera-texto {
-  flex: 1;
-  min-width: 0;
-}
 .pf-cabecera h1 {
-  margin: 0;
+  margin: 0 0 0.75rem;
   font-family: "DM Sans", sans-serif;
   font-size: clamp(1.7rem, 5vw, 2.1rem);
   font-weight: 700;
   letter-spacing: -0.01em;
   line-height: 1.2;
 }
+/* Tarjeta de perfil: avatar y nombre; al pulsarla se abre Personalizar */
+.pf-cab-perfil {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+.pf-cab-perfil:hover {
+  border-color: var(--accent);
+  background: var(--surface-2);
+}
+.pf-cab-perfil:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.pf-cab-texto {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.pf-cab-texto strong {
+  font-size: 1rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 .pf-resumen {
-  margin: 0.3rem 0 0;
+  margin: 0;
   color: var(--muted);
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
 }
 .pf-resumen:empty {
   display: none;
+}
+.pf-cab-perfil .pf-acceso-flecha {
+  margin-left: auto;
+  flex: none;
 }
 .pf-avatar {
   width: 56px;
@@ -1441,49 +1480,37 @@ html[data-ui="app"] .hero-download { display: none; }
   object-fit: cover;
 }
 
-/* Pestañas: cada área del panel en su propia vista */
-.pf-tabs {
-  display: flex;
-  gap: 0.25rem;
-  padding: 0.3rem;
+/* Menú del panel: una fila por opción (icono + nombre + flecha) dentro
+   de una tarjeta, igual que las listas del resto de la app. Cada fila
+   enlaza con la página de esa opción; desde ella se vuelve aquí con el
+   botón de vuelta de su cabecera. */
+.pf-menu {
   margin: 1rem 0 1.15rem;
-  background: var(--surface-2);
-  border: 1px solid var(--border);
-  border-radius: 14px;
 }
-.pf-tab {
-  /* Ancho natural de la etiqueta, creciendo para llenar la barra: con
-     «flex-basis: 0» todas recibían lo mismo y «Entrenador» se cortaba
-     en pantallas estrechas. Solo se estrechan si no caben. */
-  flex: 1 1 auto;
-  min-width: 0;
-  padding: 0.5rem 0.1rem;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--muted);
+
+/* Barra de cabecera de las páginas de opción: botón de vuelta (mismo
+   estilo que el de las pantallas de los menús, tipo Entrenamiento) y,
+   al lado, el título de la opción. La usan las páginas del panel y
+   Ajustes, Hoy y Registro. */
+.pf-cab-barra {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+.pf-cab-barra h1 {
+  margin: 0;
+  max-width: none;
   font-family: "DM Sans", sans-serif;
-  font-size: 0.76rem;
-  font-weight: 600;
-  white-space: nowrap;
-  /* Con cinco pestañas el texto se estrecha hasta caber: nunca debe
-     desbordar la barra ni la página. */
-  overflow: hidden;
-  text-overflow: ellipsis;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  font-size: clamp(1.2rem, 4vw, 1.45rem);
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
 }
-.pf-tab:hover {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text);
-}
-.pf-tab.is-on {
-  background: var(--accent);
-  color: #141821;
-}
-.pf-tab:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
+/* La entrada del hero va justo debajo de la barra */
+.pf-cab-barra + .eyebrow {
+  margin-top: 0.85rem;
 }
 
 /* Bloques: etiqueta de sección en versalitas y tarjeta contenedora */
@@ -1806,6 +1833,51 @@ label.pf-btn-txt {
 .pf-acceso-campo input:focus {
   outline: none;
   border-bottom-color: var(--accent);
+}
+
+/* Notas de versión: una tarjeta por versión con sus cambios */
+.pf-notas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+.pf-nota {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 0.7rem 0.9rem;
+}
+.pf-nota-cab {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+.pf-nota-ver {
+  font-family: "Bebas Neue", sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+.pf-nota-fecha {
+  color: var(--muted);
+  font-size: 0.75rem;
+  text-align: right;
+}
+.pf-nota ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  display: grid;
+  gap: 0.25rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.pf-nota ul li::marker {
+  color: var(--accent);
 }
 
 /* Progreso mensual: chips, gráfico y estadísticas */

@@ -1,0 +1,28 @@
+---
+/**
+ * Barra de cabecera con el botón de vuelta al panel de usuario y, al
+ * lado, el título de la opción. Es el mismo patrón que la cabecera de
+ * las pantallas de los menús (Entrenamiento, Rutinas, Nutrición): un
+ * botón cuadrado con la flecha y el título al lado.
+ *
+ * La usan Ajustes, Hoy y Registro, y a través de
+ * src/components/panel/Vista.astro las páginas de cada opción del
+ * panel (/es/perfil/<opción> y /en/profile/<option>).
+ */
+interface Props {
+  /** Destino del botón de vuelta (el menú del panel). */
+  href: string;
+  /** Título de la opción, que va en la etiqueta h1 de la página. */
+  titulo: string;
+  /** Etiqueta accesible del botón («Menú» / «Menu»). */
+  etiqueta: string;
+}
+const { href, titulo, etiqueta } = Astro.props;
+---
+
+<header class="pf-cab-barra">
+  <a class="pantalla-atras" href={href} aria-label={etiqueta}>
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5" /></svg>
+  </a>
+  <h1>{titulo}</h1>
+</header>

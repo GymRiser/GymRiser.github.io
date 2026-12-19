@@ -1,8 +1,10 @@
 ---
 /**
  * Panel de Ajustes compartido por /es/ajustes y /en/settings.
- * Todo se guarda en localStorage del propio dispositivo y funciona sin red;
- * dentro de la app Android (Capacitor) se añade además la versión nativa.
+ * Solo contiene preferencias (idioma, tamaño de texto, recordatorio y
+ * datos guardados); la versión, las notas y la actualización son
+ * páginas propias del panel de usuario. Todo se guarda en el
+ * dispositivo y funciona sin red.
  */
 interface Props {
   lang: "es" | "en";
@@ -12,11 +14,16 @@ const es = lang === "es";
 
 const otherUrl = es ? "/en/settings" : "/es/ajustes";
 
+// Menú del panel: desde Ajustes se vuelve allí (las opciones Acerca de,
+// Notas de versión y Actualizar son páginas propias del panel).
+import VolverBar from "./VolverBar.astro";
+const menu = es ? "/es/perfil/" : "/en/profile/";
+
 const textos = {
   es: {
-    eyebrow: "Ajustes",
     title: "Ajustes",
     lead: "Preferencias de GymRiser. Se guardan en este dispositivo y se aplican sin conexión.",
+    volver: "Menú",
     langTitle: "Idioma",
     langDesc: "Idioma de la interfaz y de todo el contenido.",
     langEs: "Español",
@@ -44,47 +51,11 @@ const textos = {
     recInactive: "Sin recordatorio activo.",
     recPermission:
       "Android pide permiso para mostrar avisos. Concédelo para que el recordatorio salga.",
-    upd: "Actualizar aplicación",
-    updDesc:
-      "Comprueba si hay una versión nueva publicada en GitHub, la descarga dentro de la app y abre el instalador de Android. Solo hace falta red para consultar y descargar.",
-    updCurrent: "Instalada",
-    updLatest: "Última publicada",
-    updCheck: "Buscar actualización",
-    updDownload: "Descargar e instalar",
-    updChecking: "Buscando la última versión publicada…",
-    updAvailable: "Hay una versión nueva: {v}.",
-    updUptodate: "Tienes la última versión ({v}).",
-    updDownloading: "Descargando…",
-    updInstaller: "Instalador abierto. Confirma la instalación para terminar.",
-    updPermission:
-      "Android pide permiso para instalar apps de esta fuente. Concede el permiso y vuelve a pulsar «Descargar e instalar».",
-    updDescPwa:
-      "Comprueba si hay una versión nueva publicada en GitHub y descarga el APK de la app Android para instalarlo. Solo hace falta red para consultar y descargar.",
-    updDlWeb: "Descarga iniciada. Abre el archivo para instalar la app Android.",
-    updError: "No se pudo completar la operación.",
-    updMbSep: ",",
-    version: "Versión",
-    vApp: "Aplicación",
-    vVersion: "Versión",
-    vBuild: "Compilación",
-    vRuntime: "Entorno",
-    vAppValue: "GymRiser",
-    vPending: "…",
-    vWeb: "Web (gymriser.github.io)",
-    vNative: "App Android",
-    about: "Acerca de GymRiser",
-    about1:
-      "GymRiser es un proyecto <strong>sin fines de lucro</strong>: sin publicidad de pago, sin suscripciones y sin ánimo de lucro, porque el conocimiento sobre tu cuerpo y tu entrenamiento debe estar al alcance de cualquiera.",
-    about2:
-      "Esta app reúne exactamente el mismo contenido de la web —rutinas, nutrición, ejercicios y entrenamiento— guardado dentro del dispositivo, así que funciona sin conexión y sin necesidad de un navegador.",
-    createdBy: "Creado por",
-    author: "Jorge Luis Ramirez Lorenzo",
-    contact: "Contacto",
   },
   en: {
-    eyebrow: "Settings",
     title: "Settings",
     lead: "GymRiser preferences. They are stored on this device and apply offline.",
+    volver: "Menu",
     langTitle: "Language",
     langDesc: "Language of the interface and of all the content.",
     langEs: "Español",
@@ -112,51 +83,14 @@ const textos = {
     recInactive: "No active reminder.",
     recPermission:
       "Android asks for permission to show notifications. Grant it so the reminder can appear.",
-    upd: "Update app",
-    updDesc:
-      "Checks for a new version published on GitHub, downloads it inside the app and opens the Android installer. Network is only needed to check and download.",
-    updCurrent: "Installed",
-    updLatest: "Latest published",
-    updCheck: "Check for updates",
-    updDownload: "Download and install",
-    updChecking: "Looking for the latest published version…",
-    updAvailable: "A new version is available: {v}.",
-    updUptodate: "You have the latest version ({v}).",
-    updDownloading: "Downloading…",
-    updInstaller: "Installer opened. Confirm the installation to finish.",
-    updPermission:
-      "Android requires permission to install apps from this source. Grant it and press “Download and install” again.",
-    updDescPwa:
-      "Checks for a new version published on GitHub and downloads the Android app APK to install it. Network is only needed to check and download.",
-    updDlWeb: "Download started. Open the file to install the Android app.",
-    updError: "The operation could not be completed.",
-    updMbSep: ".",
-    version: "Version",
-    vApp: "Application",
-    vVersion: "Version",
-    vBuild: "Build",
-    vRuntime: "Environment",
-    vAppValue: "GymRiser",
-    vPending: "…",
-    vWeb: "Web (gymriser.github.io)",
-    vNative: "Android app",
-    about: "About GymRiser",
-    about1:
-      "GymRiser is a <strong>non-profit</strong> project: no paid ads, no subscriptions and no profit motive, because knowledge about your body and your training should be within everyone's reach.",
-    about2:
-      "This app holds exactly the same content as the website — routines, nutrition, exercises and training — stored on the device, so it works offline and without a browser.",
-    createdBy: "Created by",
-    author: "Jorge Luis Ramirez Lorenzo",
-    contact: "Contact",
   },
 }[lang];
 ---
 
 <section class="section" style="padding-top:2.5rem;">
   <div class="container">
-    <div class="eyebrow">{textos.eyebrow}</div>
-    <h1 style="font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4.5rem);line-height:0.95;margin:0.4rem 0 1rem;">{textos.title}</h1>
-    <p style="color:var(--muted);max-width:75ch;">{textos.lead}</p>
+    <VolverBar href={menu} titulo={textos.title} etiqueta={textos.volver} />
+    <p style="color:var(--muted);max-width:75ch;margin-top:0.85rem;">{textos.lead}</p>
 
     <div class="content-block">
       <h3>{textos.langTitle}</h3>
@@ -208,73 +142,6 @@ const textos = {
       </div>
       <p id="rec-status" role="status" aria-live="polite"></p>
       <p id="rec-perm" hidden>{textos.recPermission}</p>
-    </div>
-
-    <!-- Actualizar la app: se muestra dentro de la app Android y también en
-         la PWA instalada (la web normal redirige /es/ajustes al inicio). El
-         JS consulta el último release de GitHub con el plugin nativo o, sin
-         plugin, con fetch; en la PWA el botón abre el APK en el navegador. -->
-    <div
-      class="content-block"
-      id="upd-block"
-      hidden
-      data-checking={textos.updChecking}
-      data-available={textos.updAvailable}
-      data-uptodate={textos.updUptodate}
-      data-downloading={textos.updDownloading}
-      data-installer={textos.updInstaller}
-      data-permission={textos.updPermission}
-      data-error={textos.updError}
-      data-dl-label={textos.updDownload}
-      data-dl-web={textos.updDlWeb}
-      data-desc-pwa={textos.updDescPwa}
-      data-mb-sep={textos.updMbSep}
-    >
-      <h3>{textos.upd}</h3>
-      <p id="upd-desc" style="color:var(--muted);margin-bottom:.75rem;">{textos.updDesc}</p>
-      <dl class="ver">
-        <div><dt>{textos.updCurrent}</dt><dd id="upd-current">{textos.vPending}</dd></div>
-        <div><dt>{textos.updLatest}</dt><dd id="upd-latest">{textos.vPending}</dd></div>
-      </dl>
-      <div class="upd-actions">
-        <button type="button" class="btn-upd" id="upd-check">{textos.updCheck}</button>
-        <button type="button" class="btn-upd primary" id="upd-download" hidden>
-          {textos.updDownload}
-        </button>
-      </div>
-      <div class="upd-bar" id="upd-bar" hidden><span id="upd-bar-fill"></span></div>
-      <p id="upd-status" role="status" aria-live="polite"></p>
-    </div>
-
-    <div class="content-block">
-      <h3>{textos.version}</h3>
-      <dl class="ver">
-        <div><dt>{textos.vApp}</dt><dd>{textos.vAppValue}</dd></div>
-        <div><dt>{textos.vVersion}</dt><dd id="v-version">{textos.vPending}</dd></div>
-        <div><dt>{textos.vBuild}</dt><dd id="v-build">{textos.vPending}</dd></div>
-        <div><dt>{textos.vRuntime}</dt><dd id="v-runtime" data-web={textos.vWeb} data-pwa="PWA">{textos.vPending}</dd></div>
-      </dl>
-    </div>
-
-    <div class="content-block">
-      <h3>{textos.about}</h3>
-      <p set:html={textos.about1}></p>
-      <p set:html={textos.about2}></p>
-      <p><strong>{textos.createdBy}</strong> {textos.author}</p>
-      <!-- Contacto: una línea por canal y en amarillo, igual que el acento
-           de la web. -->
-      <div class="contact">
-        <span class="contact-label">{textos.contact}:</span>
-        <a class="contact-link" href="mailto:jorgeluisramirezlorenzo@gmail.com"
-          >jorgeluisramirezlorenzo@gmail.com</a
-        >
-        <a
-          class="contact-link"
-          href="https://wa.me/5358160709"
-          target="_blank"
-          rel="noopener">WhatsApp +53 5816 0709</a
-        >
-      </div>
     </div>
   </div>
 </section>
@@ -329,95 +196,6 @@ const textos = {
     margin-left: 0.75rem;
     color: var(--accent);
     font-size: 0.9rem;
-  }
-  .ver {
-    margin: 0;
-    display: grid;
-    gap: 0.4rem;
-  }
-  .ver div {
-    display: flex;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.55rem 0;
-    border-bottom: 1px solid var(--border);
-    max-width: 32rem;
-  }
-  .ver dt {
-    color: var(--muted);
-    font-size: 0.9rem;
-  }
-  .ver dd {
-    margin: 0;
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-  }
-
-  /* Contacto: un canal por línea y en el amarillo de la marca. */
-  .contact {
-    display: flex;
-    flex-direction: column;
-    gap: 0.35rem;
-    margin-top: 0.5rem;
-  }
-  .contact-label {
-    color: var(--muted);
-    font-size: 0.85rem;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-  }
-  .contact-link {
-    color: var(--accent);
-    font-weight: 600;
-    width: fit-content;
-  }
-  .contact-link:hover {
-    text-decoration: underline;
-  }
-
-  /* Actualizar aplicación (solo app Android). */
-  .upd-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 0.9rem;
-  }
-  .btn-upd {
-    font: inherit;
-    font-size: 0.95rem;
-    padding: 0.55rem 1.1rem;
-    border-radius: 999px;
-    border: 1px solid var(--border);
-    background: transparent;
-    color: var(--text);
-    cursor: pointer;
-    transition: border-color 0.15s, background 0.15s, opacity 0.15s;
-  }
-  .btn-upd:hover {
-    border-color: var(--accent);
-    background: rgba(242, 183, 5, 0.08);
-  }
-  .btn-upd.primary {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: #141821;
-    font-weight: 600;
-  }
-  .btn-upd.primary:hover {
-    background: #ffc72c;
-    border-color: #ffc72c;
-  }
-  .btn-upd:disabled {
-    opacity: 0.55;
-    cursor: default;
-  }
-  .btn-upd:disabled:hover {
-    border-color: var(--border);
-    background: transparent;
-  }
-  .btn-upd.primary:disabled:hover {
-    background: var(--accent);
-    border-color: var(--accent);
   }
   /* Recordatorio de entrenamiento */
   .rec-fila {
@@ -477,34 +255,6 @@ const textos = {
     color: var(--muted);
     font-size: 0.88rem;
   }
-  .upd-bar {
-    max-width: 32rem;
-    height: 8px;
-    margin-top: 0.9rem;
-    border: 1px solid var(--border);
-    border-radius: 999px;
-    background: var(--surface-2);
-    overflow: hidden;
-  }
-  .upd-bar span {
-    display: block;
-    height: 100%;
-    width: 0;
-    background: var(--accent);
-    transition: width 0.2s;
-  }
-  #upd-status {
-    min-height: 1.2em;
-    margin: 0.6rem 0 0;
-    color: var(--muted);
-    font-size: 0.92rem;
-  }
-  #upd-status.ok {
-    color: var(--accent);
-  }
-  #upd-status.err {
-    color: #ff8f8f;
-  }
 </style>
 
 <script>
@@ -554,218 +304,6 @@ const textos = {
     aplicar("16", false);
     if (aviso) aviso.textContent = aviso.dataset.ok || "OK";
   });
-
-  // Versión: dentro de la app Android la trae el sistema; en la web se
-  // indica que es la web. El import es dinámico para no arrastrar el
-  // puente de Capacitor al resto de páginas.
-  const marcar = (id: string, valor: string) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = valor;
-  };
-  (async () => {
-    const cap = (window as any).Capacitor;
-    const nativa = !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
-    if (!nativa) {
-      marcar("v-version", "—");
-      marcar("v-build", "—");
-      const runtime = document.getElementById("v-runtime");
-      // PWA instalada: se abre en ventana propia, igual que la app Android.
-      const pwa = document.documentElement.dataset.ui === "app";
-      marcar("v-runtime", (pwa ? runtime?.dataset.pwa : runtime?.dataset.web) || "Web");
-      return;
-    }
-    try {
-      const { App } = await import("@capacitor/app");
-      const info = await App.getInfo();
-      marcar("v-version", info.version);
-      marcar("v-build", String(info.build));
-      marcar("v-runtime", "Android");
-    } catch {
-      marcar("v-version", "—");
-      marcar("v-build", "—");
-      marcar("v-runtime", "Android");
-    }
-  })();
-
-  // Actualizar la app: dentro de la app Android consulta el último release
-  // con el plugin nativo, descarga el APK con progreso y abre el
-  // instalador; en la PWA instalada (sin plugin) hace la misma consulta con
-  // fetch y el botón descarga el APK en el navegador. En la web normal el
-  // bloque no se muestra, porque /es/ajustes redirige al inicio.
-  // El import de @capacitor/core solo se hace con puente nativo: en la web
-  // definiría window.Capacitor y el service worker dejaría de registrarse.
-  (async () => {
-    const cap = (window as any).Capacitor;
-    const nativa = !!(
-      cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform()
-    );
-    const pwa = !nativa && document.documentElement.dataset.ui === "app";
-    const bloque = document.getElementById("upd-block");
-    if ((!nativa && !pwa) || !bloque) return;
-    bloque.hidden = false;
-
-    const ds = (bloque as HTMLElement).dataset;
-    if (pwa) {
-      const desc = document.getElementById("upd-desc");
-      if (desc && ds.descPwa) desc.textContent = ds.descPwa;
-    }
-    const el = (id: string) => document.getElementById(id);
-    const estado = el("upd-status");
-    const btnCheck = el("upd-check") as HTMLButtonElement | null;
-    const btnDl = el("upd-download") as HTMLButtonElement | null;
-    const barra = el("upd-bar");
-    const relleno = el("upd-bar-fill");
-    const cActual = el("upd-current");
-    const cUltima = el("upd-latest");
-
-    const decir = (txt: string, clase = "") => {
-      if (estado) {
-        estado.textContent = txt;
-        estado.className = clase;
-      }
-    };
-    const mb = (bytes: number) => {
-      const sep = ds.mbSep || ".";
-      return (bytes / 1048576).toFixed(1).replace(".", sep) + " MB";
-    };
-    const numeros = (v: string) =>
-      (v || "")
-        .replace(/^v/, "")
-        .split(".")
-        .map((n) => parseInt(n, 10) || 0);
-    // ¿`a` es una versión más nueva que `b`? (1.0.21 > 1.0.9)
-    const masNueva = (a: string, b: string) => {
-      const A = numeros(a);
-      const B = numeros(b);
-      for (let i = 0; i < Math.max(A.length, B.length); i++) {
-        const x = A[i] || 0;
-        const y = B[i] || 0;
-        if (x > y) return true;
-        if (x < y) return false;
-      }
-      return false;
-    };
-
-    let url = "";
-    let actual = "";
-
-    let Updater: any = null;
-    if (nativa) {
-      const { registerPlugin } = await import("@capacitor/core");
-      Updater = registerPlugin<any>("Updater");
-
-      // Progreso de la descarga (evento nativo «progress»).
-      try {
-        await Updater.addListener("progress", (p: any) => {
-          if (!p || typeof p.percent !== "number" || p.percent < 0) return;
-          if (relleno) relleno.style.width = p.percent + "%";
-          decir((ds.downloading || "Descargando…") + " " + p.percent + "%");
-        });
-      } catch {
-        /* sin eventos de progreso: el aviso final sigue funcionando */
-      }
-    }
-
-    // Última versión publicada: el plugin nativo en la app Android y la
-    // propia API de GitHub en la PWA (sin puente, no hay plugin).
-    const consultar = async () => {
-      if (Updater) {
-        const res = await Updater.checkLatest();
-        return {
-          ultima: (res && res.tag) || "",
-          url: (res && res.apkUrl) || "",
-          tam: (res && res.apkSize) || 0,
-        };
-      }
-      const r = await fetch(
-        "https://api.github.com/repos/GymRiser/GymRiser.github.io/releases/latest",
-        { headers: { Accept: "application/vnd.github+json" } }
-      );
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      const rel = await r.json();
-      const assets: any[] = Array.isArray(rel.assets) ? rel.assets : [];
-      const apk =
-        assets.find((a) => /^gymriser-.+\.apk$/.test(a.name || "")) ||
-        assets.find((a) => String(a.name || "").endsWith(".apk"));
-      if (!apk) throw new Error("sin apk");
-      return {
-        ultima: rel.tag_name || "",
-        url: apk.browser_download_url || "",
-        tam: apk.size || 0,
-      };
-    };
-
-    async function comprobar() {
-      if (btnCheck) btnCheck.disabled = true;
-      decir(ds.checking || "");
-      try {
-        try {
-          const { App } = await import("@capacitor/app");
-          const info = await App.getInfo();
-          actual = info.version || "";
-        } catch {
-          /* sin versión local se compara contra la vacía */
-        }
-        if (cActual) cActual.textContent = actual ? "v" + actual : "—";
-
-        const res = await consultar();
-        const ultima = res.ultima;
-        url = res.url;
-        if (cUltima) cUltima.textContent = ultima || "—";
-
-        if (url && masNueva(ultima, actual)) {
-          if (btnDl) {
-            btnDl.hidden = false;
-            const tam = res.tam ? " (" + mb(res.tam) + ")" : "";
-            btnDl.textContent = (ds.dlLabel || "Descargar e instalar") + tam;
-          }
-          decir((ds.available || "").replace("{v}", ultima), "ok");
-        } else {
-          if (btnDl) btnDl.hidden = true;
-          decir((ds.uptodate || "").replace("{v}", ultima || actual || "—"), "ok");
-        }
-      } catch (e: any) {
-        if (cUltima) cUltima.textContent = "—";
-        if (btnDl) btnDl.hidden = true;
-        decir((e && e.message) || ds.error || "", "err");
-      } finally {
-        if (btnCheck) btnCheck.disabled = false;
-      }
-    }
-
-    btnCheck?.addEventListener("click", comprobar);
-
-    btnDl?.addEventListener("click", async () => {
-      if (!url) return;
-      if (btnDl) btnDl.disabled = true;
-      if (barra) barra.hidden = false;
-      if (relleno) relleno.style.width = "0%";
-      decir(ds.downloading || "");
-      try {
-        if (Updater) {
-          await Updater.downloadAndInstall({ url });
-          if (relleno) relleno.style.width = "100%";
-          decir(ds.installer || "", "ok");
-        } else {
-          // PWA: el navegador descarga el APK y ofrece instalarlo.
-          if (relleno) relleno.style.width = "100%";
-          decir(ds.dlWeb || "", "ok");
-          location.href = url;
-        }
-      } catch (e: any) {
-        if (barra) barra.hidden = true;
-        if (relleno) relleno.style.width = "0%";
-        if (e && e.code === "needs_permission") decir(ds.permission || "", "err");
-        else decir((e && e.message) || ds.error || "", "err");
-      } finally {
-        if (btnDl) btnDl.disabled = false;
-      }
-    });
-
-    // Se comprueba al abrir la pantalla; si no hay red, el aviso lo indica y
-    // el botón permite reintentarlo.
-    comprobar();
-  })();
 
   // Recordatorio de entrenamiento: solo con puente nativo (app Android;
   // en la PWA y en la web no se muestra, porque no pueden avisar con el

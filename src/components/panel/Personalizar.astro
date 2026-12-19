@@ -1,0 +1,53 @@
+---
+/**
+ * Vista «Personalizar» del panel: nombre, foto, teléfono e
+ * ID de usuario del dispositivo.
+ */
+import { TEXTOS } from "../../i18n/panel";
+
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+const t = TEXTOS[lang];
+---
+
+<section class="pf-bloque">
+  <div class="pf-seccion">{t.personalizar}</div>
+  <div class="pf-tarjeta pf-accesos">
+    <div class="pf-acceso pf-acceso-campo">
+      <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></span>
+      <span class="pf-acceso-texto">
+        <strong>{t.nombre}</strong>
+        <input type="text" id="pf-nombre" maxlength="60" placeholder={t.nombrePh} autocomplete="off" />
+      </span>
+      <button type="button" class="pf-btn-txt" id="pf-guardar-nombre">{t.guardar}</button>
+    </div>
+    <div class="pf-acceso">
+      <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+      <span class="pf-acceso-texto">
+        <strong>{t.foto}</strong>
+        <small id="pf-foto-valor">{t.sinFoto}</small>
+      </span>
+      <label class="pf-btn-txt">{t.subir}<input type="file" id="pf-foto" accept="image/*" hidden /></label>
+      <button type="button" class="pf-btn-txt danger" id="pf-quitar-foto" hidden>{t.quitar}</button>
+    </div>
+    <div class="pf-acceso pf-acceso-campo">
+      <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.6 3.5h3.1l1.5 3.9-2 1.5a12.4 12.4 0 0 0 5.9 5.9l1.5-2 3.9 1.5v3.1a2 2 0 0 1-2.1 2A16.4 16.4 0 0 1 4.6 5.6a2 2 0 0 1 2-2.1z"/></svg></span>
+      <span class="pf-acceso-texto">
+        <strong>{t.telefono}</strong>
+        <input type="tel" id="pf-telefono" maxlength="25" placeholder={t.telefonoPh} autocomplete="tel" />
+      </span>
+      <button type="button" class="pf-btn-txt" id="pf-guardar-telefono">{t.guardar}</button>
+    </div>
+    <div class="pf-acceso">
+      <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9h14M5 15h14M9.5 4l-1.5 16M16 4l-1.5 16"/></svg></span>
+      <span class="pf-acceso-texto">
+        <strong>{t.idEtiqueta}</strong>
+        <small id="pf-id"></small>
+      </span>
+    </div>
+    <p class="pf-estado" id="pf-est-perfil" role="status" aria-live="polite"></p>
+    <p class="pf-estado" id="pf-est-telefono" role="status" aria-live="polite"></p>
+  </div>
+</section>

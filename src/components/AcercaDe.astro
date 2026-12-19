@@ -1,0 +1,131 @@
+---
+/**
+ * Información de la app: versión instalada y bloque «Acerca de», con el
+ * contacto. Lo usan Ajustes y el panel de usuario (Perfil › Acerca de).
+ * La versión la rellena src/scripts/actualizar.ts.
+ */
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+
+const textos = {
+  es: {
+    version: "Versión",
+    vApp: "Aplicación",
+    vVersion: "Versión",
+    vBuild: "Compilación",
+    vRuntime: "Entorno",
+    vAppValue: "GymRiser",
+    vPending: "…",
+    vWeb: "Web (gymriser.github.io)",
+    about: "Acerca de GymRiser",
+    about1:
+      "GymRiser es un proyecto <strong>sin fines de lucro</strong>: sin publicidad de pago, sin suscripciones y sin ánimo de lucro, porque el conocimiento sobre tu cuerpo y tu entrenamiento debe estar al alcance de cualquiera.",
+    about2:
+      "Esta app reúne exactamente el mismo contenido de la web —rutinas, nutrición, ejercicios y entrenamiento— guardado dentro del dispositivo, así que funciona sin conexión y sin necesidad de un navegador.",
+    createdBy: "Creado por",
+    author: "Jorge Luis Ramirez Lorenzo",
+    contact: "Contacto",
+  },
+  en: {
+    version: "Version",
+    vApp: "Application",
+    vVersion: "Version",
+    vBuild: "Build",
+    vRuntime: "Environment",
+    vAppValue: "GymRiser",
+    vPending: "…",
+    vWeb: "Web (gymriser.github.io)",
+    about: "About GymRiser",
+    about1:
+      "GymRiser is a <strong>non-profit</strong> project: no paid ads, no subscriptions and no profit motive, because knowledge about your body and your training should be within everyone's reach.",
+    about2:
+      "This app holds exactly the same content as the website — routines, nutrition, exercises and training — stored on the device, so it works offline and without a browser.",
+    createdBy: "Created by",
+    author: "Jorge Luis Ramirez Lorenzo",
+    contact: "Contact",
+  },
+}[lang];
+---
+
+<div class="content-block">
+  <h3>{textos.version}</h3>
+  <dl class="ver">
+    <div><dt>{textos.vApp}</dt><dd>{textos.vAppValue}</dd></div>
+    <div><dt>{textos.vVersion}</dt><dd id="v-version">{textos.vPending}</dd></div>
+    <div><dt>{textos.vBuild}</dt><dd id="v-build">{textos.vPending}</dd></div>
+    <div>
+      <dt>{textos.vRuntime}</dt>
+      <dd id="v-runtime" data-web={textos.vWeb} data-pwa="PWA">{textos.vPending}</dd>
+    </div>
+  </dl>
+</div>
+
+<div class="content-block">
+  <h3>{textos.about}</h3>
+  <p set:html={textos.about1}></p>
+  <p set:html={textos.about2}></p>
+  <p><strong>{textos.createdBy}</strong> {textos.author}</p>
+  <!-- Contacto: una línea por canal y en amarillo, igual que el acento
+       de la web. -->
+  <div class="contact">
+    <span class="contact-label">{textos.contact}:</span>
+    <a class="contact-link" href="mailto:jorgeluisramirezlorenzo@gmail.com"
+      >jorgeluisramirezlorenzo@gmail.com</a
+    >
+    <a
+      class="contact-link"
+      href="https://wa.me/5358160709"
+      target="_blank"
+      rel="noopener">WhatsApp +53 5816 0709</a
+    >
+  </div>
+</div>
+
+<style>
+  .ver {
+    margin: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .ver div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+    max-width: 32rem;
+  }
+  .ver dt {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .ver dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  /* Contacto: un canal por línea y en el amarillo de la marca. */
+  .contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    margin-top: 0.5rem;
+  }
+  .contact-label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .contact-link {
+    color: var(--accent);
+    font-weight: 600;
+    width: fit-content;
+  }
+  .contact-link:hover {
+    text-decoration: underline;
+  }
+</style>

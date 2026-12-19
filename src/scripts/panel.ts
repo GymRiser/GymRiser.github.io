@@ -1,9 +1,9 @@
 /**
- * Panel de usuario: nombre y foto, tarjeta personal de medidas con
- * gráfico mensual de progreso, rutinas personalizadas y copia de
- * seguridad. Todo se guarda en el dispositivo y funciona sin red; el
- * panel es además la puerta de entrada a Ajustes, Hoy y Registro, que
- * en la web están ocultas.
+ * Datos del panel de usuario: nombre y foto, tarjeta personal de
+ * medidas con gráfico mensual de progreso, rutinas personalizadas y
+ * copia de seguridad. Todo se guarda en el dispositivo y funciona sin
+ * red. Se arranca en el menú del panel y en la página de cada opción
+ * que necesita estos datos (cada opción es una página propia).
  */
 import { exercises } from "../data/exercises";
 import { diasPorDefecto, guardarConfig } from "./hoy";
@@ -26,11 +26,13 @@ import {
 import { confirmar } from "./confirmar";
 import { conSugerencias } from "./sugerencias";
 
-type Perfil = { nombre: string; avatar: string };
+type Perfil = { nombre: string; avatar: string; telefono: string };
 type Medida = { id: string; fecha: string; valores: Record<string, number> };
 
 const CLAVE_PERFIL = "gymriser:perfil";
 const CLAVE_MEDIDAS = "gymriser:medidas";
+/** ID del usuario en este dispositivo: solo se genera una vez. */
+const CLAVE_ID = "gymriser:id";
 const MAX_MEDIDAS = 200;
 
 /** Medidas de la tarjeta personal: peso y perímetros en centímetros. */
@@ -56,6 +58,8 @@ const T = {
     nombreGuardado: "Nombre guardado.",
     fotoGuardada: "Foto guardada.",
     fotoQuitada: "Foto eliminada.",
+    sinNombre: "Sin nombre",
+    telefonoGuardado: "Teléfono guardado.",
     guardadas: "Medidas guardadas.",
     sinValores: "Introduce al menos un valor.",
     sinRegistros: "Todavía no hay registros.",
@@ -112,6 +116,8 @@ const T = {
     nombreGuardado: "Name saved.",
     fotoGuardada: "Photo saved.",
     fotoQuitada: "Photo removed.",
+    sinNombre: "No name yet",
+    telefonoGuardado: "Phone saved.",
     guardadas: "Measurements saved.",
     sinValores: "Enter at least one value.",
     sinRegistros: "No entries yet.",
@@ -172,12 +178,30 @@ const leerPerfil = (): Perfil => {
   try {
     const v = JSON.parse(localStorage.getItem(CLAVE_PERFIL) || "null");
     if (v && typeof v === "object") {
-      return { nombre: String(v.nombre || ""), avatar: String(v.avatar || "") };
+      return {
+        nombre: String(v.nombre || ""),
+        avatar: String(v.avatar || ""),
+        telefono: String(v.telefono || ""),
+      };
     }
   } catch {
     /* dato ilegible: se usa el valor vacío */
   }
-  return { nombre: "", avatar: "" };
+  return { nombre: "", avatar: "", telefono: "" };
+};
+
+/** ID del usuario: se genera la primera vez y no cambia después. */
+const leerId = (): string => {
+  try {
+    let id = localStorage.getItem(CLAVE_ID) || "";
+    if (!id) {
+      id = "GR-" + Math.random().toString(36).slice(2, 10).toUpperCase();
+      localStorage.setItem(CLAVE_ID, id);
+    }
+    return id;
+  } catch {
+    return "";
+  }
 };
 
 const guardarPerfil = (p: Perfil): void => {
@@ -263,6 +287,7 @@ export function iniciarPanel(): void {
   const btnQuitarFoto = $<HTMLButtonElement>("pf-quitar-foto");
   const estPerfil = $("pf-est-perfil");
   const resumen = $("pf-resumen");
+  const cabNombre = $("pf-nombre-cab");
 
   /** Línea de la cabecera: número de registros y de rutinas guardadas. */
   const pintarResumen = (): void => {
@@ -305,6 +330,8 @@ export function iniciarPanel(): void {
     if (btnQuitarFoto) btnQuitarFoto.hidden = !p.avatar;
     const fotoValor = $("pf-foto-valor");
     if (fotoValor) fotoValor.textContent = p.avatar ? t.fotoOk : t.sinFoto;
+    // Nombre bajo el avatar de la tarjeta de cabecera.
+    if (cabNombre) cabNombre.textContent = p.nombre.trim() || t.sinNombre;
     pintarNav();
   };
 
@@ -370,6 +397,23 @@ export function iniciarPanel(): void {
     guardarPerfil(p);
     pintarAvatar();
     decir(estPerfil, t.fotoQuitada);
+  });
+
+  /* Personalizar: teléfono e ID del usuario */
+  const inpTelefono = $<HTMLInputElement>("pf-telefono");
+  const btnTelefono = $<HTMLButtonElement>("pf-guardar-telefono");
+  const estTelefono = $("pf-est-telefono");
+  const cajaId = $("pf-id");
+
+  if (inpNombre) inpNombre.value = leerPerfil().nombre;
+  if (inpTelefono) inpTelefono.value = leerPerfil().telefono;
+  if (cajaId) cajaId.textContent = leerId();
+
+  btnTelefono?.addEventListener("click", () => {
+    const p = leerPerfil();
+    p.telefono = (inpTelefono?.value || "").trim().slice(0, 25);
+    guardarPerfil(p);
+    decir(estTelefono, t.telefonoGuardado);
   });
 
   /* ------------------------------------------------------------------ */
@@ -1278,45 +1322,6 @@ export function iniciarPanel(): void {
   });
 
   /* ------------------------------------------------------------------ */
-  /* Pestañas del panel                                                  */
-  /* ------------------------------------------------------------------ */
-  const tabs = Array.from(raiz.querySelectorAll<HTMLButtonElement>("[data-tab]"));
-  const paneles = Array.from(raiz.querySelectorAll<HTMLElement>("[data-pane]"));
-
-  const activarPestana = (id: string): void => {
-    if (!paneles.some((p) => p.dataset.pane === id)) id = paneles[0]?.dataset.pane || "";
-    for (const p of paneles) p.hidden = p.dataset.pane !== id;
-    for (const b of tabs) {
-      const on = b.dataset.tab === id;
-      b.classList.toggle("is-on", on);
-      b.setAttribute("aria-selected", String(on));
-      b.tabIndex = on ? 0 : -1;
-    }
-    // El título de página sigue a la pestaña activa.
-    const titulo = $("pf-titulo");
-    const btnActivo = tabs.find((b) => b.dataset.tab === id);
-    if (titulo && btnActivo) titulo.textContent = btnActivo.textContent || "";
-    // El gráfico se dibuja con el ancho de su vista: al mostrarla se recalcula.
-    if (id === "progreso") pintarGrafico();
-  };
-
-  for (const b of tabs) {
-    b.addEventListener("click", () => activarPestana(b.dataset.tab || ""));
-    b.addEventListener("keydown", (ev) => {
-      const i = tabs.indexOf(b);
-      let j = -1;
-      if (ev.key === "ArrowRight") j = (i + 1) % tabs.length;
-      else if (ev.key === "ArrowLeft") j = (i - 1 + tabs.length) % tabs.length;
-      else if (ev.key === "Home") j = 0;
-      else if (ev.key === "End") j = tabs.length - 1;
-      if (j < 0) return;
-      ev.preventDefault();
-      tabs[j].focus();
-      activarPestana(tabs[j].dataset.tab || "");
-    });
-  }
-
-  /* ------------------------------------------------------------------ */
   /* Estado inicial                                                     */
   /* ------------------------------------------------------------------ */
   if (inpNombre) inpNombre.value = leerPerfil().nombre;
@@ -1326,5 +1331,4 @@ export function iniciarPanel(): void {
   pintarGrafico();
   renderDias([]);
   pintarRutinas();
-  activarPestana("perfil");
 }

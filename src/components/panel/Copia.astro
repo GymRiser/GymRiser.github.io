@@ -1,0 +1,31 @@
+---
+/**
+ * Vista «Copia de seguridad»: exportación e importación de los datos
+ * del dispositivo.
+ */
+import { TEXTOS } from "../../i18n/panel";
+
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+const t = TEXTOS[lang];
+---
+
+<section class="pf-bloque">
+  <div class="pf-seccion">{t.copia}</div>
+  <div class="pf-tarjeta pf-accesos">
+    <button type="button" class="pf-acceso" id="pf-exportar">
+      <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4 20.5h16"/></svg></span>
+      <span class="pf-acceso-texto"><strong>{t.exportar}</strong><small>{t.subExportar}</small></span>
+      <span class="pf-acceso-flecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></span>
+    </button>
+    <label class="pf-acceso">
+      <span class="pf-acceso-icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15.5v-11M7.5 9l4.5-4.5L16.5 9M4 20.5h16"/></svg></span>
+      <span class="pf-acceso-texto"><strong>{t.importar}</strong><small>{t.subImportar}</small></span>
+      <span class="pf-acceso-flecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5.5 15.5 12 9 18.5"/></svg></span>
+      <input type="file" id="pf-importar" accept="application/json" hidden />
+    </label>
+    <p class="pf-estado" id="pf-est-copia" role="status" aria-live="polite"></p>
+  </div>
+</section>

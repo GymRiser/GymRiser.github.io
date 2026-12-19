@@ -1,15 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import VolverBar from "../../components/VolverBar.astro";
 ---
 
 <BaseLayout
   title="Training log"
   description="History of the sets recorded for each exercise, grouped by day, with weight and reps. The data is stored on the device."
 >
-  <section class="hero">
+  <section class="hero" style="padding-top:2.75rem;padding-bottom:2.75rem;">
     <div class="container">
+      <VolverBar href="/en/profile/" titulo="Training log" etiqueta="Menu" />
       <div class="eyebrow">Progress</div>
-      <h1>Training log</h1>
       <p>
         Every set you add on an exercise page shows up here, grouped by day.
         The data is stored on this device.

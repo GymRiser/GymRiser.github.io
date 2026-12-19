@@ -1,0 +1,46 @@
+---
+/**
+ * Página de una opción del panel de usuario. La cabecera es una barra
+ * con el botón de vuelta al menú (…/perfil/ o …/profile/) y, al lado,
+ * el título de la opción, igual que en las pantallas de los menús
+ * (Entrenamiento, Rutinas…). Debajo va el contenido de esa opción, que
+ * se pasa por hueco.
+ *
+ * `script` sale de i18n/panel y dice qué arranque necesita la página:
+ * los datos del panel, el menú del entrenador, la versión de la app o
+ * nada, porque las notas de versión se leen del propio build.
+ */
+import { TEXTOS } from "../../i18n/panel";
+import VolverBar from "../VolverBar.astro";
+
+interface Props {
+  lang: "es" | "en";
+  /** Slug de la opción: su script de arranque está en i18n/panel. */
+  vista: string;
+  /** Título de la opción, que también va en el h1. */
+  titulo: string;
+}
+const { lang, vista, titulo } = Astro.props;
+const t = TEXTOS[lang];
+const menu = `/${lang === "es" ? "es/perfil" : "en/profile"}/`;
+const script = t.vistas[vista]?.script || "ninguno";
+---
+
+<section class="section pf-pagina">
+  <div class="container pf-contenedor">
+    <VolverBar href={menu} titulo={titulo} etiqueta={t.volver} />
+    <div class="pf-raiz" id="panel-raiz" data-script={script}><slot /></div>
+  </div>
+</section>
+
+<script>
+  import { iniciarPanel } from "../../scripts/panel";
+  import { iniciarEntrenador } from "../../scripts/entrenador";
+  import { iniciarActualizacion } from "../../scripts/actualizar";
+
+  // Cada opción solo arranca el script que necesita.
+  const modo = document.getElementById("panel-raiz")?.dataset.script || "";
+  if (modo === "panel") iniciarPanel();
+  else if (modo === "entrenador") iniciarEntrenador();
+  else if (modo === "version") iniciarActualizacion();
+</script>

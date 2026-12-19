@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import VolverBar from "../../components/VolverBar.astro";
 import { routines } from "../../data/routines";
 
 const grupos = [
@@ -16,10 +17,10 @@ const grupos = [
   title="Hoy"
   description="Sesión de entrenamiento del día según la rutina elegida y los días de la semana, con los ejercicios y las series de cada uno."
 >
-  <section class="hero">
+  <section class="hero" style="padding-top:2.75rem;padding-bottom:2.75rem;">
     <div class="container">
+      <VolverBar href="/es/perfil/" titulo="Hoy" etiqueta="Menú" />
       <div class="eyebrow">Tu rutina</div>
-      <h1>Hoy</h1>
       <p>La sesión que te toca hoy según la rutina que estás siguiendo.</p>
     </div>
   </section>

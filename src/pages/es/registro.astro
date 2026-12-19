@@ -1,15 +1,16 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import VolverBar from "../../components/VolverBar.astro";
 ---
 
 <BaseLayout
   title="Registro de entrenamiento"
   description="Historial de las series registradas en cada ejercicio, agrupadas por día, con peso y repeticiones. Los datos se guardan en el dispositivo."
 >
-  <section class="hero">
+  <section class="hero" style="padding-top:2.75rem;padding-bottom:2.75rem;">
     <div class="container">
+      <VolverBar href="/es/perfil/" titulo="Registro de entrenamiento" etiqueta="Menú" />
       <div class="eyebrow">Progreso</div>
-      <h1>Registro de entrenamiento</h1>
       <p>
         Cada serie que añades en la ficha de un ejercicio aparece aquí, agrupada
         por día. Los datos se guardan en este dispositivo.

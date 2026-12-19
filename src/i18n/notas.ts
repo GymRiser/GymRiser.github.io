@@ -1,0 +1,113 @@
+/**
+ * Notas de versión de la app: se muestran en el panel de usuario
+ * (Perfil › Notas de versión). Es contenido estático del propio build,
+ * sin red y sin enlaces: cada entrada lleva la versión, la fecha y los
+ * cambios en los dos idiomas, siempre el mismo número de puntos.
+ *
+ * El orden va de la versión más nueva a la más antigua.
+ */
+export interface NotaVersion {
+  version: string;
+  fecha: { es: string; en: string };
+  es: string[];
+  en: string[];
+}
+
+export const NOTAS: NotaVersion[] = [
+  {
+    version: "1.0.56",
+    fecha: { es: "18 de diciembre de 2026", en: "18 December 2026" },
+    es: [
+      "Vista de detalle de cada aviso con imágenes y enlaces.",
+      "Aviso de sistema de Android cuando se publica un aviso nuevo.",
+    ],
+    en: [
+      "Full view of each notice with images and links.",
+      "Android system notification when a new notice is published.",
+    ],
+  },
+  {
+    version: "1.0.55",
+    fecha: { es: "18 de diciembre de 2026", en: "18 December 2026" },
+    es: [
+      "Campana de avisos en la cabecera con las novedades publicadas.",
+      "Resumen de tres líneas de cada aviso en la lista.",
+    ],
+    en: [
+      "Notice bell in the header with the news published on the site.",
+      "Three-line summary of each notice in the list.",
+    ],
+  },
+  {
+    version: "1.0.54",
+    fecha: { es: "18 de diciembre de 2026", en: "18 December 2026" },
+    es: [
+      "Menú de Entrenador activado con una clave de activación.",
+      "La clave queda ligada a este dispositivo y el menú funciona sin conexión.",
+    ],
+    en: [
+      "Trainer menu unlocked with an activation key.",
+      "The key is tied to this device and the menu works offline.",
+    ],
+  },
+  {
+    version: "1.0.48",
+    fecha: { es: "17 de diciembre de 2026", en: "17 December 2026" },
+    es: ["Correcciones de interfaz reportadas desde la app."],
+    en: ["Interface fixes reported from the app."],
+  },
+  {
+    version: "1.0.47",
+    fecha: { es: "17 de diciembre de 2026", en: "17 December 2026" },
+    es: [
+      "Se comparten ejercicios, rutinas y la tarjeta personal.",
+      "Las rutinas compartidas se abren dentro de la app.",
+    ],
+    en: [
+      "Exercises, routines and the personal card can be shared.",
+      "Shared routines open inside the app.",
+    ],
+  },
+  {
+    version: "1.0.46",
+    fecha: { es: "17 de diciembre de 2026", en: "17 December 2026" },
+    es: [
+      "Navegación con barra de pestañas en la parte inferior.",
+      "Corregido el enlace de idioma dentro de la app.",
+    ],
+    en: [
+      "Navigation with a tab bar at the bottom.",
+      "Fixed the language link inside the app.",
+    ],
+  },
+  {
+    version: "1.0.41",
+    fecha: { es: "16 de diciembre de 2026", en: "16 December 2026" },
+    es: [
+      "Panel de usuario con perfil, progreso mensual y rutinas propias.",
+      "Medidas y peso guardados en este dispositivo.",
+    ],
+    en: [
+      "User panel with profile, monthly progress and custom routines.",
+      "Measurements and weight stored on this device.",
+    ],
+  },
+  {
+    version: "1.0.37",
+    fecha: { es: "16 de diciembre de 2026", en: "16 December 2026" },
+    es: ["Pantalla Hoy con el entrenamiento del día."],
+    en: ["Today screen with the training for the day."],
+  },
+  {
+    version: "1.0.36",
+    fecha: { es: "16 de diciembre de 2026", en: "16 December 2026" },
+    es: ["Pantalla Registro con el historial de sesiones."],
+    en: ["Log screen with the session history."],
+  },
+  {
+    version: "1.0.35",
+    fecha: { es: "16 de diciembre de 2026", en: "16 December 2026" },
+    es: ["Temporizador de descanso entre series."],
+    en: ["Rest timer between sets."],
+  },
+];

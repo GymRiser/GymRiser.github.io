@@ -1,0 +1,22 @@
+---
+/**
+ * Vista «Progreso»: gráfico mensual de cada medida con sus
+ * estadísticas.
+ */
+import { TEXTOS } from "../../i18n/panel";
+
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+const t = TEXTOS[lang];
+---
+
+<section class="pf-bloque">
+  <div class="pf-seccion">{t.progreso}</div>
+  <div class="pf-tarjeta">
+    <div class="pf-chips" id="pf-chips" role="group" aria-label={t.progreso}></div>
+    <div class="pf-grafico" id="pf-grafico"></div>
+    <div class="pf-estad" id="pf-estad"></div>
+  </div>
+</section>

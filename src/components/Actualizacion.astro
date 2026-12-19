@@ -1,0 +1,190 @@
+---
+/**
+ * Bloque «Actualizar aplicación»: comprueba el último release publicado,
+ * descarga el APK y abre el instalador. Lo usan Ajustes y el panel de
+ * usuario (Perfil › Actualizar). La lógica está en
+ * src/scripts/actualizar.ts, que además rellena la versión instalada.
+ * Se muestra solo dentro de la app Android y en la PWA instalada.
+ */
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+
+const textos = {
+  es: {
+    upd: "Actualizar aplicación",
+    updDesc:
+      "Comprueba si hay una versión nueva publicada en GitHub, la descarga dentro de la app y abre el instalador de Android. Solo hace falta red para consultar y descargar.",
+    updCurrent: "Instalada",
+    updLatest: "Última publicada",
+    updCheck: "Buscar actualización",
+    updDownload: "Descargar e instalar",
+    updChecking: "Buscando la última versión publicada…",
+    updAvailable: "Hay una versión nueva: {v}.",
+    updUptodate: "Tienes la última versión ({v}).",
+    updDownloading: "Descargando…",
+    updInstaller: "Instalador abierto. Confirma la instalación para terminar.",
+    updPermission:
+      "Android pide permiso para instalar apps de esta fuente. Concede el permiso y vuelve a pulsar «Descargar e instalar».",
+    updDescPwa:
+      "Comprueba si hay una versión nueva publicada en GitHub y descarga el APK de la app Android para instalarlo. Solo hace falta red para consultar y descargar.",
+    updDlWeb: "Descarga iniciada. Abre el archivo para instalar la app Android.",
+    updError: "No se pudo completar la operación.",
+    updMbSep: ",",
+    updPendiente: "…",
+  },
+  en: {
+    upd: "Update app",
+    updDesc:
+      "Checks for a new version published on GitHub, downloads it inside the app and opens the Android installer. Network is only needed to check and download.",
+    updCurrent: "Installed",
+    updLatest: "Latest published",
+    updCheck: "Check for updates",
+    updDownload: "Download and install",
+    updChecking: "Looking for the latest published version…",
+    updAvailable: "A new version is available: {v}.",
+    updUptodate: "You have the latest version ({v}).",
+    updDownloading: "Downloading…",
+    updInstaller: "Installer opened. Confirm the installation to finish.",
+    updPermission:
+      "Android requires permission to install apps from this source. Grant it and press “Download and install” again.",
+    updDescPwa:
+      "Checks for a new version published on GitHub and downloads the Android app APK to install it. Network is only needed to check and download.",
+    updDlWeb: "Download started. Open the file to install the Android app.",
+    updError: "The operation could not be completed.",
+    updMbSep: ".",
+    updPendiente: "…",
+  },
+}[lang];
+---
+
+<div
+  class="content-block"
+  id="upd-block"
+  hidden
+  data-checking={textos.updChecking}
+  data-available={textos.updAvailable}
+  data-uptodate={textos.updUptodate}
+  data-downloading={textos.updDownloading}
+  data-installer={textos.updInstaller}
+  data-permission={textos.updPermission}
+  data-error={textos.updError}
+  data-dl-label={textos.updDownload}
+  data-dl-web={textos.updDlWeb}
+  data-desc-pwa={textos.updDescPwa}
+  data-mb-sep={textos.updMbSep}
+>
+  <h3>{textos.upd}</h3>
+  <p id="upd-desc" style="color:var(--muted);margin-bottom:.75rem;">{textos.updDesc}</p>
+  <dl class="ver">
+    <div><dt>{textos.updCurrent}</dt><dd id="upd-current">{textos.updPendiente}</dd></div>
+    <div><dt>{textos.updLatest}</dt><dd id="upd-latest">{textos.updPendiente}</dd></div>
+  </dl>
+  <div class="upd-actions">
+    <button type="button" class="btn-upd" id="upd-check">{textos.updCheck}</button>
+    <button type="button" class="btn-upd primary" id="upd-download" hidden>
+      {textos.updDownload}
+    </button>
+  </div>
+  <div class="upd-bar" id="upd-bar" hidden><span id="upd-bar-fill"></span></div>
+  <p id="upd-status" role="status" aria-live="polite"></p>
+</div>
+
+<style>
+  .ver {
+    margin: 0;
+    display: grid;
+    gap: 0.4rem;
+  }
+  .ver div {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--border);
+    max-width: 32rem;
+  }
+  .ver dt {
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  .ver dd {
+    margin: 0;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+  }
+
+  /* Actualizar aplicación (solo app Android y PWA instalada). */
+  .upd-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+  }
+  .btn-upd {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, opacity 0.15s;
+  }
+  .btn-upd:hover {
+    border-color: var(--accent);
+    background: rgba(242, 183, 5, 0.08);
+  }
+  .btn-upd.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #141821;
+    font-weight: 600;
+  }
+  .btn-upd.primary:hover {
+    background: #ffc72c;
+    border-color: #ffc72c;
+  }
+  .btn-upd:disabled {
+    opacity: 0.55;
+    cursor: default;
+  }
+  .btn-upd:disabled:hover {
+    border-color: var(--border);
+    background: transparent;
+  }
+  .btn-upd.primary:disabled:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .upd-bar {
+    max-width: 32rem;
+    height: 8px;
+    margin-top: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface-2);
+    overflow: hidden;
+  }
+  .upd-bar span {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--accent);
+    transition: width 0.2s;
+  }
+  #upd-status {
+    min-height: 1.2em;
+    margin: 0.6rem 0 0;
+    color: var(--muted);
+    font-size: 0.92rem;
+  }
+  #upd-status.ok {
+    color: var(--accent);
+  }
+  #upd-status.err {
+    color: #ff8f8f;
+  }
+</style>

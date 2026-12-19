@@ -1,0 +1,32 @@
+---
+/**
+ * Vista «Notas de versión»: cambios de cada versión, guardados en el
+ * propio build (src/i18n/notas.ts), sin red.
+ */
+import { TEXTOS } from "../../i18n/panel";
+import { NOTAS } from "../../i18n/notas";
+
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+const t = TEXTOS[lang];
+---
+
+  <div class="content-block">
+    <h3>{t.notasTitulo}</h3>
+    <p style="color:var(--muted);margin-bottom:1rem;">{t.notasLead}</p>
+    <ol class="pf-notas">
+      {NOTAS.map((n) => (
+        <li class="pf-nota">
+          <div class="pf-nota-cab">
+            <span class="pf-nota-ver">v{n.version}</span>
+            <span class="pf-nota-fecha">{lang === "es" ? n.fecha.es : n.fecha.en}</span>
+          </div>
+          <ul>
+            {(lang === "es" ? n.es : n.en).map((p) => <li>{p}</li>)}
+          </ul>
+        </li>
+      ))}
+    </ol>
+  </div>
