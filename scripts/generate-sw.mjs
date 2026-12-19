@@ -13,24 +13,38 @@ import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DIST = path.join(ROOT, "dist");
+// Salida del build en curso (web, app o app-web): la fija scripts/build.mjs.
+const DIST = path.join(ROOT, process.env.GYMRISER_OUT || "dist");
+// Prefijo de las URLs en este build: "/" en la web pública y en la APK,
+// "/app/" en la app que se publica dentro de la propia web.
+const BASE = process.env.GYMRISER_BASE || "/";
 const TEMPLATE = path.join(ROOT, "scripts", "sw-source.js");
 
 /** Archivos de desarrollo que no deben ir al sitio ni a la caché. */
 // anuncios.json no se precachea: la campanita lo consulta siempre a la red
 // para que los avisos nuevos lleguen sin esperar a un deploy.
-const skip = (rel) =>
-  rel === "sw.js" ||
-  rel === "anuncios.json" ||
-  path.basename(rel).startsWith("_") ||
-  rel.endsWith(".map");
+// app/ es la copia congelada de la app que el workflow de la web publica
+// debajo: tiene su propio sw.js con su propio scope, así que este no la
+// toca.
+const skip = (rel) => {
+  const posix = rel.split(path.sep).join("/");
+  return (
+    posix === "sw.js" ||
+    posix === "anuncios.json" ||
+    (BASE === "/" && posix.startsWith("app/")) ||
+    path.basename(rel).startsWith("_") ||
+    rel.endsWith(".map")
+  );
+};
 
-/** Ruta de URL que sirve GitHub Pages para un fichero de dist/. */
+/** Ruta de URL que sirve GitHub Pages para un fichero de la salida. */
 function toUrl(rel) {
   const posix = rel.split(path.sep).join("/");
-  if (posix === "index.html") return "/";
-  if (posix.endsWith("/index.html")) return "/" + posix.slice(0, -"index.html".length);
-  return "/" + posix;
+  let url;
+  if (posix === "index.html") url = "/";
+  else if (posix.endsWith("/index.html")) url = "/" + posix.slice(0, -"index.html".length);
+  else url = "/" + posix;
+  return BASE === "/" ? url : url === "/" ? BASE : BASE.replace(/\/$/, "") + url;
 }
 
 async function walk(dir, base = dir, out = []) {
@@ -49,8 +63,12 @@ async function walk(dir, base = dir, out = []) {
 async function main() {
   const template = await readFile(TEMPLATE, "utf8");
 
-  if (!template.includes("__BUILD__") || !template.includes("__PRECACHE__")) {
-    throw new Error("sw-source.js no contiene los marcadores __BUILD__/__PRECACHE__");
+  if (
+    !template.includes("__BUILD__") ||
+    !template.includes("__PRECACHE__") ||
+    !template.includes("__BASE__")
+  ) {
+    throw new Error("sw-source.js no contiene los marcadores __BUILD__/__PRECACHE__/__BASE__");
   }
 
   const files = (await walk(DIST)).sort();
@@ -90,10 +108,11 @@ async function main() {
   // revienta con un ReferenceError y no llega a instalarse. Por eso se
   // reemplazan todas las apariciones y se comprueba el resultado.
   const sw = template
+    .replaceAll("__BASE__", BASE)
     .replaceAll("__BUILD__", build)
     .replaceAll("__PRECACHE__", list);
 
-  const quedan = ["__BUILD__", "__PRECACHE__"].filter((m) => sw.includes(m));
+  const quedan = ["__BASE__", "__BUILD__", "__PRECACHE__"].filter((m) => sw.includes(m));
   if (quedan.length) {
     throw new Error(`Marcadores sin sustituir en sw.js: ${quedan.join(", ")}`);
   }
@@ -102,6 +121,9 @@ async function main() {
   }
   if (!sw.includes(`const BUILD = "${build}"`)) {
     throw new Error("sw.js no contiene el hash de build en el código");
+  }
+  if (!sw.includes(`const BASE = "${BASE}"`)) {
+    throw new Error("sw.js no contiene el prefijo BASE en el código");
   }
 
   await writeFile(path.join(DIST, "sw.js"), sw, "utf8");

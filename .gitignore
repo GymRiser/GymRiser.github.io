@@ -1,5 +1,8 @@
 # build output
 dist/
+# builds de la app (webDir de Capacitor y la copia publicada en /app/)
+dist-app/
+dist-app-web/
 # generated types
 .astro/
 

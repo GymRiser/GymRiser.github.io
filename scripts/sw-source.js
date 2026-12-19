@@ -26,9 +26,19 @@
 "use strict";
 
 const BUILD = "__BUILD__";
-const CACHE = "gymriser-" + BUILD;
-const META = "gymriser-meta";
-const RUNTIME = "gymriser-runtime";
+// Prefijo de las URLs en este build: "/" en la web pública y en la APK,
+// "/app/" en la app publicada dentro de la propia web.
+const BASE = "__BASE__";
+// La web pública y la app publicada en /app/ conviven en el mismo origen,
+// cada una con su worker: los nombres de caché llevan un sufijo para que
+// no se borren la una a la otra al activarse. OJO: el sufijo va sin guion
+// ("gymriserapp-", no "gymriser-app-"), porque el worker de la web borra
+// todo lo que empiece por "gymriser-" y se comería la caché de la app.
+const SUFIJO = BASE === "/app/" ? "app" : "";
+const PREFIJO = "gymriser" + SUFIJO + "-";
+const CACHE = PREFIJO + BUILD;
+const META = PREFIJO + "meta";
+const RUNTIME = PREFIJO + "runtime";
 const PRECACHE = __PRECACHE__; // [{ url, hash }]
 
 const CONCURRENCY = 8;
@@ -54,7 +64,7 @@ async function activate() {
   const names = await caches.keys();
   await Promise.all(
     names
-      .filter((n) => n.startsWith("gymriser-") && !keep.has(n))
+      .filter((n) => n.startsWith(PREFIJO) && !keep.has(n))
       .map((n) => caches.delete(n))
   );
   await self.clients.claim();
@@ -65,7 +75,7 @@ async function activate() {
 async function findOldCache() {
   const names = await caches.keys();
   const old = names.filter(
-    (n) => n.startsWith("gymriser-") && n !== CACHE && n !== META && n !== RUNTIME
+    (n) => n.startsWith(PREFIJO) && n !== CACHE && n !== META && n !== RUNTIME
   );
   if (!old.length) return null;
   return caches.open(old[old.length - 1]);
@@ -180,6 +190,16 @@ self.addEventListener("fetch", (event) => {
   // caché nunca llegarían los avisos nuevos.
   if (url.pathname === "/anuncios.json") return;
 
+  // La app publicada en /app/ lleva su propio worker con su propio scope:
+  // este (el de la web pública) no debe gestionarla. Hay que responder con
+  // fetch() y no con un simple return, porque mientras el worker de la app
+  // se instala el navegador volvería a preguntarle a este mismo, que es el
+  // único con alcance sobre /app/, y el bucle rompería la instalación.
+  if (BASE !== "/app/" && url.pathname.startsWith("/app/")) {
+    event.respondWith(fetch(req));
+    return;
+  }
+
   event.respondWith(handle(req));
 });
 
@@ -232,8 +252,8 @@ async function navigate(req, url, cache) {
   if (res) return res; // respuesta real de la red (404, 500…) sin nada en caché
 
   const fallback =
-    (await cache.match("/es/index.html", { ignoreVary: true })) ||
-    (await cache.match("/es/", { ignoreVary: true }));
+    (await cache.match(BASE + "es/index.html", { ignoreVary: true })) ||
+    (await cache.match(BASE + "es/", { ignoreVary: true }));
   return fallback || Response.error();
 }
 

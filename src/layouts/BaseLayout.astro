@@ -2,10 +2,25 @@
 import "../styles/global.css";
 import { getLangFromUrl, useTranslations } from "../i18n/ui";
 
-const lang = getLangFromUrl(Astro.url);
+// Modo de build (ver astro.config.mjs): 'web' es la página pública y 'app'
+// es la versión de la app, que la empaqueta el APK y se publica además en
+// /app/ de la propia web. En la app el manifest, los iconos y el service
+// worker son los suyos, no los de la web pública.
+const modo: "web" | "app" = process.env.GYMRISER_MODO === "app" ? "app" : "web";
+const BASE = import.meta.env.BASE_URL;
+
+// Ruta de la página sin el prefijo del build: en la app publicada la URL
+// es /app/en/settings y el idioma sigue teniendo que salir "en", igual que
+// las secciones y el enlace al otro idioma.
+const sinBase = Astro.url.pathname.startsWith(BASE)
+  ? Astro.url.pathname.slice(BASE.length)
+  : Astro.url.pathname;
+const ruta = "/" + sinBase.replace(/^\/+/, "");
+
+const lang = getLangFromUrl(new URL(ruta, Astro.url));
 const t = useTranslations(lang);
 const otherLang = lang === "es" ? "en" : "es";
-const path = Astro.url.pathname.replace(/^\/(es|en)/, "") || "/";
+const path = ruta.replace(/^\/(es|en)/, "") || "/";
 
 // Las carpetas de ruta difieren entre idiomas: traducir segmentos al otro idioma.
 const enToEs: Record<string, string> = {
@@ -28,7 +43,7 @@ const translatedPath = path
   .split("/")
   .map((seg) => segMap[seg] ?? seg)
   .join("/");
-const otherUrl = `/${otherLang}${translatedPath === "/" ? "" : translatedPath}`;
+const otherUrl = `${BASE}${otherLang}${translatedPath === "/" ? "" : translatedPath}`;
 
 // Rutas de cada idioma para el selector (ambas clicables, la activa con aria-current)
 const currentUrl = Astro.url.pathname;
@@ -134,19 +149,19 @@ const pageDescription: string | undefined = Astro.props.description;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang={lang} data-ui={modo}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{pageTitle}</title>
     {pageDescription && <meta name="description" content={pageDescription} />}
     {canonical && <link rel="canonical" href={canonical} />}
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon.ico" sizes="any" />
-    <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+    <link rel="icon" href={`${BASE}favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${BASE}favicon.ico`} sizes="any" />
+    <link rel="apple-touch-icon" href={`${BASE}icons/icon-192.png`} />
     <!-- Tipografías autoalojadas: sin dominios externos y disponibles offline -->
-    <link rel="stylesheet" href="/fonts/fonts.css" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="stylesheet" href={`${BASE}fonts/fonts.css`} />
+    <link rel="manifest" href={`${BASE}manifest.webmanifest`} />
     <meta name="theme-color" content="#141821" />
     <meta name="color-scheme" content="dark" />
     <meta name="mobile-web-app-capable" content="yes" />
@@ -160,34 +175,20 @@ const pageDescription: string | undefined = Astro.props.description;
         if (escala && escala !== '16') document.documentElement.style.fontSize = escala + 'px';
       } catch (e) {}
     </script>
-    <!-- Entorno: dentro de la app Android (Capacitor) el WebView sirve todo
-         desde localhost, y en la PWA instalada el navegador la abre en
-         ventana propia (standalone). En ambos casos se muestra la interfaz
-         de la app —tuerca de Ajustes, sin enlace a Descarga— y /es/ajustes
-         y /en/settings no redirigen. En el navegador normal se oculta todo
-         eso. Se decide aquí, antes del primer pintado. -->
-    <script is:inline>
+    <!-- Entorno: la web pública y la app son dos builds distintos (ver
+         astro.config.mjs) y cada uno trae su data-ui: 'web' en la página
+         pública, 'app' en la APK y en la PWA que se instala desde /app/.
+         Se fija antes del primer pintado, así que no hay parpadeo. En la
+         web pública las pantallas de herramientas (Ajustes, Registro, Hoy
+         y el panel de usuario) no existen: se sirven en /app/, que es
+         donde se publica la versión de la app. -->
+    <script is:inline define:vars={{ modo }}>
       (function () {
-        var standalone = false;
-        try {
-          standalone =
-            !!window.matchMedia &&
-            (window.matchMedia('(display-mode: standalone)').matches ||
-              window.matchMedia('(display-mode: minimal-ui)').matches);
-        } catch (e) {}
-        try {
-          // iOS Safari (PWA añadida a la pantalla de inicio).
-          standalone = standalone || window.navigator.standalone === true;
-        } catch (e) {}
-
-        var enApp = location.hostname === 'localhost' || standalone;
-        document.documentElement.dataset.ui = enApp ? 'app' : 'web';
-        // Las pantallas de herramientas (Ajustes, Registro, Hoy y el
-        // panel de usuario) solo existen en la app y en la PWA: en el
-        // navegador normal vuelven al inicio.
-        if (!enApp && /\/(es\/ajustes|en\/settings|es\/registro|en\/log|es\/hoy|en\/today|es\/perfil|en\/profile)\/?$/.test(location.pathname)) {
+        document.documentElement.dataset.ui = modo;
+        if (modo !== 'web') return;
+        if (/\/(es\/ajustes|en\/settings|es\/registro|en\/log|es\/hoy|en\/today|es\/perfil|en\/profile)\/?$/.test(location.pathname)) {
           var m = location.pathname.match(/^\/(es|en)\//);
-          location.replace('/' + (m ? m[1] : 'es') + '/');
+          location.replace('/app/' + (m ? m[1] : 'es') + '/');
         }
       })();
     </script>
@@ -521,7 +522,11 @@ const pageDescription: string | undefined = Astro.props.description;
         // updateViaCache:'none': GitHub Pages sirve sw.js con max-age=600, y
         // con la configuración por defecto el navegador podría reutilizar la
         // copia en caché hasta 10 minutos, retardando la actualización.
-        navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' }).catch((err) => {
+        // La web pública y la app se sirven en directorios distintos: la app
+        // vive en /app/ (y en la raíz dentro del APK), así que el worker y su
+        // scope salen de BASE_URL.
+        const baseSw = import.meta.env.BASE_URL;
+        navigator.serviceWorker.register(baseSw + 'sw.js', { scope: baseSw, updateViaCache: 'none' }).catch((err) => {
           console.warn('Service worker no disponible:', err);
         });
 

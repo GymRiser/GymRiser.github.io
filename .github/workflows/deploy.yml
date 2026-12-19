@@ -73,6 +73,28 @@ jobs:
           else
             echo "Aún no hay releases publicados: sin assetlinks.json"
           fi
+      # Sitio de la app congelado: es la copia que se sirve en /app/ para
+      # instalar la PWA de la app. Viene de la última Release que incluye
+      # app-site.zip, que es donde lo publica el flujo de Android, de modo
+      # que un cambio de la web no altera la app instalable. Mientras no
+      # exista ninguna, se compila aquí mismo como medida provisional.
+      - name: Sitio de la app (/app/)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          API="https://api.github.com/repos/GymRiser/GymRiser.github.io/releases"
+          URL="$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "$API" \
+            | jq -r '[.[] | .assets[]? | select(.name=="app-site.zip") | .browser_download_url] | first // empty')"
+          if [ -n "$URL" ] && curl -fsSL --max-time 120 -o /tmp/app-site.zip "$URL"; then
+            mkdir -p dist/app
+            unzip -q /tmp/app-site.zip -d dist/app
+            echo "app/ desde la Release ($(find dist/app -type f | wc -l) ficheros)"
+          else
+            echo "Sin Release con el sitio de la app: se compila aquí como medida provisional"
+            npm run build:app-web
+            mkdir -p dist/app
+            cp -R dist-app-web/. dist/app/
+          fi
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

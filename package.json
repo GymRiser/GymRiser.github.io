@@ -7,7 +7,10 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/generate-version.mjs && node scripts/generate-sw.mjs",
+    "build": "node scripts/build.mjs web",
+    "build:app": "node scripts/build.mjs app",
+    "build:app-web": "node scripts/build.mjs app-web",
+    "build:todo": "node scripts/build.mjs web && node scripts/build.mjs app && node scripts/build.mjs app-web",
     "preview": "astro preview",
     "astro": "astro",
     "pwa:icons": "node scripts/generate-icons.mjs",

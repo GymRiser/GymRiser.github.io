@@ -1,7 +1,18 @@
 name: Android APK
 
-# Compila la app Android nativa (Capacitor): el sitio completo se empaqueta
+# Compila la app Android nativa (Capacitor): el sitio de la app se empaqueta
 # dentro del APK, así que funciona sin red y sin navegador.
+#
+# SEPARACIÓN WEB / APP: este flujo solo se lanza cuando cambian ficheros de
+# la app (android/, capacitor.config.json, scripts/ y la configuración del
+# build). Un cambio de contenido o de diseño de la web NO recompila la APK:
+# para llevarlo a la app basta con lanzar este flujo a mano desde la pestaña
+# Actions (Run workflow).
+#
+# Además publica el sitio de la app como app-site.zip en la Release: es la
+# copia congelada que la página pública sirve en /app/ para instalar la PWA.
+# Como solo se actualiza aquí, los cambios de la web no alteran la app que
+# se instala desde la página.
 #
 # A diferencia del antiguo TWA (que abría Chrome), aquí no hace falta
 # contenedor de Bubblewrap: basta Node, el JDK y el Android SDK que ya
@@ -9,6 +20,14 @@ name: Android APK
 on:
   push:
     branches: [main]
+    paths:
+      - "android/**"
+      - "capacitor.config.json"
+      - "astro.config.mjs"
+      - "scripts/**"
+      - "package.json"
+      - "package-lock.json"
+      - ".github/workflows/android.yml"
   workflow_dispatch:
 
 permissions:
@@ -46,10 +65,15 @@ jobs:
       - name: Instalar dependencias
         run: npm ci
 
-      - name: Compilar el sitio
-        run: npm run build
+      # Dos builds del mismo código: dist-app/ (base /) es el que empaqueta
+      # el APK y dist-app-web/ (base /app/) el que se publica en /app/ de la
+      # página pública para instalar la PWA.
+      - name: Compilar la app
+        run: |
+          npm run build:app
+          npm run build:app-web
 
-      # cap sync copia dist/ dentro de los assets de Android; después se
+      # cap sync copia dist-app/ dentro de los assets de Android; después se
       # reescriben los enlaces internos para que apunten a index.html, que
       # es lo único que el servidor local de Capacitor sabe resolver.
       - name: Empaquetar en la app
@@ -96,6 +120,10 @@ jobs:
              release/gymriser.apk
           cp android/app/build/outputs/bundle/release/app-release.aab \
              "release/gymriser-${{ steps.version.outputs.version }}.aab"
+          # Sitio de la app congelado: es lo que la página pública sirve en
+          # /app/ para instalar la PWA. Solo se actualiza al publicar una
+          # Release nueva, así que los cambios de la web no lo tocan.
+          (cd dist-app-web && zip -qr ../release/app-site.zip .)
           ls -lh release
           sha256sum release/* | tee release/SHA256SUMS.txt
 
@@ -108,7 +136,7 @@ jobs:
           retention-days: 90
 
       # Publica (o actualiza, si se re-ejecuta el mismo commit) una Release
-      # con el APK, el AAB y sus checksums.
+      # con el APK, el AAB, sus checksums y el sitio de la app.
       - name: Publicar Release
         uses: softprops/action-gh-release@v3
         with:
@@ -118,6 +146,7 @@ jobs:
             release/gymriser-*.apk
             release/gymriser.apk
             release/gymriser-*.aab
+            release/app-site.zip
             release/SHA256SUMS.txt
           fail_on_unmatched_files: true
           generate_release_notes: true

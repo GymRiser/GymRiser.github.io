@@ -18,7 +18,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const DIST = path.join(ROOT, "dist");
+// Salida del build en curso (web, app o app-web): la fija scripts/build.mjs.
+const DIST = path.join(ROOT, process.env.GYMRISER_OUT || "dist");
 const DATA = path.join(ROOT, "src", "data");
 
 async function walk(dir, base = dir, out = []) {
