@@ -17,27 +17,25 @@ import { defineConfig } from 'astro/config';
 //
 // En desarrollo (npm run dev) todo se comporta como la app: en localhost se
 // sirve en la raíz y con la interfaz de la app, que es como siempre se han
-// probado Ajustes, Registro, Hoy y el perfil.
+// probado Ajustes, Registro, Hoy y el perfil (lo decide BaseLayout con
+// import.meta.env.DEV).
+//
+// OJO: esto tiene que ser un OBJETO. Astro NO acepta defineConfig(función):
+// una función se descarta en silencio y quedan los valores por defecto (sin
+// site, sin i18n, sin outDir), lo que rompe el build al prerenderizar.
+//
+// base y outDir los fija scripts/build.mjs con GYMRISER_BASE y GYMRISER_OUT;
+// sin esos valores se usa la raíz y ./dist, que es lo que quiere la web.
 // ---------------------------------------------------------------------------
-export default defineConfig(({ command }) => {
-  const esDev = command === 'dev';
-  if (esDev) process.env.GYMRISER_MODO = 'app';
-
-  const modo = esDev || process.env.GYMRISER_MODO === 'app' ? 'app' : 'web';
-  // base y outDir solo los fija scripts/build.mjs; en dev se usa la raíz.
-  const base = process.env.GYMRISER_BASE || '/';
-  const outDir = process.env.GYMRISER_OUT || 'dist';
-
-  return {
-    site: 'https://gymriser.github.io',
-    base,
-    outDir,
-    i18n: {
-      defaultLocale: "es",
-      locales: ["es", "en"],
-      routing: {
-        prefixDefaultLocale: true,
-      },
+export default defineConfig({
+  site: 'https://gymriser.github.io',
+  base: process.env.GYMRISER_BASE || '/',
+  outDir: process.env.GYMRISER_OUT || 'dist',
+  i18n: {
+    defaultLocale: "es",
+    locales: ["es", "en"],
+    routing: {
+      prefixDefaultLocale: true,
     },
-  };
+  },
 });

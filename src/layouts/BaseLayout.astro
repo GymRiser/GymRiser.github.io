@@ -6,7 +6,10 @@ import { getLangFromUrl, useTranslations } from "../i18n/ui";
 // es la versión de la app, que la empaqueta el APK y se publica además en
 // /app/ de la propia web. En la app el manifest, los iconos y el service
 // worker son los suyos, no los de la web pública.
-const modo: "web" | "app" = process.env.GYMRISER_MODO === "app" ? "app" : "web";
+// En desarrollo (astro dev) todo va como la app, que es como siempre se han
+// probado Ajustes, Registro, Hoy y el perfil.
+const modo: "web" | "app" =
+  import.meta.env.DEV || process.env.GYMRISER_MODO === "app" ? "app" : "web";
 const BASE = import.meta.env.BASE_URL;
 
 // Ruta de la página sin el prefijo del build: en la app publicada la URL
