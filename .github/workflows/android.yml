@@ -12,7 +12,8 @@ name: Android APK
 # Además publica el sitio de la app como app-site.zip en la Release: es la
 # copia congelada que la página pública sirve en /app/ para instalar la PWA.
 # Como solo se actualiza aquí, los cambios de la web no alteran la app que
-# se instala desde la página.
+# se instala desde la página. Al terminar, el flujo de Pages se vuelve a
+# lanzar (workflow_run en deploy.yml) para servir esa copia en /app/.
 #
 # A diferencia del antiguo TWA (que abría Chrome), aquí no hace falta
 # contenedor de Bubblewrap: basta Node, el JDK y el Android SDK que ya

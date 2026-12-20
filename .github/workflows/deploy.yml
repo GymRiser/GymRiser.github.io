@@ -4,6 +4,14 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  # Tras cada compilación de la APK: el flujo de Android sube app-site.zip
+  # (la copia congelada de /app/) a la Release al FINAL del mismo push que
+  # lanza este despliegue, así que este corre antes y se comería la Release
+  # anterior. Con este gatillo se vuelve a desplegar cuando la APK ya ha
+  # publicado, y /app/ muestra siempre los mismos cambios que la APK.
+  workflow_run:
+    workflows: ["Android APK"]
+    types: [completed]
 
 permissions:
   contents: read
@@ -16,6 +24,9 @@ concurrency:
 
 jobs:
   build:
+    # workflow_run salta también cuando la APK falla: en ese caso no se ha
+    # publicado sitio nuevo y no hay nada que re-desplegar.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
