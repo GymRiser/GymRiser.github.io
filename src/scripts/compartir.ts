@@ -97,7 +97,8 @@ const compartirNativo = async (
   }
 };
 
-const alPortapapeles = async (texto: string): Promise<boolean> => {
+/** Copia al portapapeles; `false` si el navegador no lo permite. */
+export const alPortapapeles = async (texto: string): Promise<boolean> => {
   try {
     if (navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(texto);

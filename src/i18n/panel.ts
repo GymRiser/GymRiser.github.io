@@ -39,6 +39,9 @@ export interface TextosPanel {
   telefonoPh: string;
   telefonoGuardado: string;
   idEtiqueta: string;
+  copiar: string;
+  idCopiado: string;
+  idSeleccionar: string;
   tarjeta: string;
   fecha: string;
   guardarMedidas: string;
@@ -90,6 +93,9 @@ export const TEXTOS: Record<"es" | "en", TextosPanel> = {
     telefonoPh: "Tu número de teléfono",
     telefonoGuardado: "Teléfono guardado.",
     idEtiqueta: "ID de usuario",
+    copiar: "Copiar",
+    idCopiado: "ID copiado al portapapeles.",
+    idSeleccionar: "ID seleccionado: cópialo con el menú del teléfono.",
     tarjeta: "Tarjeta personal",
     fecha: "Fecha",
     guardarMedidas: "Guardar medidas",
@@ -185,6 +191,9 @@ export const TEXTOS: Record<"es" | "en", TextosPanel> = {
     telefonoPh: "Your phone number",
     telefonoGuardado: "Phone saved.",
     idEtiqueta: "User ID",
+    copiar: "Copy",
+    idCopiado: "ID copied to the clipboard.",
+    idSeleccionar: "ID selected: copy it with your phone's menu.",
     tarjeta: "Personal card",
     fecha: "Date",
     guardarMedidas: "Save measurements",

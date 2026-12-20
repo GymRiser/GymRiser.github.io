@@ -13,6 +13,7 @@ import {
   codificarRutina,
   mensajeCompartir,
   enlacePublico,
+  alPortapapeles,
 } from "./compartir";
 import {
   leerRutinasCustom,
@@ -60,6 +61,8 @@ const T = {
     fotoQuitada: "Foto eliminada.",
     sinNombre: "Sin nombre",
     telefonoGuardado: "Teléfono guardado.",
+    idCopiado: "ID copiado al portapapeles.",
+    idSeleccionar: "ID seleccionado: cópialo con el menú del teléfono.",
     guardadas: "Medidas guardadas.",
     sinValores: "Introduce al menos un valor.",
     sinRegistros: "Todavía no hay registros.",
@@ -118,6 +121,8 @@ const T = {
     fotoQuitada: "Photo removed.",
     sinNombre: "No name yet",
     telefonoGuardado: "Phone saved.",
+    idCopiado: "ID copied to the clipboard.",
+    idSeleccionar: "ID selected: copy it with your phone's menu.",
     guardadas: "Measurements saved.",
     sinValores: "Enter at least one value.",
     sinRegistros: "No entries yet.",
@@ -414,6 +419,27 @@ export function iniciarPanel(): void {
     p.telefono = (inpTelefono?.value || "").trim().slice(0, 25);
     guardarPerfil(p);
     decir(estTelefono, t.telefonoGuardado);
+  });
+
+  /** Copiar el ID: al portapapeles y, si no, seleccionándolo a mano. */
+  const btnCopiarId = $<HTMLButtonElement>("pf-copiar-id");
+  const estId = $("pf-est-id");
+
+  btnCopiarId?.addEventListener("click", async () => {
+    const id = cajaId?.textContent || "";
+    if (!id) return;
+    if (await alPortapapeles(id)) {
+      decir(estId, t.idCopiado);
+      return;
+    }
+    if (cajaId) {
+      const rango = document.createRange();
+      rango.selectNodeContents(cajaId);
+      const sel = window.getSelection();
+      sel?.removeAllRanges();
+      sel?.addRange(rango);
+    }
+    decir(estId, t.idSeleccionar);
   });
 
   /* ------------------------------------------------------------------ */
