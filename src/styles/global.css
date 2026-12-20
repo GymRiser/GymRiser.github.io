@@ -320,7 +320,8 @@ html.detalle-abierto body {
   height: calc(3.6rem + env(safe-area-inset-bottom, 0px));
   padding-bottom: env(safe-area-inset-bottom, 0px);
   background: rgba(11, 13, 16, 0.96);
-  backdrop-filter: blur(12px);
+  /* Sin backdrop-filter: con un fondo casi opaco el blur apenas se nota y
+     en Android (WebView) ha dejado la pantalla negra al seleccionar texto. */
   border-top: 1px solid var(--border);
 }
 .tabbar-tab {
@@ -407,7 +408,7 @@ html.detalle-abierto body {
   gap: 0.75rem;
   padding: 0.8rem 1rem;
   background: rgba(11, 13, 16, 0.95);
-  backdrop-filter: blur(10px);
+  /* Sin backdrop-filter: ver .tabbar. */
   border-bottom: 1px solid var(--border);
 }
 .pantalla-cab h2 {

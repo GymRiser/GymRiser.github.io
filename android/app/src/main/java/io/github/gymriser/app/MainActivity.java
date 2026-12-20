@@ -5,6 +5,7 @@ import android.net.Uri;
 import android.os.Bundle;
 
 import androidx.activity.EdgeToEdge;
+import androidx.core.splashscreen.SplashScreen;
 
 import com.getcapacitor.BridgeActivity;
 
@@ -24,6 +25,14 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(RestTimerPlugin.class);
         registerPlugin(RecordatorioPlugin.class);
         registerPlugin(WidgetPlugin.class);
+        // Antes de super.onCreate(): instala la pantalla de arranque del
+        // sistema y aplica postSplashScreenTheme, así la ventana deja el
+        // drawable de arranque (negro con el logo) y pasa al fondo sólido
+        // #141821. Sin esta llamada la imagen de arranque se queda de
+        // fondo toda la vida de la actividad y cualquier parpadeo de la
+        // WebView (p. ej. al seleccionar texto) la muestra como si la
+        // app estuviera arrancando.
+        SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         abrirAtajo(getIntent());
