@@ -15,6 +15,20 @@ export interface NotaVersion {
 
 export const NOTAS: NotaVersion[] = [
   {
+    version: "1.0.62",
+    fecha: { es: "19 de diciembre de 2026", en: "19 December 2026" },
+    es: [
+      "Cada opción del panel de usuario es ahora una página propia, con botón de vuelta al menú.",
+      "Personalizar añade el teléfono y el ID del usuario, con botón para copiar el ID.",
+      "La PWA instalada desde la web abre la app en vez de la web pública.",
+    ],
+    en: [
+      "Each profile option is now its own page, with a back button to the menu.",
+      "Customize adds the phone and the user ID, with a button to copy the ID.",
+      "The PWA installed from the site opens the app instead of the public website.",
+    ],
+  },
+  {
     version: "1.0.56",
     fecha: { es: "18 de diciembre de 2026", en: "18 December 2026" },
     es: [

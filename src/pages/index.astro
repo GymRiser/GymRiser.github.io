@@ -7,7 +7,12 @@
 // cualquier ruta sin extensión, así que además se reescribe la ruta al
 // index.html real de la carpeta correspondiente. El fondo oscuro evita el
 // destello blanco en ese salto.
-const esHome = "/es/";
+//
+// OJO con el base: en el build de la app publicada (base /app/) la raíz es
+// /app/ y el salto tiene que ser a /app/es/. Si apunta a /es/, la PWA que
+// se instala desde la web abre la web pública en vez de la app.
+const base = import.meta.env.BASE_URL; // "/" en la web y en la APK, "/app/" en la PWA
+const esHome = `${base}es/`;
 const target = new URL(esHome, Astro.site).href;
 ---
 
@@ -21,17 +26,19 @@ const target = new URL(esHome, Astro.site).href;
     <meta name="theme-color" content="#141821" />
     <meta name="color-scheme" content="dark" />
     <style is:inline>html { background: #141821; }</style>
-    <script is:inline>
+    <script is:inline define:vars={{ base, esHome }}>
       (function () {
         var p = location.pathname;
+        // Ruta dentro de este build: en la PWA web todo va bajo /app/.
+        var rel = p.indexOf(base) === 0 ? p.slice(base.length) : p;
         var enApp = "Capacitor" in window;
-        if (p && p !== "/" && p !== "/index.html" && !/\.[a-z0-9]+$/i.test(p)) {
+        if (rel && rel !== "index.html" && !/\.[a-z0-9]+$/i.test(rel)) {
           // Ruta sin extensión: al index.html de esa carpeta.
-          location.replace(p.replace(/\/?$/, "/index.html"));
+          location.replace(base + rel.replace(/\/?$/, "/index.html"));
           return;
         }
-        // Raíz: en la web, /es/; en la app, directo al index.html real.
-        location.replace(enApp ? "/es/index.html" : "/es/");
+        // Raíz: al inicio del idioma, siempre dentro del propio build.
+        location.replace(enApp ? base + "es/index.html" : esHome);
       })();
     </script>
     <meta http-equiv="refresh" content={`0;url=${esHome}`} />

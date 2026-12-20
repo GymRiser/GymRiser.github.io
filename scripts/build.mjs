@@ -17,6 +17,7 @@ import { spawnSync } from "node:child_process";
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { versionName } from "./version.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -33,11 +34,23 @@ if (!cfg) {
   process.exit(1);
 }
 
+// Versión de esta compilación: la misma regla que la APK (1.0.<nº de
+// commits>, ver scripts/version.mjs), así la PWA publicada en /app/ y la
+// app Android del mismo commit muestran el mismo número. Si no hay historia
+// de git se queda vacía y las pantallas muestran «—».
+let version = "";
+try {
+  version = versionName();
+} catch {
+  /* sin versión: no se puede comparar con ninguna publicada */
+}
+
 const env = {
   ...process.env,
   GYMRISER_MODO: cfg.MODO,
   GYMRISER_BASE: cfg.BASE,
   GYMRISER_OUT: cfg.OUT,
+  PUBLIC_APP_VERSION: version,
 };
 
 /** Lanza un comando de npm con el entorno del modo elegido. */
@@ -50,6 +63,7 @@ function npm(args) {
 }
 
 console.log(`\n=== build ${nombre} · modo=${cfg.MODO} base=${cfg.BASE} out=${cfg.OUT} ===\n`);
+console.log(`versión · ${version || "(sin historia de git)"}\n`);
 
 npm("npx astro build");
 

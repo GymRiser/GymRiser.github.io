@@ -5,8 +5,10 @@
  * Perfil › Actualizar. Los dos bloques usan los mismos identificadores, así
  * que basta llamar a esta función desde la página que los muestre.
  *
- * - Versión: dentro de la app Android la trae el sistema (plugin App); en la
- *   web y en la PWA instalada se indica el entorno en el que se abre.
+ * - Versión: dentro de la app Android la trae el sistema (plugin App) y en
+ *   la web y en la PWA sale del propio build (PUBLIC_APP_VERSION), con la
+ *   misma regla que la APK, así que las dos muestran el mismo número; solo
+ *   cambia el entorno en el que se abre.
  * - Actualizar: dentro de la app Android consulta el último release con el
  *   plugin Updater, descarga el APK con progreso y abre el instalador; en la
  *   PWA instalada (sin plugin) hace la misma consulta con fetch y el botón
@@ -17,6 +19,9 @@
  * definiría window.Capacitor y el service worker dejaría de registrarse.
  */
 export function iniciarActualizacion(): void {
+  /** Versión de esta compilación: la misma regla que la APK (ver version.mjs). */
+  const VERSION = import.meta.env.PUBLIC_APP_VERSION || "";
+
   const marcar = (id: string, valor: string): void => {
     const el = document.getElementById(id);
     if (el) el.textContent = valor;
@@ -29,7 +34,9 @@ export function iniciarActualizacion(): void {
     const cap = (window as any).Capacitor;
     const nativa = !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
     if (!nativa) {
-      marcar("v-version", "—");
+      // Web y PWA: la versión sale del build, la misma que la APK del
+      // mismo commit; solo cambia el entorno en el que se abre.
+      marcar("v-version", VERSION || "—");
       marcar("v-build", "—");
       const runtime = document.getElementById("v-runtime");
       // PWA instalada: se abre en ventana propia, igual que la app Android.
@@ -158,12 +165,15 @@ export function iniciarActualizacion(): void {
       if (btnCheck) btnCheck.disabled = true;
       decir(ds.checking || "");
       try {
+        // Versión local: la del build (web y PWA) y, dentro de la APK, la
+        // que informa el sistema, que es la misma número.
+        actual = VERSION;
         try {
           const { App } = await import("@capacitor/app");
           const info = await App.getInfo();
-          actual = info.version || "";
+          actual = info.version || actual;
         } catch {
-          /* sin versión local se compara contra la vacía */
+          /* sin puente nativo se queda la versión del build */
         }
         if (cActual) cActual.textContent = actual ? "v" + actual : "—";
 

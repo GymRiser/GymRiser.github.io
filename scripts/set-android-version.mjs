@@ -7,45 +7,15 @@
  * por Android para poder actualizar la app instalada) y appVersionName =
  * 1.0.<lo mismo>, que es lo que se muestra en Ajustes.
  *
- * Si no hay historia de git disponible (checkout sin `--depth 0`, contenedor
- * sin git…) se usa GITHUB_RUN_NUMBER como respaldo y se emite una anotación
- * para poder detectarlo desde la API pública.
+ * El número sale de scripts/version.mjs, el mismo que usa el build web/PWA
+ * (PUBLIC_APP_VERSION): APK y PWA se compilan del mismo commit y muestran la
+ * misma versión.
  */
 import { readFile, writeFile, appendFile } from "node:fs/promises";
-import { execFileSync } from "node:child_process";
-import { fileURLToPath } from "node:url";
 import path from "node:path";
+import { versionCode, ROOT } from "./version.mjs";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const PROPS = path.join(ROOT, "android", "gradle.properties");
-
-function versionCode() {
-  try {
-    const out = execFileSync("git", ["rev-list", "--count", "HEAD"], {
-      cwd: ROOT,
-      encoding: "utf8",
-      stdio: ["ignore", "pipe", "pipe"],
-    }).trim();
-    const n = Number.parseInt(out, 10);
-    if (Number.isInteger(n) && n > 0) return { code: n, src: "git rev-list" };
-    throw new Error(out || "sin salida");
-  } catch (err) {
-    console.log(
-      "::warning::git rev-list --count HEAD falló (" +
-        String(err && err.message ? err.message : err).split("\n")[0] +
-        "); se usará el nº de run"
-    );
-  }
-
-  const run = Number.parseInt(process.env.GITHUB_RUN_NUMBER ?? "", 10);
-  if (Number.isInteger(run) && run > 0) {
-    return { code: run, src: "GITHUB_RUN_NUMBER" };
-  }
-
-  throw new Error(
-    "No se pudo calcular appVersionCode (ni historia de git ni GITHUB_RUN_NUMBER)."
-  );
-}
 
 async function main() {
   const { code, src } = versionCode();

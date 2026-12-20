@@ -1,13 +1,21 @@
 ---
 /**
  * Información de la app: versión instalada y bloque «Acerca de», con el
- * contacto. Lo usan Ajustes y el panel de usuario (Perfil › Acerca de).
- * La versión la rellena src/scripts/actualizar.ts.
+ * contacto. Lo usan el panel de usuario (Perfil › Acerca de).
+ *
+ * La versión la rellena src/scripts/actualizar.ts: en la APK la trae el
+ * sistema (App.getInfo) y en la web y en la PWA sale del propio build
+ * (PUBLIC_APP_VERSION, la misma regla que la APK), así que las dos
+ * muestran el mismo número. Aquí ya se pinta la del build para que no
+ * aparezca «…» mientras carga.
  */
 interface Props {
   lang: "es" | "en";
 }
 const { lang } = Astro.props;
+
+/** Versión de esta compilación (vacía si se compiló sin historia de git). */
+const version = import.meta.env.PUBLIC_APP_VERSION || "";
 
 const textos = {
   es: {
@@ -53,7 +61,7 @@ const textos = {
   <h3>{textos.version}</h3>
   <dl class="ver">
     <div><dt>{textos.vApp}</dt><dd>{textos.vAppValue}</dd></div>
-    <div><dt>{textos.vVersion}</dt><dd id="v-version">{textos.vPending}</dd></div>
+    <div><dt>{textos.vVersion}</dt><dd id="v-version">{version || textos.vPending}</dd></div>
     <div><dt>{textos.vBuild}</dt><dd id="v-build">{textos.vPending}</dd></div>
     <div>
       <dt>{textos.vRuntime}</dt>
