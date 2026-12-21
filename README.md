@@ -68,7 +68,10 @@ perfil. Las páginas públicas se miran con `npm run build` y
   `id`, `fecha`, `titulo`, `texto` (resumen de tres líneas para la
   campanita) y `contenido` (párrafos separados por línea en blanco, con
   enlaces `[texto](https://…)` e imágenes `![descripción](/ruta)`). Un
-  `id` repetido no vuelve a avisar.
+  `id` repetido no vuelve a avisar. La lista se guarda en el
+  dispositivo (se ve también sin conexión) y solo se muestran los
+  avisos publicados desde el día de instalación; en una instalación
+  nueva aparece además un aviso de bienvenida.
 - **Service worker**: cada build genera el suyo (`dist/sw.js`,
   `dist-app/sw.js`, `dist-app-web/sw.js`) con su propio scope y su propio
   nombre de caché, así que la web y la app conviven en el mismo origen sin

@@ -239,9 +239,10 @@ const pageDescription: string | undefined = Astro.props.description;
         <a class="nav-descarga nav-gear solo-web" href={`/${lang === "es" ? "es/descargar" : "en/download"}`} aria-label={t("nav.download")} title={t("nav.download")}>
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4 20.5h16" /></svg>
         </a>
-        <!-- Campanita de notificaciones (solo app): consulta el archivo de
-             anuncios publicado en la web y muestra cada aviso una sola vez.
-             En la web pública la oculta la regla .solo-app. -->
+        <!-- Campanita de notificaciones (solo app): descarga los anuncios
+             publicados en la web, los guarda en el dispositivo y muestra
+             cada aviso una sola vez; en una instalación nueva sale el de
+             bienvenida. En la web pública la oculta la regla .solo-app. -->
         <div class="nav-campana-wrap solo-app">
           <button class="nav-gear nav-campana" id="nav-campana" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="campana-panel" aria-label={lang === "es" ? "Notificaciones" : "Notifications"} title={lang === "es" ? "Notificaciones" : "Notifications"}>
             <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8.5a6 6 0 0 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 14.5 18 8.5" /><path d="M10.3 19.8a2 2 0 0 0 3.4 0" /></svg>
@@ -663,9 +664,12 @@ const pageDescription: string | undefined = Astro.props.description;
     </script>
     <script>
       // Campanita de notificaciones (solo app): consulta el archivo de
-      // anuncios publicado en la web (public/anuncios.json) y muestra cada
-      // anuncio una sola vez. Sin conexión no hay aviso: se vuelve a
-      // comprobar al recuperarla, que es justo cuando toca.
+      // anuncios publicado en la web (public/anuncios.json), lo guarda
+      // en caché en el dispositivo y avisa una sola vez de cada uno.
+      // En una instalación nueva aparece el aviso de bienvenida y solo
+      // se muestran los anuncios publicados desde el día de instalación.
+      // Sin conexión se ven los guardados: lo nuevo se comprueba al
+      // recuperarla, que es justo cuando toca.
       if (document.documentElement.dataset.ui === 'app') {
         (async () => {
           const es = document.documentElement.lang !== 'en';
@@ -679,10 +683,15 @@ const pageDescription: string | undefined = Astro.props.description;
           const detalleC = document.getElementById('campana-detalle-c');
           const detalleFecha = document.getElementById('campana-detalle-fecha');
           const volverBtn = document.getElementById('campana-volver');
+          const leerTodo = document.getElementById('campana-leer-todo');
           if (!btn || !panel || !lista || !badge || !vacio || !detalle || !detalleT || !detalleC || !detalleFecha || !volverBtn) return;
 
           const LEIDOS = 'gymriser:anuncios-leidos';
           const AVISADOS = 'gymriser:anuncios-avisados';
+          const CACHE = 'gymriser:anuncios-cache';
+          const INSTAL = 'gymriser:anuncios-instal';
+          const BIENVENIDA = 'gymriser:anuncios-bienvenida';
+          const VERSION_TAG = 'gymriser:anuncios-version';
           const leer = (k) => {
             try {
               const v = JSON.parse(localStorage.getItem(k) || '[]');
@@ -692,9 +701,73 @@ const pageDescription: string | undefined = Astro.props.description;
             }
           };
           const guardar = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+          // Valores guardados de un solo elemento (caché, bienvenida…).
+          const leerObjeto = (k) => {
+            try {
+              const v = JSON.parse(localStorage.getItem(k) || 'null');
+              return v && typeof v === 'object' ? v : null;
+            } catch {
+              return null;
+            }
+          };
+          const guardarObjeto = (k, v) => {
+            try {
+              localStorage.setItem(k, JSON.stringify(v));
+            } catch {
+              /* sin almacenamiento: se sigue sin el aviso guardado */
+            }
+          };
+          // Lista de anuncios guardada en el dispositivo (la caché).
+          const leerLista = (k) => {
+            try {
+              const v = JSON.parse(localStorage.getItem(k) || '[]');
+              return Array.isArray(v)
+                ? v.filter((x) => x && typeof x.id === 'string' && typeof x.fecha === 'string')
+                : [];
+            } catch {
+              return [];
+            }
+          };
+
+          // En la app Android hay puente nativo; en la web y en la PWA no.
+          const cap = (window as any).Capacitor;
+          const esNativo = !!(
+            cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()
+          );
+          // Base de la build: '/' en la web y en la APK, '/app/' en la
+          // PWA publicada. Todos los enlaces que genera este script pasan
+          // por aquí para no salirse del sitio donde se está usando.
+          const BASE = import.meta.env.BASE_URL || '/';
 
           let anuncios = [];
           let pidioPermiso = false;
+
+          // Fecha local en formato AAAA-MM-DD: sirve para comparar con
+          // las fechas de los anuncios y con la de instalación.
+          function fechaHoy(ts?: number) {
+            const d = ts ? new Date(ts) : new Date();
+            const mm = String(d.getMonth() + 1).padStart(2, '0');
+            const dd = String(d.getDate()).padStart(2, '0');
+            return d.getFullYear() + '-' + mm + '-' + dd;
+          }
+
+          // ¿`a` es una versión más nueva que `b`? (1.0.21 > 1.0.9)
+          function masNueva(a: string, b: string) {
+            const num = (v: string) =>
+              String(v || '')
+                .replace(/^v/, '')
+                .split('.')
+                .map((n) => parseInt(n, 10) || 0);
+            const A = num(a);
+            const B = num(b);
+            for (let i = 0; i < Math.max(A.length, B.length); i++) {
+              const x = A[i] || 0;
+              const y = B[i] || 0;
+              if (x > y) return true;
+              if (x < y) return false;
+            }
+            return false;
+          }
 
           // Fecha con formato local (o la cruda si el navegador falla).
           function fechaTexto(fecha) {
@@ -723,12 +796,25 @@ const pageDescription: string | undefined = Astro.props.description;
             return plano.length > 150 ? plano.slice(0, 150).trimEnd() + '…' : plano;
           }
 
+          // Compone la lista visible: los avisos publicados desde el día
+          // de instalación, con el de bienvenida y el de versión nueva
+          // por delante.
+          function montar(lista: typeof anuncios) {
+            anuncios = lista
+              .filter((a) => a.fecha >= fechaInstal)
+              .sort((a, b) => b.fecha.localeCompare(a.fecha));
+            const bien = leerObjeto(BIENVENIDA);
+            if (bien && bien.id) anuncios.unshift(bien);
+            sincronizarVersion();
+          }
+
           // Dibuja la lista y el contador de avisos pendientes.
           function pintar() {
             const leidos = new Set(leer(LEIDOS));
             const pendientes = anuncios.filter((a) => !leidos.has(a.id)).length;
             badge.hidden = pendientes === 0;
             badge.textContent = String(pendientes);
+            if (leerTodo) leerTodo.hidden = pendientes === 0;
             lista.textContent = '';
             for (const a of anuncios) {
               const li = document.createElement('li');
@@ -749,16 +835,46 @@ const pageDescription: string | undefined = Astro.props.description;
                 texto.textContent = resumen;
                 li.append(texto);
               }
-              // Tocar el anuncio abre su contenido completo aparte.
-              li.addEventListener('click', () => abrirDetalle(a));
+              // Tocar el anuncio abre su contenido completo aparte; si
+              // trae ruta propia (el aviso de versión nueva) va directo
+              // a esa pantalla, marcándose también como leído.
+              const abrir = () => {
+                if (a.ruta) {
+                  marcarLeido(a.id);
+                  location.href = a.ruta;
+                  return;
+                }
+                abrirDetalle(a);
+              };
+              li.addEventListener('click', abrir);
               li.addEventListener('keydown', (ev) => {
                 if (ev.key !== 'Enter' && ev.key !== ' ') return;
                 ev.preventDefault();
-                abrirDetalle(a);
+                abrir();
               });
               lista.append(li);
             }
             vacio.hidden = anuncios.length > 0;
+          }
+
+          // Marca un aviso como leído sin tocar al resto: una interacción
+          // manual solo debe afectar a lo que se ha abierto.
+          function marcarLeido(id: string) {
+            if (!id) return;
+            const leidos = new Set(leer(LEIDOS));
+            if (leidos.has(id)) return;
+            leidos.add(id);
+            guardar(LEIDOS, [...leidos]);
+            pintar();
+          }
+
+          // El botón de la cabecera: todos los avisos actuales leídos.
+          // Con la lista vacía no se hace nada, para no borrar por error
+          // lo que ya estaba marcado.
+          function marcarTodos() {
+            if (!anuncios.length) return;
+            guardar(LEIDOS, anuncios.map((a) => a.id));
+            pintar();
           }
 
           /* -------- Contenido completo del anuncio (vista aparte) -------- */
@@ -837,6 +953,8 @@ const pageDescription: string | undefined = Astro.props.description;
             detalle.hidden = false;
             document.documentElement.classList.add('detalle-abierto');
             volverBtn.focus();
+            // Interacción manual: al abrir el aviso se marca como leído.
+            marcarLeido(a.id);
           }
 
           function cerrarDetalle() {
@@ -845,9 +963,12 @@ const pageDescription: string | undefined = Astro.props.description;
             btn.focus();
           }
 
-          // Ruta que abre la campanita con ese anuncio concreto.
+          // Ruta que abre la campanita con ese anuncio concreto (la usa
+          // el aviso del sistema de la PWA; la APK reabre la página
+          // actual con la consulta). Pasa por la base de la build para
+          // no salirse de /app/ en la PWA publicada.
           const rutaAnuncio = (id) =>
-            (es ? '/es/' : '/en/') + '?anuncio=' + encodeURIComponent(id);
+            BASE + (es ? 'es/' : 'en/') + '?anuncio=' + encodeURIComponent(id);
 
           // Aviso del sistema para un anuncio: la app Android usa el
           // plugin de notificaciones locales (al tocarlo se reabre la
@@ -949,42 +1070,123 @@ const pageDescription: string | undefined = Astro.props.description;
             }
           }
 
-          async function sondear() {
+          // Descarga los anuncios publicados y los guarda en caché en el
+          // dispositivo: sin red se siguen viendo los últimos conocidos y,
+          // sobre todo, la lista no desaparece ni se pierde lo ya leído.
+          async function traerAnuncios() {
             try {
               // La app Android consulta la web publicada (dentro del APK
               // solo está la copia del momento de compilar); la PWA y el
               // desarrollo usan el archivo del propio sitio.
               const base = 'Capacitor' in window ? 'https://gymriser.github.io' : '';
               const r = await fetch(base + '/anuncios.json', { cache: 'no-cache' });
-              if (!r.ok) return;
-              const datos = await r.json();
-              if (!datos || !Array.isArray(datos.anuncios)) return;
-              anuncios = datos.anuncios
-                .filter((a) => a && typeof a.id === 'string' && typeof a.fecha === 'string')
-                .map((a) => ({
-                  id: String(a.id),
-                  fecha: String(a.fecha),
-                  titulo: typeof a.titulo === 'string' ? a.titulo : '',
-                  texto: typeof a.texto === 'string' ? a.texto : '',
-                  contenido: typeof a.contenido === 'string' ? a.contenido : '',
-                }))
-                .sort((a, b) => b.fecha.localeCompare(a.fecha));
-              pintar();
-              avisarNuevos();
+              if (r.ok) {
+                const datos = await r.json();
+                if (datos && Array.isArray(datos.anuncios)) {
+                  const lista = datos.anuncios
+                    .filter((a) => a && typeof a.id === 'string' && typeof a.fecha === 'string')
+                    .map((a) => ({
+                      id: String(a.id),
+                      fecha: String(a.fecha),
+                      titulo: typeof a.titulo === 'string' ? a.titulo : '',
+                      texto: typeof a.texto === 'string' ? a.texto : '',
+                      contenido: typeof a.contenido === 'string' ? a.contenido : '',
+                    }));
+                  guardar(CACHE, lista);
+                  return lista;
+                }
+              }
             } catch {
-              /* sin conexión: se comprobará al recuperarla */
+              /* sin red: se usarán los anuncios guardados */
             }
+            return leerLista(CACHE);
+          }
+
+          // Aviso de versión nueva en la campanita, armado con la última
+          // versión publicada que se recuerda en local (la consulta de
+          // red la hace refrescarVersion). Sin versión propia no se
+          // compara: en desarrollo no hay número de build.
+          function anuncioVersion() {
+            const actual = import.meta.env.PUBLIC_APP_VERSION || '';
+            if (!actual) return null;
+            const g = leerObjeto(VERSION_TAG);
+            if (!g || typeof g.tag !== 'string' || !g.tag) return null;
+            if (!masNueva(g.tag, actual)) return null;
+            return {
+              id: 'version-' + g.tag.replace(/^v/, ''),
+              fecha: fechaHoy(),
+              titulo:
+                (es ? 'Nueva versión de GymRiser: ' : 'New GymRiser version: ') + g.tag,
+              texto: es
+                ? 'Toca para ver las novedades y actualizar la app.'
+                : "Tap to see what's new and update the app.",
+              ruta:
+                BASE + (es ? 'es/perfil/actualizar/' : 'en/profile/update/') + 'index.html',
+            };
+          }
+
+          // Añade o quita el aviso de versión según lo que se recuerda
+          // en local; devuelve si ha cambiado algo (para repintar).
+          function sincronizarVersion() {
+            const v = anuncioVersion();
+            const i = anuncios.findIndex(
+              (x) => typeof x.id === 'string' && x.id.indexOf('version-') === 0
+            );
+            if (!v && i === -1) return false;
+            if (i !== -1) anuncios.splice(i, 1);
+            if (v) anuncios.unshift(v);
+            return true;
+          }
+
+          // Consulta la última versión publicada como mucho cada 30
+          // minutos (el resultado se guarda en local, así que el aviso
+          // también sale sin red); en la app Android la consulta la hace
+          // el propio plugin, que además avisa en la bandeja del sistema.
+          async function refrescarVersion() {
+            const actual = import.meta.env.PUBLIC_APP_VERSION || '';
+            if (!actual) return;
+            const g = leerObjeto(VERSION_TAG);
+            if (g && Date.now() - (Number(g.ts) || 0) < 30 * 60 * 1000) return;
+            let tag = '';
+            try {
+              if (esNativo) {
+                const { registerPlugin } = await import('@capacitor/core');
+                const res = await registerPlugin<any>('Updater').checkLatest();
+                tag = (res && res.tag) || '';
+              } else {
+                const r = await fetch(
+                  'https://api.github.com/repos/GymRiser/GymRiser.github.io/releases/latest',
+                  { headers: { Accept: 'application/vnd.github+json' } }
+                );
+                if (r.ok) {
+                  const rel = await r.json();
+                  tag = (rel && rel.tag_name) || '';
+                }
+              }
+            } catch {
+              /* sin red: se volverá a comprobar en el próximo sondeo */
+              return;
+            }
+            guardarObjeto(VERSION_TAG, { tag, ts: Date.now() });
+          }
+
+          async function sondear() {
+            montar(await traerAnuncios());
+            pintar();
+            avisarNuevos();
+            // La versión nueva se comprueba aparte, sin frenar la lista.
+            refrescarVersion().then(() => {
+              if (sincronizarVersion()) pintar();
+            });
           }
 
           btn.addEventListener('click', () => {
             const abrir = panel.hidden;
             panel.hidden = !abrir;
             btn.setAttribute('aria-expanded', String(abrir));
-            if (abrir) {
-              colocarPanel();
-              guardar(LEIDOS, anuncios.map((a) => a.id));
-              pintar();
-            }
+            // Abrir el panel no marca nada: cada aviso se marca al
+            // abrirlo o con el botón de marcar todas como leídas.
+            if (abrir) colocarPanel();
           });
           // El panel sigue al botón al hacer scroll o girar la pantalla.
           window.addEventListener(
@@ -1005,6 +1207,7 @@ const pageDescription: string | undefined = Astro.props.description;
             btn.setAttribute('aria-expanded', 'false');
           });
           volverBtn.addEventListener('click', cerrarDetalle);
+          leerTodo?.addEventListener('click', marcarTodos);
           document.addEventListener('keydown', (ev) => {
             if (ev.key !== 'Escape') return;
             // Primero la vista de detalle; después, el panel.
@@ -1033,24 +1236,78 @@ const pageDescription: string | undefined = Astro.props.description;
               .catch(() => {});
           }
 
+          // Estado de la instalación: en la APK la fecha real de
+          // instalación la da el sistema (una actualización no la
+          // cambia) y en la PWA se guarda la primera vez que se abre.
+          // De ese día en adelante se muestran los anuncios.
+          let fechaInstal = '';
+          let tsInstal = 0;
+          if (esNativo) {
+            try {
+              const { registerPlugin } = await import('@capacitor/core');
+              const r = await registerPlugin<any>('Updater').getInstallDate();
+              if (r && r.date) {
+                fechaInstal = String(r.date);
+                tsInstal = Number(r.ts) || 0;
+              }
+            } catch {
+              /* sin dato nativo: se usa el registro local */
+            }
+          }
+          if (!fechaInstal) {
+            const g = leerObjeto(INSTAL);
+            if (g && g.d) {
+              fechaInstal = String(g.d);
+              tsInstal = Number(g.t) || 0;
+            } else {
+              tsInstal = Date.now();
+              fechaInstal = fechaHoy(tsInstal);
+              guardarObjeto(INSTAL, { d: fechaInstal, t: tsInstal });
+            }
+          }
+
+          // Aviso de bienvenida: solo en una instalación reciente (menos
+          // de 48 horas) y una sola vez, hasta que se lea.
+          if (
+            !leerObjeto(BIENVENIDA) &&
+            tsInstal &&
+            Date.now() - tsInstal < 48 * 60 * 60 * 1000
+          ) {
+            guardarObjeto(BIENVENIDA, {
+              id: 'bienvenida',
+              fecha: fechaInstal,
+              titulo: es ? 'Bienvenido a GymRiser' : 'Welcome to GymRiser',
+              texto: es
+                ? 'Nos alegra que estés aquí: rutinas, ejercicios y nutrición para entrenar con método y mejorar cada semana.'
+                : 'Great to have you here: routines, exercises and nutrition to train with a plan and improve every week.',
+              contenido: es
+                ? 'GymRiser reúne en una sola app todo lo que necesitas para entrenar con método: rutinas probadas para cada nivel, ejercicios explicados paso a paso y guías de alimentación para comer según tu objetivo.\n\nSi es tu primera vez, elige una rutina en «Rutinas» y pasa por «Hoy» a por tu sesión del día: cada entrenamiento queda guardado en tu cuaderno para ver cómo avanzas.\n\nDesde «Perfil» puedes personalizar tu tarjeta, ajustar la app y hacer una copia de seguridad de tus datos.\n\n¡Bienvenido a GymRiser! Que empiece el entrenamiento.'
+                : 'GymRiser brings together in one app everything you need to train with a plan: proven routines for every level, exercises explained step by step and nutrition guides to eat according to your goal.\n\nIf this is your first time, pick a routine under "Routines" and head to "Today" for your session: every workout is saved to your log so you can see your progress.\n\nFrom "Profile" you can customize your card, tune the app and back up your data.\n\nWelcome to GymRiser! Let the training begin.',
+            });
+          }
+
+          // La lista sale en seguida desde la caché del dispositivo (y
+          // también sin conexión); sondear() la refresca con la red.
+          montar(leerLista(CACHE));
+          pintar();
+
           await sondear();
 
           // Aviso tocado (enlace de la notificación): se abre la
-          // campanita con ese anuncio y se limpia la URL.
+          // campanita con ese anuncio y se limpia la URL. Al abrirlo se
+          // marca como leído; el resto de la lista no se toca.
           const paramsAnuncio = new URLSearchParams(location.search);
           const idAnuncio = paramsAnuncio.get('anuncio');
           if (idAnuncio) {
             paramsAnuncio.delete('anuncio');
             const q = paramsAnuncio.toString();
             history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + location.hash);
-            if (anuncios.some((x) => x.id === idAnuncio)) {
+            const anuncio = anuncios.find((x) => x.id === idAnuncio);
+            if (anuncio) {
               panel.hidden = false;
               btn.setAttribute('aria-expanded', 'true');
               colocarPanel();
-              guardar(LEIDOS, anuncios.map((x) => x.id));
-              pintar();
-              const anuncio = anuncios.find((x) => x.id === idAnuncio);
-              if (anuncio) abrirDetalle(anuncio);
+              abrirDetalle(anuncio);
             }
           }
 
@@ -1378,7 +1635,12 @@ const pageDescription: string | undefined = Astro.props.description;
          modo que caben siempre en cualquier pantalla, por estrecha que
          sea, y quedan por encima de la barra de pestañas. -->
     <div class="campana-panel" id="campana-panel" role="dialog" aria-label={lang === "es" ? "Notificaciones" : "Notifications"} hidden>
-      <p class="campana-titulo">{lang === "es" ? "Notificaciones" : "Notifications"}</p>
+      <div class="campana-titulo-fila">
+        <p class="campana-titulo">{lang === "es" ? "Notificaciones" : "Notifications"}</p>
+        <button type="button" class="campana-leer-todo" id="campana-leer-todo" hidden>
+          {lang === "es" ? "Marcar todas como leídas" : "Mark all as read"}
+        </button>
+      </div>
       <ul class="campana-lista" id="campana-lista"></ul>
       <p class="campana-vacio" id="campana-vacio" hidden>{lang === "es" ? "No hay notificaciones." : "No notifications."}</p>
     </div>

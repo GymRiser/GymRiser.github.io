@@ -148,13 +148,40 @@ a { color: inherit; text-decoration: none; }
   background: var(--surface-2);
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
 }
-.campana-titulo {
+/* Cabecera del panel: título a la izquierda y, mientras haya avisos
+   sin leer, el botón que los deja todos como leídos. */
+.campana-titulo-fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
   margin: 0 0 0.5rem;
+}
+.campana-titulo {
+  margin: 0;
   font-family: "Bebas Neue", sans-serif;
   font-size: 1.05rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--accent);
+}
+.campana-leer-todo {
+  flex: none;
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.campana-leer-todo:hover,
+.campana-leer-todo:focus-visible {
+  border-color: rgba(242, 183, 5, 0.5);
+  color: var(--accent);
+  outline: none;
 }
 .campana-lista {
   list-style: none;

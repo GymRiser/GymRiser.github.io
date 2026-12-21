@@ -184,6 +184,30 @@ public class UpdaterPlugin extends Plugin {
         call.resolve(out);
     }
 
+    /**
+     * Fecha de instalación de la app (AAAA-MM-DD en la hora local del
+     * teléfono) para la campanita de anuncios: solo se muestran los
+     * avisos publicados desde ese día y el de bienvenida aparece solo
+     * en una instalación reciente. Una actualización no cambia esta
+     * fecha, así que no hace pasar una actualización por instalación
+     * nueva; sin este dato el JS usa el registro local de la página.
+     */
+    @PluginMethod
+    public void getInstallDate(PluginCall call) {
+        JSObject out = new JSObject();
+        try {
+            long ts = getContext().getPackageManager()
+                    .getPackageInfo(getContext().getPackageName(), 0)
+                    .firstInstallTime;
+            out.put("ts", ts);
+            out.put("date", new java.text.SimpleDateFormat("yyyy-MM-dd", Locale.US)
+                    .format(new java.util.Date(ts)));
+        } catch (Exception ignored) {
+            // Sin dato el JS se apoya en su propio registro local.
+        }
+        call.resolve(out);
+    }
+
     /** Muestra el aviso de nueva versión si el release supera lo instalado. */
     private void avisar(JSONObject release) {
         try {

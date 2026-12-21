@@ -15,6 +15,22 @@ export interface NotaVersion {
 
 export const NOTAS: NotaVersion[] = [
   {
+    version: "1.0.64",
+    fecha: { es: "21 de diciembre de 2026", en: "21 December 2026" },
+    es: [
+      "Los avisos se guardan en el dispositivo: se siguen viendo sin conexión y lo ya leído no vuelve a salir como pendiente.",
+      "Botón «Marcar todas como leídas» en la campanita, y cada aviso se marca al abrirlo.",
+      "En una instalación nueva aparece el aviso de bienvenida y solo se muestran los anuncios publicados desde el día de instalación.",
+      "Si hay una versión nueva de la app, también se anuncia en la campanita.",
+    ],
+    en: [
+      "Notices are stored on the device: they still show offline and read ones no longer reappear as pending.",
+      "\"Mark all as read\" button in the bell, and each notice is marked when opened.",
+      "A fresh install shows the welcome notice, and only announcements published from the install day onwards are shown.",
+      "When a new app version is available, it is also announced in the bell.",
+    ],
+  },
+  {
     version: "1.0.63",
     fecha: { es: "19 de diciembre de 2026", en: "19 December 2026" },
     es: [
