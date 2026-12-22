@@ -31,6 +31,24 @@ body {
   padding-bottom: calc(3.6rem + env(safe-area-inset-bottom, 0px));
 }
 
+/* Selección de texto desactivada solo en la APK (clase `app-nativo` que
+   pone BaseLayout al detectar Capacitor): al seleccionar, el menú flotante
+   de copiar/pegar de Android hacía fallar la app, que mostraba la imagen de
+   arranque en vez de las opciones. Los campos de formulario siguen
+   seleccionables para escribir, corregir y pegar; la web y la PWA
+   seleccionan con normalidad. */
+html.app-nativo body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+html.app-nativo input,
+html.app-nativo textarea,
+html.app-nativo [contenteditable="true"],
+html.app-nativo [contenteditable=""] {
+  -webkit-user-select: text;
+  user-select: text;
+}
+
 a { color: inherit; text-decoration: none; }
 
 .container {

@@ -15,6 +15,16 @@ export interface NotaVersion {
 
 export const NOTAS: NotaVersion[] = [
   {
+    version: "1.0.66",
+    fecha: { es: "21 de diciembre de 2026", en: "21 December 2026" },
+    es: [
+      "Se desactiva la selección de texto en la APK: al seleccionar, el menú de copiar/pegar fallaba y mostraba la imagen de arranque.",
+    ],
+    en: [
+      "Text selection is disabled in the APK: when selecting, the copy/paste menu failed and showed the launch image.",
+    ],
+  },
+  {
     version: "1.0.65",
     fecha: { es: "21 de diciembre de 2026", en: "21 December 2026" },
     es: [
