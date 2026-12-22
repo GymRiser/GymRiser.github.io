@@ -4,6 +4,11 @@ import android.content.Intent;
 import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
+import android.view.ActionMode;
+import android.view.Menu;
+import android.view.MenuInflater;
+import android.view.View;
+import android.widget.PopupMenu;
 
 import androidx.activity.EdgeToEdge;
 import androidx.core.splashscreen.SplashScreen;
@@ -46,6 +51,42 @@ public class MainActivity extends BridgeActivity {
         EdgeToEdge.enable(this);
         abrirAtajo(getIntent());
         guardarEnlace(getIntent());
+    }
+
+    /**
+     * Menús flotantes de Android (el de selección de texto y el de pegar
+     * en un campo): al abrirse, la app fallaba y enseñaba la imagen de
+     * arranque en vez de las opciones de copiar/pegar. DecorView pide el
+     * menú a la ventana y, si se le devuelve un ActionMode, lo registra
+     * sin crear la ventana del menú ni llamar al callback: no se pinta
+     * nada y el fallo no llega a ocurrir. Solo se bloquea TYPE_FLOATING;
+     * los menús de contexto (imágenes y enlaces) y los modos de tipo
+     * principal siguen funcionando.
+     */
+    @Override
+    public ActionMode onWindowStartingActionMode(ActionMode.Callback callback, int type) {
+        if (type != ActionMode.TYPE_FLOATING) {
+            return super.onWindowStartingActionMode(callback, type);
+        }
+        return new ActionMode() {
+            @Override public void setTitle(CharSequence title) {}
+            @Override public void setTitle(int resId) {}
+            @Override public void setSubtitle(CharSequence subtitle) {}
+            @Override public void setSubtitle(int resId) {}
+            @Override public void setCustomView(View view) {}
+            @Override public void invalidate() {}
+            @Override public void finish() {}
+            @Override public int getType() { return ActionMode.TYPE_FLOATING; }
+            @Override public Menu getMenu() {
+                return new PopupMenu(MainActivity.this, new View(MainActivity.this)).getMenu();
+            }
+            @Override public MenuInflater getMenuInflater() {
+                return new MenuInflater(MainActivity.this);
+            }
+            @Override public CharSequence getTitle() { return null; }
+            @Override public CharSequence getSubtitle() { return null; }
+            @Override public View getCustomView() { return null; }
+        };
     }
 
     @Override

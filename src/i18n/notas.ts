@@ -15,6 +15,16 @@ export interface NotaVersion {
 
 export const NOTAS: NotaVersion[] = [
   {
+    version: "1.0.67",
+    fecha: { es: "22 de diciembre de 2026", en: "22 December 2026" },
+    es: [
+      "La selección queda bloqueada también dentro de los campos de texto: en la APK ya no se abre el menú flotante que hacía fallar la app.",
+    ],
+    en: [
+      "Selection is now also blocked inside text fields: in the APK the floating menu that broke the app no longer opens.",
+    ],
+  },
+  {
     version: "1.0.66",
     fecha: { es: "21 de diciembre de 2026", en: "21 December 2026" },
     es: [
