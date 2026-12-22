@@ -15,6 +15,16 @@ export interface NotaVersion {
 
 export const NOTAS: NotaVersion[] = [
   {
+    version: "1.0.65",
+    fecha: { es: "21 de diciembre de 2026", en: "21 December 2026" },
+    es: [
+      "En Android, el fondo de la ventana se fija al color de la app: un parpadeo al seleccionar texto ya no deja ver la pantalla de arranque.",
+    ],
+    en: [
+      "On Android, the window background is pinned to the app colour: a flicker when selecting text no longer reveals the launch screen.",
+    ],
+  },
+  {
     version: "1.0.64",
     fecha: { es: "21 de diciembre de 2026", en: "21 December 2026" },
     es: [

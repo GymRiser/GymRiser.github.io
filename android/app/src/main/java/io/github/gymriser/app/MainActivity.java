@@ -1,6 +1,7 @@
 package io.github.gymriser.app;
 
 import android.content.Intent;
+import android.graphics.drawable.ColorDrawable;
 import android.net.Uri;
 import android.os.Bundle;
 
@@ -34,6 +35,14 @@ public class MainActivity extends BridgeActivity {
         // app estuviera arrancando.
         SplashScreen.installSplashScreen(this);
         super.onCreate(savedInstanceState);
+        // Refuerzo del cambio de tema: el fondo de la ventana se fija a mano
+        // al color sólido de la app. Si el tema de arranque llegara a quedarse
+        // (su `windowBackground` es `@drawable/splash`, negro con el logo),
+        // cualquier parpadeo de la WebView —p. ej. al seleccionar texto—
+        // enseñaría la pantalla de arranque en vez del fondo de la página.
+        getWindow().setBackgroundDrawable(
+                new ColorDrawable(getColor(R.color.gymriser_surface))
+        );
         EdgeToEdge.enable(this);
         abrirAtajo(getIntent());
         guardarEnlace(getIntent());
