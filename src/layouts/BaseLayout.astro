@@ -199,15 +199,6 @@ const pageDescription: string | undefined = Astro.props.description;
         if (escala && escala !== '16') document.documentElement.style.fontSize = escala + 'px';
       } catch (e) {}
     </script>
-    <!-- En la APK no se puede seleccionar texto: al seleccionar, Android
-         abre su menú flotante de copiar/pegar y la app falla mostrando la
-         imagen de arranque en su lugar (la clase la usa global.css). La web
-         y la PWA no llevan Capacitor, así que ahí no se toca nada. -->
-    <script is:inline>
-      try {
-        if ("Capacitor" in window) document.documentElement.classList.add("app-nativo");
-      } catch (e) {}
-    </script>
     <!-- Entorno: la web pública y la app son dos builds distintos (ver
          astro.config.mjs) y cada uno trae su data-ui: 'web' en la página
          pública, 'app' en la APK y en la PWA que se instala desde /app/.
@@ -420,6 +411,10 @@ const pageDescription: string | undefined = Astro.props.description;
     </div>
 
     <script>
+      // Barra de copiar/pegar: solo en la APK, que va sin el menú
+      // flotante de Android. Fuera de la app no hace nada.
+      import { iniciarBarraSeleccion } from "../scripts/seleccion";
+
       // Navegación inferior: marca la sección actual y abre o cierra las
       // pantallas de los menús con varias categorías.
       const tabs = Array.from(document.querySelectorAll('.tabbar-tab'));
@@ -536,6 +531,8 @@ const pageDescription: string | undefined = Astro.props.description;
         if (pantallaAbierta) cerrarPantalla(true);
         else closeLang();
       });
+
+      iniciarBarraSeleccion();
     </script>
     <script>
       // PWA: registra el service worker que precachea todo el sitio.

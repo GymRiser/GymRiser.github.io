@@ -15,6 +15,18 @@ export interface NotaVersion {
 
 export const NOTAS: NotaVersion[] = [
   {
+    version: "1.0.68",
+    fecha: { es: "22 de diciembre de 2026", en: "22 December 2026" },
+    es: [
+      "La selección de texto vuelve a la APK: al seleccionar aparece una barra propia con Copiar, Cortar y Pegar.",
+      "El menú flotante de Android sigue bloqueado: era el que enseñaba la imagen de arranque en vez de las opciones.",
+    ],
+    en: [
+      "Text selection is back in the APK: selecting text shows its own bar with Copy, Cut and Paste.",
+      "Android's floating menu stays blocked: it was the one showing the launch image instead of the options.",
+    ],
+  },
+  {
     version: "1.0.67",
     fecha: { es: "22 de diciembre de 2026", en: "22 December 2026" },
     es: [

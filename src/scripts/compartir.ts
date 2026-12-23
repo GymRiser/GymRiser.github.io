@@ -60,7 +60,7 @@ export const mensajeCompartir = (
 };
 
 /** ¿Estamos en la app Android (plugin nativo) y no en la PWA? */
-const enNativo = (): boolean => {
+export const enNativo = (): boolean => {
   try {
     const cap = (window as any).Capacitor;
     return !!(cap && typeof cap.isNativePlatform === "function" && cap.isNativePlatform());
@@ -114,10 +114,6 @@ export const alPortapapeles = async (texto: string): Promise<boolean> => {
     ta.style.position = "fixed";
     ta.style.top = "-1000px";
     ta.style.opacity = "0";
-    // En la APK el CSS desactiva la selección (html.app-nativo): el
-    // portapapeles antiguo selecciona este campo a mano, así que se le
-    // permite por estilo en línea para que la copia siga funcionando.
-    ta.style.userSelect = "text";
     document.body.appendChild(ta);
     ta.select();
     const ok = document.execCommand("copy");

@@ -31,16 +31,38 @@ body {
   padding-bottom: calc(3.6rem + env(safe-area-inset-bottom, 0px));
 }
 
-/* Selección de texto desactivada solo en la APK (clase `app-nativo` que
-   pone BaseLayout al detectar Capacitor): al seleccionar —también dentro
-   de un campo de texto—, el menú flotante de copiar/pegar de Android
-   hacía fallar la app, que mostraba la imagen de arranque en vez de las
-   opciones. Se escribe y se corrige igual: el cursor y el teclado no
-   dependen de la selección. La web y la PWA seleccionan con normalidad. */
-html.app-nativo body {
-  -webkit-user-select: none;
+/* Barra propia de copiar, cortar y pegar: solo existe en la APK, donde el
+   menú flotante de Android está bloqueado (al abrirse, enseñaba la
+   imagen de arranque en vez de las opciones). La coloca el script
+   src/scripts/seleccion.ts sobre la selección, con position: fixed. */
+#barra-seleccion {
+  position: fixed;
+  z-index: 160;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   user-select: none;
+  -webkit-user-select: none;
+  touch-action: none;
 }
+#barra-seleccion button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 0.95rem;
+  line-height: 1;
+  padding: 0.55rem 0.75rem;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#barra-seleccion button:active { background: rgba(255, 255, 255, 0.1); }
+#barra-seleccion button:disabled { opacity: 0.4; cursor: default; }
 
 a { color: inherit; text-decoration: none; }
 

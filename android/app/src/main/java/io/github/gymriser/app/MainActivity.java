@@ -31,6 +31,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(RestTimerPlugin.class);
         registerPlugin(RecordatorioPlugin.class);
         registerPlugin(WidgetPlugin.class);
+        registerPlugin(PortapapelesPlugin.class);
         // Antes de super.onCreate(): instala la pantalla de arranque del
         // sistema y aplica postSplashScreenTheme, así la ventana deja el
         // drawable de arranque (negro con el logo) y pasa al fondo sólido
