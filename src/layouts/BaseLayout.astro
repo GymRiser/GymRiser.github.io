@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import { getLangFromUrl, useTranslations } from "../i18n/ui";
+import Bienvenida from "../components/Bienvenida.astro";
 
 // Modo de build (ver astro.config.mjs): 'web' es la página pública y 'app'
 // es la versión de la app, que la empaqueta el APK y se publica además en
@@ -209,6 +210,31 @@ const pageDescription: string | undefined = Astro.props.description;
     <script is:inline define:vars={{ modo }}>
       (function () {
         document.documentElement.dataset.ui = modo;
+        // Asistente de bienvenida (solo app): en la primera visita no
+        // existe ninguna clave gymriser:* en el dispositivo, así que se
+        // marca «nueva» (instalación reciente) y el asistente se muestra
+        // en cada apertura hasta que se termine o se omita. Si ya hay
+        // claves es una app con uso previo: «no» y nunca se muestra.
+        // Se decide aquí, antes de que cualquier script escriba en el
+        // almacenamiento, para que el orden no influya.
+        if (modo === 'app') {
+          try {
+            var F = 'gymriser:bienvenida';
+            var e = localStorage.getItem(F);
+            if (!e) {
+              var previo = false;
+              for (var i = 0; i < localStorage.length; i++) {
+                var k = localStorage.key(i);
+                if (k && k.indexOf('gymriser:') === 0) { previo = true; break; }
+              }
+              e = previo ? 'no' : 'nueva';
+              localStorage.setItem(F, e);
+            }
+            if (e === 'nueva') document.documentElement.dataset.bienvenida = '1';
+          } catch (err) {
+            /* sin almacenamiento no hay asistente */
+          }
+        }
         if (modo !== 'web') return;
         if (/\/(es\/ajustes|en\/settings|es\/registro|en\/log|es\/hoy|en\/today|es\/perfil|en\/profile)\/?$/.test(location.pathname)) {
           var m = location.pathname.match(/^\/(es|en)\//);
@@ -410,10 +436,18 @@ const pageDescription: string | undefined = Astro.props.description;
       </button>
     </div>
 
+    <!-- Asistente de bienvenida: solo se monta en el build de app y
+         solo se abre en la primera visita de una instalación nueva
+         (lo decide el script del <head>). -->
+    {modo === "app" && <Bienvenida lang={lang} />}
+
     <script>
       // Barra de copiar/pegar: solo en la APK, que va sin el menú
       // flotante de Android. Fuera de la app no hace nada.
       import { iniciarBarraSeleccion } from "../scripts/seleccion";
+      // Asistente de bienvenida: no hace nada salvo en la primera
+      // visita de una instalación nueva de la app.
+      import { iniciarBienvenida } from "../scripts/bienvenida";
 
       // Navegación inferior: marca la sección actual y abre o cierra las
       // pantallas de los menús con varias categorías.
@@ -533,6 +567,7 @@ const pageDescription: string | undefined = Astro.props.description;
       });
 
       iniciarBarraSeleccion();
+      iniciarBienvenida();
     </script>
     <script>
       // PWA: registra el service worker que precachea todo el sitio.

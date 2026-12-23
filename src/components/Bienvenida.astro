@@ -1,0 +1,348 @@
+---
+/**
+ * Asistente de bienvenida (solo app): pantalla completa que se muestra
+ * la primera vez que se abre la app recién instalada. Cuatro pasos de
+ * información y al final la configuración del perfil (nombre, foto y
+ * teléfono), que se guarda en gymriser:perfil igual que en Personalizar.
+ *
+ * Si aparece o no lo decide el script is:inline del <head> de BaseLayout
+ * (marca data-bienvenida="1"); el guion está en src/scripts/bienvenida.ts.
+ * La web pública no lo incluye: este componente solo se monta en el
+ * build de app.
+ */
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+
+const textos = {
+  es: {
+    titulo: "Bienvenido a GymRiser",
+    omitir: "Omitir",
+    atras: "Atrás",
+    siguiente: "Siguiente",
+    empezar: "Empezar",
+    paso1Titulo: "Bienvenido a GymRiser",
+    paso1Texto:
+      "Rutinas, ejercicios y nutrición para entrenar con método y mejorar cada semana. Sin publicidad de pago y sin suscripciones.",
+    paso2Titulo: "Tu rutina y tu día",
+    paso2Texto:
+      "Elige una rutina según tu objetivo y pásala por «Hoy»: cada sesión queda guardada en tu registro para ver cómo avanzas.",
+    paso3Titulo: "Aprende y come mejor",
+    paso3Texto:
+      "Ejercicios explicados paso a paso, guías de alimentación y suplementos para comer según tu objetivo.",
+    paso4Titulo: "Todo tuyo, sin conexión",
+    paso4Texto:
+      "Tu perfil y tus datos se guardan en el dispositivo. Haz una copia de seguridad cuando quieras y usa la app aunque no tengas red.",
+    paso5Titulo: "Configura tu perfil",
+    paso5Texto: "Solo lo esencial: podrás cambiarlo después en Perfil › Personalizar.",
+    nombre: "Nombre",
+    nombrePh: "Tu nombre",
+    foto: "Foto de perfil",
+    subir: "Elegir foto",
+    sinFoto: "Sin foto",
+    fotoOk: "Foto lista",
+    telefono: "Teléfono",
+    telefonoPh: "Opcional",
+  },
+  en: {
+    titulo: "Welcome to GymRiser",
+    omitir: "Skip",
+    atras: "Back",
+    siguiente: "Next",
+    empezar: "Get started",
+    paso1Titulo: "Welcome to GymRiser",
+    paso1Texto:
+      "Routines, exercises and nutrition to train with a plan and improve every week. No paid ads and no subscriptions.",
+    paso2Titulo: "Your routine and your day",
+    paso2Texto:
+      "Pick a routine for your goal and take it through “Today”: every session is saved to your log so you can see your progress.",
+    paso3Titulo: "Learn and eat better",
+    paso3Texto:
+      "Exercises explained step by step, nutrition guides and supplements to eat according to your goal.",
+    paso4Titulo: "All yours, offline",
+    paso4Texto:
+      "Your profile and data are stored on the device. Back up whenever you want and use the app even without a network.",
+    paso5Titulo: "Set up your profile",
+    paso5Texto: "Just the essentials: you can change it later under Profile › Customize.",
+    nombre: "Name",
+    nombrePh: "Your name",
+    foto: "Profile photo",
+    subir: "Choose photo",
+    sinFoto: "No photo",
+    fotoOk: "Photo ready",
+    telefono: "Phone",
+    telefonoPh: "Optional",
+  },
+}[lang];
+---
+
+<div
+  class="bv"
+  id="bienvenida"
+  role="dialog"
+  aria-modal="true"
+  aria-label={textos.titulo}
+  hidden
+  data-siguiente={textos.siguiente}
+  data-empezar={textos.empezar}
+  data-foto-ok={textos.fotoOk}
+>
+  <div class="bv-tarjeta">
+    <button type="button" class="bv-omitir" id="bv-omitir">{textos.omitir}</button>
+
+    <div class="bv-pasos">
+      <section class="bv-paso" data-paso="0">
+        <img class="bv-logo" src="/logo.svg" alt="" width="72" height="72" />
+        <h1 class="bv-h">{textos.paso1Titulo}</h1>
+        <p class="bv-texto">{textos.paso1Texto}</p>
+      </section>
+
+      <section class="bv-paso" data-paso="1" hidden>
+        <span class="bv-icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5v11M3.5 9.5v5M17.5 6.5v11M20.5 9.5v5M6.5 12h11" /></svg>
+        </span>
+        <h2 class="bv-h">{textos.paso2Titulo}</h2>
+        <p class="bv-texto">{textos.paso2Texto}</p>
+      </section>
+
+      <section class="bv-paso" data-paso="2" hidden>
+        <span class="bv-icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7.6c-1.2-1.5-3.1-2.2-4.9-1.5C4.9 6.9 4 9.3 4.7 12.1c.7 2.6 2.5 5.1 4.2 5.1.9 0 1.5-.5 3.1-.5s2.2.5 3.1.5c1.7 0 3.5-2.5 4.2-5.1.7-2.8-.2-5.2-2.4-6-1.8-.7-3.7 0-4.9 1.5z" /><path d="M12 7.6c0-1.6.9-3 2.4-3.8" /></svg>
+        </span>
+        <h2 class="bv-h">{textos.paso3Titulo}</h2>
+        <p class="bv-texto">{textos.paso3Texto}</p>
+      </section>
+
+      <section class="bv-paso" data-paso="3" hidden>
+        <span class="bv-icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5M4 20.5h16" /></svg>
+        </span>
+        <h2 class="bv-h">{textos.paso4Titulo}</h2>
+        <p class="bv-texto">{textos.paso4Texto}</p>
+      </section>
+
+      <section class="bv-paso" data-paso="4" hidden>
+        <span class="bv-icono" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" /></svg>
+        </span>
+        <h2 class="bv-h">{textos.paso5Titulo}</h2>
+        <p class="bv-texto">{textos.paso5Texto}</p>
+
+        <div class="bv-campos">
+          <label class="bv-campo">
+            <span>{textos.nombre}</span>
+            <input type="text" id="bv-nombre" maxlength="60" placeholder={textos.nombrePh} autocomplete="off" />
+          </label>
+          <div class="bv-campo">
+            <span>{textos.foto}</span>
+            <span class="bv-fila">
+              <span class="bv-avatar" id="bv-avatar" aria-hidden="true"></span>
+              <label class="bv-btn-sec">{textos.subir}<input type="file" id="bv-foto" accept="image/*" hidden /></label>
+              <small id="bv-foto-valor">{textos.sinFoto}</small>
+            </span>
+          </div>
+          <label class="bv-campo">
+            <span>{textos.telefono}</span>
+            <input type="tel" id="bv-telefono" maxlength="25" placeholder={textos.telefonoPh} autocomplete="tel" />
+          </label>
+        </div>
+      </section>
+    </div>
+
+    <div class="bv-pie">
+      <div class="bv-puntos" id="bv-puntos" aria-hidden="true">
+        <span class="bv-punto on"></span><span class="bv-punto"></span><span class="bv-punto"></span><span class="bv-punto"></span><span class="bv-punto"></span>
+      </div>
+      <div class="bv-botones">
+        <button type="button" class="bv-btn-sec" id="bv-atras" hidden>{textos.atras}</button>
+        <button type="button" class="bv-btn" id="bv-siguiente">{textos.siguiente}</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Asistente de bienvenida: capa fija sobre todo lo demás (por encima
+     de la barra de selección, z-index 160) mientras dura la primera
+     visita. El resto de la página queda inerte detrás. */
+  .bv {
+    position: fixed;
+    inset: 0;
+    z-index: 180;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.25rem;
+    background: radial-gradient(circle at top right, rgba(242, 183, 5, 0.14), transparent 40%), var(--bg);
+    overflow-y: auto;
+    /* El scroll no se "escapa" a la página de detrás. */
+    overscroll-behavior: contain;
+  }
+  /* En cuanto el <head> marca data-bienvenida="1" el diálogo se pinta
+     ya, sin esperar a que cargue el guion: así no se ve la página de
+     detrás ni un destello. El guion quita el atributo al cerrarlo. */
+  html[data-bienvenida="1"] #bienvenida:not([hidden]) { display: flex; }
+  html[data-bienvenida="1"] #bienvenida[hidden] {
+    display: flex !important;
+  }
+  .bv-tarjeta {
+    position: relative;
+    /* margin:auto en vez de centrar con align-items: si el paso es más
+       alto que la pantalla, el centrado dejaría la mitad de arriba
+       fuera del área de scroll y sería inalcanzable. */
+    margin: auto;
+    width: min(26rem, 100%);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem 1.5rem 1.5rem;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+  }
+  .bv-omitir {
+    position: absolute;
+    top: 0.85rem;
+    right: 0.9rem;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.88rem;
+    cursor: pointer;
+    padding: 0.25rem 0.4rem;
+    border-radius: 8px;
+  }
+  .bv-omitir:hover { color: var(--text); }
+
+  .bv-paso {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.75rem;
+    min-height: 17rem;
+    justify-content: center;
+  }
+  .bv-logo { display: block; }
+  .bv-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4rem;
+    height: 4rem;
+    border-radius: 50%;
+    background: rgba(242, 183, 5, 0.1);
+    border: 1px solid rgba(242, 183, 5, 0.35);
+    color: var(--accent);
+  }
+  .bv-icono svg { width: 2rem; height: 2rem; }
+  .bv-h {
+    margin: 0;
+    /* Mismo título de sección que el resto de la app (Bebas Neue, que
+       ya sale en mayúsculas): así el paso 1, que usa h1, no se ve
+       distinto de los demás, que usan h2. */
+    font-family: "Bebas Neue", sans-serif;
+    letter-spacing: 0.03em;
+    line-height: 1.05;
+    font-size: 1.5rem;
+  }
+  .bv-texto {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.97rem;
+    max-width: 21rem;
+  }
+
+  /* Último paso: campos del perfil. */
+  .bv-campos {
+    display: grid;
+    gap: 0.7rem;
+    width: 100%;
+    margin-top: 0.4rem;
+    text-align: left;
+  }
+  .bv-campo { display: grid; gap: 0.3rem; }
+  .bv-campo > span {
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .bv-campo input[type="text"],
+  .bv-campo input[type="tel"] {
+    appearance: none;
+    font: inherit;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.6rem 0.75rem;
+    width: 100%;
+  }
+  .bv-campo input:focus {
+    outline: none;
+    border-color: var(--accent);
+  }
+  .bv-fila {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .bv-avatar {
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    background-size: cover;
+    background-position: center;
+    flex: none;
+  }
+  .bv-fila small { color: var(--muted); }
+
+  /* Pie: puntos de progreso y botones. En pantallas estrechas los
+     puntos pasan a su propia línea en vez de desbordar la tarjeta. */
+  .bv-pie {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem 1rem;
+    margin-top: 1.4rem;
+  }
+  .bv-puntos { display: flex; gap: 0.4rem; }
+  .bv-punto {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 999px;
+    background: var(--border);
+    transition: background 0.15s, width 0.15s;
+  }
+  .bv-punto.on {
+    background: var(--accent);
+    width: 1.1rem;
+  }
+  .bv-botones { display: flex; gap: 0.6rem; margin-left: auto; }
+  .bv-btn,
+  .bv-btn-sec {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 0.6rem 1.2rem;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .bv-btn {
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: #141821;
+    font-weight: 600;
+  }
+  .bv-btn:hover { background: #ffc72c; border-color: #ffc72c; }
+  .bv-btn-sec {
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+  }
+  .bv-btn-sec:hover { border-color: var(--accent); }
+</style>

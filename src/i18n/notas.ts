@@ -15,6 +15,18 @@ export interface NotaVersion {
 
 export const NOTAS: NotaVersion[] = [
   {
+    version: "1.0.69",
+    fecha: { es: "23 de diciembre de 2026", en: "23 December 2026" },
+    es: [
+      "Al instalar la app por primera vez aparece un asistente de bienvenida: pantallas de «Siguiente» que presentan GymRiser paso a paso.",
+      "Al terminar el asistente se configura el perfil (nombre, foto y teléfono) sin salir de la pantalla; se puede omitir en cualquier momento.",
+    ],
+    en: [
+      "On first install the app shows a welcome tour: “Next” screens introducing GymRiser step by step.",
+      "At the end of the tour you set up your profile (name, photo and phone) without leaving the screen; it can be skipped at any time.",
+    ],
+  },
+  {
     version: "1.0.68",
     fecha: { es: "22 de diciembre de 2026", en: "22 December 2026" },
     es: [
