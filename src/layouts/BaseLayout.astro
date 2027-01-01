@@ -448,6 +448,9 @@ const pageDescription: string | undefined = Astro.props.description;
       // Asistente de bienvenida: no hace nada salvo en la primera
       // visita de una instalación nueva de la app.
       import { iniciarBienvenida } from "../scripts/bienvenida";
+      // Comunidad: da de alta este dispositivo y mantiene la lista. Solo
+      // hace algo dentro de la app (el guion se encarga de comprobarlo).
+      import { iniciarComunidad } from "../scripts/comunidad";
 
       // Navegación inferior: marca la sección actual y abre o cierra las
       // pantallas de los menús con varias categorías.
@@ -467,8 +470,8 @@ const pageDescription: string | undefined = Astro.props.description;
         if (/^\/(es|en)\/exercises(\/|$)/.test(ruta)) return 'ejercicios';
         if (/^\/(es\/mujer-fitness|en\/women-fitness)(\/|$)/.test(ruta)) return 'mujer';
         // Perfil y las pantallas de herramientas de la app (Ajustes, Hoy
-        // y Registro se abren desde el panel de perfil).
-        if (/^\/(es\/(perfil|ajustes|hoy|registro)|en\/(profile|settings|today|log))(\/|$)/.test(ruta)) return 'perfil';
+        // y Registro se abren desde el panel de perfil; Comunidad también).
+        if (/^\/(es\/(perfil|ajustes|hoy|registro|comunidad)|en\/(profile|settings|today|log|community))(\/|$)/.test(ruta)) return 'perfil';
         // Descarga no tiene pestaña propia: no se marca ninguna.
         return '';
       };
@@ -568,6 +571,7 @@ const pageDescription: string | undefined = Astro.props.description;
 
       iniciarBarraSeleccion();
       iniciarBienvenida();
+      iniciarComunidad();
     </script>
     <script>
       // PWA: registra el service worker que precachea todo el sitio.

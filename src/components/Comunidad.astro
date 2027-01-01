@@ -1,0 +1,279 @@
+---
+/**
+ * Sección Comunidad (solo app): lista pública de las personas que usan
+ * GymRiser. La pinta y la mantiene al día el guion src/scripts/comunidad.ts,
+ * que además da de alta este dispositivo en el repositorio GymRiser/comunidad.
+ *
+ * El guion se arranca desde la propia página (src/pages/es/comunidad
+ * y src/pages/en/community), pero el alta se lanza desde BaseLayout
+ * para que pase aunque la sección nunca se abra.
+ */
+import VolverBar from "./VolverBar.astro";
+
+interface Props {
+  lang: "es" | "en";
+}
+const { lang } = Astro.props;
+
+const menu = `/${lang === "es" ? "es/perfil" : "en/profile"}/`;
+
+const textos = {
+  es: {
+    titulo: "Comunidad",
+    volver: "Menú",
+    lead: "Personas que entrenan con GymRiser en todo el mundo. Solo se publica tu nombre, tu país y tu foto: nunca tu teléfono.",
+    buscar: "Buscar por nombre o ID",
+    vacia: "Todavía no hay nadie: sé la primera persona en unirse.",
+    sinResultados: "Nadie coincide con la búsqueda.",
+    tu: "Tú",
+    altaOk: "Ya estás en la lista",
+    actualizar: "Actualizar",
+  },
+  en: {
+    titulo: "Community",
+    volver: "Menu",
+    lead: "People training with GymRiser around the world. Only your name, country and photo are public — never your phone.",
+    buscar: "Search by name or ID",
+    vacia: "No one here yet: be the first to join.",
+    sinResultados: "No one matches your search.",
+    tu: "You",
+    altaOk: "You're on the list",
+    actualizar: "Refresh",
+  },
+}[lang];
+---
+
+<section
+  class="section cm-pagina"
+  id="comunidad"
+  data-lang={lang}
+  data-tu={textos.tu}
+  data-alta-ok={textos.altaOk}
+  data-vacia={textos.vacia}
+  data-sin-resultados={textos.sinResultados}
+>
+  <div class="container cm-contenedor">
+    <VolverBar href={menu} titulo={textos.titulo} etiqueta={textos.volver} />
+
+    <p class="cm-lead">{textos.lead}</p>
+
+    <div class="cm-cab">
+      <div class="cm-cuentas">
+        <strong class="cm-total" id="cm-total">—</strong>
+        <small class="cm-actualizado" id="cm-actualizado"></small>
+      </div>
+      <div class="cm-acciones">
+        <span class="cm-estado" id="cm-estado" role="status" hidden></span>
+        <button class="cm-actualizar" id="cm-actualizar" type="button">
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" /><path d="M19.5 4v4.5H15" /></svg>
+          {textos.actualizar}
+        </button>
+      </div>
+    </div>
+
+    <label class="cm-buscar">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5" /><path d="m16 16 4.5 4.5" /></svg>
+      <input type="search" id="cm-buscar" placeholder={textos.buscar} autocomplete="off" enterkeyhint="search" />
+    </label>
+
+    <ul class="cm-lista" id="cm-lista"></ul>
+    <p class="cm-vacia" id="cm-vacia" hidden></p>
+  </div>
+</section>
+
+<style>
+  .cm-pagina {
+    padding-top: 1.5rem;
+    /* Deja sitio para la barra de pestañas de abajo. */
+    padding-bottom: 6rem;
+  }
+  .cm-contenedor {
+    max-width: 40rem;
+  }
+  .cm-lead {
+    margin: 1rem 0 1.25rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .cm-cab {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+  .cm-cuentas {
+    display: grid;
+    gap: 0.15rem;
+  }
+  .cm-total {
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 0.03em;
+    line-height: 1;
+    color: var(--accent);
+  }
+  .cm-actualizado {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .cm-acciones {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-wrap: wrap;
+  }
+  .cm-estado {
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+  .cm-estado-ok {
+    color: var(--accent);
+  }
+  .cm-actualizar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+    transition: border-color 0.15s, color 0.15s;
+  }
+  .cm-actualizar:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .cm-actualizar.cm-girando svg {
+    animation: cm-giro 0.8s linear infinite;
+  }
+  @keyframes cm-giro {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .cm-buscar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    color: var(--muted);
+  }
+  .cm-buscar:focus-within {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .cm-buscar input {
+    flex: 1;
+    min-width: 0;
+    appearance: none;
+    border: 0;
+    background: transparent;
+    font: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    outline: none;
+  }
+  .cm-buscar input::placeholder {
+    color: var(--muted);
+  }
+
+  .cm-lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.5rem;
+  }
+  .cm-fila {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .cm-fila.cm-mio {
+    border-color: rgba(242, 183, 5, 0.45);
+    background: rgba(242, 183, 5, 0.06);
+  }
+  .cm-avatar {
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 50%;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-family: "Bebas Neue", sans-serif;
+    font-size: 1.1rem;
+    color: var(--accent);
+  }
+  .cm-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .cm-info {
+    display: grid;
+    gap: 0.1rem;
+    min-width: 0;
+    flex: 1;
+  }
+  .cm-info strong {
+    font-size: 0.95rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .cm-info small {
+    color: var(--muted);
+    font-size: 0.75rem;
+    letter-spacing: 0.02em;
+  }
+  .cm-der {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex: none;
+  }
+  .cm-tu {
+    font-style: normal;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    border: 1px solid rgba(242, 183, 5, 0.5);
+    border-radius: 999px;
+    padding: 0.15rem 0.45rem;
+  }
+  .cm-bandera {
+    font-size: 1.15rem;
+    line-height: 1;
+  }
+  .cm-vacia {
+    margin: 1.5rem 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+</style>

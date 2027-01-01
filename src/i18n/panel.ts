@@ -63,6 +63,7 @@ export interface TextosPanel {
   mProgreso: string;
   mRutinas: string;
   mHoy: string;
+  mComunidad: string;
   mRegistro: string;
   mAjustes: string;
   mEntrenador: string;
@@ -117,6 +118,7 @@ export const TEXTOS: Record<"es" | "en", TextosPanel> = {
     mProgreso: "Progreso",
     mRutinas: "Mis rutinas",
     mHoy: "Hoy",
+    mComunidad: "Comunidad",
     mRegistro: "Registro",
     mAjustes: "Ajustes",
     mEntrenador: "Entrenador",
@@ -215,6 +217,7 @@ export const TEXTOS: Record<"es" | "en", TextosPanel> = {
     mProgreso: "Progress",
     mRutinas: "My routines",
     mHoy: "Today",
+    mComunidad: "Community",
     mRegistro: "Log",
     mAjustes: "Settings",
     mEntrenador: "Trainer",

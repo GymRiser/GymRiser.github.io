@@ -70,6 +70,12 @@ jobs:
       # el APK y dist-app-web/ (base /app/) el que se publica en /app/ de la
       # página pública para instalar la PWA.
       - name: Compilar la app
+        env:
+          # Token de la comunidad: fine-grained y limitado al repositorio
+          # GymRiser/comunidad (solo Contents). No está en git: la CI lo
+          # coge del secreto COMUNIDAD_TOKEN y solo acaba dentro de los
+          # binarios de la app.
+          PUBLIC_COMUNIDAD_TOKEN: ${{ secrets.COMUNIDAD_TOKEN }}
         run: |
           npm run build:app
           npm run build:app-web

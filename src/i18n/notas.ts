@@ -15,6 +15,20 @@ export interface NotaVersion {
 
 export const NOTAS: NotaVersion[] = [
   {
+    version: "1.0.70",
+    fecha: { es: "1 de enero de 2027", en: "1 January 2027" },
+    es: [
+      "Nueva sección Comunidad en el menú de Perfil: la lista de las personas que usan GymRiser en todo el mundo, con foto, país y buscador.",
+      "La lista se actualiza sola cada 10 minutos y también al volver a tener conexión; sin red se muestra la última guardada.",
+      "Al conectar la app te das de alta automáticamente: solo se publican tu nombre, tu país y tu foto, nunca tu teléfono.",
+    ],
+    en: [
+      "New Community section in the Profile menu: the list of people using GymRiser around the world, with photo, country and search.",
+      "The list refreshes every 10 minutes and also when the connection comes back; offline it shows the last saved one.",
+      "When the app comes online you are added automatically: only your name, country and photo are published, never your phone.",
+    ],
+  },
+  {
     version: "1.0.69",
     fecha: { es: "23 de diciembre de 2026", en: "23 December 2026" },
     es: [

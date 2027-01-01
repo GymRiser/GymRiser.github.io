@@ -86,10 +86,12 @@ if (nombre === "web") {
     "es/registro",
     "es/hoy",
     "es/perfil",
+    "es/comunidad",
     "en/settings",
     "en/log",
     "en/today",
     "en/profile",
+    "en/community",
   ];
   /** Página estática que redirige a la app sin depender de JavaScript. */
   const paginaRedireccion = (lang, destino) => `<!doctype html>
