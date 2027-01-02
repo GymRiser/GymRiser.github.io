@@ -78,13 +78,13 @@ const textos = {
   </div>
 </section>
 
-/*
- * is:global porque estas filas las crea el guion comunidad.ts en tiempo
- * de ejecución: sin global, Astro añade su data-astro-cid a los nodos de
- * la plantilla y los del JS no lo llevan, así que ningún estilo casaba y
- * el avatar salía en tamaño natural y sin recortar.
- */
 <style is:global>
+  /*
+   * is:global porque estas filas las crea el guion comunidad.ts en tiempo
+   * de ejecución: sin global, Astro añade su data-astro-cid a los nodos de
+   * la plantilla y los del JS no lo llevan, así que ningún estilo casaba y
+   * el avatar salía en tamaño natural y sin recortar.
+   */
   .cm-pagina {
     padding-top: 1.5rem;
     /* Deja sitio para la barra de pestañas de abajo. */

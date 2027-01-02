@@ -15,6 +15,22 @@ export interface NotaVersion {
 
 export const NOTAS: NotaVersion[] = [
   {
+    version: "1.0.74",
+    fecha: { es: "2 de enero de 2027", en: "2 January 2027" },
+    es: [
+      "Las tarjetas del catálogo muestran ahora la misma animación 3D que la ficha de cada ejercicio.",
+      "Hoy: si la próxima sesión no es mañana, ya no se dice «Mañana: lunes» un sábado, sino «Próximo entreno» con el día que toca.",
+      "Limpieza: fuera 486 fotos fijas que ya no se usaban; la web y la PWA pesan menos y cargan más rápido.",
+      "Comunidad: ya no se ve un texto técnico suelto debajo de la lista.",
+    ],
+    en: [
+      "Catalog cards now show the same 3D animation as each exercise sheet.",
+      "Today: if the next session is not literally tomorrow, it no longer says “Tomorrow: Monday” on a Saturday; it now says “Next workout” with the right day.",
+      "Cleanup: 486 unused photos removed from the site; web and PWA are lighter and faster.",
+      "Community: a stray technical text no longer shows under the list.",
+    ],
+  },
+  {
     version: "1.0.73",
     fecha: { es: "2 de enero de 2027", en: "2 January 2027" },
     es: [

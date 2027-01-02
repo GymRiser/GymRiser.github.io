@@ -231,7 +231,18 @@ const grupos = [
 
         if (estado.manana && pMana) {
           pMana.hidden = false;
-          pMana.textContent = `${es ? "Mañana" : "Tomorrow"}: ${es ? estado.manana.titleEs : estado.manana.titleEn}`;
+          // «Mañana» solo si la próxima sesión es literalmente mañana:
+          // un sábado, «Mañana: lunes» sería mentira si el lunes es
+          // pasado mañana; en ese caso se habla de «Próximo entreno».
+          const cabecera =
+            estado.mananaEn === 1
+              ? es
+                ? "Mañana"
+                : "Tomorrow"
+              : es
+                ? "Próximo entreno"
+                : "Next workout";
+          pMana.textContent = `${cabecera}: ${es ? estado.manana.titleEs : estado.manana.titleEn}`;
         }
 
         if (selDiv) selDiv.hidden = true;

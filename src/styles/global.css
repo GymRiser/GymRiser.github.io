@@ -924,6 +924,13 @@ html.pantalla-abierta { overflow: hidden; }
   object-fit: cover;
   background: var(--surface-2);
 }
+/* Animación 3D en la tarjeta (WebP animado de open-exercises-3d): se ve
+   entera, sin recortar, sobre el fondo de la tarjeta. */
+.ex-card img.ex-anim,
+.card.exercise-card img.ex-anim {
+  object-fit: contain;
+  background: var(--surface-2);
+}
 .ex-body {
   display: flex;
   flex-direction: column;

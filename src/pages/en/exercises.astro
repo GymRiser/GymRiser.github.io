@@ -2,6 +2,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import { exercises } from "../../data/exercises";
 import { exerciseDetails } from "../../data/exercise-details";
+import { imgDe } from "../../lib/anim";
 
 const categories = [...new Set(exercises.map((e) => e.categoryEn))];
 const niveles: Record<string, string> = {
@@ -38,7 +39,7 @@ const niveles: Record<string, string> = {
           <div class="grid-3">
             {exercises.filter((e) => e.categoryEn === cat).map((exercise) => (
               <a class="card exercise-card" href={`/en/exercises/${exercise.id}/`} data-id={exercise.id} data-name={exercise.nameEn.toLowerCase()} data-muscles={exercise.muscleEn.toLowerCase()} data-category={exercise.categoryEn} style="display:block;">
-                <img src={exercise.image} alt={exercise.nameEn} loading="lazy" />
+                <img {...imgDe(exercise)} alt={exercise.nameEn} loading="lazy" />
                 <div class="card-body">
                   <div class="tag">{exercise.muscleEn}</div>
                   <h3>{exercise.nameEn}</h3>

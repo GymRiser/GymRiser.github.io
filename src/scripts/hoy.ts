@@ -68,8 +68,15 @@ export function alCambiarConfig(cb: (cfg: ConfigHoy | null) => void): void {
 
 export type EstadoHoy =
   | { tipo: "sin-rutina" }
-  | { tipo: "descanso"; rutina: Routine; manana: RoutineDay | null }
-  | { tipo: "entreno"; rutina: Routine; dia: RoutineDay; indice: number; manana: RoutineDay | null };
+  | { tipo: "descanso"; rutina: Routine; manana: RoutineDay | null; mananaEn: number | null }
+  | {
+      tipo: "entreno";
+      rutina: Routine;
+      dia: RoutineDay;
+      indice: number;
+      manana: RoutineDay | null;
+      mananaEn: number | null;
+    };
 
 /** Sesión de hoy (o descanso) a partir de la rutina elegida. */
 export function estadoDeHoy(routines: Routine[], hoy = new Date().getDay()): EstadoHoy {
@@ -80,21 +87,25 @@ export function estadoDeHoy(routines: Routine[], hoy = new Date().getDay()): Est
   const dias = cfg.dias.length ? [...cfg.dias].sort() : diasPorDefecto(rutina.daysPerWeek);
   const posicion = dias.indexOf(hoy);
 
-  // Sesión del próximo día de entreno (para el mensaje de descanso).
+  // Próxima sesión (para el mensaje de descanso y el de «Mañana»):
+  // `mananaEn` son los días que faltan hasta ella, para no decir
+  // «Mañana: lunes» un sábado cuando el lunes es pasado mañana.
   let manana: RoutineDay | null = null;
+  let mananaEn: number | null = null;
   for (let paso = 1; paso <= 7; paso++) {
     const dia = (hoy + paso) % 7;
     const i = dias.indexOf(dia);
     if (i >= 0) {
       manana = rutina.days[i % rutina.days.length] || null;
+      mananaEn = manana ? paso : null;
       break;
     }
   }
 
-  if (posicion < 0) return { tipo: "descanso", rutina, manana };
+  if (posicion < 0) return { tipo: "descanso", rutina, manana, mananaEn };
 
   const indice = posicion % rutina.days.length;
   const dia = rutina.days[indice];
-  if (!dia) return { tipo: "descanso", rutina, manana };
-  return { tipo: "entreno", rutina, dia, indice, manana };
+  if (!dia) return { tipo: "descanso", rutina, manana, mananaEn };
+  return { tipo: "entreno", rutina, dia, indice, manana, mananaEn };
 }
