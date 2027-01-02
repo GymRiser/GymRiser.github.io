@@ -14,7 +14,8 @@ export const part4: Exercise[] = [
     goalEn: "Adductor isolation to balance lower-body strength.",
     howToEs: ["Ajusta la polea a la altura del muslo.", "Mantén el torso estable, sin inclinarte.", "Acerca las piernas con control, sin impulsarte.", "Vuelve lento a la posición inicial."],
     howToEn: ["Set the cable at thigh height.", "Keep the torso stable, no leaning.", "Bring the legs together with control, no momentum.", "Return slowly to the start."],
-    image: "/img/exercises/aductores-polea.jpg"
+    image: "/img/exercises/aductores-polea.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-886/animation.webp"
   },
   {
     id: "extensiones-cuadriceps-maquina",
@@ -28,7 +29,8 @@ export const part4: Exercise[] = [
     goalEn: "Quad isolation for front-thigh volume and aesthetics.",
     howToEs: ["Siéntate con la espalda apoyada y las rodillas alineadas con el eje de la máquina.", "Extiende las piernas hasta bloquear suavemente.", "Baja controlado sin dejar caer el peso.", "Prioriza la técnica correcta sobre la cantidad de peso."],
     howToEn: ["Sit with your back supported and knees aligned with the machine axis.", "Extend the legs until soft lockout.", "Lower under control, don't drop the weight.", "Prioritize proper form over the amount of weight."],
-    image: "/img/exercises/extensiones-en-maquina.jpg"
+    image: "/img/exercises/extensiones-en-maquina.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-369/animation.webp"
   },  {
     id: "power-clean",
     nameEs: "Power Clean",
@@ -97,7 +99,8 @@ export const part4: Exercise[] = [
     goalEn: "Unilateral strength and correction of imbalances between legs.",
     howToEs: ["Pie trasero elevado en un banco.", "Baja con el torso alto y la rodilla delantera alineada con el pie.", "La rodilla trasera baja controlada hacia el suelo.", "Empuja el suelo con el pie delantero para subir."],
     howToEn: ["Rear foot elevated on a bench.", "Lower with chest up and front knee tracking over the foot.", "Back knee lowers with control toward the floor.", "Drive through the front foot to rise."],
-    image: "/img/exercises/sentadilla-bulgara-mancuerna.jpg"
+    image: "/img/exercises/sentadilla-bulgara-mancuerna.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-988/animation.webp"
   },  {
     id: "sentadilla-con-caja",
     nameEs: "Sentadilla con caja",
@@ -110,7 +113,8 @@ export const part4: Exercise[] = [
     goalEn: "Master the hip hinge and reach a consistent marked depth.",
     howToEs: ["Coloca la caja a la altura de la rodilla.", "Empuja las caderas atrás y siéntate con control.", "Toca la caja sin rebotar.", "Levanta apretando los glúteos."],
     howToEn: ["Set the box at knee height.", "Push hips back and sit down with control.", "Touch the box without bouncing.", "Rise squeezing the glutes."],
-    image: "/img/exercises/sentadilla-en-caja.jpg"
+    image: "/img/exercises/sentadilla-en-caja.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-977/animation.webp"
   },
   {
     id: "sentadilla-peso-corporal",
@@ -138,7 +142,8 @@ export const part4: Exercise[] = [
     goalEn: "Leg work with accessible loading and lower spinal demand.",
     howToEs: ["Sujeta las mancuernas a los lados o sobre los hombros.", "Pecho alto y espalda neutra.", "Baja en un intervalo completo de recorrido.", "Sube empujando el suelo con firmeza."],
     howToEn: ["Hold dumbbells at the sides or on the shoulders.", "Chest up, neutral spine.", "Lower through a full range of motion.", "Drive up firmly through the floor."],
-    image: "/img/exercises/sentadilla-con-mancuerna.jpg"
+    image: "/img/exercises/sentadilla-con-mancuerna.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-881/animation.webp"
   },
   {
     id: "sentadilla-con-salto",
@@ -166,7 +171,8 @@ export const part4: Exercise[] = [
     goalEn: "Guided squat to focus the load on the legs with more control.",
     howToEs: ["Barra en los trapecios, pies ligeramente adelante.", "Baja manteniendo la espalda contra la guía.", "Rodillas alineadas con los pies.", "Empuja sin bloquear bruscamente las rodillas."],
     howToEn: ["Bar on traps, feet slightly forward.", "Lower keeping your back against the guide.", "Knees aligned with the feet.", "Push without harsh knee lockout."],
-    image: "/img/exercises/sentadilla-en-multipower.jpg"
+    image: "/img/exercises/sentadilla-en-multipower.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1747/animation.webp"
   },
   {
     id: "sentadilla-frontal-barra",
@@ -180,7 +186,8 @@ export const part4: Exercise[] = [
     goalEn: "Quad emphasis with an upright torso and high core demand.",
     howToEs: ["Barra sobre los deltoides con los codos altos.", "Mantén el torso vertical durante toda la bajada.", "Baja hasta paralelo o más abajo.", "Sigue con los codos arriba al subir."],
     howToEn: ["Bar on the deltoids with elbows high.", "Keep the torso vertical through the descent.", "Lower to parallel or below.", "Keep elbows up as you drive up."],
-    image: "/img/exercises/sentadilla-frontal-con-barra.jpg"
+    image: "/img/exercises/sentadilla-frontal-con-barra.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-889/animation.webp"
   },
   {
     id: "sentadilla-hack",
@@ -194,7 +201,8 @@ export const part4: Exercise[] = [
     goalEn: "Heavy leg loading with the torso fixed by the machine.",
     howToEs: ["Espalda y hombros apoyados en la máquina.", "Pies en la plataforma a la altura de los hombros.", "Baja controlado sin despegar la espalda.", "Empuja sin bloquear las rodillas."],
     howToEn: ["Back and shoulders supported by the machine.", "Feet on the platform shoulder-width.", "Lower with control, back staying on the pad.", "Push without locking the knees."],
-    image: "/img/exercises/sentadilla-hack-1.jpg"
+    image: "/img/exercises/sentadilla-hack-1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-870/animation.webp"
   },
   {
     id: "sentadilla-jefferson",
@@ -208,7 +216,8 @@ export const part4: Exercise[] = [
     goalEn: "Squat with the bar between the legs for lower-body strength and stability.",
     howToEs: ["Párate en escorzo sobre la barra.", "Agarra la barra entre las piernas con ambas manos.", "Baja con el torso lo más vertical posible.", "Empuja el suelo para subir sin girar el tronco."],
     howToEn: ["Stand in a staggered stance over the bar.", "Grab the bar between your legs with both hands.", "Lower keeping the torso as vertical as possible.", "Drive the floor to rise without rotating."],
-    image: "/img/exercises/sentadilla-jefferson.jpg"
+    image: "/img/exercises/sentadilla-jefferson.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-892/animation.webp"
   },
   {
     id: "sentadilla-sissy",
@@ -222,7 +231,8 @@ export const part4: Exercise[] = [
     goalEn: "Intense stretch and isolation of the quadriceps.",
     howToEs: ["Sujeta los tobillos o una barra fija como apoyo.", "Inclina el torso hacia atrás doblando las rodillas.", "Siente el estiramiento en los cuádriceps.", "Vuelve con control, sin rebotar."],
     howToEn: ["Hold your ankles or a fixed bar for support.", "Lean the torso back while bending the knees.", "Feel the stretch in the quads.", "Return with control, no bouncing."],
-    image: "/img/exercises/sentadilla-sissy.jpg"
+    image: "/img/exercises/sentadilla-sissy.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-907/animation.webp"
   },
   {
     id: "sentadilla-sumo-barra",
@@ -250,7 +260,8 @@ export const part4: Exercise[] = [
     goalEn: "Loading in the elbow crease for lower-body and trunk strength.",
     howToEs: ["Coloca la barra en el pliegue de los codos.", "Pecho alto y brazos apretados.", "Baja con control hasta paralelo.", "Sube sin soltar la barra."],
     howToEn: ["Place the bar in the crook of your elbows.", "Chest up, arms squeezed tight.", "Lower with control to parallel.", "Rise without dropping the bar."],
-    image: "/img/exercises/sentadilla-zercher.jpg"
+    image: "/img/exercises/sentadilla-zercher.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-909/animation.webp"
   },
   {
     id: "zancadas-mancuernas",
@@ -264,7 +275,8 @@ export const part4: Exercise[] = [
     goalEn: "Unilateral per-leg strength to correct muscular imbalances.",
     howToEs: ["Postura de sentadilla partida con el pie trasero atrás.", "Baja la rodilla trasera de forma controlada.", "Mantén el torso alto.", "Empuja con el pie delantero para subir."],
     howToEn: ["Split stance with the rear foot back.", "Lower the back knee with control.", "Keep the torso tall.", "Push through the front foot to rise."],
-    image: "/img/exercises/zancadas-con-mancuernas.jpg"
+    image: "/img/exercises/zancadas-con-mancuernas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-462/animation.webp"
   },
   {
     id: "zancadas-inversas",
@@ -278,7 +290,8 @@ export const part4: Exercise[] = [
     goalEn: "Unilateral lunge with less stress on the front knee.",
     howToEs: ["Da un paso hacia atrás.", "Baja hasta que ambas rodillas queden a unos 90°.", "Mantén la rodilla delantera alineada con el pie.", "Empuja para volver a la posición inicial."],
     howToEn: ["Step backwards.", "Lower until both knees reach about 90°.", "Keep the front knee aligned with the foot.", "Drive back to the start position."],
-    image: "/img/exercises/zancadas-con-mancuernas.jpg"
+    image: "/img/exercises/zancadas-con-mancuernas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-999/animation.webp"
   },
   {
     id: "zancadas-laterales",
@@ -292,7 +305,8 @@ export const part4: Exercise[] = [
     goalEn: "Lateral leg work and hip mobility.",
     howToEs: ["Pies juntos y paso largo hacia un lado.", "Empuja la cadera atrás manteniendo la otra pierna recta.", "Torso alto y pecho adelante.", "Vuelve al centro empujando el suelo."],
     howToEn: ["Feet together, long step to one side.", "Push the hips back keeping the other leg straight.", "Torso tall, chest forward.", "Return to center driving the floor."],
-    image: "/img/exercises/zancadas-laterales-con-barra.jpg"
+    image: "/img/exercises/zancadas-laterales-con-barra.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1604/animation.webp"
   },
   {
     id: "abduccion-cadera-maquina",
@@ -306,7 +320,8 @@ export const part4: Exercise[] = [
     goalEn: "Glute medius isolation for hip stability.",
     howToEs: ["Siéntate con la espalda apoyada.", "Empuja las piernas hacia fuera contra la resistencia.", "Sin inclinar el torso.", "Vuelve controlado sin dejar caer el peso."],
     howToEn: ["Sit with your back supported.", "Push the legs outward against the resistance.", "Do not lean the torso.", "Return with control, don't drop the weight."],
-    image: "/img/exercises/ejercicios-pierna.jpg"
+    image: "/img/exercises/ejercicios-pierna.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1748/animation.webp"
   },  {
     id: "extension-cadera-gluteos",
     nameEs: "Extensión de cadera para glúteos",
@@ -333,7 +348,8 @@ export const part4: Exercise[] = [
     goalEn: "Glute isolation with constant cable tension.",
     howToEs: ["Tobillo en la polea y manos en el soporte.", "Lleva la pierna atrás extendiendo la cadera.", "Sin arquear la espalda.", "Regresa a la posición inicial con control."],
     howToEn: ["Ankle in the cable and hands on the support.", "Kick the leg back extending the hip.", "Do not arch the back.", "Return to the start with control."],
-    image: "/img/exercises/extensiones-de-gluteos-en-polea.jpg"
+    image: "/img/exercises/extensiones-de-gluteos-en-polea.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1131/animation.webp"
   },
   {
     id: "femoral-maquina-pie",
@@ -347,7 +363,8 @@ export const part4: Exercise[] = [
     goalEn: "Standing curl for the hamstrings with the hip extended.",
     howToEs: ["Apoya el muslo en el apoyo de la máquina.", "Flexiona la rodilla llevando el talón al glúteo.", "Sin balancear el torso.", "Baja lento y controlado."],
     howToEn: ["Rest the thigh against the pad.", "Curl the heel toward the glute.", "Don't swing the torso.", "Lower slowly and with control."],
-    image: "/img/exercises/femoral-en-maquina-de-pie.jpg"
+    image: "/img/exercises/femoral-en-maquina-de-pie.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-477/animation.webp"
   },
   {
     id: "femoral-maquina-sentado",
@@ -361,7 +378,8 @@ export const part4: Exercise[] = [
     goalEn: "Seated curl with a good stretch on the hamstrings.",
     howToEs: ["Ajusta la almohadilla por encima de los tobillos.", "Flexiona las rodillas contra la resistencia.", "Aprieta al final sin despegar los muslos.", "Vuelve a la posición inicial controlado."],
     howToEn: ["Adjust the pad just above the ankles.", "Curl against the resistance.", "Squeeze at the end without thighs lifting.", "Return to start under control."],
-    image: "/img/exercises/femoral-en-maquina-sentado.jpg"
+    image: "/img/exercises/femoral-en-maquina-sentado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-474/animation.webp"
   },
   {
     id: "flexion-femoral-mancuerna",
@@ -375,7 +393,8 @@ export const part4: Exercise[] = [
     goalEn: "Unilateral dumbbell curl to correct imbalances.",
     howToEs: ["Tumbado boca abajo con la mancuerna entre los pies.", "Flexiona la rodilla llevando el peso al glúteo.", "Mantén las caderas apoyadas.", "Baja controlado sin impulso."],
     howToEn: ["Lie face down with the dumbbell between the feet.", "Curl the weight toward the glute.", "Keep the hips down on the pad.", "Lower with control, no momentum."],
-    image: "/img/exercises/femoral-en-maquina-tumbado.jpg"
+    image: "/img/exercises/femoral-en-maquina-tumbado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-364/animation.webp"
   },
   {
     id: "hip-thrust-maquina",
@@ -389,7 +408,8 @@ export const part4: Exercise[] = [
     goalEn: "Guided hip thrust for glutes with stable loading and back support.",
     howToEs: ["Apoya la espalda en el respaldo y el rodillo sobre las caderas.", "Pies firmes en la plataforma.", "Empuja las caderas hasta alinear torso y muslos.", "Contrae los glúteos y baja controlado."],
     howToEn: ["Back on the pad and the roller across the hips.", "Feet planted on the platform.", "Drive hips up until torso and thighs align.", "Squeeze glutes and lower with control."],
-    image: "/img/exercises/hip-thrust-en-maquina.jpg"
+    image: "/img/exercises/hip-thrust-en-maquina.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/gw-machine-hip-thrust/animation.webp"
   },  {
     id: "puentes-gluteo-suelo",
     nameEs: "Puentes para glúteos en suelo",
@@ -402,7 +422,8 @@ export const part4: Exercise[] = [
     goalEn: "Glute activation and toning with no equipment.",
     howToEs: ["Tumbado boca arriba, rodillas flexionadas y pies en el suelo.", "Eleva las caderas apretando los glúteos.", "Alinea torso y muslos arriba.", "Baja sin dejar rebotar la zona lumbar."],
     howToEn: ["Lie face up, knees bent, feet on the floor.", "Raise the hips squeezing the glutes.", "Align torso and thighs at the top.", "Lower without bouncing the lower back."],
-    image: "/img/exercises/puentes-para-gluteos.jpg"
+    image: "/img/exercises/puentes-para-gluteos.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-265/animation.webp"
   },
   {
     id: "sentadilla-hack-inversa",
@@ -416,7 +437,8 @@ export const part4: Exercise[] = [
     goalEn: "Hack squat facing the pad to emphasize the glutes.",
     howToEs: ["Pecho contra el respaldo de la máquina.", "Pies altos en la plataforma.", "Baja empujando las caderas atrás.", "Sube apretando los glúteos."],
     howToEn: ["Chest against the machine pad.", "Feet high on the platform.", "Lower pushing the hips back.", "Rise squeezing the glutes."],
-    image: "/img/exercises/sentadilla-hack-inversa-reverse-hack.jpg"
+    image: "/img/exercises/sentadilla-hack-inversa-reverse-hack.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-2007/animation.webp"
   },
   {
     id: "curl-tibiales",
@@ -444,7 +466,8 @@ export const part4: Exercise[] = [
     goalEn: "Unilateral calf work to correct imbalances.",
     howToEs: ["De pie con una mancuerna en la mano.", "Eleva el talón de la pierna de apoyo.", "Sube hasta la máxima contracción.", "Baja lento hasta el estiramiento."],
     howToEn: ["Standing with a dumbbell in one hand.", "Raise the heel of the standing leg.", "Rise to maximal contraction.", "Lower slowly into the stretch."],
-    image: "/img/exercises/elevacion-gemelo-un-pie.jpg"
+    image: "/img/exercises/elevacion-gemelo-un-pie.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/gw-single-leg-calf-raise/animation.webp"
   },
   {
     id: "elevacion-gemelos-barra",
@@ -458,7 +481,8 @@ export const part4: Exercise[] = [
     goalEn: "Standing calf volume with heavy loading.",
     howToEs: ["Barra sobre los hombros.", "Eleva los talones sin flexionar las rodillas.", "Pausa arriba contrayendo.", "Baja hasta el estiramiento completo."],
     howToEn: ["Bar across the shoulders.", "Raise the heels without bending the knees.", "Pause at the top contracting.", "Lower into a full stretch."],
-    image: "/img/exercises/elevacion-de-gemelos-con-barra-sentado.jpg"
+    image: "/img/exercises/elevacion-de-gemelos-con-barra-sentado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-1033/animation.webp"
   },
   {
     id: "elevacion-gemelos-hack",
@@ -472,7 +496,8 @@ export const part4: Exercise[] = [
     goalEn: "Heel raises with the back supported and guided loading.",
     howToEs: ["Espalda apoyada y hombros bajo los apoyos.", "Pies en el borde de la plataforma.", "Eleva los talones con las rodillas extendidas.", "Baja hasta sentir el estiramiento."],
     howToEn: ["Back supported and shoulders under the pads.", "Feet on the edge of the platform.", "Raise the heels with knees extended.", "Lower until you feel the stretch."],
-    image: "/img/exercises/elevacion-de-gemelos-en-maquina-hack.jpg"
+    image: "/img/exercises/elevacion-de-gemelos-en-maquina-hack.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-1034/animation.webp"
   },
   {
     id: "elevaciones-gemelo-burro",
@@ -486,7 +511,8 @@ export const part4: Exercise[] = [
     goalEn: "Heel raises with the hips flexed for strong calves.",
     howToEs: ["Flexiona el torso hacia adelante apoyando las manos.", "Carga sobre la espalda o el cuello.", "Eleva los talones con las rodillas extendidas.", "Baja hasta el estiramiento completo."],
     howToEn: ["Hinge the torso forward with hands supported.", "Load resting on the back or neck.", "Raise the heels with knees extended.", "Lower into a full stretch."],
-    image: "/img/exercises/elevaciones-de-gemelo-tipo-burro.jpg"
+    image: "/img/exercises/elevaciones-de-gemelo-tipo-burro.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-1027/animation.webp"
   },
   {
     id: "gemelo-prensa",
@@ -500,7 +526,8 @@ export const part4: Exercise[] = [
     goalEn: "Heel raises on the press with heavy load and back supported.",
     howToEs: ["Espalda apoyada y solo las puntas de los pies en el borde.", "Empuja la plataforma elevando los talones.", "Extiende sin bloquear bruscamente las rodillas.", "Baja hasta el estiramiento completo."],
     howToEn: ["Back supported, only the balls of the feet on the edge.", "Push the platform by raising the heels.", "Extend without harsh knee lockout.", "Lower into a full stretch."],
-    image: "/img/exercises/gemelo-en-prensa.jpg"
+    image: "/img/exercises/gemelo-en-prensa.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-146/animation.webp"
   },
   // CORE
   {
@@ -515,7 +542,8 @@ export const part4: Exercise[] = [
     goalEn: "Lower abs with knees to chest and movement control.",
     howToEs: ["Siéntate en el banco sujetándote con las manos.", "Eleva las piernas extendidas delante de ti.", "Lleva las rodillas al pecho contrayendo el abdomen.", "Vuelve sin dejar que la espalda se redondee."],
     howToEn: ["Sit on the bench holding on with your hands.", "Lift your extended legs in front.", "Bring knees to chest contracting the abs.", "Return without rounding the back."],
-    image: "/img/exercises/ejercicios-abdominales.jpg"
+    image: "/img/exercises/ejercicios-abdominales.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1105/animation.webp"
   },
   {
     id: "elevaciones-piernas-banco",
@@ -529,7 +557,8 @@ export const part4: Exercise[] = [
     goalEn: "Emphasis on the lower abs and psoas work; risky for the lower back if done wrong.",
     howToEs: ["Tumbado en el banco plano sujetándote por detrás.", "Eleva las piernas hasta formar un ángulo recto.", "En ningún momento la zona lumbar debe despegarse del banco.", "Baja lento y controlado."],
     howToEn: ["Lie on the flat bench holding behind you.", "Raise the legs to a 90° angle.", "The lower back must never leave the bench.", "Lower slowly and with control."],
-    image: "/img/exercises/elevaciones-de-piernas-en-banco-plano.jpg"
+    image: "/img/exercises/elevaciones-de-piernas-en-banco-plano.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-99/animation.webp"
   },
   {
     id: "elevaciones-piernas-paralelas",
@@ -585,7 +614,8 @@ export const part4: Exercise[] = [
     goalEn: "Lower-ab endurance with alternating leg movement.",
     howToEs: ["Tumbado boca arriba con las piernas elevadas.", "Alterna piernas arriba y abajo en movimientos cortos.", "Zona lumbar pegada al suelo.", "Respira de forma constante y pausada."],
     howToEn: ["Lie face up with legs raised.", "Alternate legs up and down in short motions.", "Lower back glued to the floor.", "Keep breathing steady and paced."],
-    image: "/img/exercises/tijeras-de-piernas.jpg"
+    image: "/img/exercises/tijeras-de-piernas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-235/animation.webp"
   },
   {
     id: "encogimientos-fitball",
@@ -613,7 +643,8 @@ export const part4: Exercise[] = [
     goalEn: "Crunch with extra demand from the bench inclination.",
     howToEs: ["Fija los pies en el banco inclinado.", "Manos detrás de la cabeza, nunca detrás de la nuca.", "Eleva el tronco unos 45º comprimiendo el abdomen.", "Exhala al subir y vuelve controlado."],
     howToEn: ["Lock your feet on the incline bench.", "Hands behind the head, never behind the neck.", "Lift the torso about 45° compressing the abs.", "Exhale as you rise and return with control."],
-    image: "/img/exercises/encogimientos-en-banco-declinado.jpg"
+    image: "/img/exercises/encogimientos-en-banco-declinado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-171/animation.webp"
   },
   {
     id: "encogimientos-maquina",
@@ -641,7 +672,8 @@ export const part4: Exercise[] = [
     goalEn: "Ab hypertrophy with intensity in the movement and low reps.",
     howToEs: ["De pie frente a la polea alta con la cuerda detrás de la cabeza.", "Flexiona el tronco sin mover las caderas.", "Comprime el abdomen en cada repetición.", "Vuelve controlado sin tirar con los brazos."],
     howToEn: ["Standing at the high pulley with the rope behind the head.", "Flex the torso without moving the hips.", "Compress the abs on every rep.", "Return with control, don't pull with the arms."],
-    image: "/img/exercises/encogimientos-en-polea-2.jpg"
+    image: "/img/exercises/encogimientos-en-polea-2.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-1040/animation.webp"
   },
   {
     id: "rodamiento-abdominal",
@@ -655,7 +687,8 @@ export const part4: Exercise[] = [
     goalEn: "Core work through torso extension with high stability demand.",
     howToEs: ["Arrodillado con la barra rueda delante.", "Rueda hacia adelante extendiendo el tronco.", "Mantén la columna neutra y el abdomen comprimido.", "Regresa usando el abdomen, no la espalda."],
     howToEn: ["Kneeling with the roller in front.", "Roll forward extending the torso.", "Keep the spine neutral and abs compressed.", "Return using the abs, not the back."],
-    image: "/img/exercises/ejercicios-abdominales.jpg"
+    image: "/img/exercises/ejercicios-abdominales.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-41/animation.webp"
   },
   {
     id: "encogimientos-piernas-90",
@@ -739,7 +772,8 @@ export const part4: Exercise[] = [
     goalEn: "Obliques with a standing side bend holding a dumbbell.",
     howToEs: ["De pie con una mancuerna en una mano.", "Desliza la mancuerna por el muslo flexionándote lateralmente.", "Mantén el torso en el plano lateral, sin inclinarte adelante.", "Vuelve apretando el oblicuo contrario."],
     howToEn: ["Standing with a dumbbell in one hand.", "Slide it down the thigh bending sideways.", "Stay in the lateral plane, don't lean forward.", "Return squeezing the opposite oblique."],
-    image: "/img/exercises/encogimientos-para-oblicuos-tumbado-de-lado.jpg"
+    image: "/img/exercises/encogimientos-para-oblicuos-tumbado-de-lado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1650/animation.webp"
   },
   {
     id: "encogimientos-laterales-tobillos",
@@ -767,7 +801,8 @@ export const part4: Exercise[] = [
     goalEn: "An easy oblique exercise, no equipment, with good results.",
     howToEs: ["Tumbado de lado o con el torso girado.", "Manos detrás de la cabeza y codos separados.", "Eleva el tronco comprimiendo el oblicuo.", "Exhala al subir y baja lento."],
     howToEn: ["Lie on your side or with the torso twisted.", "Hands behind the head, elbows apart.", "Lift the torso compressing the oblique.", "Exhale as you rise and lower slowly."],
-    image: "/img/exercises/encogimientos-para-oblicuos-tumbado-de-lado.jpg"
+    image: "/img/exercises/encogimientos-para-oblicuos-tumbado-de-lado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-576/animation.webp"
   },
   {
     id: "encogimientos-oblicuos-polea",
@@ -795,7 +830,8 @@ export const part4: Exercise[] = [
     goalEn: "Side bend with constant cable resistance.",
     howToEs: ["De pie a un lado de la polea baja.", "Agarra el mango con la mano más alejada.", "Flexiona lateralmente el tronco.", "Vuelve apretando el oblicuo."],
     howToEn: ["Standing to the side of the low pulley.", "Grab the handle with the far hand.", "Flex the torso laterally.", "Return squeezing the oblique."],
-    image: "/img/exercises/inclinacion-lateral-en-polea.jpg"
+    image: "/img/exercises/inclinacion-lateral-en-polea.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1188/animation.webp"
   },
   {
     id: "plancha-con-peso",
@@ -837,6 +873,7 @@ export const part4: Exercise[] = [
     goalEn: "Isometric anti-rotation work for the obliques and core stability.",
     howToEs: ["De pie de lado a la polea con la cuerda al pecho.", "Empuja la cuerda al frente sin dejar que el torso gire.", "Resiste la rotación apretando el abdomen.", "Vuelve al pecho con control."],
     howToEn: ["Standing sideways to the cable with the rope at your chest.", "Press the rope forward without letting the torso rotate.", "Resist the rotation bracing the abs.", "Return to your chest with control."],
-    image: "/img/exercises/press-pallof.jpg"
+    image: "/img/exercises/press-pallof.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1194/animation.webp"
   }
 ];

@@ -14,7 +14,8 @@ export const part1: Exercise[] = [
     goalEn: "Chest isolation with constant tension through every phase and room for high-intensity techniques without injury risk.",
     howToEs: ["Siéntate con la espalda apoyada y los codos a la altura del pecho.", "Junta los apoyos manteniendo tensión en todo el recorrido.", "No sueltes la carga al abrir: la tensión no debe caer.", "Aprieta el pecho un momento en la contracción.", "Permite técnicas como series superlentas, con pausa o descendentes."],
     howToEn: ["Sit with back supported and elbows at chest height.", "Bring the pads together keeping tension through the whole range.", "Never release the load when opening: tension must not drop.", "Squeeze the chest briefly at contraction.", "Use techniques like super-slow, pause or drop sets."],
-    image: "/img/exercises/aperturas-maquina.jpg"
+    image: "/img/exercises/aperturas-maquina.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-926/animation.webp"
   },
   {
     id: "press-inclinado-multipower",
@@ -28,7 +29,8 @@ export const part1: Exercise[] = [
     goalEn: "Bench press substitute to emphasize the upper chest, with a safe negative phase or a more explosive ascent.",
     howToEs: ["Coloca un banco inclinado bajo el raíl del multipower.", "Empuja la barra hacia arriba sintiendo bien el ejercicio.", "Aprovecha la guía para trabajar la fase negativa de forma segura.", "Puedes realizar la subida de forma más explosiva."],
     howToEn: ["Set an incline bench under the Smith machine rail.", "Press the bar up, really feeling the movement.", "Use the guide to work the negative phase safely.", "You can perform the upward phase more explosively."],
-    image: "/img/exercises/press-inclinado-multipower.jpg"
+    image: "/img/exercises/press-inclinado-multipower.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-539/animation.webp"
   },
   {
     id: "pull-over-pecho",
@@ -42,7 +44,8 @@ export const part1: Exercise[] = [
     goalEn: "A different stimulus for the pecs that lets the shoulders rest from heavy pressing stress.",
     howToEs: ["Acuéstate en un banco inclinado sosteniendo una mancuerna sobre el pecho.", "Baja la mancuerna por encima de la cabeza con codos ligeramente flexionados.", "Lleva el peso de vuelta sobre el pecho sintiendo el pectoral.", "Mantén el recorrido lento para la máxima estimulación del pectoral."],
     howToEn: ["Lie on an incline bench holding a dumbbell over your chest.", "Lower the dumbbell behind your head with slightly bent elbows.", "Bring the weight back over the chest feeling the pec.", "Keep the range slow for maximum pec stimulation."],
-    image: "/img/exercises/pull-over-mancuerna.jpg"
+    image: "/img/exercises/pull-over-mancuerna.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-161/animation.webp"
   },
   {
     id: "cruces-polea-alta",
@@ -56,7 +59,8 @@ export const part1: Exercise[] = [
     goalEn: "Constant tension through the full range, low injury risk and great muscle pump.",
     howToEs: ["Coloca las poleas en posición alta.", "Con codos ligeramente flexionados, junta las manos delante del pecho.", "Mantén la tensión constante en todo el recorrido.", "Regresa controlado sin dejar caer la carga."],
     howToEn: ["Set the pulleys in a high position.", "With slightly bent elbows, bring your hands together in front of the chest.", "Keep constant tension through the whole range.", "Return under control without dropping the load."],
-    image: "/img/exercises/cruces-polea-alta-2.jpg"
+    image: "/img/exercises/cruces-polea-alta-2.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-323/animation.webp"
   },
   {
     id: "flexiones-pecho",
@@ -70,7 +74,8 @@ export const part1: Exercise[] = [
     goalEn: "The best chest exercise to do at home: effective, simple and equipment-free.",
     howToEs: ["Manos al ancho del pecho apoyadas en el suelo.", "Baja el cuerpo manteniendo el tronco recto.", "Empuja el suelo hasta extender los brazos.", "Varía el ángulo de manos o pies: existen muchas variantes efectivas."],
     howToEn: ["Hands at chest width on the floor.", "Lower your body keeping the torso straight.", "Push the floor away until arms extend.", "Change hand or foot angle: many effective variations exist."],
-    image: "/img/exercises/flexiones1.jpg"
+    image: "/img/exercises/flexiones1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-340/animation.webp"
   },
   {
     id: "press-banca-mancuernas",
@@ -84,7 +89,8 @@ export const part1: Exercise[] = [
     goalEn: "Very effective chest press at home, as long as you have a weight bench.",
     howToEs: ["Invierte en un banco de musculación para realizarlo con eficacia.", "Recuéstate con una mancuerna en cada mano a la altura del pecho.", "Empuja hacia arriba hasta extender los brazos.", "Baja controlado hasta la posición inicial."],
     howToEn: ["Invest in a weight bench to perform it effectively.", "Lie back with a dumbbell in each hand at chest level.", "Press up until arms extend.", "Lower under control to the start."],
-    image: "/img/exercises/press-plano-mancuernas.jpg"
+    image: "/img/exercises/press-plano-mancuernas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-75/animation.webp"
   },
   {
     id: "aperturas-mancuernas-inclinado",
@@ -98,7 +104,8 @@ export const part1: Exercise[] = [
     goalEn: "Emphasis on the upper chest; it works the shoulders more, so avoid overdoing it.",
     howToEs: ["Banco inclinado con mancuernas sobre el pecho superior.", "Abre los brazos en arco con ligera flexión de codos.", "Siente el estiramiento del pectoral superior al abrir.", "Junta las mancuernas sin balancear el peso."],
     howToEn: ["Incline bench with dumbbells over the upper chest.", "Open your arms in an arc with a slight elbow bend.", "Feel the upper pec stretch as you open.", "Bring the dumbbells together without swinging."],
-    image: "/img/exercises/aperturas-mancuerna-banco-inclinado.jpg"
+    image: "/img/exercises/aperturas-mancuerna-banco-inclinado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-308/animation.webp"
   },
   {
     id: "aperturas-polea-inclinado",
@@ -112,7 +119,8 @@ export const part1: Exercise[] = [
     goalEn: "Upper chest combining the incline angle with the constant tension of cables.",
     howToEs: ["Banco inclinado entre dos poleas.", "Con codos ligeramente flexionados, junta las manos por encima del pecho superior.", "Mantén la tensión al abrir: la polea no debe soltar la carga.", "Controla cada repetición sin balancear el torso."],
     howToEn: ["Incline bench between two pulleys.", "With slightly bent elbows, bring hands together over the upper chest.", "Keep tension when opening: the cable should never unload.", "Control each rep without swinging the torso."],
-    image: "/img/exercises/aperturas-mancuernas-banco-plano.jpg"
+    image: "/img/exercises/aperturas-mancuernas-banco-plano.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-287/animation.webp"
   },
   {
     id: "press-inclinado-barra",
@@ -126,7 +134,8 @@ export const part1: Exercise[] = [
     goalEn: "Build the upper chest with a barbell; since it works the shoulders more, avoid overdoing it.",
     howToEs: ["Banco inclinado y agarre algo más ancho que los hombros.", "Baja la barra hacia la parte superior del pecho.", "Mantén los hombros abajo y la espalda en el banco.", "Empuja hacia arriba sin bloquear los codos bruscamente."],
     howToEn: ["Incline bench with a grip slightly wider than shoulders.", "Lower the bar to the upper part of the chest.", "Keep shoulders down and back on the bench.", "Press up without harshly locking the elbows."],
-    image: "/img/exercises/press-inclinado-barra.jpg"
+    image: "/img/exercises/press-inclinado-barra.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-538/animation.webp"
   },
   {
     id: "press-banca-cuello",
@@ -154,7 +163,8 @@ export const part1: Exercise[] = [
     goalEn: "Upper chest on a plate-loaded machine: guided path and easy load progression.",
     howToEs: ["Carga los discos y ajusta el asiento a la altura del pecho superior.", "Empuja los apoyos de forma controlada.", "Mantén la espalda y la cabeza pegadas al respaldo.", "Baja hasta casi tocar sin rebote."],
     howToEn: ["Load the plates and set the seat to upper-chest height.", "Push the handles under control.", "Keep back and head against the pad.", "Lower until almost touching without bouncing."],
-    image: "/img/exercises/press-inclinado-maquina.jpg"
+    image: "/img/exercises/press-inclinado-maquina.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-355/animation.webp"
   },
   {
     id: "aperturas-polea-plano",
@@ -168,7 +178,8 @@ export const part1: Exercise[] = [
     goalEn: "Work the chest as a whole with constant cable tension on a flat bench.",
     howToEs: ["Banco plano entre dos poleas bajas.", "Abre los brazos en arco hasta sentir el estiramiento del pecho.", "Junta las manos sobre el pecho con codos flexionados.", "Regresa controlado sin que la polea tire de tus brazos."],
     howToEn: ["Flat bench between two low pulleys.", "Open your arms in an arc until you feel the chest stretch.", "Bring hands together over the chest with bent elbows.", "Return under control without the cable yanking your arms."],
-    image: "/img/exercises/aperturas-polea-banco-plano.jpg"
+    image: "/img/exercises/aperturas-polea-banco-plano.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-273/animation.webp"
   },
   {
     id: "aperturas-peck-deck",
@@ -182,7 +193,8 @@ export const part1: Exercise[] = [
     goalEn: "Chest isolation with a guided path to pump without joint stress.",
     howToEs: ["Siéntate con la espalda apoyada y los codos a la altura de los hombros.", "Junta los apoyos o mancuernas delante del pecho.", "Aprieta el pecho un momento en la contracción.", "Vuelve controlado sin dejar caer la carga."],
     howToEn: ["Sit with back supported and elbows at shoulder height.", "Bring the pads or dumbbells together in front of the chest.", "Squeeze the chest briefly at contraction.", "Return under control without dropping the load."],
-    image: "/img/exercises/aperturas-peck-deck.jpg"
+    image: "/img/exercises/aperturas-peck-deck.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-135/animation.webp"
   },
   {
     id: "cruces-polea-baja",
@@ -196,7 +208,8 @@ export const part1: Exercise[] = [
     goalEn: "Chest work with constant low-to-high tension, complementing high cable crossovers.",
     howToEs: ["Poleas en posición baja con las manos juntas.", "Sube las manos hasta la altura del pecho con codos ligeramente flexionados.", "Aprieta el pecho arriba.", "Baja controlado manteniendo la tensión."],
     howToEn: ["Pulleys in the low position with hands joined.", "Raise your hands to chest height with slightly bent elbows.", "Squeeze the chest at the top.", "Lower under control keeping tension."],
-    image: "/img/exercises/cruces-polea-baja1.jpg"
+    image: "/img/exercises/cruces-polea-baja1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1296/animation.webp"
   },
   {
     id: "press-maquina-horizontal",
@@ -210,7 +223,8 @@ export const part1: Exercise[] = [
     goalEn: "Develop the chest with a guided path, useful when balance for free weights is no longer there.",
     howToEs: ["Ajusta el asiento para que los mangos queden a la altura del pecho.", "Empuja hacia delante hasta extender los brazos.", "Mantén la espalda pegada al respaldo.", "Regresa controlado sin que la carga golpee."],
     howToEn: ["Adjust the seat so the handles are at chest height.", "Push forward until arms extend.", "Keep your back against the pad.", "Return under control without the load slamming."],
-    image: "/img/exercises/press-de-banca-con-barra-1.jpg"
+    image: "/img/exercises/press-de-banca-con-barra-1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-129/animation.webp"
   },
   {
     id: "press-maquina-vertical",
@@ -224,7 +238,8 @@ export const part1: Exercise[] = [
     goalEn: "Chest volume in a vertical plane with full torso stability.",
     howToEs: ["Ajusta el asiento para alinear los mangos con el pecho.", "Empuja hacia delante sin despegar la espalda.", "Extiende sin bloquear bruscamente los codos.", "Baja la carga con control hasta la posición inicial."],
     howToEn: ["Adjust the seat to align handles with the chest.", "Push forward without your back leaving the pad.", "Extend without harshly locking the elbows.", "Lower the load with control to the start."],
-    image: "/img/exercises/press-de-banca-con-barra-1.jpg"
+    image: "/img/exercises/press-de-banca-con-barra-1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-305/animation.webp"
   },
   {
     id: "press-banca-multipower",
@@ -238,7 +253,8 @@ export const part1: Exercise[] = [
     goalEn: "A guided chest press that lets you feel the exercise better and work the negative phase safely.",
     howToEs: ["Banco plano bajo el raíl del multipower con agarre algo más ancho que hombros.", "Baja la barra al pecho medio controlando la fase negativa.", "Empuja hacia arriba sin despegar los glúteos del banco.", "Aprieta el pecho en la contracción superior."],
     howToEn: ["Flat bench under the Smith rail with grip slightly wider than shoulders.", "Lower the bar to mid-chest controlling the negative.", "Press up without lifting glutes off the bench.", "Squeeze the chest at the top contraction."],
-    image: "/img/exercises/press-banca-multipower1.jpg"
+    image: "/img/exercises/press-banca-multipower1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-343/animation.webp"
   },
   {
     id: "pullover-barra",
@@ -252,7 +268,8 @@ export const part1: Exercise[] = [
     goalEn: "Lats and chest isolation without biceps or rear delts; a good session finisher.",
     howToEs: ["Tumbado en banco plano sosteniendo una barra sobre el pecho.", "Baja la barra por encima de la cabeza con codos ligeramente flexionados.", "Lleva la barra de vuelta sintiendo dorsales y pecho.", "Mantén los glúteos bajos y el movimiento controlado."],
     howToEn: ["Lie on a flat bench holding a barbell over your chest.", "Lower the bar behind your head with slightly bent elbows.", "Bring the bar back feeling lats and chest.", "Keep glutes down and the movement controlled."],
-    image: "/img/exercises/pull-over-barra.jpg"
+    image: "/img/exercises/pull-over-barra.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-225/animation.webp"
   },
   {
     id: "pullover-banco-declinado",
@@ -266,7 +283,8 @@ export const part1: Exercise[] = [
     goalEn: "Transforms the pullover to emphasize the chest, especially the lower region, using a decline bench.",
     howToEs: ["Apóyado en banco declinado, sostén la mancuerna o barra sobre el pecho.", "Baja el peso por encima de la cabeza con las caderas fijas.", "Lleva el peso de vuelta al pecho.", "Controla todo el recorrido sin arquear la espalda."],
     howToEn: ["Lying on a decline bench, hold a dumbbell or bar over the chest.", "Lower the weight behind your head keeping hips fixed.", "Bring the weight back to the chest.", "Control the whole range without arching the back."],
-    image: "/img/exercises/pullover-declinado.jpg"
+    image: "/img/exercises/pullover-declinado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-302/animation.webp"
   },
   {
     id: "aperturas-mancuernas-declinado",
@@ -280,7 +298,8 @@ export const part1: Exercise[] = [
     goalEn: "Lower chest emphasis with dumbbell flyes.",
     howToEs: ["Banco declinado con los pies fijos en los apoyos.", "Abre los brazos en arco con codos ligeramente flexionados.", "Siente el estiramiento del pectoral inferior.", "Junta las mancuernas sobre el pecho bajo."],
     howToEn: ["Decline bench with feet locked in the supports.", "Open your arms in an arc with slightly bent elbows.", "Feel the lower pec stretch.", "Bring the dumbbells together over the lower chest."],
-    image: "/img/exercises/aperturas-mancuernas-banco-declinado.jpg"
+    image: "/img/exercises/aperturas-mancuernas-banco-declinado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-260/animation.webp"
   },
   {
     id: "fondos-entre-bancos",
@@ -294,7 +313,8 @@ export const part1: Exercise[] = [
     goalEn: "Bodyweight push for lower chest and triceps using just two benches.",
     howToEs: ["Apoya las manos en un banco por detrás y los pies en otro delante.", "Desciende flexionando los codos manteniendo el pecho alto.", "Empuja hasta extender los brazos sin bloquear en exceso.", "Mantén los codos mirando hacia atrás."],
     howToEn: ["Hands on a bench behind you, feet on another in front.", "Lower by bending elbows keeping the chest up.", "Press up until arms extend without harsh locking.", "Keep elbows pointing backward."],
-    image: "/img/exercises/fondos-entre-bancos.jpg"
+    image: "/img/exercises/fondos-entre-bancos.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-910/animation.webp"
   },
   {
     id: "press-declinado-barra",
@@ -308,7 +328,8 @@ export const part1: Exercise[] = [
     goalEn: "Lower chest emphasis with a barbell press on a decline bench.",
     howToEs: ["Banco declinado con los pies fijos y agarre algo más ancho que hombros.", "Baja la barra al pecho inferior.", "Empuja hacia arriba manteniendo la espalda en el banco.", "Baja controlado en cada repetición."],
     howToEn: ["Decline bench, feet locked, grip slightly wider than shoulders.", "Lower the bar to the lower chest.", "Press up keeping the back on the bench.", "Lower under control on every rep."],
-    image: "/img/exercises/press-declinado-con-barra.jpg"
+    image: "/img/exercises/press-declinado-con-barra.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-185/animation.webp"
   },
   {
     id: "press-declinado-mancuernas",
@@ -322,7 +343,8 @@ export const part1: Exercise[] = [
     goalEn: "Lower chest with dumbbells and a natural path, less injury-prone than guided exercises.",
     howToEs: ["Banco declinado con mancuernas a la altura del pecho inferior.", "Empuja hacia arriba juntando ligeramente las mancuernas al final.", "Baja hasta sentir el estiramiento del pectoral inferior.", "Mantén los hombros abajo y estables."],
     howToEn: ["Decline bench with dumbbells at lower-chest level.", "Press up, bringing the dumbbells slightly together at the top.", "Lower until you feel the lower pec stretch.", "Keep shoulders down and stable."],
-    image: "/img/exercises/press-declinado-con-mancuernas.jpg"
+    image: "/img/exercises/press-declinado-con-mancuernas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-186/animation.webp"
   },
   {
     id: "press-declinado-multipower",
@@ -351,7 +373,8 @@ export const part1: Exercise[] = [
     goalEn: "A row requiring less coordination and balance than a free barbell, allowing different hand positions.",
     howToEs: ["Apóyate sobre la barra T con el pecho alto.", "Tira de la barra hacia el abdomen.", "Aprieta los omóplatos en la contracción.", "Baja la carga sin balancearla: el movimiento va controlado de principio a fin."],
     howToEn: ["Lean over the T-bar with the chest up.", "Pull the bar to the abdomen.", "Squeeze the shoulder blades at contraction.", "Lower the load without swinging: controlled start to finish."],
-    image: "/img/exercises/remo-barra-t1.jpg"
+    image: "/img/exercises/remo-barra-t1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-919/animation.webp"
   },
   {
     id: "remo-polea-sentado",
@@ -365,7 +388,8 @@ export const part1: Exercise[] = [
     goalEn: "Back work for when, mid-session, you can no longer keep balance with free weights.",
     howToEs: ["Inclínate un poco hacia delante para comenzar el movimiento.", "Tira de la barra hacia el abdomen.", "Échate un poco hacia atrás al final para apretar los dorsales, como si remaras en una barca.", "Siente trabajar los dorsales: la conexión músculo-mental es esencial."],
     howToEn: ["Lean slightly forward to start the movement.", "Pull the bar to your abdomen.", "Lean slightly back at the end to squeeze the lats, as if rowing a boat.", "Feel the lats work: the mind-muscle connection is essential."],
-    image: "/img/exercises/remo-polea-sentado1.jpg"
+    image: "/img/exercises/remo-polea-sentado1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1117/animation.webp"
   },
   {
     id: "pullover",
@@ -379,7 +403,8 @@ export const part1: Exercise[] = [
     goalEn: "The only exercise that truly isolates the lats, without biceps or rear delts; ideal to finish a session or for pre-exhaust.",
     howToEs: ["Tumbado en banco sosteniendo una mancuerna sobre el pecho.", "Baja la mancuerna por encima de la cabeza con codos ligeramente flexionados.", "Lleva la mancuerna de vuelta sintiendo los dorsales.", "En preagotamiento: serie hasta el fallo y pasa directamente a dominadas o remo."],
     howToEn: ["Lie on a bench holding a dumbbell over your chest.", "Lower the dumbbell behind your head with slightly bent elbows.", "Bring it back feeling the lats.", "For pre-exhaust: set to failure then go straight to pull-ups or rows."],
-    image: "/img/exercises/pull-over-mancuerna.jpg"
+    image: "/img/exercises/pull-over-mancuerna.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-228/animation.webp"
   },
   {
     id: "hiperextensiones",
@@ -393,7 +418,8 @@ export const part1: Exercise[] = [
     goalEn: "A strong lower back to bring stability to every gym exercise and to daily life.",
     howToEs: ["Apóyate en la banca de hiperextensiones con la cadera en el borde.", "Desciende hasta donde haya control sin redondear la espalda.", "Sube hasta alinear el cuerpo sin arquear en exceso.", "Asegúrate de que el trabajo lo hace la zona baja, no glúteos ni femorales."],
     howToEn: ["Support yourself on the hyperextension bench with hips at the edge.", "Lower as far as you control without rounding the back.", "Rise until the body is aligned without over-arching.", "Make sure the lower back works, not the glutes or hamstrings."],
-    image: "/img/exercises/hiperextensiones-espalda.jpg"
+    image: "/img/exercises/hiperextensiones-espalda.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1348/animation.webp"
   },
   {
     id: "buenos-dias-barra",
@@ -407,7 +433,8 @@ export const part1: Exercise[] = [
     goalEn: "Lower back work with the bar on your back, an exercise barely seen in gyms anymore.",
     howToEs: ["Coloca la barra sobre la espalda como para sentadillas o zancadas.", "Inclínate hacia delante manteniendo la espalda recta.", "Vuelve a subir empujando desde la cadera.", "Empieza con la barra olímpica sola: es muy fácil doblar la espalda."],
     howToEn: ["Place the bar on your back as for squats or lunges.", "Lean forward keeping the back straight.", "Come back up driving from the hips.", "Start with just the empty bar: it is easy to round the back."],
-    image: "/img/exercises/buenos-dias-barra1.jpg"
+    image: "/img/exercises/buenos-dias-barra1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-423/animation.webp"
   },
   {
     id: "dominadas-agarre-ancho",
@@ -421,7 +448,8 @@ export const part1: Exercise[] = [
     goalEn: "Develop back width by working the outer portions of the lats.",
     howToEs: ["Agarre prono algo más ancho que los hombros: no más de unos cinco centímetros de más.", "Inicia con depresión escapular antes de tirar.", "Sube llevando el pecho hacia la barra.", "Desciende controlado hasta extender los brazos."],
     howToEn: ["Pronated grip slightly wider than shoulders: no more than about five centimeters extra.", "Start with scapular depression before pulling.", "Rise bringing your chest toward the bar.", "Lower with control until arms extend."],
-    image: "/img/exercises/dominadas-agarre-ancho.jpg"
+    image: "/img/exercises/dominadas-agarre-ancho.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-386/animation.webp"
   },
   {
     id: "dominadas-agarre-cerrado",
@@ -435,7 +463,8 @@ export const part1: Exercise[] = [
     goalEn: "Vertical pulling with a close grip to complement the wide variation in your routine.",
     howToEs: ["Agarre a la anchura de los hombros o algo menor.", "Depresión escapular y tira llevando el pecho a la barra.", "Mantén el cuerpo estable sin balancear.", "Baja controlado hasta la extensión completa."],
     howToEn: ["Grip at shoulder width or slightly narrower.", "Depress scapulae and pull your chest to the bar.", "Keep the body stable without swinging.", "Lower with control to full extension."],
-    image: "/img/exercises/dominadas-agarre-cerrado.jpg"
+    image: "/img/exercises/dominadas-agarre-cerrado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1696/animation.webp"
   },
   {
     id: "dominadas-multipower",
@@ -505,7 +534,8 @@ export const part1: Exercise[] = [
     goalEn: "A neutral close-grip pulldown sharing work between lats, biceps and mid-back.",
     howToEs: ["Sujeta la barra en V con agarre neutro.", "Tira hacia el pecho alto sin inclinarte demasiado hacia atrás.", "Aprieta los omóplatos hacia abajo al final.", "Sube lento sin soltar de golpe."],
     howToEn: ["Hold the V-bar with a neutral grip.", "Pull to the upper chest without leaning too far back.", "Squeeze the shoulder blades down at the end.", "Rise slowly without letting go abruptly."],
-    image: "/img/exercises/jalones-agarre-v.jpg"
+    image: "/img/exercises/jalones-agarre-v.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-695/animation.webp"
   },
   {
     id: "jalon-maquina",
@@ -519,7 +549,8 @@ export const part1: Exercise[] = [
     goalEn: "Lat development with a guided path and the option of various grips.",
     howToEs: ["Ajusta las rodilleras y el peso.", "Tira la barra hacia el pecho alto.", "No te inclines demasiado hacia atrás o el ejercicio se convertirá en un remo en polea.", "Regresa controlado hasta extender los brazos."],
     howToEn: ["Adjust thigh pads and weight.", "Pull the bar to the upper chest.", "Don't lean too far back or the exercise becomes a cable row.", "Return with control until arms extend."],
-    image: "/img/exercises/jalones-frontales1.jpg"
+    image: "/img/exercises/jalones-frontales1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-158/animation.webp"
   },
   {
     id: "jalones-frontales",
@@ -533,7 +564,8 @@ export const part1: Exercise[] = [
     goalEn: "An alternative to pull-ups for developing width, also allowing various grips.",
     howToEs: ["Sujeta la barra con el agarre abierto si falta anchura en la espalda.", "Tira hacia el pecho sin inclinarte demasiado atrás.", "Aprieta dorsales y omóplatos al final.", "Regresa controlado; la ejecución debe ser perfecta."],
     howToEn: ["Take a wide grip if your back lacks width.", "Pull toward the chest without leaning too far back.", "Squeeze lats and shoulder blades at the end.", "Return with control: the execution must be perfect."],
-    image: "/img/exercises/jalones-frontales1.jpg"
+    image: "/img/exercises/jalones-frontales1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-684/animation.webp"
   },
   {
     id: "jalon-brazos-rectos",
@@ -547,7 +579,8 @@ export const part1: Exercise[] = [
     goalEn: "Lat isolation without biceps involvement, perfect as pre-exhaust before pulldowns or rows.",
     howToEs: ["De pie frente a la polea alta con agarre prono a la anchura de hombros.", "Mantén los brazos rectos con ligera flexión de codos.", "Tira la barra hacia los muslos sin mover los codos.", "Regresa controlado sintiendo los dorsales."],
     howToEn: ["Stand facing a high pulley with a shoulder-width pronated grip.", "Keep arms straight with a slight elbow bend.", "Pull the bar to your thighs without moving the elbows.", "Return under control feeling the lats."],
-    image: "/img/exercises/jalones-frontales1.jpg"
+    image: "/img/exercises/jalones-frontales1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1726/animation.webp"
   },
   {
     id: "jalones-tras-nuca",
@@ -575,7 +608,8 @@ export const part1: Exercise[] = [
     goalEn: "The underhand-grip row made famous by Dorian Yates, with more biceps involvement.",
     howToEs: ["Agarre supino con la amplitud entre los hombros.", "Torso inclinado manteniendo el arco natural de la espalda.", "Lleva la barra a la parte inferior de los abdominales.", "Movimiento controlado de principio a fin, sin balancearla."],
     howToEn: ["Supinated grip at shoulder width.", "Hinged torso keeping the natural arch of the back.", "Bring the bar to the lower abdominals.", "Controlled start to finish, no swinging."],
-    image: "/img/exercises/remo-barra-agarre-invertido1.jpg"
+    image: "/img/exercises/remo-barra-agarre-invertido1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-119/animation.webp"
   },
   {
     id: "remo-maquina",
@@ -589,7 +623,8 @@ export const part1: Exercise[] = [
     goalEn: "Guided back work with a good mind-muscle connection when stability for free weights is lacking.",
     howToEs: ["Apoya el pecho en el respaldo de la máquina.", "Tira de los mangos apretando los omóplatos.", "Siente cómo trabajan los dorsales: no sirve tirar del peso sin más.", "Regresa controlado sin dejar caer la carga."],
     howToEn: ["Chest against the machine's pad.", "Pull the handles squeezing the shoulder blades.", "Feel the lats work: just yanking the weight is useless.", "Return under control without dropping the load."],
-    image: "/img/exercises/remo-maquina2.jpg"
+    image: "/img/exercises/remo-maquina2.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1725/animation.webp"
   },
   {
     id: "remo-multipower",
@@ -631,7 +666,8 @@ export const part1: Exercise[] = [
     goalEn: "A bodyweight row to build density in the mid-back.",
     howToEs: ["Colócate debajo de una barra baja o una mesa, con el cuerpo recto.", "Tira del pecho hacia la barra apretando los omóplatos.", "Mantén el arco natural y los abdominales tensos.", "Baja controlado hasta extender los brazos."],
     howToEn: ["Position yourself under a low bar or table, body straight.", "Pull your chest to the bar squeezing the shoulder blades.", "Keep the natural arch and abs braced.", "Lower with control until arms extend."],
-    image: "/img/exercises/remo-invertido.jpg"
+    image: "/img/exercises/remo-invertido.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1198/animation.webp"
   },
   {
     id: "remo-pendley",
@@ -645,7 +681,8 @@ export const part1: Exercise[] = [
     goalEn: "A strict row from the floor to build back density with explosive pulling.",
     howToEs: ["Barra en el suelo al inicio de cada repetición.", "Torso paralelo al suelo con la espalda neutra.", "Tira la barra al abdomen de forma explosiva.", "Apoya la barra en el suelo antes de repetir."],
     howToEn: ["Bar on the floor at the start of every rep.", "Torso parallel to the floor with a neutral spine.", "Pull the bar to the abdomen explosively.", "Rest the bar on the floor before repeating."],
-    image: "/img/exercises/remo-pendley.jpg"
+    image: "/img/exercises/remo-pendley.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-81/animation.webp"
   },
   {
     id: "buenos-dias-barra-sentado",
@@ -659,7 +696,8 @@ export const part1: Exercise[] = [
     goalEn: "A seated variation of good mornings to work the lower back with the bar on your back.",
     howToEs: ["Siéntate en un banco con la barra apoyada sobre la espalda.", "Inclínate hacia delante manteniendo la espalda recta.", "Vuelve a subir sin redondear la columna.", "Empieza con carga ligera: es fácil doblar la espalda."],
     howToEn: ["Sit on a bench with the bar resting on your back.", "Lean forward keeping the back straight.", "Come back up without rounding the spine.", "Start light: it is easy to round the back."],
-    image: "/img/exercises/buenos-dias-sentado.jpg"
+    image: "/img/exercises/buenos-dias-sentado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1392/animation.webp"
   },
   {
     id: "peso-muerto-sumo",
@@ -673,7 +711,8 @@ export const part1: Exercise[] = [
     goalEn: "A full-body mass builder, right for anyone looking to gain muscle.",
     howToEs: ["Abre mucho las piernas con las puntas ligeramente hacia fuera.", "Agarra la barra entre las piernas con los brazos rectos.", "Mantén el arco natural y el pecho fuera.", "Sube los kilos poco a poco y bloquea caderas al final."],
     howToEn: ["Take a wide stance with toes pointed slightly out.", "Grip the bar between your legs with straight arms.", "Keep the natural arch and chest out.", "Add weight little by little and lock the hips at the top."],
-    image: "/img/exercises/peso-muerto-estilo-sumo1.jpg"
+    image: "/img/exercises/peso-muerto-estilo-sumo1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-630/animation.webp"
   },
   {
     id: "peso-muerto-piernas-rigidas-barra",
@@ -687,7 +726,8 @@ export const part1: Exercise[] = [
     goalEn: "Stimulate the lower back and hamstrings with the barbell and nearly straight legs.",
     howToEs: ["Piernas prácticamente rectas con ligera flexión de rodillas.", "Baja la barra por delante de las piernas empujando la cadera atrás.", "Mantén la espalda neutra sin redondear.", "Sube apretando glúteos e isquiotibiales."],
     howToEn: ["Legs nearly straight with a slight knee bend.", "Lower the bar in front of the legs pushing hips back.", "Keep the spine neutral without rounding.", "Rise squeezing glutes and hamstrings."],
-    image: "/img/exercises/peso-muerto-piernas-rigidas1.jpg"
+    image: "/img/exercises/peso-muerto-piernas-rigidas1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-507/animation.webp"
   },
   {
     id: "peso-muerto-piernas-rigidas-mancuernas",
@@ -701,6 +741,7 @@ export const part1: Exercise[] = [
     goalEn: "Posterior chain with dumbbells: a more natural path and load control in each hand.",
     howToEs: ["Sostén una mancuerna en cada mano delante de los muslos.", "Piernas casi rectas, empuja las caderas hacia atrás.", "Baja hasta sentir el estiramiento en los femorales sin redondear.", "Vuelve subiendo apretando los glúteos."],
     howToEn: ["Hold a dumbbell in each hand in front of the thighs.", "Legs almost straight, push the hips back.", "Lower until you feel the hamstring stretch without rounding.", "Come up squeezing the glutes."],
-    image: "/img/exercises/peso-muerto-mancuernas-piernas-rigidas.jpg"
+    image: "/img/exercises/peso-muerto-mancuernas-piernas-rigidas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1652/animation.webp"
   }
 ];

@@ -14,7 +14,8 @@ export const part3: Exercise[] = [
     goalEn: "The most complete shoulder exercise: strength and size with great versatility and little equipment.",
     howToEs: ["Calienta cuidadosamente los hombros antes de empezar.", "Colócalo al principio de la sesión de hombros como press principal.", "Empuja las mancuernas sobre la cabeza hasta extender los brazos.", "Baja controlado; varía agarre, unilateral o inclinación según tus necesidades."],
     howToEn: ["Warm up shoulders carefully before starting.", "Place it early in the shoulder session as your main press.", "Push the dumbbells overhead until arms extend.", "Lower under control; vary grip, unilateral or incline as needed."],
-    image: "/img/exercises/press-de-hombro-con-mancuernas-sentado.jpg"
+    image: "/img/exercises/press-de-hombro-con-mancuernas-sentado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-567/animation.webp"
   },
   {
     id: "press-hombros-multipower",
@@ -28,7 +29,8 @@ export const part3: Exercise[] = [
     goalEn: "Maximal shoulder hypertrophy with high-intensity techniques easy to apply.",
     howToEs: ["Calienta bien los hombros: articulación vulnerable y propensa a la lesión.", "Juega con la posición de los codos para evitar lesiones (mejor más juntos).", "Realízalo al principio de la sesión de hombros.", "Aprovecha la guía de la máquina para aplicar técnicas de alta intensidad."],
     howToEn: ["Warm shoulders well: a vulnerable, injury-prone joint.", "Play with elbow position to avoid injury (closer together is better).", "Perform it at the start of the shoulder session.", "Use the machine's guide rail to apply high-intensity techniques."],
-    image: "/img/exercises/press-militar-multipower.jpg"
+    image: "/img/exercises/press-militar-multipower.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-916/animation.webp"
   },
   {
     id: "elevaciones-frontales-polea-una-mano",
@@ -42,7 +44,8 @@ export const part3: Exercise[] = [
     goalEn: "Work the front head safely and effectively, with less cheating and fewer injuries than free weights.",
     howToEs: ["Coloca la polea a la altura adecuada y agarra con una mano (o cuerda a dos manos).", "Ejecuta el movimiento con técnica estricta, sin balanceo.", "Realiza tres series de quince repeticiones.", "Notará que la polea permite hacer el ejercicio con menos trampa que las mancuernas."],
     howToEn: ["Set the cable at the right height and grip with one hand (or rope for both).", "Perform the movement with strict form, no swinging.", "Do three sets of fifteen reps.", "You'll notice the cable lets you cheat less than dumbbells."],
-    image: "/img/exercises/elevaciones-frontales-en-polea-a-una-mano.jpg"
+    image: "/img/exercises/elevaciones-frontales-en-polea-a-una-mano.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1745/animation.webp"
   },
   {
     id: "pajaros-polea-de-pie",
@@ -56,7 +59,8 @@ export const part3: Exercise[] = [
     goalEn: "The best cable option for the rear head, the shoulder's most forgotten area.",
     howToEs: ["De pie frente a la polea, lleva el cable hacia atrás contrayendo el deltoides posterior.", "Mantén la ejecución estricta, sin impulso.", "Siente la contracción al final del recorrido.", "Si tus deltoides posteriores están rezagados, hazlos al comienzo de la rutina."],
     howToEn: ["Standing at the cable, pull back squeezing the rear delt.", "Keep the execution strict, no momentum.", "Feel the squeeze at the end of the range.", "If your rear delts lag, do them at the start of your routine."],
-    image: "/img/exercises/pajaros-polea-de-pie.jpg"
+    image: "/img/exercises/pajaros-polea-de-pie.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-822/animation.webp"
   },
   {
     id: "cargadas-dos-tiempos",
@@ -112,7 +116,8 @@ export const part3: Exercise[] = [
     goalEn: "Overhead press for strength and size with guidance and stability.",
     howToEs: ["Ajusta el asiento para que las manijas queden a la altura de los hombros.", "Empuja la carga por encima de la cabeza al inicio de la sesión.", "Extiende los brazos sin bloquear bruscamente los codos.", "Baja controlado hasta la altura de los hombros."],
     howToEn: ["Adjust the seat so handles sit at shoulder height.", "Press overhead at the start of the session.", "Extend arms without harshly locking elbows.", "Lower under control to shoulder height."],
-    image: "/img/exercises/press-de-hombros-en-maquina.jpg"
+    image: "/img/exercises/press-de-hombros-en-maquina.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-543/animation.webp"
   },
   {
     id: "press-hombros-polea",
@@ -126,7 +131,8 @@ export const part3: Exercise[] = [
     goalEn: "Overhead press with constant tension to balance the three delt heads.",
     howToEs: ["Coloca dos poleas bajas o una polea alta según la máquina.", "Calienta los hombros antes de cargar.", "Empuja las manijas por encima de la cabeza al comienzo del entrenamiento.", "Combina con ejercicios de aislamiento para las tres cabezas del deltoides."],
     howToEn: ["Set two low pulleys or a high pulley depending on the machine.", "Warm up shoulders before loading.", "Press handles overhead at the start of the workout.", "Combine with isolation work for all three delt heads."],
-    image: "/img/exercises/press-de-hombros-en-polea.jpg"
+    image: "/img/exercises/press-de-hombros-en-polea.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-566/animation.webp"
   },
   {
     id: "press-tras-nuca-barra",
@@ -168,7 +174,8 @@ export const part3: Exercise[] = [
     goalEn: "General shoulder development together with mobility and stability under load.",
     howToEs: ["Calienta cuidadosamente los hombros antes de cargar la barra.", "Sostén la barra por encima de la cabeza con brazos extendidos.", "Mantén la barra estable sobre la cabeza mientras desciendes.", "Mantén el torso erguido en toda la sentadilla."],
     howToEn: ["Warm shoulders carefully before loading the bar.", "Hold the bar overhead with arms extended.", "Keep the bar stable overhead as you descend.", "Keep the torso upright through the squat."],
-    image: "/img/exercises/sentadilla6.jpg"
+    image: "/img/exercises/sentadilla6.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-901/animation.webp"
   },
   {
     id: "elevaciones-frontales-barra",
@@ -210,7 +217,8 @@ export const part3: Exercise[] = [
     goalEn: "Analytical front-delt work with a plate.",
     howToEs: ["Sujeta un disco con ambas manos frente al cuerpo.", "Eleva el disco hasta la altura de los hombros con brazos casi extendidos.", "Baja controlado sin balanceo.", "Mantén los hombros abajo durante todo el recorrido."],
     howToEn: ["Hold a plate with both hands in front of the body.", "Raise the plate to shoulder height with nearly straight arms.", "Lower under control without swinging.", "Keep shoulders down through the whole range."],
-    image: "/img/exercises/elevaciones-frontales-con-disco.jpg"
+    image: "/img/exercises/elevaciones-frontales-con-disco.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-256/animation.webp"
   },
   {
     id: "elevaciones-frontales-mancuerna",
@@ -224,7 +232,8 @@ export const part3: Exercise[] = [
     goalEn: "Front delt with unilateral control alternating arms.",
     howToEs: ["De pie, una mancuerna en cada mano frente al muslo.", "Eleva una mancuerna hasta la altura de hombro con brazo extendido.", "Baja mientras elevas la otra mancuerna.", "Evita el impulso de caderas y torso."],
     howToEn: ["Standing, one dumbbell in each hand by your thighs.", "Raise one dumbbell to shoulder height with a straight arm.", "Lower it as you raise the other.", "Avoid hip and torso momentum."],
-    image: "/img/exercises/elevaciones-frontales-con-mancuerna-alterno.jpg"
+    image: "/img/exercises/elevaciones-frontales-con-mancuerna-alterno.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-146/animation.webp"
   },
   {
     id: "elevaciones-frontales-mancuernas-banco-inclinado",
@@ -266,7 +275,8 @@ export const part3: Exercise[] = [
     goalEn: "Side delt analytically and in isolation for more aesthetic shoulders.",
     howToEs: ["Inclínate de lado respecto a la carga, sosteniendo una mancuerna.", "Eleva el brazo lateralmente hasta la altura del hombro.", "Evita el impulso; es simple en concepto pero difícil de dominar.", "Baja lento hasta el punto de partida."],
     howToEn: ["Lean sideways holding a dumbbell.", "Raise the arm laterally to shoulder height.", "Avoid momentum; simple in concept but hard to master.", "Lower slowly to the start."],
-    image: "/img/exercises/elevacion-lateral-inclinada.jpg"
+    image: "/img/exercises/elevacion-lateral-inclinada.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1744/animation.webp"
   },
   {
     id: "elevaciones-laterales-polea-una-mano",
@@ -280,7 +290,8 @@ export const part3: Exercise[] = [
     goalEn: "Cable version of lateral raises for constant tension and unilateral control.",
     howToEs: ["De pie al lado de la polea baja, agarra el mango con el brazo lejano.", "Eleva el brazo lateralmente hasta la altura del hombro.", "Mantén la ejecución estricta, sin balanceo.", "Baja controlado y repite con el otro brazo."],
     howToEn: ["Standing beside the low cable, grip with the far arm.", "Raise the arm laterally to shoulder height.", "Keep strict form, no swinging.", "Lower with control and repeat on the other arm."],
-    image: "/img/exercises/elevaciones-laterales-a-una-mano-en-polea.jpg"
+    image: "/img/exercises/elevaciones-laterales-a-una-mano-en-polea.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1378/animation.webp"
   },
   {
     id: "elevaciones-laterales-maquina",
@@ -294,7 +305,8 @@ export const part3: Exercise[] = [
     goalEn: "Side delt on a guided machine for a more aesthetic upper body.",
     howToEs: ["Ajusta la máquina para que los apoyos queden a la altura de los hombros.", "Eleva los brazos lateralmente hasta la altura de los hombros.", "Sostén ligeramente la contracción arriba.", "Baja controlado sin dejar caer el peso."],
     howToEn: ["Adjust the machine so pads sit at shoulder height.", "Raise arms laterally to shoulder height.", "Hold the squeeze briefly at the top.", "Lower under control without dropping the weight."],
-    image: "/img/exercises/elevaciones-laterales-maquina.jpg"
+    image: "/img/exercises/elevaciones-laterales-maquina.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1654/animation.webp"
   },
   {
     id: "remo-menton-agarre-abierto",
@@ -308,7 +320,8 @@ export const part3: Exercise[] = [
     goalEn: "Work the side delts together with the traps in a single movement.",
     howToEs: ["Agarra la barra con las manos más anchas que los hombros.", "Tira de la barra hacia el mentón elevando los codos.", "Mantén la barra cerca del cuerpo.", "Baja controlado hasta la posición inicial."],
     howToEn: ["Grip the bar wider than shoulder width.", "Pull the bar to your chin driving elbows up.", "Keep the bar close to the body.", "Lower under control to the start."],
-    image: "/img/exercises/remo-menton-agarre-abierto.jpg"
+    image: "/img/exercises/remo-menton-agarre-abierto.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-75/animation.webp"
   },
   {
     id: "aperturas-invertidas-contractora",
@@ -336,7 +349,8 @@ export const part3: Exercise[] = [
     goalEn: "Work the back of the shoulder, the great forgotten area, with unilateral control.",
     howToEs: ["De pie de lado a la polea, agarra con el brazo lejano.", "Lleva el brazo hacia atrás contrayendo el deltoides posterior.", "Mantén la ejecución estricta sin impulso.", "Si solo pudieras hacer dos ejercicios de hombro, elige un press y uno de esta lista."],
     howToEn: ["Standing sideways to the cable, grip with the far arm.", "Sweep the arm back squeezing the rear delt.", "Keep strict form, no momentum.", "If you could only do two shoulder exercises, pick a press and one from this list."],
-    image: "/img/exercises/elevacion-posterior-a-una-mano-en-polea.jpg"
+    image: "/img/exercises/elevacion-posterior-a-una-mano-en-polea.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-87/animation.webp"
   },
   {
     id: "elevacion-posterior-tumbado-una-mano",
@@ -350,7 +364,8 @@ export const part3: Exercise[] = [
     goalEn: "Isolate the rear delt lying down, with no room for momentum.",
     howToEs: ["Tumbado boca abajo en un banco, un brazo colgando hacia el suelo.", "Eleva el brazo hacia atrás contrayendo el deltoides posterior.", "Evita cualquier impulso del torso.", "Baja controlado y cambia de brazo."],
     howToEn: ["Lying face down on a bench, one arm hanging down.", "Raise the arm back squeezing the rear delt.", "Avoid any torso momentum.", "Lower with control and switch arms."],
-    image: "/img/exercises/elevacion-posterior-tumbado-a-una-mano.jpg"
+    image: "/img/exercises/elevacion-posterior-tumbado-a-una-mano.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-109/animation.webp"
   },
   {
     id: "elevaciones-posteriores-mancuerna",
@@ -364,7 +379,8 @@ export const part3: Exercise[] = [
     goalEn: "Emphasize the rear delt with flyes to balance shoulder development.",
     howToEs: ["De pie o sentado con mancuernas, inclina ligeramente el torso.", "Abre los brazos en lateral contrayendo el deltoides posterior.", "Aprieta al final del recorrido sin balancearte.", "Si tus deltoides posteriores están rezagados, introdúcelos al comienzo de la rutina."],
     howToEn: ["Standing or seated with dumbbells, hinge slightly forward.", "Open arms wide squeezing the rear delt.", "Squeeze at the end without swinging.", "If rear delts lag, place them at the start of your routine."],
-    image: "/img/exercises/elevaciones-posteriores-con-mancuerna.jpg"
+    image: "/img/exercises/elevaciones-posteriores-con-mancuerna.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-487/animation.webp"
   },
   {
     id: "face-pull",
@@ -378,7 +394,8 @@ export const part3: Exercise[] = [
     goalEn: "Excellent exercise for rear delts and the rotator cuff.",
     howToEs: ["Comienza con los brazos estirados, codos próximos al torso y columna erguida.", "Lleva la polea hacia el cuello o hacia el rostro.", "Combina extensión horizontal de hombro, abducción y rotación externa.", "Siente la contracción del deltoides posterior al final."],
     howToEn: ["Start with arms extended, elbows close to the torso and spine upright.", "Pull the cable toward your neck or face.", "Combine horizontal shoulder extension, abduction and external rotation.", "Feel the rear-delt contraction at the end."],
-    image: "/img/exercises/pajaros-polea-de-pie.jpg"
+    image: "/img/exercises/pajaros-polea-de-pie.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/gw-cable-face-pull/animation.webp"
   },
   {
     id: "pajaros-banco-inclinado",
@@ -406,7 +423,8 @@ export const part3: Exercise[] = [
     goalEn: "Rear delt with a seated, stable variation.",
     howToEs: ["Sentado en el borde del banco, inclina el torso hacia delante.", "Con mancuernas ligeras, abre los brazos en lateral.", "Aprieta los omóplatos al final del recorrido.", "Baja controlado sin balanceo."],
     howToEn: ["Sitting on the edge of the bench, lean forward.", "With light dumbbells, open the arms wide.", "Squeeze shoulder blades at the end.", "Lower under control without swinging."],
-    image: "/img/exercises/pajaros-sentado-con-mancuernas.jpg"
+    image: "/img/exercises/pajaros-sentado-con-mancuernas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1098/animation.webp"
   },
   // HOMBROS — MANGUITO ROTADOR
   {
@@ -463,7 +481,8 @@ export const part3: Exercise[] = [
     goalEn: "Rotator cuff on cables for injury prevention at the end of the session.",
     howToEs: ["Manillar a la altura del abdomen con resistencia extremadamente ligera; da un paso para tensar.", "De costado a la máquina, brazo flexionado a 90 grados y codos pegados al costado.", "Tira lentamente del manillar hasta el tronco hasta que el antebrazo alcance la sección media.", "Vuelve lentamente al inicio, completa las repeticiones y cambia de brazo."],
     howToEn: ["Handle at abdomen height with extremely light resistance; step away to create tension.", "Stand sideways, arm bent to 90° with elbows pinned to your sides.", "Pull the handle slowly to your trunk until the forearm reaches mid-body.", "Return slowly, finish the reps and switch arms."],
-    image: "/img/exercises/rotacion-interna-polea.jpg"
+    image: "/img/exercises/rotacion-interna-polea.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-149/animation.webp"
   },
   {
     id: "pajaros-invertidos-rotacion-externa",
@@ -492,7 +511,8 @@ export const part3: Exercise[] = [
     goalEn: "Trap development with the version that is easiest to overload.",
     howToEs: ["Sujeta una barra frente al cuerpo con los brazos extendidos.", "Sube los hombros hacia las orejas lo más arriba posible.", "Mantén la contracción completa y aprieta a tope.", "Baja lentamente al punto de partida para sentir el estiramiento, sin girar los hombros."],
     howToEn: ["Hold a barbell in front with arms extended.", "Shrug shoulders up toward your ears as high as possible.", "Hold the full contraction and squeeze hard.", "Lower slowly to the start to feel the stretch, without rolling the shoulders."],
-    image: "/img/exercises/encogimientos-con-barra.jpg"
+    image: "/img/exercises/encogimientos-con-barra.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-571/animation.webp"
   },
   {
     id: "encogimientos-mancuernas",
@@ -506,7 +526,8 @@ export const part3: Exercise[] = [
     goalEn: "Build and strengthen traps with just two dumbbells, ideal at home.",
     howToEs: ["De pie, sujeta una mancuerna en cada mano a los lados.", "Sube los hombros hacia las orejas sin girarlos.", "Apreta a tope en la posición más alta.", "Baja lentamente para sentir el estiramiento."],
     howToEn: ["Standing, hold a dumbbell in each hand at your sides.", "Shrug shoulders toward your ears without rolling them.", "Squeeze hard at the top position.", "Lower slowly to feel the stretch."],
-    image: "/img/exercises/encogimientos-con-mancuernas.jpg"
+    image: "/img/exercises/encogimientos-con-mancuernas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-572/animation.webp"
   },
   {
     id: "encogimientos-multipower",
@@ -520,7 +541,8 @@ export const part3: Exercise[] = [
     goalEn: "Traps with moderate-to-high reps and weight easier to load and unrack.",
     howToEs: ["Coloca la barra en la guía a la altura de los muslos.", "Sube los hombros hacia las orejas contra la gravedad.", "Apreta arriba sin girar los hombros.", "Baja lentamente; trabaja en el rango de 8-12 repeticiones o más."],
     howToEn: ["Set the bar on the guide at thigh height.", "Shrug shoulders up against gravity.", "Squeeze at the top without rolling shoulders.", "Lower slowly; work in the 8–12 rep range or higher."],
-    image: "/img/exercises/encogimientos-en-multipower.jpg"
+    image: "/img/exercises/encogimientos-en-multipower.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-215/animation.webp"
   },
   {
     id: "encogimientos-polea-trapecios",
@@ -534,7 +556,8 @@ export const part3: Exercise[] = [
     goalEn: "Traps with constant tension, less injury-prone work and more possible reps.",
     howToEs: ["Sujeta las manijas de dos poleas bajas frente al cuerpo.", "Sube los hombros lo más arriba posible contra la resistencia.", "Apreta a tope en la contracción completa.", "Baja lentamente; la tensión constante facilita más repeticiones y técnicas de alta intensidad."],
     howToEn: ["Hold two low-pulley handles in front of your body.", "Shrug shoulders as high as possible against the resistance.", "Squeeze hard at full contraction.", "Lower slowly; constant tension allows more reps and high-intensity techniques."],
-    image: "/img/exercises/encogimientos-en-polea-para-trapecios.jpg"
+    image: "/img/exercises/encogimientos-en-polea-para-trapecios.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-59/animation.webp"
   },
   {
     id: "encogimientos-tras-nuca-barra",
@@ -562,6 +585,7 @@ export const part3: Exercise[] = [
     goalEn: "Stronger, bigger traps, combined with back or shoulder training.",
     howToEs: ["Agarra la barra con las manos juntas (agarre cerrado).", "Tira de la barra hacia el mentón elevando los codos.", "Ajusta el ancho del agarre para mayor comodidad y evitar dolor de hombros.", "Baja controlado; combínalo con tu entrenamiento de espalda o hombros."],
     howToEn: ["Grip the bar with hands close together.", "Pull the bar to your chin driving elbows up.", "Adjust grip width for comfort and to avoid shoulder pain.", "Lower under control; pair it with your back or shoulder training."],
-    image: "/img/exercises/remo-menton-agarre-abierto.jpg"
+    image: "/img/exercises/remo-menton-agarre-abierto.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-693/animation.webp"
   }
 ];

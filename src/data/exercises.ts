@@ -4,6 +4,7 @@ import { part3 } from "./exercises-part3";
 import { part4 } from "./exercises-part4";
 import { part5 } from "./exercises-part5";
 import { part6 } from "./exercises-part6";
+import { part7 } from "./exercises-part7";
 
 export type Exercise = {
   id: string;
@@ -18,6 +19,8 @@ export type Exercise = {
   howToEs: string[];
   howToEn: string[];
   image: string;
+  /** Animación 3D en loop (WebP servido por jsDelivr), si hay equivalente. */
+  anim?: string;
 };
 
 export const exercises: Exercise[] = [
@@ -34,7 +37,8 @@ export const exercises: Exercise[] = [
     goalEn: "Upper-body horizontal push strength and mass.",
     howToEs: ["Acuéstate en el banco, pies firmes.", "Agarre ligeramente más ancho que hombros.", "Baja la barra controlada al pecho medio.", "Empuja sin despegar glúteos del banco."],
     howToEn: ["Lie on bench, feet planted.", "Grip slightly wider than shoulders.", "Lower bar under control to mid-chest.", "Press up without lifting glutes."],
-    image: "/img/exercises/press-de-banca-con-barra-1.jpg"
+    image: "/img/exercises/press-de-banca-con-barra-1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-73/animation.webp"
   },
   {
     id: "press-inclinado-mancuernas",
@@ -48,7 +52,8 @@ export const exercises: Exercise[] = [
     goalEn: "Emphasis on upper chest with unilateral control.",
     howToEs: ["Banco a 30–45°.", "Baja mancuernas a la altura del pecho superior.", "Empuja hacia arriba juntando ligeramente al final.", "Mantén hombros abajo."],
     howToEn: ["Set bench 30–45°.", "Lower dumbbells to upper chest level.", "Press up, slight squeeze at top.", "Keep shoulders down."],
-    image: "/img/exercises/press-inclinado-mancuernas.jpg"
+    image: "/img/exercises/press-inclinado-mancuernas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-350/animation.webp"
   },
   {
     id: "aperturas-mancuernas",
@@ -62,7 +67,8 @@ export const exercises: Exercise[] = [
     goalEn: "Chest isolation through a wide range.",
     howToEs: ["Banco plano, codos ligeramente flexionados.", "Abre en arco hasta sentir estiramiento.", "Cierra juntando mancuernas sobre el pecho.", "No bajes en exceso si hay dolor de hombro."],
     howToEn: ["Flat bench, slight elbow bend.", "Open in an arc to feel a stretch.", "Bring dumbbells together over chest.", "Avoid over-lowering if shoulders hurt."],
-    image: "/img/exercises/aperturas-mancuernas-banco-plano.jpg"
+    image: "/img/exercises/aperturas-mancuernas-banco-plano.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-238/animation.webp"
   },
   {
     id: "fondos-pecho",
@@ -76,7 +82,8 @@ export const exercises: Exercise[] = [
     goalEn: "Advanced push for chest and triceps.",
     howToEs: ["Inclina ligeramente el torso hacia adelante.", "Desciende con control.", "Empuja sin bloquear en exceso.", "Mantén hombros estables."],
     howToEn: ["Lean torso slightly forward.", "Lower with control.", "Press up without harsh locking.", "Keep shoulders stable."],
-    image: "/img/exercises/fondos-pecho1.jpg"
+    image: "/img/exercises/fondos-pecho1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-263/animation.webp"
   },
   // ESPALDA
   {
@@ -91,7 +98,8 @@ export const exercises: Exercise[] = [
     goalEn: "Vertical pulling strength and back width.",
     howToEs: ["Cuelga con agarre prono o supino.", "Depresión escapular antes de subir.", "Lleva el pecho a la barra.", "Desciende controlado."],
     howToEn: ["Hang with pronated or supinated grip.", "Depress scapula before pulling.", "Bring chest toward bar.", "Lower with control."],
-    image: "/img/exercises/dominadas5.jpg"
+    image: "/img/exercises/dominadas5.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-475/animation.webp"
   },
   {
     id: "jalon-pecho",
@@ -105,7 +113,8 @@ export const exercises: Exercise[] = [
     goalEn: "Lat development when full pull-ups are not yet possible.",
     howToEs: ["Ajusta rodilleras.", "Tira hacia el pecho alto.", "Aprieta omóplatos abajo.", "Sube lento sin soltar de golpe."],
     howToEn: ["Adjust thigh pads.", "Pull to upper chest.", "Squeeze shoulder blades down.", "Rise slowly."],
-    image: "/img/exercises/jalones-frontales1.jpg"
+    image: "/img/exercises/jalones-frontales1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/gw-neutral-pulldown-upright/animation.webp"
   },
   {
     id: "remo-barra",
@@ -119,7 +128,8 @@ export const exercises: Exercise[] = [
     goalEn: "Back thickness and horizontal pulling.",
     howToEs: ["Torso inclinado, espalda neutra.", "Tira la barra al abdomen o torso bajo.", "Aprieta omóplatos.", "Baja controlado."],
     howToEn: ["Hinge torso, neutral spine.", "Pull bar to abdomen/lower torso.", "Squeeze shoulder blades.", "Lower under control."],
-    image: "/img/exercises/remo-barra3.jpg"
+    image: "/img/exercises/remo-barra3.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-83/animation.webp"
   },
   {
     id: "remo-mancuerna",
@@ -133,7 +143,8 @@ export const exercises: Exercise[] = [
     goalEn: "Unilateral work to correct imbalances.",
     howToEs: ["Apoya mano y rodilla en banco.", "Tira codo hacia la cadera.", "Evita rotar el torso en exceso.", "Baja lento."],
     howToEn: ["Support hand and knee on bench.", "Pull elbow toward hip.", "Avoid excessive torso rotation.", "Lower slowly."],
-    image: "/img/exercises/remo-con-mancuerna.jpg"
+    image: "/img/exercises/remo-con-mancuerna.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1637/animation.webp"
   },
   // PIERNAS
   {
@@ -148,7 +159,8 @@ export const exercises: Exercise[] = [
     goalEn: "Lower-body strength and mass.",
     howToEs: ["Barra en trapecios, pies a ancho hombros.", "Pecho alto, espalda neutra.", "Baja caderas con control.", "Sube empujando el suelo."],
     howToEn: ["Bar on traps, feet shoulder-width.", "Chest up, neutral spine.", "Lower hips with control.", "Drive up through floor."],
-    image: "/img/exercises/sentadilla6.jpg"
+    image: "/img/exercises/sentadilla6.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-485/animation.webp"
   },
   {
     id: "peso-muerto-convencional",
@@ -162,7 +174,8 @@ export const exercises: Exercise[] = [
     goalEn: "Full-body strength and posterior chain.",
     howToEs: ["Barra sobre medio pie.", "Espalda neutra, core activo.", "Empuja el suelo y levanta cerca del cuerpo.", "Bloquea caderas al final."],
     howToEn: ["Bar over mid-foot.", "Neutral spine, braced core.", "Push floor, lift close to body.", "Lock hips at top."],
-    image: "/img/exercises/peso-muerto2.jpg"
+    image: "/img/exercises/peso-muerto2.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-184/animation.webp"
   },
   {
     id: "peso-muerto-rumano",
@@ -176,7 +189,8 @@ export const exercises: Exercise[] = [
     goalEn: "Posterior chain and hip hinge emphasis.",
     howToEs: ["Piernas con ligera flexión.", "Empuja caderas atrás.", "Baja hasta sentir estiramiento en femorales.", "Regresa apretando glúteos."],
     howToEn: ["Slight knee bend.", "Push hips back.", "Lower until hamstring stretch.", "Return by squeezing glutes."],
-    image: "/img/exercises/peso-muerto-rumano-barra.jpg"
+    image: "/img/exercises/peso-muerto-rumano-barra.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-471/animation.webp"
   },
   {
     id: "prensa-piernas",
@@ -190,7 +204,8 @@ export const exercises: Exercise[] = [
     goalEn: "Leg volume with lower technical demand than squats.",
     howToEs: ["Espalda apoyada, pies en plataforma.", "Baja con control sin despegar caderas.", "Empuja sin bloquear rodillas bruscamente.", "Mantén trayectoria estable."],
     howToEn: ["Back supported, feet on platform.", "Lower without hips lifting.", "Push without harsh knee lockout.", "Keep path stable."],
-    image: "/img/exercises/prensa-horizontal.jpg"
+    image: "/img/exercises/prensa-horizontal.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-371/animation.webp"
   },
   {
     id: "zancadas",
@@ -204,7 +219,8 @@ export const exercises: Exercise[] = [
     goalEn: "Unilateral strength and coordination.",
     howToEs: ["Paso largo hacia adelante.", "Rodilla trasera baja controlada.", "Rodilla delantera alineada con pie.", "Impúlsate al siguiente paso."],
     howToEn: ["Long step forward.", "Back knee lowers with control.", "Front knee tracks over foot.", "Push into next step."],
-    image: "/img/exercises/zancadas-estaticas-caminando.jpg"
+    image: "/img/exercises/zancadas-estaticas-caminando.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-480/animation.webp"
   },
   {
     id: "hip-thrust",
@@ -218,7 +234,8 @@ export const exercises: Exercise[] = [
     goalEn: "Glute strength and hypertrophy.",
     howToEs: ["Espalda superior en banco, barra en caderas.", "Pies firmes.", "Empuja caderas arriba hasta alinear torso/muslos.", "Contrae glúteos y baja controlado."],
     howToEn: ["Upper back on bench, bar on hips.", "Feet planted.", "Drive hips up until torso/thighs align.", "Squeeze glutes, lower with control."],
-    image: "/img/exercises/hip-thrust-beneficios.png"
+    image: "/img/exercises/hip-thrust-beneficios.png",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1642/animation.webp"
   },
   // HOMBROS
   {
@@ -233,7 +250,8 @@ export const exercises: Exercise[] = [
     goalEn: "Shoulder strength and development.",
     howToEs: ["Barra a altura de clavículas.", "Core tenso.", "Empuja verticalmente sobre la cabeza.", "Baja controlado."],
     howToEn: ["Bar at clavicle height.", "Brace core.", "Press vertically overhead.", "Lower with control."],
-    image: "/img/exercises/press-militar.jpg"
+    image: "/img/exercises/press-militar.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1893/animation.webp"
   },
   {
     id: "elevaciones-laterales",
@@ -247,7 +265,8 @@ export const exercises: Exercise[] = [
     goalEn: "Shoulder width and lateral delt isolation.",
     howToEs: ["Ligera flexión de codos.", "Sube brazos a la altura de hombros.", "Evita usar impulso.", "Baja lento."],
     howToEn: ["Slight elbow bend.", "Raise to shoulder height.", "Avoid momentum.", "Lower slowly."],
-    image: "/img/exercises/elevaciones-laterales-de-pie.jpg"
+    image: "/img/exercises/elevaciones-laterales-de-pie.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-348/animation.webp"
   },
   // BRAZOS / CORE
   {
@@ -262,7 +281,8 @@ export const exercises: Exercise[] = [
     goalEn: "Biceps hypertrophy.",
     howToEs: ["Codos pegados al torso.", "Flexiona llevando mancuernas a hombros.", "Sin balanceo.", "Baja controlado."],
     howToEn: ["Elbows close to torso.", "Curl to shoulders.", "No swinging.", "Lower with control."],
-    image: "/img/exercises/curl-con-mancuernas-en-banco-inclinado-a-dos-manos.jpg"
+    image: "/img/exercises/curl-con-mancuernas-en-banco-inclinado-a-dos-manos.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-92/animation.webp"
   },
   {
     id: "curl-triceps-polea",
@@ -276,7 +296,8 @@ export const exercises: Exercise[] = [
     goalEn: "Triceps isolation for pressing and aesthetics.",
     howToEs: ["Codos cerca del cuerpo.", "Empuja la barra/cuerda hacia abajo.", "Extiende sin mover hombros.", "Regresa controlado."],
     howToEn: ["Elbows near body.", "Push bar/rope down.", "Extend without moving shoulders.", "Return with control."],
-    image: "/img/exercises/jalones-con-cuerda.jpg"
+    image: "/img/exercises/jalones-con-cuerda.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-659/animation.webp"
   },
   {
     id: "plancha",
@@ -304,12 +325,14 @@ export const exercises: Exercise[] = [
     goalEn: "Core strengthening with controlled range.",
     howToEs: ["Espalda baja en contacto con el suelo.", "Eleva tronco superior con control.", "Exhala al subir.", "No tires del cuello."],
     howToEn: ["Lower back on floor.", "Lift upper torso with control.", "Exhale as you rise.", "Do not pull your neck."],
-    image: "/img/exercises/encogimientos-abdominales-en-suelo.jpg"
+    image: "/img/exercises/encogimientos-abdominales-en-suelo.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-167/animation.webp"
   },
   ...part1,
   ...part2,
   ...part3,
   ...part4,
   ...part5,
-  ...part6
+  ...part6,
+  ...part7
 ];

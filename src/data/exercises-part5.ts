@@ -22,7 +22,8 @@ export const part5: Exercise[] = [
       "It is a multi-joint exercise: it moves several joints at once.",
       "It respects each individual's biomechanics: adapt it to your own structure."
     ],
-    image: "/img/exercises/flexiones1.jpg"
+    image: "/img/exercises/flexiones1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1551/animation.webp"
   },
   {
     id: "cruces-polea",
@@ -44,7 +45,8 @@ export const part5: Exercise[] = [
       "Keep the muscles under tension through the different phases of the exercise.",
       "Use its different variants (such as the high cable crossover) for maximum results."
     ],
-    image: "/img/exercises/cruces-polea-alta.jpg"
+    image: "/img/exercises/cruces-polea-alta.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-234/animation.webp"
   },
   // HOMBROS
   {
@@ -89,7 +91,8 @@ export const part5: Exercise[] = [
       "Enables high-intensity techniques without injury risk.",
       "Example: drop the weight progressively without rest for 2 to 4 sets."
     ],
-    image: "/img/exercises/curl-en-polea-de-pie.jpg"
+    image: "/img/exercises/curl-en-polea-de-pie.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-962/animation.webp"
   },
   {
     id: "curl-banco-declinado-mancuernas",
@@ -134,7 +137,8 @@ export const part5: Exercise[] = [
       "Works the hamstrings exceptionally well.",
       "Low difficulty: lets you train around an injury or on low-energy days."
     ],
-    image: "/img/exercises/femoral-en-maquina-tumbado.jpg"
+    image: "/img/exercises/femoral-en-maquina-tumbado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-468/animation.webp"
   },
   {
     id: "elevacion-gemelo-sentado",
@@ -156,7 +160,8 @@ export const part5: Exercise[] = [
       "Perform it seated on the machine.",
       "No equipment: place a pair of dumbbells on your knees."
     ],
-    image: "/img/exercises/elevacion-de-gemelo-en-maquina-sentado.jpg"
+    image: "/img/exercises/elevacion-de-gemelo-en-maquina-sentado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-2015/animation.webp"
   },
   // CORE
   {
@@ -201,7 +206,8 @@ export const part5: Exercise[] = [
       "Emphasizes the lower area of the abdomen.",
       "Even so, the abs are worked in their entirety."
     ],
-    image: "/img/exercises/elevaciones-de-piernas-colgado-piernas-estiradas.jpg"
+    image: "/img/exercises/elevaciones-de-piernas-colgado-piernas-estiradas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-979/animation.webp"
   },
   // TRAPECIOS
   {
@@ -224,7 +230,8 @@ export const part5: Exercise[] = [
       "It lets you train the traps with a bit more control.",
       "It makes high-intensity training techniques easier to use."
     ],
-    image: "/img/exercises/remo-menton-agarre-abierto.jpg"
+    image: "/img/exercises/remo-menton-agarre-abierto.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-72/animation.webp"
   },
   // ANTEBRAZOS
   {

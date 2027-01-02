@@ -1404,6 +1404,8 @@ table::-webkit-scrollbar-track { background: transparent; }
   justify-content: space-between;
 }
 .footer-bottom p { margin: 0; }
+.footer-credit { color: var(--muted); }
+.footer-credit a { text-decoration: underline; text-underline-offset: 2px; }
 .footer-share {
   display: inline-flex;
   align-items: center;

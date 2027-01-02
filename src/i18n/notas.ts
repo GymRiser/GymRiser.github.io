@@ -15,6 +15,20 @@ export interface NotaVersion {
 
 export const NOTAS: NotaVersion[] = [
   {
+    version: "1.0.71",
+    fecha: { es: "2 de enero de 2027", en: "2 January 2027" },
+    es: [
+      "Catálogo de ejercicios ampliado de 256 a 624, con datos y técnica en español e inglés de open-exercises-3d.",
+      "514 de los 624 ejercicios muestran ahora una animación 3D en loop en su ficha (se descarga al abrir la ficha y queda en caché).",
+      "Las rutinas, favoritos y registros guardados siguen igual: los ejercicios que ya conocías conservan su ficha y sus datos.",
+    ],
+    en: [
+      "Exercise catalog expanded from 256 to 624, with data and technique in Spanish and English from open-exercises-3d.",
+      "514 of the 624 exercises now show a looping 3D animation on their sheet (downloaded when you open it and then cached).",
+      "Your routines, favorites and logs stay the same: exercises you already knew keep their sheet and data.",
+    ],
+  },
+  {
     version: "1.0.70",
     fecha: { es: "1 de enero de 2027", en: "1 January 2027" },
     es: [

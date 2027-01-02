@@ -342,6 +342,13 @@ const pageDescription: string | undefined = Astro.props.description;
       </div>
       <div class="container footer-bottom">
         <p>© {new Date().getFullYear()} {t("siteTitle")} · {t("footer.rights")}</p>
+        <p class="footer-credit">
+          {lang === "es" ? "Animaciones y datos de ejercicios de " : "Exercise animations and data from "}
+          <a href="https://github.com/yupipi93/open-exercises-3d" target="_blank" rel="noopener">open-exercises-3d</a>
+          {" "}<span aria-hidden="true">·</span>{" "}
+          <a href="https://github.com/yupipi93/open-exercises-3d/blob/main/LICENSE" target="_blank" rel="noopener">CC BY-SA 4.0</a>
+          {lang === "es" ? " (adaptado)" : " (adapted)"}
+        </p>
         <button type="button" class="footer-share" id="share-btn" title={lang === "es" ? "Compartir esta página" : "Share this page"}>
           <svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true" focusable="false"><path fill="currentColor" d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81a3 3 0 1 0-3-3c0 .24.04.47.09.7L8.04 9.81A2.99 2.99 0 0 0 6 9a3 3 0 1 0 3 3c0-.24-.04-.47-.09-.7l7.12 4.16c-.53.5-.85 1.19-.85 1.94a3 3 0 1 0 3-3z"/></svg>
           <span id="share-label">{lang === "es" ? "Compartir" : "Share"}</span>

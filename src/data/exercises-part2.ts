@@ -14,7 +14,8 @@ export const part2: Exercise[] = [
     goalEn: "Foundation of any biceps routine for arm size.",
     howToEs: ["Colócalo como primer o segundo ejercicio de la rutina.", "Separación de manos algo mayor que la anchura de hombros.", "Flexiona sin inclinarte atrás ni balancear; codos fijos.", "Haz al menos las 6 primeras repeticiones estrictas; las últimas 3 o 4 con trampa.", "Mantén abdominales tensos y rodillas ligeramente dobladas."],
     howToEn: ["Place it as the first or second exercise of the routine.", "Hands slightly wider than shoulder-width.", "Curl without leaning back or swinging; keep elbows fixed.", "Keep the first 6 reps strict; last 3-4 with a little body English.", "Keep abs tight and knees slightly bent."],
-    image: "/img/exercises/curl-barra-z.jpg"
+    image: "/img/exercises/curl-barra-z.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-976/animation.webp"
   },
   {
     id: "curl-polea-baja",
@@ -42,7 +43,8 @@ export const part2: Exercise[] = [
     goalEn: "Stretch the biceps fully for the final stimulus they need to grow.",
     howToEs: ["Apóyate en un banco inclinado.", "Baja las mancuernas hasta estirar al máximo el bíceps.", "Usa poco peso y mucha concentración.", "El banco inclinado incide más en la cabeza corta."],
     howToEn: ["Lie back on an incline bench.", "Lower the dumbbells until the biceps are fully stretched.", "Use light weight and lots of focus.", "The incline bench targets the short head more."],
-    image: "/img/exercises/curl-con-mancuernas-en-banco-inclinado-a-dos-manos.jpg"
+    image: "/img/exercises/curl-con-mancuernas-en-banco-inclinado-a-dos-manos.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-204/animation.webp"
   },
   {
     id: "curl-scott-barra-z",
@@ -56,7 +58,8 @@ export const part2: Exercise[] = [
     goalEn: "Maximum isolation to finish your biceps workout.",
     howToEs: ["Apoya los brazos en el banco Scott o del predicador.", "La posición de los codos trabaja más intensamente la cabeza larga.", "Usa pesos medios con ejecución estricta.", "Excelente para finalizar tu entrenamiento."],
     howToEn: ["Rest your arms on the Scott (preacher) bench.", "Elbow position works the long head more intensely.", "Use medium weights with strict form.", "Great for finishing your workout."],
-    image: "/img/exercises/curl-scott-con-barra-z.jpg"
+    image: "/img/exercises/curl-scott-con-barra-z.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-989/animation.webp"
   },
   {
     id: "curl-mancuernas-martillo",
@@ -70,7 +73,8 @@ export const part2: Exercise[] = [
     goalEn: "Hit the brachialis hard, key for overall arm size.",
     howToEs: ["Agarre neutro, con las palmas enfrentadas.", "Puedes hacerlo alterno o con ambos brazos a la vez.", "Con ambos brazos a la vez aumentas la tensión al descansar menos cada uno.", "Se prefiere usar pesos más ligeros en este ejercicio."],
     howToEn: ["Neutral grip with palms facing each other.", "Do it alternating or both arms at once.", "Both arms at once increases tension since each arm rests less.", "Lighter weights are preferred on this exercise."],
-    image: "/img/exercises/curl-con-mancuernas-agarre-martillo-a-dos-manos.jpg"
+    image: "/img/exercises/curl-con-mancuernas-agarre-martillo-a-dos-manos.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-977/animation.webp"
   },
   {
     id: "curl-cuerda-martillo",
@@ -84,7 +88,8 @@ export const part2: Exercise[] = [
     goalEn: "Brachialis emphasis with the constant-tension benefits of cables.",
     howToEs: ["Agarra la cuerda con agarre neutro (palmas enfrentadas).", "Mantén la tensión constante durante todo el intervalo de recorrido.", "Las poleas son menos lesivas que los pesos libres.", "Mantén los codos pegados al cuerpo."],
     howToEn: ["Hold the rope with a neutral grip (palms facing).", "Keep constant tension through the whole range.", "Cables are less injurious than free weights.", "Keep elbows close to the body."],
-    image: "/img/exercises/curl-con-cuerda-agarre-martillo.jpg"
+    image: "/img/exercises/curl-con-cuerda-agarre-martillo.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-966/animation.webp"
   },
   {
     id: "curl-polea-alta",
@@ -98,7 +103,8 @@ export const part2: Exercise[] = [
     goalEn: "Excellent mass builder delivering a great pump at the end of the routine.",
     howToEs: ["Ideal como último ejercicio de tu rutina de bíceps.", "Usa pesos ligeros para máximos resultados.", "Mantén la posición final durante 1-2 segundos.", "Aprovecha la gran congestión que proporciona."],
     howToEn: ["Ideal as the last exercise of your biceps routine.", "Use light weights for maximum results.", "Hold the final position for 1-2 seconds.", "Take advantage of the heavy pump it provides."],
-    image: "/img/exercises/curl-en-polea-alta.jpg"
+    image: "/img/exercises/curl-en-polea-alta.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-979/animation.webp"
   },
   {
     id: "curl-arana-barra",
@@ -112,7 +118,8 @@ export const part2: Exercise[] = [
     goalEn: "Make the biceps work differently from other curls.",
     howToEs: ["Apoya el pecho sobre un banco inclinado con los brazos colgando.", "Ideal como segundo ejercicio de tu rutina.", "Puedes realizarlo tanto con barra como con mancuernas.", "Realmente te hace trabajar tus bíceps de forma diferente."],
     howToEn: ["Rest your chest on an incline bench with arms hanging.", "Ideal as the second exercise of your routine.", "You can do it with either a barbell or dumbbells.", "It really makes your biceps work differently."],
-    image: "/img/exercises/curl-arana-con-barra-z.jpg"
+    image: "/img/exercises/curl-arana-con-barra-z.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-995/animation.webp"
   },
   {
     id: "curl-barra",
@@ -126,7 +133,8 @@ export const part2: Exercise[] = [
     goalEn: "The most important biceps exercise; it has built 50 cm arms.",
     howToEs: ["Si no te acomoda la barra recta, usa la barra Z.", "Separación de manos algo mayor que la distancia entre los hombros.", "Mantén abdominales tensos, espalda baja arqueada y rodillas ligeramente dobladas.", "Atención especial a la velocidad de la repetición y al estilo correcto."],
     howToEn: ["If a straight bar feels awkward, use an EZ bar.", "Hands slightly wider than shoulder-width.", "Keep abs tight, lower back arched and knees slightly bent.", "Pay special attention to rep speed and correct style."],
-    image: "/img/exercises/curl-barra-de-pie.jpg"
+    image: "/img/exercises/curl-barra-de-pie.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-91/animation.webp"
   },
   {
     id: "curl-barra-sentado",
@@ -154,7 +162,8 @@ export const part2: Exercise[] = [
     goalEn: "Strict-style barbell curl to gain biceps mass.",
     howToEs: ["Separa las manos algo más que la anchura de hombros.", "Mantén abdominales tensos, espalda baja arqueada y rodillas ligeramente dobladas.", "Sin inclinarte atrás ni balancear; controla la velocidad.", "Haz estrictas al menos las primeras repeticiones de la serie."],
     howToEn: ["Hands slightly wider than shoulder-width.", "Keep abs tight, lower back arched and knees slightly bent.", "No leaning back or swinging; control the speed.", "Keep at least the first reps of each set strict."],
-    image: "/img/exercises/curl-arrastre.jpg"
+    image: "/img/exercises/curl-arrastre.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-972/animation.webp"
   },
   {
     id: "curl-concentrado",
@@ -168,7 +177,8 @@ export const part2: Exercise[] = [
     goalEn: "Very effective arm exercise you can do at home with dumbbells.",
     howToEs: ["Úsalo en casa con una sola mancuerna por mano.", "Flexiona concentrándote en el bíceps, con poco peso.", "Sin balanceo: codos fijos y abdominales tensos.", "Controla la velocidad de la repetición."],
     howToEn: ["Do it at home with a single dumbbell per hand.", "Curl focusing on the biceps with light weight.", "No swinging: elbows fixed and abs tight.", "Control the rep speed."],
-    image: "/img/exercises/curl-concentrado-polea.jpg"
+    image: "/img/exercises/curl-concentrado-polea.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-202/animation.webp"
   },
   {
     id: "curl-mancuernas-sentado",
@@ -182,7 +192,8 @@ export const part2: Exercise[] = [
     goalEn: "Work each side of the body separately through a full range.",
     howToEs: ["Trabaja cada lado del cuerpo por separado si lo deseas.", "Aprovecha para recorrer el intervalo completo de movimiento.", "Codos fijos y abdominales tensos durante la serie.", "Controla la velocidad de la repetición."],
     howToEn: ["Work each side of the body separately if you want.", "Take advantage of the full range of motion.", "Keep elbows fixed and abs tight through the set.", "Control the rep speed."],
-    image: "/img/exercises/curl-con-mancuernas-sentado-con-giro.jpg"
+    image: "/img/exercises/curl-con-mancuernas-sentado-con-giro.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1289/animation.webp"
   },
   {
     id: "curl-predicador-mancuernas",
@@ -196,7 +207,8 @@ export const part2: Exercise[] = [
     goalEn: "Isolate the biceps as much as possible on the preacher bench.",
     howToEs: ["Apoya los brazos en el banco del predicador o Scott.", "La posición de los codos intensifica el trabajo del bíceps.", "Pesos medios con ejecución estricta.", "Excelente para finalizar el entrenamiento."],
     howToEn: ["Rest your arms on the preacher/Scott bench.", "Elbow position intensifies the biceps work.", "Medium weights with strict form.", "Great for finishing the workout."],
-    image: "/img/exercises/curl-predicador-con-mancuernas-a-dos-manos.jpg"
+    image: "/img/exercises/curl-predicador-con-mancuernas-a-dos-manos.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-999/animation.webp"
   },
   {
     id: "curl-predicador-mancuernas-martillo",
@@ -210,7 +222,8 @@ export const part2: Exercise[] = [
     goalEn: "Combine the preacher bench with a hammer grip for arm size.",
     howToEs: ["Apoya los brazos en el banco del predicador.", "Agarre neutro con las palmas enfrentadas.", "Pesos medios y ejecución estricta.", "Úsalo como ejercicio final de la rutina."],
     howToEn: ["Rest your arms on the preacher bench.", "Neutral grip with palms facing each other.", "Medium weights and strict form.", "Use it as the final exercise of the routine."],
-    image: "/img/exercises/curl-predicador-con-mancuernas-agarre-martillo.jpg"
+    image: "/img/exercises/curl-predicador-con-mancuernas-agarre-martillo.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-990/animation.webp"
   },
   {
     id: "curl-zottman",
@@ -224,7 +237,8 @@ export const part2: Exercise[] = [
     goalEn: "Dumbbell curl that uses the full range and the versatility of dumbbells.",
     howToEs: ["Recorre el intervalo completo de recorrido del movimiento.", "Codos fijos y abdominales tensos.", "Controla la velocidad de la repetición.", "Puedes hacerlo alterno o con ambos brazos a la vez."],
     howToEn: ["Use the full range of the movement.", "Elbows fixed and abs tight.", "Control the rep speed.", "Do it alternating or both arms at once."],
-    image: "/img/exercises/curl-zottman.jpg"
+    image: "/img/exercises/curl-zottman.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-1001/animation.webp"
   },
   {
     id: "curl-concentrado-polea",
@@ -238,7 +252,8 @@ export const part2: Exercise[] = [
     goalEn: "Isolate the biceps with the constant tension cables provide.",
     howToEs: ["La polea mantiene la tensión durante todo el intervalo de recorrido.", "Menos lesivo para articulaciones y tejidos.", "Excelente para técnicas de alta intensidad como las series descendentes.", "Focaliza el movimiento en el bíceps, sin balanceo."],
     howToEn: ["The cable keeps tension through the whole range.", "Less injurious to joints and tissues.", "Great for high-intensity techniques like drop sets.", "Focus the movement on the biceps, no swinging."],
-    image: "/img/exercises/curl-concentrado-polea.jpg"
+    image: "/img/exercises/curl-concentrado-polea.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1109/animation.webp"
   },
   {
     id: "curl-polea-banco-inclinado",
@@ -252,7 +267,8 @@ export const part2: Exercise[] = [
     goalEn: "Stretch the biceps under constant cable tension to make them grow.",
     howToEs: ["Apóyate en el banco inclinado.", "La polea mantiene la tensión en todo el recorrido.", "Usa poco peso y mucha concentración.", "El banco inclinado incide más en la cabeza corta."],
     howToEn: ["Lie back on the incline bench.", "The cable keeps tension through the whole range.", "Use light weight and lots of focus.", "The incline bench targets the short head more."],
-    image: "/img/exercises/curl-inclinado-en-polea.jpg"
+    image: "/img/exercises/curl-inclinado-en-polea.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-95/animation.webp"
   },
   {
     id: "curl-polea-alta-tumbado",
@@ -266,7 +282,8 @@ export const part2: Exercise[] = [
     goalEn: "Build muscle with constant tension as a finisher.",
     howToEs: ["Túmbate en el banco para realizar el curl en polea alta.", "Úsalo como último ejercicio para una gran congestión.", "Pesos ligeros y posición final mantenida 1-2 segundos.", "Tensión constante durante todo el intervalo de recorrido."],
     howToEn: ["Lie on the bench to perform the high pulley curl.", "Use it as a finisher for a great pump.", "Light weights and hold the final position 1-2 seconds.", "Constant tension through the whole range."],
-    image: "/img/exercises/curl-en-polea-alta-tumbado-en-banco.jpg"
+    image: "/img/exercises/curl-en-polea-alta-tumbado-en-banco.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-982/animation.webp"
   },
   {
     id: "curl-maquina",
@@ -280,7 +297,8 @@ export const part2: Exercise[] = [
     goalEn: "Especially effective for training the biceps around injuries.",
     howToEs: ["Opción ideal si hay molestias o lesiones previas.", "Aísla el bíceps con ejecución estricta.", "Controla la velocidad de la repetición.", "Mantén abdominales tensos y rodillas ligeramente dobladas."],
     howToEn: ["Ideal option if you have discomfort or past injuries.", "Isolate the biceps with strict form.", "Control the rep speed.", "Keep abs tight and knees slightly bent."],
-    image: "/img/exercises/curl-de-predicador-en-maquina.jpg"
+    image: "/img/exercises/curl-de-predicador-en-maquina.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1424/animation.webp"
   },
   // TRÍCEPS
   {
@@ -295,7 +313,8 @@ export const part2: Exercise[] = [
     goalEn: "Fully isolate the triceps and let you go heavy; the antagonist's barbell curl.",
     howToEs: ["Mantén los codos pegados al cuerpo; si no puedes, cargas demasiado peso.", "Aísla por completo los tríceps para darles volumen muscular.", "Descansa periódicamente de este ejercicio: es efectivo pero potencialmente lesivo si se abusa.", "Es el equivalente al curl con barra, pero para el tríceps."],
     howToEn: ["Keep elbows close to the body; if you can't, the weight is too heavy.", "Completely isolate the triceps to give them size.", "Rest from it periodically: very effective but potentially injurious if overused.", "It is the barbell curl equivalent, but for the triceps."],
-    image: "/img/exercises/press-frances.jpg"
+    image: "/img/exercises/press-frances.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-246/animation.webp"
   },
   {
     id: "fondos-paralelas-triceps",
@@ -309,7 +328,8 @@ export const part2: Exercise[] = [
     goalEn: "Build quality muscle while indirectly working chest, shoulders and core.",
     howToEs: ["No lo incluyas como primer ejercicio: los músculos deben estar calientes.", "No añadas peso extra hasta dominarlo a 15 repeticiones.", "En la mayoría de casos el peso corporal será suficiente.", "Hay otros métodos para subir la intensidad sin maltratar las articulaciones."],
     howToEn: ["Do not make it your first exercise: muscles should be warm.", "Do not add extra weight until you master 15 reps.", "Bodyweight will be enough in most cases.", "Other ways to raise intensity exist without beating up your joints."],
-    image: "/img/exercises/fondos-triceps.jpg"
+    image: "/img/exercises/fondos-triceps.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-194/animation.webp"
   },
   {
     id: "press-banca-cerrado-multipower",
@@ -323,7 +343,8 @@ export const part2: Exercise[] = [
     goalEn: "Move big weights as a mass builder with the control the Smith machine adds.",
     howToEs: ["Agarre cerrado aprovechando la guía del multipower.", "Trabaja la totalidad del tríceps.", "Óptimo para trabajar la fase negativa.", "Permite series descendentes con ayuda de un compañero."],
     howToEn: ["Close grip using the Smith machine guide.", "Works the entire triceps.", "Optimal for training the negative phase.", "Allows drop sets with a partner's help."],
-    image: "/img/exercises/press-de-banca-agarre-cerrado-en-multipower.jpg"
+    image: "/img/exercises/press-de-banca-agarre-cerrado-en-multipower.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-598/animation.webp"
   },
   {
     id: "patadas-mancuerna-triceps",
@@ -337,7 +358,8 @@ export const part2: Exercise[] = [
     goalEn: "Finish the routine with maximum isolation; doable at home or in the gym.",
     howToEs: ["Solo necesitas una mancuerna o algo con peso.", "Aguanta la posición final con el brazo estirado pero sin bloquear la articulación.", "Siente la contracción del tríceps durante un segundo.", "No es un ejercicio para cargar mucho peso: técnica y focalización son las claves."],
     howToEn: ["You only need a dumbbell or anything with weight.", "Hold the top with the arm straight but not locked.", "Feel the triceps contraction for a second.", "Not an exercise for heavy loads: technique and focus are the keys."],
-    image: "/img/exercises/patadas-con-mancuerna.jpg"
+    image: "/img/exercises/patadas-con-mancuerna.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-655/animation.webp"
   },  {
     id: "extension-mancuerna-cabeza-triceps",
     nameEs: "Extensiones de tríceps con mancuerna por encima de la cabeza",
@@ -350,7 +372,8 @@ export const part2: Exercise[] = [
     goalEn: "Recruit more triceps fibers for greater development and strength.",
     howToEs: ["Sentado, sostén la mancuerna por encima de la cabeza.", "La posición con brazos sobre la cabeza involucra más la cabeza larga.", "Recorre un rango de movimiento más amplio.", "Trabaja distintas partes del tríceps de forma más efectiva."],
     howToEn: ["Seated, hold the dumbbell overhead.", "Arms-overhead position involves the long head more.", "Use a wider range of motion.", "Hits different parts of the triceps more effectively."],
-    image: "/img/exercises/extensiones-con-mancuerna-sentado-por-encima-de-la-cabeza.jpg"
+    image: "/img/exercises/extensiones-con-mancuerna-sentado-por-encima-de-la-cabeza.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1336/animation.webp"
   },
   {
     id: "fondos-maquina-triceps",
@@ -364,7 +387,8 @@ export const part2: Exercise[] = [
     goalEn: "Strengthen and develop the triceps effectively and safely.",
     howToEs: ["Enfoque aislado y controlado del tríceps.", "Para desafiar más: repeticiones parciales.", "Añade pausas isométricas en la parte inferior del movimiento.", "Puedes usar drop sets o superseries con otros ejercicios de tríceps."],
     howToEn: ["Isolated, controlled approach to the triceps.", "For more challenge: partial reps.", "Add isometric pauses at the bottom.", "Use drop sets or supersets with other triceps exercises."],
-    image: "/img/exercises/fondos-en-maquina-para-triceps.jpg"
+    image: "/img/exercises/fondos-en-maquina-para-triceps.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-919/animation.webp"
   },
   {
     id: "jalones-polea-inverso-triceps",
@@ -378,7 +402,8 @@ export const part2: Exercise[] = [
     goalEn: "A controlled, focused movement to strengthen and define the triceps.",
     howToEs: ["Agarre invertido en la barra de la polea.", "Mantén una postura estable y un agarre firme.", "Experimenta con distintas variantes de agarre y posiciones del cuerpo.", "El agarre invertido trabaja la cabeza medial del tríceps."],
     howToEn: ["Reverse grip on the cable bar.", "Keep a stable posture and a firm grip.", "Try different grip variants and body positions.", "The reverse grip works the medial head of the triceps."],
-    image: "/img/exercises/jalones-en-polea-con-agarre-inverso.jpg"
+    image: "/img/exercises/jalones-en-polea-con-agarre-inverso.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-938/animation.webp"
   },
   {
     id: "extension-triceps-bandas",
@@ -406,7 +431,8 @@ export const part2: Exercise[] = [
     goalEn: "A combination to smash the triceps to the max.",
     howToEs: ["Combina la extensión tumbado con barra Z y el press de banca agarre cerrado.", "Mantén los codos pegados al cuerpo.", "Brazos estáticos para evitar que hombros y pecho participen.", "Úsalo como uno de los uno o dos ejercicios básicos al empezar la rutina."],
     howToEn: ["Combine lying EZ bar extension and close-grip bench press.", "Keep elbows close to the body.", "Static arms so shoulders and chest do not take over.", "Use it as one of the one or two basics that start the routine."],
-    image: "/img/exercises/press-frances.jpg"
+    image: "/img/exercises/press-frances.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-927/animation.webp"
   },
   {
     id: "extensiones-mancuerna-tumbado-triceps",
@@ -420,7 +446,8 @@ export const part2: Exercise[] = [
     goalEn: "Hypertrophy the triceps while allowing heavier loads than isolation work.",
     howToEs: ["Ejercicio básico: comienza la rutina con uno o dos de esta lista.", "Permite cargar más peso mientras estimulas los tríceps.", "Mantén los brazos estáticos y los codos pegados al cuerpo.", "Trabajarás otros músculos del cuerpo mientras estimulas los tríceps."],
     howToEn: ["Basic move: start the routine with one or two from this list.", "Lets you load more weight while stimulating the triceps.", "Keep arms static and elbows close to the body.", "You will work other muscles while stimulating the triceps."],
-    image: "/img/exercises/extensiones-con-mancuernas-tumbado-y-agarre-neutro.jpg"
+    image: "/img/exercises/extensiones-con-mancuernas-tumbado-y-agarre-neutro.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-930/animation.webp"
   },
   {
     id: "flexiones-triceps-suelo",
@@ -434,7 +461,8 @@ export const part2: Exercise[] = [
     goalEn: "Basic equipment-free push move to hypertrophy the triceps.",
     howToEs: ["Comienza la rutina con uno o dos ejercicios básicos como este.", "Mantén los brazos estáticos y los codos cerca del cuerpo.", "Impide que deltoides y pectorales tomen el trabajo.", "Permite cargar más peso en el resto de la rutina."],
     howToEn: ["Start the routine with one or two basics like this.", "Keep arms static and elbows close to the body.", "Do not let deltoids and chest take over.", "Lets you load more weight on the rest of the routine."],
-    image: "/img/exercises/flexiones1.jpg"
+    image: "/img/exercises/flexiones1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-937/animation.webp"
   },
   {
     id: "press-banca-agarre-cerrado",
@@ -448,7 +476,8 @@ export const part2: Exercise[] = [
     goalEn: "Basic exercise that works the entire triceps with heavy weight.",
     howToEs: ["Coloca las manos más juntas que en el press de banca normal.", "Trabaja la totalidad del tríceps.", "Comienza la rutina con uno o dos ejercicios básicos como este.", "Permite cargar más peso mientras estimulas el tríceps."],
     howToEn: ["Place your hands closer than on a normal bench press.", "Works the entire triceps.", "Start the routine with one or two basics like this.", "Lets you load more weight while stimulating the triceps."],
-    image: "/img/exercises/press-de-banca-agarre-cerrado.jpg"
+    image: "/img/exercises/press-de-banca-agarre-cerrado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-238/animation.webp"
   },
   {
     id: "extension-triceps-polea-baja",
@@ -462,7 +491,8 @@ export const part2: Exercise[] = [
     goalEn: "Isolate the triceps for more congestion and detail.",
     howToEs: ["Elige uno o dos ejercicios de aislamiento para finalizar la rutina.", "Aquí lo más importante es la perfecta ejecución.", "La polea mantiene la tensión durante todo el recorrido.", "Apta para series descendentes como ejercicio final."],
     howToEn: ["Pick one or two isolation moves to finish the routine.", "Perfect execution is what matters most here.", "The cable keeps tension through the whole range.", "Great for drop sets as a final exercise."],
-    image: "/img/exercises/jalones-con-barra-recta.jpg"
+    image: "/img/exercises/jalones-con-barra-recta.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-926/animation.webp"
   },
   {
     id: "extensiones-triceps-maquina",
@@ -476,7 +506,8 @@ export const part2: Exercise[] = [
     goalEn: "Isolate the triceps with control for more congestion and detail.",
     howToEs: ["Ejercicio de aislamiento para finalizar la rutina.", "La guía de la máquina añade control durante el movimiento.", "Prioriza la perfecta ejecución por encima del peso.", "Úsalo junto a uno o más ejercicios de aislamiento."],
     howToEn: ["Isolation move to finish the routine.", "The machine guide adds control through the movement.", "Perfect execution matters more than weight.", "Pair it with one or more isolation exercises."],
-    image: "/img/exercises/extensiones-en-maquina-de-triceps.jpg"
+    image: "/img/exercises/extensiones-en-maquina-de-triceps.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-50/animation.webp"
   },
   {
     id: "patadas-triceps-polea",
@@ -547,7 +578,8 @@ export const part2: Exercise[] = [
     goalEn: "Best option to train forearms with no fuss; an old-school classic.",
     howToEs: ["Realízalo después de tu rutina de bíceps.", "Agarre amplio con el pulgar en el extremo de la barra para más braquiorradial.", "El agarre amplio mantiene la barra más cerca del cuerpo.", "Siente cómo arden tus antebrazos: un clásico del culturismo old school."],
     howToEn: ["Do it after your biceps routine.", "Wide grip with the thumb at the bar end for more brachioradialis.", "A wide grip keeps the bar closer to the body.", "Feel your forearms burn: an old-school bodybuilding classic."],
-    image: "/img/exercises/curl-invertido-con-barra.jpg"
+    image: "/img/exercises/curl-invertido-con-barra.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1290/animation.webp"
   },
   {
     id: "curl-muneca-barra-supino",
@@ -561,7 +593,8 @@ export const part2: Exercise[] = [
     goalEn: "Curl the wrists through a short range to build the flexors.",
     howToEs: ["Mantén los brazos quietos, como el resto del cuerpo.", "Flexiona las muñecas tanto como sea posible para elevar la barra.", "Corto rango de movimiento.", "Permite que la barra se deslice hacia los dedos al final de cada repetición para mayor estiramiento."],
     howToEn: ["Keep your arms still, like the rest of the body.", "Curl the wrists as much as possible to raise the bar.", "Short range of motion.", "Let the bar roll toward the fingers at the end of each rep for a bigger stretch."],
-    image: "/img/exercises/curl-de-muneca-con-barra-palmas-arriba.jpg"
+    image: "/img/exercises/curl-de-muneca-con-barra-palmas-arriba.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-51/animation.webp"
   },
   {
     id: "curl-muneca-barra-prono",
@@ -575,7 +608,8 @@ export const part2: Exercise[] = [
     goalEn: "Train the extensors with light loads and a held contraction.",
     howToEs: ["Ejecución similar al curl con palmas arriba, pero enfocado en los extensores.", "No necesitas mover mucho peso.", "Mantén la contracción durante 1 o 2 segundos.", "Con carga ligera logras mayor activación muscular."],
     howToEn: ["Same execution as the palms-up version, but focused on the extensors.", "You do not need to move much weight.", "Hold the contraction for 1-2 seconds.", "Light loads give greater muscle activation."],
-    image: "/img/exercises/curl-de-munecas-con-barra-palmas-abajo.jpg"
+    image: "/img/exercises/curl-de-munecas-con-barra-palmas-abajo.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1964/animation.webp"
   },
   {
     id: "curl-muneca-barra-espalda",

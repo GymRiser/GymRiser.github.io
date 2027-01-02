@@ -54,7 +54,8 @@ export const part6: Exercise[] = [
     goalEn: "Build strength and muscle mass in the posterior chain; essential in any strength program.",
     howToEs: ["Mantén una columna neutra y el core activado.", "Lleva las caderas hacia atrás y mantén la barra cerca del cuerpo durante todo el movimiento.", "Eleva el pecho y evita que la espalda se curve al levantar el peso.", "Progresa con pesos gradualmente y evita movimientos explosivos no controlados."],
     howToEn: ["Keep a neutral spine and an engaged core.", "Push your hips back and keep the bar close to your body throughout.", "Keep your chest up and avoid rounding your back as you lift.", "Progress gradually and avoid uncontrolled explosive movements."],
-    image: "/img/exercises/peso-muerto2.jpg"
+    image: "/img/exercises/peso-muerto2.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-417/animation.webp"
   },
   {
     id: "basico-press-impulso",
@@ -83,7 +84,8 @@ export const part6: Exercise[] = [
     goalEn: "Chest congestion with a classic, low-impact exercise that is very easy to do with bands.",
     howToEs: ["Coloca la banda como si fueran las poleas altas del gimnasio.", "Cruza los brazos frente al pecho buscando la congestión muscular.", "Aprovecha la resistencia lineal progresiva: es poco lesivo y muy efectivo."],
     howToEn: ["Set the band up as if it were a high cable pulley.", "Cross your arms in front of your chest chasing the muscle pump.", "Use the band's progressive linear resistance: low impact and very effective."],
-    image: "/img/exercises/cruces-en-polea-con-bandas-elasticas.jpg"
+    image: "/img/exercises/cruces-en-polea-con-bandas-elasticas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-249/animation.webp"
   },
   {
     id: "banda-aperturas-una-mano",
@@ -111,7 +113,8 @@ export const part6: Exercise[] = [
     goalEn: "Chest development that challenges your stabilizers throughout the range.",
     howToEs: ["Realiza el press con las asas de la banda.", "Pon a prueba tus músculos estabilizadores durante el intervalo de recorrido.", "Varía la altura a la que enganchas la banda para trabajar el músculo desde diferentes ángulos."],
     howToEn: ["Press using the band handles.", "Challenge your stabilizer muscles through the whole range of motion.", "Vary the anchor height to work the muscle from different angles."],
-    image: "/img/exercises/press-de-pecho-con-bandas-elasticas.jpg"
+    image: "/img/exercises/press-de-pecho-con-bandas-elasticas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-222/animation.webp"
   },
   {
     id: "banda-flexiones",
@@ -125,7 +128,8 @@ export const part6: Exercise[] = [
     goalEn: "Add extra resistance to push-ups: hard but effective for chest and overall development.",
     howToEs: ["Coloca la banda para que añada resistencia a la flexión.", "Mantén el cuerpo alineado durante todo el recorrido.", "Empuja contra la resistencia extra de la banda."],
     howToEn: ["Set up the band so it adds resistance to the push-up.", "Keep your body aligned through the whole range.", "Push against the band's extra resistance."],
-    image: "/img/exercises/flexiones-con-banda-elastica.jpg"
+    image: "/img/exercises/flexiones-con-banda-elastica.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1112/animation.webp"
   },
   // BÍCEPS
   {
@@ -140,7 +144,8 @@ export const part6: Exercise[] = [
     goalEn: "Great muscle builder with constant tension and very low stress on the wrists.",
     howToEs: ["Apoya los pies sobre la banda y flexiona los codos.", "Mantén la tensión constante en tus bíceps durante todo el ejercicio.", "Aprovecha que es muy poco lesivo para tus muñecas."],
     howToEn: ["Stand on the band and flex your elbows.", "Keep constant tension on your biceps through the whole exercise.", "Take advantage of how gentle it is on your wrists."],
-    image: "/img/exercises/curl-de-biceps-con-bandas-elasticas.jpg"
+    image: "/img/exercises/curl-de-biceps-con-bandas-elasticas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1012/animation.webp"
   },
   {
     id: "banda-curl-martillo",
@@ -154,7 +159,8 @@ export const part6: Exercise[] = [
     goalEn: "A biceps classic with a pronated grip plus the versatility of bands.",
     howToEs: ["Sujeta las asas con agarre prono.", "Puedes hacerlo alterno o con los dos brazos a la vez.", "Mantén el gesto de curl propio del ejercicio clásico."],
     howToEn: ["Hold the handles with a pronated grip.", "Perform it alternating or with both arms at once.", "Keep the classic curl motion pattern."],
-    image: "/img/exercises/curl-martillo-con-bandas-elasticas.jpg"
+    image: "/img/exercises/curl-martillo-con-bandas-elasticas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-272/animation.webp"
   },
   {
     id: "banda-curl-biceps-alta",
@@ -197,7 +203,8 @@ export const part6: Exercise[] = [
     goalEn: "One of the most effective triceps exercises (also called triceps pushdowns).",
     howToEs: ["Coloca la banda según tus opciones: puedes hacerlos de pie o arrodillados.", "Tira de la banda extendiendo los codos, como en un jalón de tríceps.", "Busca la máxima efectividad en la extensión final."],
     howToEn: ["Set the band up to your liking: you can do them standing or kneeling.", "Pull the band by extending your elbows, like a triceps pushdown.", "Focus on a strong final extension."],
-    image: "/img/exercises/extensiones-de-triceps-arrodillado.jpg"
+    image: "/img/exercises/extensiones-de-triceps-arrodillado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-925/animation.webp"
   },
   {
     id: "banda-extension-triceps-una-mano",
@@ -211,7 +218,8 @@ export const part6: Exercise[] = [
     goalEn: "Emphasis on the long head of the triceps to finish your triceps workout.",
     howToEs: ["Realiza la extensión por encima de la cabeza con una sola mano.", "Trabaja de forma unilateral para enfatizar la cabeza larga.", "Úsalo como ejercicio de finalización de tu rutina de tríceps."],
     howToEn: ["Perform the overhead extension with one hand.", "Work unilaterally to emphasize the long head.", "Use it as a finisher for your triceps routine."],
-    image: "/img/exercises/extension-de-triceps-a-una-mano-1.jpg"
+    image: "/img/exercises/extension-de-triceps-a-una-mano-1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-921/animation.webp"
   },
   {
     id: "banda-patadas-triceps",
@@ -239,7 +247,8 @@ export const part6: Exercise[] = [
     goalEn: "Add variety to your triceps work with an old-school exercise.",
     howToEs: ["Realiza la extensión con la banda por encima de la cabeza.", "Mantén los codos elevados durante el movimiento.", "Añade esta variación clásica a tu rutina de tríceps."],
     howToEn: ["Perform the extension overhead with the band.", "Keep your elbows raised during the movement.", "Add this classic variation to your triceps routine."],
-    image: "/img/exercises/extensiones-de-triceps-sobre-la-cabeza-con-bandas-elasticas.jpg"
+    image: "/img/exercises/extensiones-de-triceps-sobre-la-cabeza-con-bandas-elasticas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-950/animation.webp"
   },
   // HOMBRO
   {
@@ -268,7 +277,8 @@ export const part6: Exercise[] = [
     goalEn: "Emphasize the front head of the shoulder and, by drifting the arms out, the lateral head too.",
     howToEs: ["Sube los brazos al frente contra la resistencia de la banda.", "Concéntrate en enfatizar la cabeza frontal del hombro.", "Desviando tus brazos hacia los lados puedes hacer elevaciones laterales y enfatizar la cabeza lateral."],
     howToEn: ["Raise your arms in front against the band's resistance.", "Focus on emphasizing the front head of the shoulder.", "Drifting your arms outward turns this into lateral raises for the lateral head."],
-    image: "/img/exercises/elevaciones-frontales-con-bandas-elasticas.jpg"
+    image: "/img/exercises/elevaciones-frontales-con-bandas-elasticas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-56/animation.webp"
   },
   {
     id: "banda-pajaros",
@@ -311,7 +321,8 @@ export const part6: Exercise[] = [
     goalEn: "Provide mass and density to the back.",
     howToEs: ["Realiza el remo de pie o directamente en el suelo.", "También puedes realizarlo a una sola mano.", "La resistencia de la banda aporta masa y densidad a tu espalda."],
     howToEn: ["Perform the row standing or directly on the floor.", "You can also do it one-handed.", "The band's resistance gives mass and density to your back."],
-    image: "/img/exercises/remo-con-bandas-elasticas.jpg"
+    image: "/img/exercises/remo-con-bandas-elasticas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-394/animation.webp"
   },
   {
     id: "banda-jalones-agarre-cerrado",
@@ -325,7 +336,8 @@ export const part6: Exercise[] = [
     goalEn: "Band version of a classic from the weight room.",
     howToEs: ["Ancla la banda en alto y tira con agarre cerrado.", "Puedes utilizar diversos agarres.", "Hazlo también de forma unilateral, a una mano."],
     howToEn: ["Anchor the band high and pull with a close grip.", "You can use different grips.", "You can also do it unilaterally, one hand at a time."],
-    image: "/img/exercises/jalones-agarre-cerrado.jpg"
+    image: "/img/exercises/jalones-agarre-cerrado.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1127/animation.webp"
   },
   {
     id: "banda-remo-una-mano",
@@ -353,7 +365,8 @@ export const part6: Exercise[] = [
     goalEn: "Progressively help you achieve pull-ups, the best exercise for back width.",
     howToEs: ["Apoya el peso corporal en una banda de resistencia a modo de asistencia.", "Ayúdate progresivamente conforme vayas ganando fuerza.", "Aprovecha las dominadas como el mejor ejercicio de espalda para amplitud."],
     howToEn: ["Support part of your body weight on a resistance band as assistance.", "Rely on the band less as you gain strength.", "Use pull-ups as the best exercise for back width."],
-    image: "/img/exercises/dominadas-asistidas-1.jpg"
+    image: "/img/exercises/dominadas-asistidas-1.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-1695/animation.webp"
   },
   // PIERNAS
   {
@@ -382,7 +395,8 @@ export const part6: Exercise[] = [
     goalEn: "Make squats, the king of leg exercises, harder to work the entire lower body.",
     howToEs: ["Apoya la banda y realiza la sentadilla contra su resistencia.", "Incluso solo con peso corporal ya son efectivas; la banda endurece aún más el ejercicio.", "Trabaja de forma efectiva todo nuestro tren inferior."],
     howToEn: ["Stand on the band and squat against its resistance.", "Even bodyweight squats are effective; the band makes it harder still.", "Work your entire lower body effectively."],
-    image: "/img/exercises/sentadillas-con-bandas-elasticas.jpg"
+    image: "/img/exercises/sentadillas-con-bandas-elasticas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/everkinetic-904/animation.webp"
   },
   {
     id: "banda-curl-femoral",
@@ -396,7 +410,8 @@ export const part6: Exercise[] = [
     goalEn: "Balance the lower body by training the back of the legs that we often neglect.",
     howToEs: ["Realiza el curl femoral a una pierna con la banda.", "Trabaja la parte trasera de las piernas para dar equilibrio al tren inferior.", "Asegúrate de trabajar esta zona de forma efectiva."],
     howToEn: ["Perform a single-leg curl with the band.", "Train the back of the legs to balance the lower body.", "Make sure this area gets effective work."],
-    image: "/img/exercises/curl-femoral-con-bandas-elasticas.jpg"
+    image: "/img/exercises/curl-femoral-con-bandas-elasticas.jpg",
+    anim: "https://cdn.jsdelivr.net/gh/yupipi93/open-exercises-3d@1.2.0/images/wger-366/animation.webp"
   },
   {
     id: "banda-curl-femoral-tumbado",

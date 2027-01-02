@@ -260,9 +260,12 @@ const bloques = detail
   <div class="container ex-wrap">
     <div class="ex-top">
       <img
-        class="ex-photo"
-        src={exercise.image}
+        class:list={["ex-photo", exercise.anim && "ex-anim"]}
+        src={exercise.anim || exercise.image}
         alt={es ? exercise.nameEs : exercise.nameEn}
+        loading="lazy"
+        crossorigin={exercise.anim ? "anonymous" : undefined}
+        onerror={exercise.anim ? `this.onerror=null;this.src='${exercise.image}'` : undefined}
       />
       <div class="content-block ex-specs-block">
         <h3>{t.specs}</h3>
@@ -338,6 +341,12 @@ const bloques = detail
     border: 1px solid var(--border);
     object-fit: cover;
     max-height: 460px;
+  }
+  /* Animación 3D en loop (WebP de open-exercises-3d): se ve entera, sin
+     recortar, y si no carga (sin red) la ficha cae a la foto estática. */
+  .ex-anim {
+    object-fit: contain;
+    background: var(--surface, #fff);
   }
   .ex-specs-block h3:first-child {
     margin-top: 0;

@@ -39,6 +39,10 @@ const PREFIJO = "gymriser" + SUFIJO + "-";
 const CACHE = PREFIJO + BUILD;
 const META = PREFIJO + "meta";
 const RUNTIME = PREFIJO + "runtime";
+// Animaciones 3D de open-exercises-3d servidas por jsDelivr: caché aparte
+// que sobrevive a los deploys (son archivos versionados por tag en el CDN,
+// no hace falta revalidarlos en cada build).
+const CDN = PREFIJO + "cdn";
 const PRECACHE = __PRECACHE__; // [{ url, hash }]
 
 const CONCURRENCY = 8;
@@ -60,7 +64,7 @@ self.addEventListener("activate", (event) => {
 });
 
 async function activate() {
-  const keep = new Set([CACHE, META, RUNTIME]);
+  const keep = new Set([CACHE, META, RUNTIME, CDN]);
   const names = await caches.keys();
   await Promise.all(
     names
@@ -75,7 +79,12 @@ async function activate() {
 async function findOldCache() {
   const names = await caches.keys();
   const old = names.filter(
-    (n) => n.startsWith(PREFIJO) && n !== CACHE && n !== META && n !== RUNTIME
+    (n) =>
+      n.startsWith(PREFIJO) &&
+      n !== CACHE &&
+      n !== META &&
+      n !== RUNTIME &&
+      n !== CDN
   );
   if (!old.length) return null;
   return caches.open(old[old.length - 1]);
@@ -182,9 +191,17 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
 
-  // Recursos de otro origen (analítica, embeds): comportamiento normal.
   const url = new URL(req.url);
-  if (url.origin !== self.location.origin) return;
+
+  // Recursos de otro origen: comportamiento normal del navegador… salvo
+  // las animaciones 3D de open-exercises-3d (jsDelivr), que sí se guardan
+  // en su propia caché para que la ficha se vea sin red tras la primera
+  // visita. Si no están en caché y falla la red, se devuelve un error que
+  // dispara el onerror del <img> y la ficha cae a la foto estática.
+  if (url.origin !== self.location.origin) {
+    if (esAnimacionOex(url)) event.respondWith(cdnAnim(url, req));
+    return;
+  }
 
   // El archivo de anuncios pasa siempre a la red: si se sirviera de la
   // caché nunca llegarían los avisos nuevos.
@@ -209,6 +226,40 @@ async function handle(req) {
 
   if (req.mode === "navigate") return navigate(req, url, cache);
   return asset(req, url, cache);
+}
+
+/* --------------------------------------------------- animaciones (CDN) */
+
+/** ¿Es una animación WebP de open-exercises-3d servida por jsDelivr? */
+function esAnimacionOex(url) {
+  return (
+    url.hostname === "cdn.jsdelivr.net" &&
+    url.pathname.includes("/open-exercises-3d@") &&
+    url.pathname.endsWith("/animation.webp")
+  );
+}
+
+/**
+ * Caché primero para las animaciones del CDN: el tag está fijado en la
+ * URL, así que el archivo no cambia y no hace esperar a la red. Solo se
+ * guardan respuestas verificables (CORS: jsDelivr envía
+ * Access-Control-Allow-Origin: * y el <img> usa crossorigin="anonymous");
+ * una respuesta opaca (img sin crossorigin) se sirve pero no se cachea,
+ * porque no deja comprobar si es un 404. Sin red y sin caché se devuelve
+ * un error de red, que dispara el onerror de la ficha y cae a la foto.
+ */
+async function cdnAnim(url, req) {
+  const key = url.href;
+  try {
+    const cache = await caches.open(CDN);
+    const hit = await cache.match(key, { ignoreVary: true });
+    if (hit) return hit;
+    const res = await fetch(req);
+    if (res && res.ok) cache.put(key, res.clone()).catch(() => {});
+    return res;
+  } catch (err) {
+    return Response.error();
+  }
 }
 
 /* ------------------------------------------------------------- navegación */
