@@ -14,7 +14,7 @@
  * funciona en Windows.
  */
 import { spawnSync } from "node:child_process";
-import { readFile, writeFile, readdir } from "node:fs/promises";
+import { readFile, writeFile, readdir, cp } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 import { versionName } from "./version.mjs";
@@ -50,6 +50,9 @@ const env = {
   GYMRISER_MODO: cfg.MODO,
   GYMRISER_BASE: cfg.BASE,
   GYMRISER_OUT: cfg.OUT,
+  // Solo la APK empaqueta las animaciones 3D: la web y la PWA las
+  // piden al CDN (ver ExerciseDetail.astro).
+  GYMRISER_ANIM_LOCAL: nombre === "app" ? "1" : "",
   PUBLIC_APP_VERSION: version,
 };
 
@@ -68,6 +71,17 @@ console.log(`versión · ${version || "(sin historia de git)"}\n`);
 npm("npx astro build");
 
 const OUT = path.join(ROOT, cfg.OUT);
+
+// Animaciones 3D de open-exercises-3d (514 WebP, 37,8 MB): solo la APK
+// las lleva dentro del paquete para que se muestran sin internet. Están
+// fuera de public/ para que ni la web ni la PWA las suban ni las
+// precacheen: esas siguen pidiéndolas al CDN.
+if (nombre === "app") {
+  await cp(path.join(ROOT, "animaciones"), path.join(OUT, "animaciones"), {
+    recursive: true,
+  });
+  console.log("animaciones copiadas · dist-app/animaciones/");
+}
 
 // En el build de la app pública hay que reescribir los enlaces internos
 // para que apunten a /app/… antes de calcular la caché del service worker.

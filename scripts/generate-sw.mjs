@@ -31,6 +31,9 @@ const skip = (rel) => {
   return (
     posix === "sw.js" ||
     posix === "anuncios.json" ||
+    // Animaciones 3D de la APK: solo existen en dist-app, que es el
+    // contenido del paquete, y ahí el service worker no se registra.
+    posix.startsWith("animaciones/") ||
     (BASE === "/" && posix.startsWith("app/")) ||
     path.basename(rel).startsWith("_") ||
     rel.endsWith(".map")

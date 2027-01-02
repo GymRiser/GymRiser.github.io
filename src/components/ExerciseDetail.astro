@@ -18,6 +18,15 @@ interface Props {
 const { exercise, detail, lang } = Astro.props;
 const es = lang === "es";
 
+// En la APK las animaciones 3D viajan dentro del paquete (ver
+// scripts/build.mjs, que copia animaciones/ a dist-app/), así que se
+// sirven de la raíz local y se ven sin internet. En la web pública y en
+// la PWA siguen pidiéndose al CDN, que el service worker guarda en
+// caché al primer visto.
+const enApp = process.env.GYMRISER_ANIM_LOCAL === "1";
+const idAnim = exercise.anim?.match(/\/images\/([^/]+)\/animation\.webp$/)?.[1];
+const srcAnim = enApp && idAnim ? `/animaciones/${idAnim}.webp` : exercise.anim;
+
 const t = es
   ? {
       specs: "Ficha",
@@ -260,12 +269,12 @@ const bloques = detail
   <div class="container ex-wrap">
     <div class="ex-top">
       <img
-        class:list={["ex-photo", exercise.anim && "ex-anim"]}
-        src={exercise.anim || exercise.image}
+        class:list={["ex-photo", srcAnim && "ex-anim"]}
+        src={srcAnim || exercise.image}
         alt={es ? exercise.nameEs : exercise.nameEn}
         loading="lazy"
-        crossorigin={exercise.anim ? "anonymous" : undefined}
-        onerror={exercise.anim ? `this.onerror=null;this.src='${exercise.image}'` : undefined}
+        crossorigin={srcAnim && !enApp ? "anonymous" : undefined}
+        onerror={srcAnim ? `this.onerror=null;this.src='${exercise.image}'` : undefined}
       />
       <div class="content-block ex-specs-block">
         <h3>{t.specs}</h3>

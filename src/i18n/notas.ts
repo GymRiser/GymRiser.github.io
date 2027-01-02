@@ -15,6 +15,18 @@ export interface NotaVersion {
 
 export const NOTAS: NotaVersion[] = [
   {
+    version: "1.0.73",
+    fecha: { es: "2 de enero de 2027", en: "2 January 2027" },
+    es: [
+      "Las animaciones 3D de los ejercicios viajan dentro de la app: ya se muestran sin necesidad de internet.",
+      "La PWA sigue descargándolas la primera vez que abres cada ficha con conexión y luego las guarda en caché.",
+    ],
+    en: [
+      "The 3D exercise animations now ship inside the app: they play with no internet connection.",
+      "The PWA still downloads them the first time you open each sheet online and then keeps them cached.",
+    ],
+  },
+  {
     version: "1.0.72",
     fecha: { es: "2 de enero de 2027", en: "2 January 2027" },
     es: [
