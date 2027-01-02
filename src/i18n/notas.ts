@@ -15,6 +15,18 @@ export interface NotaVersion {
 
 export const NOTAS: NotaVersion[] = [
   {
+    version: "1.0.72",
+    fecha: { es: "2 de enero de 2027", en: "2 January 2027" },
+    es: [
+      "En Comunidad cada persona se muestra con su avatar pequeño y redondo junto a su nombre: sin ID ni bandera de país.",
+      "Arreglado el tamaño de los avatares, que antes salían enormes y sin recortar.",
+    ],
+    en: [
+      "In Community each person now shows a small round avatar next to their name: no ID or country flag.",
+      "Fixed avatar sizing, which previously appeared huge and uncropped.",
+    ],
+  },
+  {
     version: "1.0.71",
     fecha: { es: "2 de enero de 2027", en: "2 January 2027" },
     es: [

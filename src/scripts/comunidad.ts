@@ -316,25 +316,7 @@ const sondear = async (): Promise<void> => {
 const raiz = () => $("comunidad");
 
 const texto = (clave: string, defecto = "") =>
-  raiz()?.dataset[clave as "tu"] || defecto;
-
-/** Bandera emoji a partir del código ISO de dos letras. */
-const bandera = (codigo: string): string => {
-  if (!/^[A-Z]{2}$/.test(codigo)) return "";
-  return String.fromCodePoint(
-    0x1f1e6 + codigo.charCodeAt(0) - 65,
-    0x1f1e6 + codigo.charCodeAt(1) - 65,
-  );
-};
-
-const nombrePais = (codigo: string, lang: string): string => {
-  if (!/^[A-Z]{2}$/.test(codigo)) return "";
-  try {
-    return new Intl.DisplayNames([lang], { type: "region" }).of(codigo) || "";
-  } catch {
-    return "";
-  }
-};
+  raiz()?.dataset[clave as "altaOk"] || defecto;
 
 /** "ahora", "hace 5 min", "hace 3 h", o la fecha si es de otro día. */
 const haceCuanto = (iso: string, lang: string): string => {
@@ -440,32 +422,14 @@ const pintar = (l: Lista): void => {
       av.classList.add("cm-avatar-sin");
     }
 
+    // Solo avatar y nombre: sin ID ni bandera, como se ha pedido.
     const caja = document.createElement("span");
     caja.className = "cm-info";
     const nombre = document.createElement("strong");
     nombre.textContent = m.nombre || m.id;
-    const id = document.createElement("small");
-    id.textContent = m.id;
-    caja.append(nombre, id);
+    caja.append(nombre);
 
-    const der = document.createElement("span");
-    der.className = "cm-der";
-    if (m.id === mio) {
-      const yo = document.createElement("em");
-      yo.className = "cm-tu";
-      yo.textContent = texto("tu", "Tú");
-      der.appendChild(yo);
-    }
-    const band = bandera(m.pais);
-    if (band) {
-      const b = document.createElement("span");
-      b.className = "cm-bandera";
-      b.textContent = band;
-      b.title = nombrePais(m.pais, lang);
-      der.appendChild(b);
-    }
-
-    li.append(av, caja, der);
+    li.append(av, caja);
     frag.appendChild(li);
   }
   lista.appendChild(frag);

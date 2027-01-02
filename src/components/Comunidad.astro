@@ -22,10 +22,9 @@ const textos = {
     titulo: "Comunidad",
     volver: "Menú",
     lead: "Personas que entrenan con GymRiser en todo el mundo. Solo se publica tu nombre, tu país y tu foto: nunca tu teléfono.",
-    buscar: "Buscar por nombre o ID",
+    buscar: "Buscar por nombre",
     vacia: "Todavía no hay nadie: sé la primera persona en unirse.",
     sinResultados: "Nadie coincide con la búsqueda.",
-    tu: "Tú",
     altaOk: "Ya estás en la lista",
     actualizar: "Actualizar",
   },
@@ -33,10 +32,9 @@ const textos = {
     titulo: "Community",
     volver: "Menu",
     lead: "People training with GymRiser around the world. Only your name, country and photo are public — never your phone.",
-    buscar: "Search by name or ID",
+    buscar: "Search by name",
     vacia: "No one here yet: be the first to join.",
     sinResultados: "No one matches your search.",
-    tu: "You",
     altaOk: "You're on the list",
     actualizar: "Refresh",
   },
@@ -47,7 +45,6 @@ const textos = {
   class="section cm-pagina"
   id="comunidad"
   data-lang={lang}
-  data-tu={textos.tu}
   data-alta-ok={textos.altaOk}
   data-vacia={textos.vacia}
   data-sin-resultados={textos.sinResultados}
@@ -81,7 +78,13 @@ const textos = {
   </div>
 </section>
 
-<style>
+/*
+ * is:global porque estas filas las crea el guion comunidad.ts en tiempo
+ * de ejecución: sin global, Astro añade su data-astro-cid a los nodos de
+ * la plantilla y los del JS no lo llevan, así que ningún estilo casaba y
+ * el avatar salía en tamaño natural y sin recortar.
+ */
+<style is:global>
   .cm-pagina {
     padding-top: 1.5rem;
     /* Deja sitio para la barra de pestañas de abajo. */
@@ -213,8 +216,8 @@ const textos = {
   }
   .cm-avatar {
     flex: none;
-    width: 2.5rem;
-    height: 2.5rem;
+    width: 2.25rem;
+    height: 2.25rem;
     border-radius: 50%;
     overflow: hidden;
     display: flex;
@@ -223,7 +226,7 @@ const textos = {
     background: var(--surface-2);
     border: 1px solid var(--border);
     font-family: "Bebas Neue", sans-serif;
-    font-size: 1.1rem;
+    font-size: 1rem;
     color: var(--accent);
   }
   .cm-avatar img {
@@ -243,32 +246,6 @@ const textos = {
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
-  }
-  .cm-info small {
-    color: var(--muted);
-    font-size: 0.75rem;
-    letter-spacing: 0.02em;
-  }
-  .cm-der {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    flex: none;
-  }
-  .cm-tu {
-    font-style: normal;
-    font-size: 0.7rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent);
-    border: 1px solid rgba(242, 183, 5, 0.5);
-    border-radius: 999px;
-    padding: 0.15rem 0.45rem;
-  }
-  .cm-bandera {
-    font-size: 1.15rem;
-    line-height: 1;
   }
   .cm-vacia {
     margin: 1.5rem 0;
